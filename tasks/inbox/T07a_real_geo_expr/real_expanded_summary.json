@@ -10,5 +10,19 @@
     "seed/kernel"
   ],
   "studies_scorable": 6,
+  "loso_folds_per_method": {
+    "raw_log2_tpm": 1,
+    "yugene": 1,
+    "tsp_rank": 1,
+    "upc_approx": 1,
+    "qn_target": 1,
+    "tdm": 1,
+    "fsqn": 1,
+    "combat_addon": 1,
+    "ruvg_seg": 1,
+    "pxn_paired": 0,
+    "pxn_nopair": 0
+  },
+  "caveat": "test-side single-class guard leaves very few scorable folds; do NOT read these means as a multi-fold result",
   "csv": "real_expanded_loso.csv"
 }

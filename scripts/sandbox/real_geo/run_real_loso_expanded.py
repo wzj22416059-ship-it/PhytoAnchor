@@ -163,9 +163,18 @@ def main() -> int:
     df = pd.DataFrame(rows)
     out = Path(args.out)
     df.to_csv(out, index=False)
+    # NOTE: `studies_scorable` counts studies with >=2 training classes. The
+    # number that actually matters is the TEST-side fold count: in this cohort
+    # only one study has >=2 classes in its held-out set, so most LOSO folds are
+    # marked unscorable by evaluate.py's guard. Record it so nobody reads the
+    # mean as a 6-fold result (see REPORT_T07a_REAL_GEO.md 3.4).
+    folds_by_method = {r["method"]: r.get("n_folds_loso") for r in rows}
     summary = {"label_col": args.label_col, "n_samples": len(coh.meta),
                "n_genes": coh.n_genes, "n_studies": int(n_studies),
                "classes": classes, "studies_scorable": len(valid),
+               "loso_folds_per_method": folds_by_method,
+               "caveat": ("test-side single-class guard leaves very few scorable "
+                          "folds; do NOT read these means as a multi-fold result"),
                "csv": out.name}
     (INBOX / "real_expanded_summary.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
