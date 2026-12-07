@@ -106,7 +106,8 @@ class MethodResult:
             ),
         }
         for proto in ("inflated", "loso"):
-            vals = [f.macro_f1 for f in self.folds if f.protocol == proto]
+            vals = [f.macro_f1 for f in self.folds
+                    if f.protocol == proto and np.isfinite(f.macro_f1)]
             d[f"f1_{proto}_mean"] = round(float(np.mean(vals)), 4) if vals else None
             d[f"f1_{proto}_sd"] = round(float(np.std(vals, ddof=1)), 4) if len(vals) > 1 else None
             d[f"n_folds_{proto}"] = len(vals)
@@ -142,6 +143,13 @@ def _run_loso(method: CrossStudyNormalizer, cohort,
     for s in pd.unique(studies):
         te = np.where(studies == s)[0]
         tr = np.where(studies != s)[0]
+        # A study may be the only source of a class; holding it out then leaves a
+        # single class in training and the classifier cannot even be fitted.
+        # Record the fold as unscored (NaN) rather than raising.
+        if len(np.unique(y[tr])) < 2:
+            out.append(FoldResult("loso", str(s), float("nan"),
+                                  int(len(te)), int(len(np.unique(y[te])))))
+            continue
         m = type(method)(**method.hyperparams)
         m.fit(cohort.X[tr], cohort.meta.iloc[tr].reset_index(drop=True))
         Xtr = m.transform(cohort.X[tr], cohort.meta.iloc[tr].reset_index(drop=True))

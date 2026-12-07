@@ -1,12 +1,12 @@
 method,group,requires_test_batch,requires_pairing,status,note,single_sample_invariant,single_sample_max_abs_diff,f1_inflated_mean,f1_inflated_sd,n_folds_inflated,f1_loso_mean,f1_loso_sd,n_folds_loso,f1_drop,cohort,classifier,n_samples,n_genes,n_studies,n_classes
-raw_log2_tpm,A_single_sample,False,False,ok,,True,0.0,0.8074,0.2004,3,0.0,0.0,4,0.8074,tissue,logreg,14,20869,4,3
-yugene,A_single_sample,False,False,ok,,True,0.0,0.4222,0.1764,3,0.0833,0.1667,4,0.3389,tissue,logreg,14,20869,4,3
-tsp_rank,A_single_sample,False,False,ok,,True,0.0,1.0,0.0,3,0.5,0.5774,4,0.5,tissue,logreg,14,20869,4,3
-upc_approx,A_single_sample,False,False,ok,,True,0.0,1.0,0.0,3,0.25,0.5,4,0.75,tissue,logreg,14,20869,4,3
-qn_target,B_cross_study,False,False,ok,,True,0.0,1.0,0.0,3,0.5,0.5774,4,0.5,tissue,logreg,14,20869,4,3
-tdm,B_cross_study,True,False,ok,,False,1.214,0.8074,0.2004,3,0.0,0.0,4,0.8074,tissue,logreg,14,20869,4,3
-fsqn,B_cross_study,True,False,ok,,False,13.68,1.0,0.0,3,0.0833,0.1667,4,0.9167,tissue,logreg,14,20869,4,3
-combat_addon,B_cross_study,True,False,ok,,False,10.84,1.0,0.0,3,0.0,0.0,4,1.0,tissue,logreg,14,20869,4,3
-ruvg_seg,B_cross_study,False,False,ok,,True,1.776e-15,0.8074,0.2004,3,0.5,0.5774,4,0.3074,tissue,logreg,14,20869,4,3
-pxn_paired,B_cross_study,False,True,N/A,"PXN needs paired samples measured in >=2 platforms/studies (direct [AB] or a connected bridge [AB, BC]). The benchmark cohort has zero shared samples, so no pairing constraint exists and b0/b1 are not identifiable. See Part A REPORT_PXN.md section 2.",,,,,0,,,0,,tissue,logreg,14,20869,4,3
-pxn_nopair,B_cross_study,False,True,N/A,PXN 'No pairing' still requires a pairing structure to describe which studies bridge to which; with zero shared samples there is no graph to bridge. Part A measured the degradation instead (MSE 0.1622 paired -> 0.3161/0.3565 unpaired).,,,,,0,,,0,,tissue,logreg,14,20869,4,3
+raw_log2_tpm,A_single_sample,False,False,ok,,True,0.0,1.0,0.0,3,1.0,0.0,4,0.0,tissue,logreg,23,23009,5,2
+yugene,A_single_sample,False,False,ok,,True,0.0,1.0,0.0,3,0.8571,0.2857,4,0.1429,tissue,logreg,23,23009,5,2
+tsp_rank,A_single_sample,False,False,ok,,True,0.0,1.0,0.0,3,1.0,0.0,4,0.0,tissue,logreg,23,23009,5,2
+upc_approx,A_single_sample,False,False,ok,,True,0.0,1.0,0.0,3,1.0,0.0,4,0.0,tissue,logreg,23,23009,5,2
+qn_target,B_cross_study,False,False,ok,,True,0.0,1.0,0.0,3,1.0,0.0,4,0.0,tissue,logreg,23,23009,5,2
+tdm,B_cross_study,True,False,ok,,False,4.104,1.0,0.0,3,1.0,0.0,4,0.0,tissue,logreg,23,23009,5,2
+fsqn,B_cross_study,True,False,ok,,False,14.7,1.0,0.0,3,1.0,0.0,4,0.0,tissue,logreg,23,23009,5,2
+combat_addon,B_cross_study,True,False,ok,,False,14.79,1.0,0.0,3,1.0,0.0,4,0.0,tissue,logreg,23,23009,5,2
+ruvg_seg,B_cross_study,False,False,ok,,True,1.776e-15,1.0,0.0,3,1.0,0.0,4,0.0,tissue,logreg,23,23009,5,2
+pxn_paired,B_cross_study,False,True,N/A,"PXN needs paired samples measured in >=2 platforms/studies (direct [AB] or a connected bridge [AB, BC]). The benchmark cohort has zero shared samples, so no pairing constraint exists and b0/b1 are not identifiable. See Part A REPORT_PXN.md section 2.",,,,,0,,,0,,tissue,logreg,23,23009,5,2
+pxn_nopair,B_cross_study,False,True,N/A,PXN 'No pairing' still requires a pairing structure to describe which studies bridge to which; with zero shared samples there is no graph to bridge. Part A measured the degradation instead (MSE 0.1622 paired -> 0.3161/0.3565 unpaired).,,,,,0,,,0,,tissue,logreg,23,23009,5,2

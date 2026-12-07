@@ -1,14 +1,21 @@
 #!/usr/bin/env python
-"""T07a.3 -- run the real-data LOSO benchmark on the assembled tomato cohort.
+"""T07a.3 -- real-data LOSO on the per-study matched matrices.
 
-Takes the Solyc-keyed series parsed by ``build_real_cohort.py``, puts them on a
-comparable scale, intersects genes, attaches the manifest labels, and runs the
-same A/B method grid used on synthetic data.
+Consumes ``tasks/inbox/T07a_real_geo_expr/per_study/<GSE>.matched.tsv.gz``
+(genes x GSM, produced by the v2 fetcher) plus the audit row that records each
+study's units, then runs the same A/B method grid used on synthetic data with
+leave-one-study-out.
 
-**Read the power warning.** After the GEO coverage reality (only 8 of 71 series
-publish a table at all) the labelled subset is small -- of order 10-20 samples
-across 4 studies. The numbers below are therefore a *pipeline proof on real
-data*, not a verdict on any method. The report marks them as such.
+Why this file exists rather than re-parsing raw GEO: the per-study matrices are
+already ID-normalised (``SolycNNgNNNNNN``) and already restricted to the GSMs
+that appear in our manifests, so labels line up without guessing.
+
+Power warning
+-------------
+After GEO's coverage reality (only a handful of tomato series publish a table,
+and fewer still overlap our curated manifests) the labelled cohort is of order
+20 samples across 5 studies. The table below is a *real-data pipeline proof*;
+it is NOT a basis for ranking methods. Every number carries n and fold count.
 
 CLI
 ---
@@ -31,11 +38,8 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from scripts.sandbox.norm_bench import GROUP_A, GROUP_B, evaluate_method  # noqa: E402
-from scripts.sandbox.real_geo.build_real_cohort import (  # noqa: E402
-    build_series, load_labels, sample_id_from_filename,
-)
 
-PURE_SOLYC = ("GSE102374", "GSE109672", "GSE119493", "GSE273944")
+INBOX = REPO_ROOT / "tasks" / "inbox" / "T07a_real_geo_expr"
 
 
 @dataclass
@@ -43,147 +47,145 @@ class Cohort:
     X: np.ndarray
     meta: pd.DataFrame
     n_genes: int
+    studies: list
 
 
-def to_cpm(mat: pd.DataFrame, units: str) -> pd.DataFrame:
-    """Put every series on a per-sample-million scale when it is counts-based."""
-    if "counts" in units or units == "unknown":
-        tot = mat.sum(axis=1)
-        scale = tot.where(tot > 0)                 # zero-sum samples -> NaN, filled below
-        out = mat.div(scale, axis=0) * 1e6
-        return out.fillna(0.0)
-    return mat          # cpm / fpkm / tpm already per-million-ish
-
-
-def build(root: Path, label_kind: str) -> Cohort:
-    labels = load_labels()
-    label_of = {r.gsm: r for r in labels.itertuples()}
-
-    frames, metas = {}, []
-    for gse in PURE_SOLYC:
-        rec = build_series(root / gse)
-        mat = rec.get("matrix")
-        if mat is None:
-            print(f"  {gse}: skipped ({rec.get('status')})")
+def load_labels() -> pd.DataFrame:
+    rows = []
+    for rel, tissue_col, cv_col in (
+        ("data/manifests/tomato_task4_cultivar_leaf_v1.csv", "tissue_v2", "canonical_cultivar"),
+        ("data/manifests/tomato_task2_tissue_v1.csv", "tissue_v2", "canonical_cultivar"),
+    ):
+        p = REPO_ROOT / rel
+        if not p.exists():
             continue
-        mat = to_cpm(mat, rec["units"])
-        frames[gse] = mat
-        for col in mat.index:
-            sid = sample_id_from_filename(col)
-            row = label_of.get(sid) if sid else None
-            if row is None:
+        d = pd.read_csv(p, low_memory=False)
+        for _, r in d.iterrows():
+            rows.append({
+                "gsm": str(r.get("gsm", "")),
+                "study": str(r.get("gse", "")),
+                "tissue": r.get(tissue_col),
+                "cultivar": r.get(cv_col),
+            })
+    return pd.DataFrame(rows).drop_duplicates("gsm")
+
+
+def to_comparable(mat: pd.DataFrame, units: str) -> pd.DataFrame:
+    """Put counts-based studies on a per-million scale; leave FPKM/TPM alone."""
+    u = str(units).lower()
+    if "count" in u or u in ("", "nan", "none"):
+        tot = mat.sum(axis=1)
+        return mat.div(tot.where(tot > 0), axis=0).mul(1e6).fillna(0.0)
+    return mat
+
+
+def build(label_kind: str) -> Cohort:
+    audit_path = INBOX / "geo_suppl_audit.csv"
+    if not audit_path.exists():
+        raise SystemExit(f"missing {audit_path}")
+    audit = pd.read_csv(audit_path)
+    ok = audit[audit["status"] == "ok"]
+    units_of = dict(zip(ok["gse"], ok["unit"]))
+
+    labels = load_labels().set_index("gsm")
+    frames, rows = {}, []
+    for f in sorted((INBOX / "per_study").glob("*.matched.tsv.gz")):
+        gse = f.name.split(".")[0]
+        mat = pd.read_csv(f, sep="\t", index_col=0).T       # samples x genes
+        mat.index = mat.index.astype(str)
+        mat = to_comparable(mat, units_of.get(gse, ""))
+        keep = []
+        for gsm in mat.index:
+            if gsm not in labels.index:
                 continue
-            lab = getattr(row, "tissue" if label_kind == "tissue" else "cultivar", None)
+            lab = labels.loc[gsm, label_kind]
             if lab is None or lab != lab or str(lab).strip() in ("", "nan", "None"):
                 continue
-            metas.append({"sample": col, "gsm": sid, "study": gse,
-                          "label": str(lab), "series_units": rec["units"]})
-        print(f"  {gse}: {mat.shape[0]} samples, {mat.shape[1]} genes, "
-              f"units={rec['units']}")
+            rows.append({"sample": gsm, "study": gse, "label": str(lab),
+                         "units": units_of.get(gse, "")})
+            keep.append(gsm)
+        if keep:
+            frames[gse] = mat.loc[keep]
+            print(f"  {gse}: {len(keep)}/{mat.shape[0]} labelled  "
+                  f"genes={mat.shape[1]}  units={units_of.get(gse)}")
 
-    if not metas:
-        raise SystemExit(f"no {label_kind}-labelled samples found")
+    if not rows:
+        raise SystemExit(f"no {label_kind}-labelled samples in per_study matrices")
 
-    meta_df = pd.DataFrame(metas)
+    meta = pd.DataFrame(rows)
     common = None
-    for gse in meta_df["study"].unique():
-        genes = set(frames[gse].columns) if gse in frames else set()
-        common = genes if common is None else (common & genes)
+    for gse in meta["study"].unique():
+        g = set(frames[gse].columns)
+        common = g if common is None else (common & g)
     common = sorted(common or [])
     if len(common) < 1000:
-        raise SystemExit(f"only {len(common)} common genes across labelled studies")
+        raise SystemExit(f"only {len(common)} genes shared across labelled studies")
 
-    X = np.vstack([frames[g].loc[meta_df.loc[meta_df.study == g, "sample"]]
+    X = np.vstack([frames[g].loc[meta.loc[meta.study == g, "sample"]]
                    .reindex(columns=common).to_numpy(dtype=np.float64)
-                   for g in meta_df["study"].unique()])
-    # a gene absent from one series arrives as NaN; treat it as "not expressed"
+                   for g in meta["study"].unique()])
     X = np.nan_to_num(X, nan=0.0, posinf=0.0, neginf=0.0)
     keep = X.std(axis=0) > 0
-    X, common = X[:, keep], [g for g, k in zip(common, keep) if k]
-    meta_out = meta_df[["sample", "study", "label"]].reset_index(drop=True)
-    return Cohort(X=X, meta=meta_out, n_genes=len(common))
+    X, common = X[:, keep], [c for c, k in zip(common, keep) if k]
+    return Cohort(X=X, meta=meta[["sample", "study", "label"]].reset_index(drop=True),
+                  n_genes=len(common), studies=list(meta["study"].unique()))
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--root", default=str(REPO_ROOT / "tmp" / "geo_suppl"))
-    ap.add_argument("--out-dir", default=str(REPO_ROOT / "tasks" / "inbox"
-                                             / "T07a_real_geo_expr"))
     ap.add_argument("--classifier", default="logreg")
+    ap.add_argument("--folds", type=int, default=3)
     args = ap.parse_args()
 
-    root = Path(args.root)
-    out_dir = Path(args.out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-
     summary = {}
-    for kind, fname in (("tissue", "real_task2_loso.csv"),
-                        ("cultivar", "real_task4_loso.csv")):
+    for kind, fname in (("cultivar", "real_task4_loso.csv"),
+                        ("tissue", "real_task2_loso.csv")):
         print(f"\n=== {kind} cohort ===")
         try:
-            coh = build(root, kind)
+            coh = build(kind)
         except SystemExit as exc:
             print(f"  skipped: {exc}")
-            summary[kind] = {"status": "skipped", "reason": str(exc)}
+            summary[kind] = {"status": "unavailable", "reason": str(exc)}
             continue
 
         n_studies = coh.meta["study"].nunique()
-        n_classes = coh.meta["label"].nunique()
-        print(f"  cohort: {len(coh.meta)} samples, {coh.n_genes} genes, "
-              f"{n_studies} studies, {n_classes} classes")
-        print("  labels:", coh.meta.groupby("study")["label"].unique().to_dict())
+        classes = sorted(coh.meta["label"].unique())
+        print(f"  cohort: {len(coh.meta)} samples x {coh.n_genes} genes, "
+              f"{n_studies} studies, {len(classes)} classes {classes}")
 
-        if n_studies < 2 or n_classes < 2:
-            summary[kind] = {"status": "degenerate", "n_samples": len(coh.meta),
-                             "n_studies": int(n_studies), "n_classes": int(n_classes)}
-            print("  degenerate (need >=2 studies and >=2 classes); not scored")
-            continue
-
-        # A study can only be held out if the remaining studies still contain at
-        # least two classes; otherwise that fold cannot even be fitted. If no
-        # study qualifies, the label is perfectly confounded with study.
-        studies_all = list(coh.meta["study"].unique())
-        valid = []
-        for s in studies_all:
-            rest = set(coh.meta.loc[coh.meta.study != s, "label"])
-            if len(rest) >= 2:
-                valid.append(s)
+        valid = [s for s in coh.studies
+                 if len(set(coh.meta.loc[coh.meta.study != s, "label"])) >= 2]
+        print(f"  studies scorable under LOSO: {len(valid)}/{n_studies}")
         if not valid:
-            reason = ("label is perfectly confounded with study: holding out any "
-                      "study leaves a single class in training, so LOSO cannot be "
-                      "fitted at all")
             summary[kind] = {"status": "confounded", "n_samples": len(coh.meta),
-                             "n_studies": int(n_studies), "n_classes": int(n_classes),
-                             "reason": reason}
-            print(f"  CONFOUNDED: {reason}")
+                             "n_studies": int(n_studies), "classes": classes}
+            print("  CONFOUNDED: holding out a study leaves one class; not scored")
             continue
-        if len(valid) < n_studies:
-            print(f"  note: {len(valid)}/{n_studies} studies are scorable under LOSO "
-                  f"({sorted(set(studies_all) - set(valid))} would leave one class)")
 
         rows = []
         for group, methods in (("A_single_sample", GROUP_A), ("B_cross_study", GROUP_B)):
             for name, factory in methods.items():
-                res = evaluate_method(factory, coh, group=group, n_splits=3,
+                res = evaluate_method(factory, coh, group=group, n_splits=args.folds,
                                       seed=2026, classifier=args.classifier)
                 d = res.summary()
                 d.update({"cohort": kind, "classifier": args.classifier,
                           "n_samples": len(coh.meta), "n_genes": coh.n_genes,
-                          "n_studies": int(n_studies), "n_classes": int(n_classes)})
+                          "n_studies": int(n_studies), "n_classes": len(classes)})
                 rows.append(d)
                 print(f"    {name:16s} inflated={d.get('f1_inflated_mean')} "
                       f"loso={d.get('f1_loso_mean')} {d.get('status')}")
         df = pd.DataFrame(rows)
-        df.to_csv(out_dir / fname, index=False)
-        print(f"  wrote {out_dir/fname}")
+        df.to_csv(INBOX / fname, index=False)
+        print(f"  wrote {INBOX/fname}")
         summary[kind] = {"status": "scored", "n_samples": len(coh.meta),
                          "n_genes": coh.n_genes, "n_studies": int(n_studies),
-                         "n_classes": int(n_classes), "csv": fname}
+                         "classes": classes, "csv": fname,
+                         "studies_scorable": len(valid)}
 
-    (out_dir / "real_loso_summary.json").write_text(
+    (INBOX / "real_loso_summary.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"\nwrote {out_dir/'real_loso_summary.json'}")
+    print(f"\nwrote {INBOX/'real_loso_summary.json'}")
     return 0
 
 

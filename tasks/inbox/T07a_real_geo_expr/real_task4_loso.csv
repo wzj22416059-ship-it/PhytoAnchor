@@ -1,0 +1,12 @@
+method,group,requires_test_batch,requires_pairing,status,note,single_sample_invariant,single_sample_max_abs_diff,f1_inflated_mean,f1_inflated_sd,n_folds_inflated,f1_loso_mean,f1_loso_sd,n_folds_loso,f1_drop,cohort,classifier,n_samples,n_genes,n_studies,n_classes
+raw_log2_tpm,A_single_sample,False,False,ok,,True,0.0,1.0,0.0,3,0.2833,0.4394,5,0.7167,cultivar,logreg,23,23009,5,3
+yugene,A_single_sample,False,False,ok,,True,0.0,0.9471,0.0916,3,0.0923,0.2064,5,0.8548,cultivar,logreg,23,23009,5,3
+tsp_rank,A_single_sample,False,False,ok,,True,0.0,1.0,0.0,3,0.2833,0.4394,5,0.7167,cultivar,logreg,23,23009,5,3
+upc_approx,A_single_sample,False,False,ok,,True,0.0,1.0,0.0,3,0.4,0.5477,5,0.6,cultivar,logreg,23,23009,5,3
+qn_target,B_cross_study,False,False,ok,,True,0.0,1.0,0.0,3,0.4,0.5477,5,0.6,cultivar,logreg,23,23009,5,3
+tdm,B_cross_study,True,False,ok,,False,3.181,1.0,0.0,3,0.169,0.2315,5,0.831,cultivar,logreg,23,23009,5,3
+fsqn,B_cross_study,True,False,ok,,False,14.57,1.0,0.0,3,0.1124,0.1859,5,0.8876,cultivar,logreg,23,23009,5,3
+combat_addon,B_cross_study,True,False,ok,,False,13.93,1.0,0.0,3,0.1302,0.1926,5,0.8698,cultivar,logreg,23,23009,5,3
+ruvg_seg,B_cross_study,False,False,ok,,True,1.776e-15,0.9619,0.066,3,0.4,0.5477,5,0.5619,cultivar,logreg,23,23009,5,3
+pxn_paired,B_cross_study,False,True,N/A,"PXN needs paired samples measured in >=2 platforms/studies (direct [AB] or a connected bridge [AB, BC]). The benchmark cohort has zero shared samples, so no pairing constraint exists and b0/b1 are not identifiable. See Part A REPORT_PXN.md section 2.",,,,,0,,,0,,cultivar,logreg,23,23009,5,3
+pxn_nopair,B_cross_study,False,True,N/A,PXN 'No pairing' still requires a pairing structure to describe which studies bridge to which; with zero shared samples there is no graph to bridge. Part A measured the degradation instead (MSE 0.1622 paired -> 0.3161/0.3565 unpaired).,,,,,0,,,0,,cultivar,logreg,23,23009,5,3
