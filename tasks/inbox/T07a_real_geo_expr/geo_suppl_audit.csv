@@ -23,3 +23,4 @@ GSE64087,4,no_mappable_table,GSE64087_processed_data.txt.gz,GSE64087_processed_d
 GSE235023,4,no_mappable_table,GSE235023_All_gene_counts.txt.gz;GSE235023_All_gene_fpkm.txt.gz,GSE235023_All_gene_counts.txt.gz:peek_unmappable(0);GSE235023_All_gene_fpkm.txt.gz:peek_unmappable(0),,,,,,,,,,,,
 GSE90747,1,no_suppl_table,GSE90747_RPKM.xls.gz;https://www.hhs.gov/vulnerability-disclosure-policy/index.html,,,,,,,,,,,,,
 GSE140537,4,no_mappable_table,filelist.txt,filelist.txt:peek_unmappable(0),,,,,,,,,,,,
+GSE255611,12,no_mappable_table,GSE255611_Count.csv.gz,GSE255611_Count.csv.gz:peek_unmappable(0),,,,,,,,,,,,
