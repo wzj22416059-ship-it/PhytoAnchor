@@ -1,6 +1,6 @@
 # PhytoAnchor 全局状态账本（PROJECT_STATE）
 
-> **最后更新**：2026-12-08 00:40（T07b 真实 FASTQ 消融 & T08 独立复核+3图 全部验收通过！已修正 84.5% 勘误、将 T07b 3处 bug 回写 `scripts/cloud/`，并定向派发 `T09` 16 样本跨研究真实 RNA-SNP 闭环 `[to:pc-deepseek]` 与 `T08b` 图表微调+Fig4 `[to:pc-zcode]`）
+> **最后更新**：2026-12-08 01:18（同步 `origin/main` 最新进展；冻结神经网络域泛化架构 `docs/02_neural_architecture_design.md` 与 PyTorch 原型接口 `scripts/sandbox/nn_models/interface.py`，正式入库排期任务单 `T10_nn_domain_gen_prototype`）
 > **GitHub 仓库**：`https://github.com/wzj22416059-ship-it/PhytoAnchor`
 > **双机 Tailscale 拓扑**：笔记本总控 `laptop-4g54j6lm` (`100.75.39.126`) ↔ 主力执行机 `pc-20240723nbsk` (`100.123.68.103`)（形态 2 桌面端 Harness，主通道走 GitHub 黑板，SSH 修复中）
 > **维护原则**：本项目唯一真相源。任何路线变更、新确立数字、已闭环风险、派发任务均在此登记。
@@ -71,6 +71,7 @@
 | `T08_figures_and_t07a_audit` | **Phase 2A+**：独立复核 T07a（揪出 84.5% 勘误与单类折限定）+ 3 张 300-DPI 主图 | `pc-zcode` | **DONE (VERIFIED)** | `tasks/verified/T08_figures_verified.md` |
 | `T08b_polish_figures` | **Phase 2A+**：修复 Fig1/2 字面 `\_` 瑕疵 + 新增真实 `head vs seqtk` 消融 Fig4 | `pc-zcode` | **DISPATCHED** | `tasks/outbox/T08b_polish_figures.md` |
 | `T09_real_snp_cross_study_16` | **Phase 2A+**：16 样本 / 8 现代研究（4 品种×2 研究，跨器官+跨平台）真实番茄 RNA-SNP vs 表达谱决胜 | `pc-deepseek` | **DISPATCHED** | `tasks/outbox/T09_real_snp_cross_study_16.md`, `data/manifests/tomato_snp_proof_16.csv` |
+| `T10_nn_domain_gen_prototype` | **Phase 2C 预备**：方案 1 (`RankDANN`) + 方案 2 (`PathwaySparseDANN`) PyTorch 原型与零 BatchNorm 防泄露门禁（排在 `T09` 之后执行） | `pc-deepseek` | **QUEUED_AFTER_T09** | `docs/02_neural_architecture_design.md`, `scripts/sandbox/nn_models/interface.py`, `tasks/outbox/T10_nn_domain_gen_prototype.md` |
 | `T07_aws_smoke_and_ablation` | **Phase 2B**：12 样本云端冒烟（`< $1`）+ `head vs seqtk` 消融（Gate 1） | AWS `us-east-1` + 总控 | AWAITING_BUDGET | `reports/PhytoAnchor_PI_Pitch_2026-12-07.pptx` |
 | `T08_aws_stage1_tomato_272` | **Phase 2B**：272 样本全量（3.2–7.0h，`$2.5–5.85` Spot） | AWS `us-east-1` | AWAITING_GATE1 | `/scratch/out/` → S3 → 执行机 |
 | `T09–T12_real_benchmarks_h2` | **Phase 2C**：真实番茄 Task 1/2/4 决胜 + 混系筛查 + H2 裁决（Gate 2） | 主力执行机 + 总控 | QUEUED | `reports/` |
