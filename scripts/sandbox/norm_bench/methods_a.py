@@ -9,6 +9,7 @@ precision. These are the main-line candidates in ``PROJECT_STATE.md``.
 from __future__ import annotations
 
 import numpy as np
+from scipy.stats import rankdata
 
 from .base import CrossStudyNormalizer, IdentityMixin
 
@@ -77,9 +78,11 @@ class TSPRank(IdentityMixin, CrossStudyNormalizer):
         out = np.empty_like(X)
         denom = float(n - 1)
         for i in range(X.shape[0]):
-            order = np.argsort(X[i], kind="stable")
-            ranks = np.empty(n, dtype=float)
-            ranks[order] = np.arange(n, dtype=float)
+            # Ties MUST share a rank. Real TPM matrices are 30-50 % exact zeros,
+            # and a stable argsort would hand every zero a distinct, increasing
+            # rank ordered by gene column index -- a purely artificial feature.
+            # "average" is the standard mid-rank convention (as in scipy/rankdata).
+            ranks = rankdata(X[i], method="average") - 1.0
             out[i] = ranks / denom
         return out
 

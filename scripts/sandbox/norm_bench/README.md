@@ -13,8 +13,8 @@ T03 Part B 的实现。所有方法实现同一接口，在同一套合成队列
 # 在仓库根目录
 python scripts/sandbox/norm_bench/run_benchmark.py
 
-# 防泄露验收（Part B 硬门槛）
-pytest tests/test_no_leakage.py -v
+# 全部测试（防泄露 33 项 + v2 回归 11 项）
+pytest tests/ -v
 ```
 
 ## 接口
@@ -30,6 +30,10 @@ class CrossStudyNormalizer:
 ```
 
 `X` 是 `(样本 × 基因)` 的正值表达矩阵；`meta` 至少含 `study` / `label` / `sample_id`。
+
+**尺度约定（v2）**：B 组全部方法在 `log2(X + 1)` 上拟合与变换。
+TPM 是重尾分布，线性尺度下极少数超高表达基因会主导均值/方差与 RUVg 的 SVD，
+对 A 组（本身已在 log 或秩空间）不公平。见 `REPORT_NORM_SANDBOX.md` §10.2。
 
 ## 方法清单
 

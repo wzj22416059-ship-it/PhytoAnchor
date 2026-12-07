@@ -156,21 +156,28 @@ def evaluate_method(
         requires_test_batch=bool(proto.requires_test_batch),
         requires_pairing=bool(proto.requires_pairing),
     )
+    # Availability probe: fit on the FIRST TRAINING FOLD only. Fitting the probe
+    # on the whole cohort (v1) would have handed held-out rows to fit(), even
+    # though nothing was stored -- this keeps the probe honest too.
+    y_all = cohort.meta["label"].to_numpy()
+    skf0 = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+    tr0, te0 = next(iter(skf0.split(cohort.X, y_all)))
+    meta_tr0 = cohort.meta.iloc[tr0].reset_index(drop=True)
     try:
-        proto.fit(cohort.X, cohort.meta.reset_index(drop=True))
+        proto.fit(cohort.X[tr0], meta_tr0)
     except MethodUnavailable as exc:
         res.status = "N/A"
         res.note = str(exc)
         return res
 
-    # single-sample invariance probe (uses a fresh instance, fitted on train)
-    probe = cohort.X[:probe_rows]
-    meta_probe = cohort.meta.iloc[:probe_rows].reset_index(drop=True)
+    # single-sample invariance probe: fit on the same training fold, probe on
+    # rows drawn from that fold's own test side
+    probe_idx = te0[:probe_rows]
+    probe = cohort.X[probe_idx]
+    meta_probe = cohort.meta.iloc[probe_idx].reset_index(drop=True)
     try:
         inv, diff = measure_single_sample_invariance(
-            type(proto)(**proto.hyperparams),
-            cohort.X[probe_rows:], cohort.meta.iloc[probe_rows:].reset_index(drop=True),
-            probe, meta_probe,
+            factory(), cohort.X[tr0], meta_tr0, probe, meta_probe,
         )
         res.single_sample_invariant = inv
         res.single_sample_max_diff = diff

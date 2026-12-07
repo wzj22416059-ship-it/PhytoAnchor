@@ -9,6 +9,13 @@ under a study x genotype confound means erasing the biology we want to keep.
 raise :class:`MethodUnavailable`: PXN needs samples measured in more than one
 study, and this benchmark cohort has zero shared samples. Part A established
 that; faking a run would produce a meaningless number.
+
+**Scale convention (v2):** every group B method converts its input with
+``log2(X + 1)`` before fitting or transforming. TPM is heavy-tailed -- a handful
+of very highly expressed genes otherwise dominate mean/variance estimates and the
+RUVg SVD, which would make the comparison against the log-space group A methods
+unfair. Group A already works in log space (``raw_log2_tpm``, ``upc_approx``) or
+in a rank space (``yugene``, ``tsp_rank``).
 """
 
 from __future__ import annotations
@@ -39,14 +46,14 @@ class QNTarget(CrossStudyNormalizer):
         self.n_quantiles = n_quantiles
 
     def fit(self, X_train, meta_train):
-        X = self._as_float(X_train)
+        X = self._log2p1(X_train)
         self.n_genes_ = X.shape[1]
         self.target_ = np.quantile(X.ravel(), np.linspace(0, 1, self.n_quantiles))
         self.params_ = {"target_quantiles": self.target_.copy()}
         return self
 
     def transform(self, X_test, meta_test=None):
-        X = self._as_float(X_test)
+        X = self._log2p1(X_test)
         self._check_genes(X, self.n_genes_)
         out = np.empty_like(X)
         n = X.shape[1]
@@ -75,7 +82,7 @@ class TDM(CrossStudyNormalizer):
     requires_pairing = False
 
     def fit(self, X_train, meta_train):
-        X = self._as_float(X_train)
+        X = self._log2p1(X_train)
         self.n_genes_ = X.shape[1]
         q1, q3 = np.quantile(X, [0.25, 0.75])
         self.train_anchors_ = np.array([X.min(), q1, q3, X.max()], dtype=float)
@@ -87,7 +94,7 @@ class TDM(CrossStudyNormalizer):
         return self
 
     def transform(self, X_test, meta_test=None):
-        X = self._as_float(X_test)
+        X = self._log2p1(X_test)
         self._check_genes(X, self.n_genes_)
         q1, q3 = np.quantile(X, [0.25, 0.75])
         test_anchors = np.array([X.min(), q1, q3, X.max()], dtype=float)
@@ -115,7 +122,7 @@ class FSQN(CrossStudyNormalizer):
         self.n_quantiles = n_quantiles
 
     def fit(self, X_train, meta_train):
-        X = self._as_float(X_train)
+        X = self._log2p1(X_train)
         self.n_genes_ = X.shape[1]
         qs = np.linspace(0, 1, self.n_quantiles)
         self.gene_quantiles_ = np.quantile(X, qs, axis=0)      # (nq, p)
@@ -123,7 +130,7 @@ class FSQN(CrossStudyNormalizer):
         return self
 
     def transform(self, X_test, meta_test=None):
-        X = self._as_float(X_test)
+        X = self._log2p1(X_test)
         self._check_genes(X, self.n_genes_)
         n, p = X.shape
         out = np.empty_like(X)
@@ -152,7 +159,7 @@ class ComBatAddon(CrossStudyNormalizer):
     requires_pairing = False
 
     def fit(self, X_train, meta_train):
-        X = self._as_float(X_train)
+        X = self._log2p1(X_train)
         self.n_genes_ = X.shape[1]
         self.mean_ = X.mean(axis=0)
         sd = X.std(axis=0, ddof=1)
@@ -162,7 +169,7 @@ class ComBatAddon(CrossStudyNormalizer):
         return self
 
     def transform(self, X_test, meta_test=None):
-        X = self._as_float(X_test)
+        X = self._log2p1(X_test)
         self._check_genes(X, self.n_genes_)
         mu = X.mean(axis=0)
         sd = X.std(axis=0, ddof=1) if X.shape[0] > 1 else np.ones_like(mu)
@@ -196,7 +203,7 @@ class RUVgSEG(CrossStudyNormalizer):
         self.control_frac = control_frac
 
     def fit(self, X_train, meta_train):
-        X = self._as_float(X_train)
+        X = self._log2p1(X_train)
         n, p = X.shape
         self.n_genes_ = p
 
@@ -227,7 +234,7 @@ class RUVgSEG(CrossStudyNormalizer):
         return self
 
     def transform(self, X_test, meta_test=None):
-        X = self._as_float(X_test)
+        X = self._log2p1(X_test)
         self._check_genes(X, self.n_genes_)
         C = X[:, self.control_idx_] - self.ctrl_mean_
         w, *_ = np.linalg.lstsq(self.gamma_ctrl_, C.T, rcond=None)   # (k, n)

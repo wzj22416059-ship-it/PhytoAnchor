@@ -84,6 +84,20 @@ class CrossStudyNormalizer(abc.ABC):
                 f"gene count mismatch: fitted on {n_genes}, got {X_test.shape[1]}"
             )
 
+    @staticmethod
+    def _log2p1(X: np.ndarray) -> np.ndarray:
+        """``log2(X + 1)`` with the same validation as :meth:`_as_float`.
+
+        Group B methods run on this scale so that mean/variance estimation and
+        SVD are not dominated by a handful of extremely high-expression genes.
+        Letting group A work in log space while the correction baselines work in
+        linear TPM would make the comparison unfair.
+        """
+        X = CrossStudyNormalizer._as_float(X)
+        if np.any(X < 0):
+            raise ValueError("expression values must be non-negative")
+        return np.log2(X + 1.0)
+
 
 class IdentityMixin:
     """Mixin for methods whose fit() has nothing to learn."""
