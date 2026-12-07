@@ -1,0 +1,8 @@
+method,group,status,classifier,n_samples,n_studies,n_genes,n_labels,single_sample_invariant,f1_inflated_mean,f1_inflated_sd,f1_loso_mean,f1_loso_sd,f1_drop,note
+raw_log2_tpm,A_single_sample,ok,logreg,16,4,20284,4,True,0.9111,0.1988,0.3333,0.0,0.5778,
+yugene,A_single_sample,ok,logreg,16,4,20284,4,True,0.8444,0.2166,0.1458,0.1718,0.6986,
+tsp_rank,A_single_sample,ok,logreg,16,4,20284,4,True,0.8444,0.2166,0.3333,0.0,0.5111,
+upc_approx,A_single_sample,ok,logreg,16,4,20284,4,True,0.8444,0.2166,0.3167,0.0333,0.5277,
+qn_target,B_cross_study,ok,logreg,16,4,20284,4,True,0.8444,0.2166,0.3167,0.0333,0.5277,
+tdm,B_cross_study,ok,logreg,16,4,20284,4,False,0.9111,0.1988,0.3167,0.0333,0.5944,
+fsqn,B_cross_study,ok,logreg,16,4,20284,4,False,0.7444,0.2409,0.2569,0.0526,0.4875,
