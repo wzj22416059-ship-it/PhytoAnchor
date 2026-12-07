@@ -4,9 +4,9 @@
     "n_studies": 71,
     "audit_counts": {
       "ok": 8,
-      "no_mappable_table": 29,
-      "no_suppl_table": 4,
-      "unaudited": 30
+      "no_mappable_table": 43,
+      "no_suppl_table": 6,
+      "unaudited": 14
     },
     "usable_units": {
       "counts": 4,
@@ -192,5 +192,17 @@
     "within": 0.0016,
     "between": 1.4215,
     "ratio": 888.4375
+  },
+  "fig4": {
+    "fig": "fig4_real_head_vs_seqtk_ablation.png",
+    "pearson": 0.977,
+    "spearman": 0.94747,
+    "median_abs_log2fc": 0.16976,
+    "p95_abs_log2fc": 3.54943,
+    "frac_gt_2x": 0.11307,
+    "chloro_pct_range": [
+      0.0495,
+      2.3793
+    ]
   }
 }

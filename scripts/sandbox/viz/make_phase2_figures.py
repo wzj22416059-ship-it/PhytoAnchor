@@ -130,8 +130,7 @@ def _dumbbell(ax, loso: pd.DataFrame, order: list[str], title: str, note: str,
             ax.text(r["f1_loso_mean"], yv - 0.30, f"{r['f1_loso_mean']:.3f}",
                     va="top", ha="center", fontsize=8.5, color=CORAL)
     ax.set_yticks(ypos)
-    ax.set_yticklabels([m.replace("_", r"\_") for m in order] if show_ylabels else [],
-                       fontsize=9.5)
+    ax.set_yticklabels(list(order) if show_ylabels else [], fontsize=9.5)
     ax.set_xlim(0, 1.13)
     ax.set_ylim(-4.4, len(order) - 0.4)
     ax.set_xlabel("Macro-F1")
@@ -211,12 +210,12 @@ def fig1_geo_reality(out_dir: Path) -> dict:
         pct = 100.0 * n / n_studies
         if n / n_studies > 0.09:
             ax1.text(left + n / 2, y, f"{n}\n({pct:.1f}%)", ha="center", va="center",
-                     color="white", fontsize=10.5, fontweight="bold", linespacing=1.1)
+                     color="white", fontsize=9.5, fontweight="bold", linespacing=1.1)
         else:
-            ax1.text(left + n / 2, y + 0.125, f"{n}", ha="center", va="bottom",
-                     color=SLATE, fontsize=10, fontweight="bold")
-            ax1.text(left + n / 2, y + 0.135, f"({pct:.1f}%)", ha="center", va="top",
-                     color=SLATE, fontsize=8.5)
+            top = y + 0.10
+            ax1.plot([left + n / 2, left + n / 2], [top, top + 0.055], color=SLATE, lw=0.8)
+            ax1.text(left + n / 2, top + 0.065, f"{n} ({pct:.1f}%)", ha="center", va="bottom",
+                     color=SLATE, fontsize=9.5, fontweight="bold")
         left += n
     for x in range(0, n_studies + 1, 10):
         ax1.text(x, y - 0.125, str(x), ha="center", va="top", fontsize=8.5, color=SLATE)
@@ -329,8 +328,7 @@ def fig2_multiseed_wilcoxon(out_dir: Path) -> dict:
                     fontweight="bold" if (m != "raw_log2_tpm" and p < 0.05) else "normal",
                     color=col)
         ax.set_xticks(x)
-        ax.set_xticklabels([m.replace("_", r"\_") for m in order], rotation=40, ha="right",
-                           fontsize=8.5)
+        ax.set_xticklabels(order, rotation=40, ha="right", fontsize=8.5)
         ax.set_ylim(0, 1.22)
         ax.set_yticks(np.arange(0, 1.01, 0.2))
         ax.grid(axis="y", color=GRID, lw=0.8)
@@ -362,6 +360,111 @@ def fig2_multiseed_wilcoxon(out_dir: Path) -> dict:
     fig.savefig(out, facecolor="white")
     plt.close(fig)
     return {"fig": out.name, "stats": stats}
+
+
+# --------------------------------------------------------------------------
+# Figure 4 -- T07b real-FastQ ablation: head 5M vs seqtk 5M
+# --------------------------------------------------------------------------
+def fig4_head_vs_seqtk(out_dir: Path) -> dict:
+    abl = pd.read_csv(_need(REPO_ROOT / "tasks" / "inbox" / "T07b_minipilot"
+                            / "head_vs_seqtk_ablation.csv"))
+    qc = pd.read_csv(_need(REPO_ROOT / "tasks" / "inbox" / "T07b_minipilot"
+                           / "real_qc_fingerprints.csv"))
+    a = abl.iloc[0]
+    if len(abl) != 1:
+        raise SystemExit(f"expected a single ablation row, got {len(abl)}")
+
+    fig, (ax1, ax2, ax3) = plt.subplots(
+        1, 3, figsize=(18, 6.0), gridspec_kw={"width_ratios": [1.0, 1.15, 1.0]})
+    fig.subplots_adjust(left=0.05, right=0.985, top=0.72, bottom=0.18, wspace=0.28)
+
+    # --- left: global metrics look harmless --------------------------------
+    names = ["Pearson\n(log1p TPM)", "Spearman\n(TPM)", "Top-100\noverlap",
+             "Top-1000\noverlap"]
+    vals = [a["pearson_log1p_tpm"], a["spearman_tpm"], a["top100_overlap"],
+            a["top1000_overlap"]]
+    x = np.arange(len(vals))
+    ax1.bar(x, vals, color=[SAGE, SAGE, FOREST, FOREST], width=0.62, zorder=2)
+    for xi, v in zip(x, vals):
+        ax1.text(xi, v + 0.015, f"{v:.3f}", ha="center", va="bottom", fontsize=11,
+                 fontweight="bold", color=SLATE)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(names, fontsize=9)
+    ax1.set_ylim(0, 1.14)
+    ax1.set_yticks(np.arange(0, 1.01, 0.2))
+    ax1.grid(axis="y", color=GRID, lw=0.8)
+    ax1.set_axisbelow(True)
+    ax1.set_title("A  Global metrics say the two subsets agree",
+                  loc="left", fontsize=12, fontweight="bold", pad=10)
+
+    # --- middle: per-transcript disagreement -------------------------------
+    med, p95, frac = a["median_abs_log2fc"], a["p95_abs_log2fc"], a["frac_genes_fc_gt_2x"]
+    xmax = 4.3
+    ax2.axvspan(p95, xmax, color="#FDECE6", zorder=0)
+    ax2.axvline(1.0, color=CORAL, lw=1.6, ls="--", zorder=2)
+    ax2.axvline(med, color=SLATE, lw=1.6, zorder=2)
+    ax2.axvline(p95, color=CORAL, lw=1.6, zorder=2)
+    ax2.set_xlim(0, xmax)
+    ax2.set_ylim(0, 1)
+    ax2.set_yticks([])
+    ax2.set_xlabel("|log2 fold change| between head 5M and seqtk 5M (log2 units)")
+    ax2.text(1.0, 0.86, "2x threshold", ha="center", va="bottom", fontsize=9.5,
+             color=CORAL, fontweight="bold")
+    ax2.text(med + 0.06, 0.55, f"median\n{med:.2f}", ha="left", va="center", fontsize=9.5,
+             color=SLATE)
+    ax2.text(p95 - 0.06, 0.55, f"p95\n{p95:.2f}", ha="right", va="center", fontsize=9.5,
+             color=CORAL, fontweight="bold")
+    ax2.text(p95 + 0.08, 0.30, "worst 5% of\ntranscripts", ha="left", va="center",
+             fontsize=8.5, color=SLATE)
+    ax2.annotate("", xy=(1.0, 0.14), xytext=(p95, 0.14),
+                 arrowprops=dict(arrowstyle="<->", color=SLATE, lw=1.2))
+    ax2.text((1.0 + p95) / 2, 0.20, f"{100 * frac:.1f}% of transcripts differ > 2x",
+             ha="center", va="bottom", fontsize=10.5, fontweight="bold", color=SLATE)
+    ax2.grid(axis="x", color=GRID, lw=0.8)
+    ax2.set_axisbelow(True)
+    ax2.set_title("B  ...but 1 in 9 transcripts moves > 2x",
+                  loc="left", fontsize=12, fontweight="bold", pad=10)
+
+    # --- right: chloroplast fraction across the cohort ---------------------
+    qc = qc.copy()
+    qc["chloro_pct"] = qc["chloroplast_read_frac"] * 100.0
+    order_qc = qc.sort_values("chloro_pct", ascending=False)
+    x = np.arange(len(order_qc))
+    ax3.bar(x, order_qc["chloro_pct"], color=SAGE, width=0.62, zorder=2)
+    for xi, v in zip(x, order_qc["chloro_pct"]):
+        ax3.text(xi, v + 0.05, f"{v:.2f}", ha="center", va="bottom", fontsize=9.5,
+                 color=SLATE)
+    ax3.set_xticks(x)
+    ax3.set_xticklabels(order_qc["gsm"], rotation=40, ha="right", fontsize=8.5)
+    ax3.set_ylabel("Chloroplast reads (% of mapped)")
+    ax3.set_ylim(0, order_qc["chloro_pct"].max() * 1.25)
+    ax3.grid(axis="y", color=GRID, lw=0.8)
+    ax3.set_axisbelow(True)
+    ax3.text(0.02, 0.955,
+             f"range {order_qc['chloro_pct'].min():.2f}% - "
+             f"{order_qc['chloro_pct'].max():.2f}% across "
+             f"{len(order_qc)} samples; all inferred polyA_likely",
+             transform=ax3.transAxes, ha="left", va="top", fontsize=9, color=SLATE,
+             bbox=dict(boxstyle="round,pad=0.4", facecolor="#F1F5F9", edgecolor=LIGHT))
+    ax3.set_title("C  Chloroplast contamination is sample-specific",
+                  loc="left", fontsize=12, fontweight="bold", pad=10)
+
+    fig.suptitle("Real-tomato FASTQ ablation: how you subsample changes which transcripts survive",
+                 x=0.05, y=0.955, ha="left", fontsize=15, fontweight="bold", color=FOREST)
+    fig.text(0.05, 0.875,
+             f"{a['srr']}, {int(a['n_transcripts']):,} transcripts; head 5M vs random 5M "
+             "(seqtk sample). Same reads, same quantifier -- only the subset differs. "
+             "T07b minipilot.",
+             ha="left", fontsize=9.5, color=SLATE)
+
+    out = out_dir / "fig4_real_head_vs_seqtk_ablation.png"
+    fig.savefig(out, facecolor="white")
+    plt.close(fig)
+    return {"fig": out.name, "pearson": float(a["pearson_log1p_tpm"]),
+            "spearman": float(a["spearman_tpm"]), "median_abs_log2fc": float(med),
+            "p95_abs_log2fc": float(p95), "frac_gt_2x": float(frac),
+            "chloro_pct_range": [float(order_qc["chloro_pct"].min()),
+                                 float(order_qc["chloro_pct"].max())]}
 
 
 # --------------------------------------------------------------------------
@@ -474,7 +577,8 @@ def main() -> int:
 
     results = {"fig1": fig1_geo_reality(out_dir),
                "fig2": fig2_multiseed_wilcoxon(out_dir),
-               "fig3": fig3_dual_tier(out_dir)}
+               "fig3": fig3_dual_tier(out_dir),
+               "fig4": fig4_head_vs_seqtk(out_dir)}
     for name, info in results.items():
         size = (out_dir / info["fig"]).stat().st_size
         print(f"{name}: {info['fig']} ({size / 1024:.0f} KB)")
