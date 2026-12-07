@@ -7,3 +7,4 @@ GSE200978,4,no_mappable_table,filelist.txt,filelist.txt:peek_unmappable(0),,,,,,
 GSE196951,4,no_mappable_table,GSE196951_DESeq_normalized_abundance_matrix.xlsx,,,,,,,,,,,,,
 GSE165807,4,no_mappable_table,GSE165807_SigDE.txt.gz;GSE165807_bg_table.txt.gz,GSE165807_SigDE.txt.gz:peek_unmappable(0);GSE165807_bg_table.txt.gz:peek_unmappable(0),,,,,,,,,,,,
 GSE151277,4,no_mappable_table,GSE151277_drought.fpkm.matrix.txt.gz;GSE151277_heat.fpkm.matrix.txt.gz,GSE151277_drought.fpkm.matrix.txt.gz:peek_unmappable(1);GSE151277_heat.fpkm.matrix.txt.gz:peek_unmappable(0),,,,,,,,,,,,
+GSE264066,4,ok,,,counts,ITAG4.0(.3),33925.0,27.0,4.0,0.0,4.0,tasks/inbox/T07a_real_geo_expr/per_study/GSE264066.matched.tsv.gz,"['CC_TR_2', 'CC_TR_15', 'CC_TR_5', 'WT_TR_2', 'WT_TR_5']",GSE264066_genes.readcount.txt.gz,,1148714.0
