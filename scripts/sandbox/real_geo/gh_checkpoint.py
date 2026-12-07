@@ -13,18 +13,26 @@ def _gh(url, method="GET", payload=None):
         return json.loads(r.read().decode())
 
 def push_files(files: dict, message: str) -> str:
-    """files: {repo_path: bytes}. Additive commit on top of current main."""
-    ref = _gh(API + "/git/ref/heads/main")
-    base_sha = ref["object"]["sha"]
-    base_commit = _gh(API + "/git/commits/" + base_sha)
-    tree_items = []
+    """files: {repo_path: bytes}. Additive commit; retry on 422 race."""
+    import time as _t
+    blobs = {}
     for path, content in files.items():
-        blob = _gh(API + "/git/blobs", "POST",
-                   {"content": base64.b64encode(content).decode(), "encoding": "base64"})
-        tree_items.append({"path": path, "mode": "100644", "type": "blob", "sha": blob["sha"]})
-    tree = _gh(API + "/git/trees", "POST",
-               {"base_tree": base_commit["tree"]["sha"], "tree": tree_items})
-    commit = _gh(API + "/git/commits", "POST",
-                 {"message": message, "tree": tree["sha"], "parents": [base_sha]})
-    _gh(API + "/git/refs/heads/main", "PATCH", {"sha": commit["sha"], "force": False})
-    return commit["sha"]
+        blobs[path] = _gh(API + "/git/blobs", "POST",
+            {"content": base64.b64encode(content).decode(), "encoding": "base64"})["sha"]
+    last = None
+    for attempt in range(4):
+        try:
+            base_sha = _gh(API + "/git/ref/heads/main")["object"]["sha"]
+            base_tree = _gh(API + "/git/commits/" + base_sha)["tree"]["sha"]
+            ti = [{"path": pp, "mode": "100644", "type": "blob", "sha": sh} for pp, sh in blobs.items()]
+            tree = _gh(API + "/git/trees", "POST", {"base_tree": base_tree, "tree": ti})
+            commit = _gh(API + "/git/commits", "POST",
+                         {"message": message, "tree": tree["sha"], "parents": [base_sha]})
+            _gh(API + "/git/refs/heads/main", "PATCH", {"sha": commit["sha"], "force": False})
+            return commit["sha"]
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code in (422, 409):
+                _t.sleep(1.5 * (attempt + 1)); continue
+            raise
+    raise last
