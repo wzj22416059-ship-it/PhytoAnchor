@@ -29,6 +29,7 @@ CLI
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import subprocess
 import sys
@@ -114,7 +115,8 @@ def _method_order_by_loso(df: pd.DataFrame) -> list[str]:
 # Figure 1 -- real tomato GEO reality
 # --------------------------------------------------------------------------
 def _dumbbell(ax, loso: pd.DataFrame, order: list[str], title: str, note: str,
-              chance: float, show_ylabels: bool = True) -> None:
+              chance: float, show_ylabels: bool = True,
+              show_loso_labels: bool = False) -> None:
     """Inflated vs LOSO Macro-F1 for every method, one row per method."""
     loso = loso[loso["status"] == "ok"].set_index("method")
     ypos = np.arange(len(order))[::-1]
@@ -126,7 +128,7 @@ def _dumbbell(ax, loso: pd.DataFrame, order: list[str], title: str, note: str,
         ax.scatter(r["f1_loso_mean"], yv, s=80, color=CORAL, zorder=4)
         ax.text(r["f1_inflated_mean"] + 0.022, yv, f"{r['f1_inflated_mean']:.2f}",
                 va="center", ha="left", fontsize=8.5, color=SLATE)
-        if r["f1_loso_mean"] > 0.30:
+        if show_loso_labels or r["f1_loso_mean"] > 0.30:
             ax.text(r["f1_loso_mean"], yv - 0.30, f"{r['f1_loso_mean']:.3f}",
                     va="top", ha="center", fontsize=8.5, color=CORAL)
     ax.set_yticks(ypos)
@@ -255,17 +257,26 @@ def fig1_geo_reality(out_dir: Path) -> dict:
               chance3)
     exp = expanded[expanded["status"] == "ok"]
     n_cls = int(exp["n_classes"].iloc[0])
-    top = comp.sum(axis=0).sort_values(ascending=False)
+    n_scorable = int(exp["n_folds_loso"].max())
+    unscorable = set()
+    for raw in exp["unscorable_folds"]:
+        try:
+            unscorable |= set(ast.literal_eval(str(raw)))
+        except (ValueError, SyntaxError):
+            pass
+    scorable_study = sorted(set(EXPANDED_STUDIES) - unscorable)
+    combat_loso = float(exp.set_index("method").loc["combat_addon", "f1_loso_mean"])
     _dumbbell(ax3, expanded, order,
-              "C  Tissue cohort (larger): the same collapse",
+              "C  Tissue cohort (larger): one scorable fold",
               f"n = {exp['n_samples'].iloc[0]} samples, {exp['n_genes'].iloc[0]:,} genes, "
               f"{exp['n_studies'].iloc[0]} studies, {n_cls} tissue classes\n"
-              f"largest class: {top.index[0]} = {top.iloc[0]} samples; "
-              f"{int(exp['n_folds_loso'].max())} LOSO folds\n"
-              f"{single} of {exp['n_studies'].iloc[0]} held-out studies contain one tissue "
-              f"(all-or-nothing folds)\n"
+              f"{n_scorable} scorable LOSO fold ({', '.join(scorable_study)}); "
+              f"{len(unscorable)}/{exp['n_studies'].iloc[0]} studies single-class "
+              "(excluded by guard)\n"
+              f"combat_addon collapses to {combat_loso:.2f}; every method's mean is a "
+              "single fold, not a multi-fold result\n"
               "curated tissue labels; proof-of-phenomenon, not method ranking",
-              1.0 / n_cls)
+              1.0 / n_cls, show_loso_labels=True)
 
     fig.legend(handles=[plt.Line2D([], [], linestyle="none", marker="o", markersize=8,
                                    markerfacecolor="white", markeredgecolor=SLATE,
@@ -412,8 +423,8 @@ def fig4_head_vs_seqtk(out_dir: Path) -> dict:
              color=CORAL, fontweight="bold")
     ax2.text(med + 0.06, 0.55, f"median\n{med:.2f}", ha="left", va="center", fontsize=9.5,
              color=SLATE)
-    ax2.text(p95 - 0.06, 0.55, f"p95\n{p95:.2f}", ha="right", va="center", fontsize=9.5,
-             color=CORAL, fontweight="bold")
+    ax2.text(p95 - 0.06, 0.55, f"p95\n{p95:.2f}\n(≈{2 ** p95:.1f}x fold)",
+             ha="right", va="center", fontsize=9.5, color=CORAL, fontweight="bold")
     ax2.text(p95 + 0.08, 0.30, "worst 5% of\ntranscripts", ha="left", va="center",
              fontsize=8.5, color=SLATE)
     ax2.annotate("", xy=(1.0, 0.14), xytext=(p95, 0.14),
