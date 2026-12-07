@@ -24,3 +24,4 @@ GSE235023,4,no_mappable_table,GSE235023_All_gene_counts.txt.gz;GSE235023_All_gen
 GSE90747,1,no_suppl_table,GSE90747_RPKM.xls.gz;https://www.hhs.gov/vulnerability-disclosure-policy/index.html,,,,,,,,,,,,,
 GSE140537,4,no_mappable_table,filelist.txt,filelist.txt:peek_unmappable(0),,,,,,,,,,,,
 GSE255611,12,no_mappable_table,GSE255611_Count.csv.gz,GSE255611_Count.csv.gz:peek_unmappable(0),,,,,,,,,,,,
+GSE117185,4,ok,,,FPKM_like,unversioned,22596.0,21.0,4.0,4.0,0.0,tasks/inbox/T07a_real_geo_expr/per_study/GSE117185.matched.tsv.gz,[],GSE117185_List_of_expressed_mRNAs_and_lncRNAs.txt.gz,,3804255.0
