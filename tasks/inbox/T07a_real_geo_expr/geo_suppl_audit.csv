@@ -37,3 +37,4 @@ GSE267088,4,ok,,,counts,ITAG4.0(.3),34075.0,72.0,4.0,4.0,0.0,tasks/inbox/T07a_re
 GSE320482,4,no_mappable_table,GSE320482_ReadCountsNormalised_allSamples.txt.gz;GSE320482_ReadCountsRaw_allSamples.txt.gz,GSE320482_ReadCountsNormalised_allSamples.txt.gz:peek_unmappable(0);GSE320482_ReadCountsRaw_allSamples.txt.gz:peek_unmappable(0),,,,,,,,,,,,
 GSE341900,4,no_mappable_table,GSE341900_FPKM_allsamples.txt.gz,GSE341900_FPKM_allsamples.txt.gz:peek_unmappable(0),,,,,,,,,,,,
 GSE56610,2,no_mappable_table,filelist.txt,filelist.txt:peek_unmappable(0),,,,,,,,,,,,
+GSE68500,4,no_mappable_table,filelist.txt,filelist.txt:peek_unmappable(0),,,,,,,,,,,,
