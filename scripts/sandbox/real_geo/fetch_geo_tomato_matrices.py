@@ -307,7 +307,7 @@ def main():
                 rows.append({**base, **best})
                 print(f"  OK {best['file']} {best['unit']} genes={best['n_genes_total']} matched={best['n_gsm_matched']}", flush=True)
             else:
-                rows.append({**base, "status": "no_usable_table",
+                rows.append({**base, "status": "no_mappable_table",
                              "suppl_files": ";".join(cands)[:200], "skipped_large": ";".join(skipped_large)[:200]})
         pd.DataFrame(rows).to_csv(audit_path, index=False)
         pushed_since += 1
