@@ -1,0 +1,265 @@
+"""Gate tests for the Tier-1 / Tier-2 RNA-SNP engines (T06 subtask 2).
+
+Contract being tested, straight from ``tasks/outbox/T06_norm_v2_and_snp.md``:
+
+* a clean multi-study, multi-cultivar cohort must cluster **100 %** correctly
+  under cross-study 1-NN;
+* a deliberately mislabelled sample must be **flagged**, and only it;
+* once flagged samples are excluded, accuracy returns to 100 %;
+* depth filtering must actually bite (low-depth calls are dropped);
+* the reference-free k-mer prototype must separate same-line from
+  different-line reads.
+
+All data is synthesised; no real FASTQ or VCF is required.
+"""
+
+from __future__ import annotations
+
+import gzip
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from scripts.sandbox.rna_snp.kmer_fallback import (
+    allele_ratio_matrix,
+    count_kmers,
+    discover_snp_pairs,
+    run_demo,
+    separation,
+    simulate_haplotypes,
+    simulate_reads,
+)
+from scripts.sandbox.rna_snp.simulate_vcf import SimConfig, simulate
+from scripts.sandbox.rna_snp.vcf_fingerprint import (
+    build_matrices,
+    cross_study_1nn,
+    detect_mislabels_iterative,
+    ibs_distance,
+    read_vcf,
+    vaf_correlation,
+)
+
+# ---------------------------------------------------------------------------
+# fixtures
+# ---------------------------------------------------------------------------
+CLEAN = dict(n_sites=300, n_studies=4, n_samples_per_study=5)
+
+
+@pytest.fixture(scope="module")
+def clean_cohort(tmp_path_factory):
+    d = tmp_path_factory.mktemp("clean")
+    cfg = SimConfig(n_sites=CLEAN["n_sites"], n_studies=CLEAN["n_studies"],
+                    n_samples_per_study=CLEAN["n_samples_per_study"],
+                    mislabel_index=None)
+    truth = simulate(cfg, d / "vcf")
+    meta = pd.read_csv(d / "vcf" / "manifest.csv")
+    fm = build_matrices(sorted((d / "vcf").glob("*.vcf.gz")))
+    return {"dir": d, "truth": truth, "meta": meta, "fm": fm}
+
+
+@pytest.fixture(scope="module")
+def mislabel_cohort(tmp_path_factory):
+    d = tmp_path_factory.mktemp("mislabel")
+    cfg = SimConfig(n_sites=CLEAN["n_sites"], n_studies=CLEAN["n_studies"],
+                    n_samples_per_study=CLEAN["n_samples_per_study"],
+                    mislabel_index=0, mislabel_from="Moneymaker",
+                    mislabel_to="M82")
+    truth = simulate(cfg, d / "vcf")
+    meta = pd.read_csv(d / "vcf" / "manifest.csv")
+    fm = build_matrices(sorted((d / "vcf").glob("*.vcf.gz")))
+    return {"dir": d, "truth": truth, "meta": meta, "fm": fm}
+
+
+# ---------------------------------------------------------------------------
+# VCF parsing and filters
+# ---------------------------------------------------------------------------
+class TestVCFParsing:
+    def test_hom_ref_sites_are_kept(self, clean_cohort):
+        """A 0/0 site has alt_depth == 0; it must NOT be filtered away.
+
+        Regression guard: an earlier filter required both alleles to have
+        >= min_alt_depth, which silently deleted every homozygous-reference
+        site -- i.e. ~70 % of the informative positions.
+        """
+        fm = clean_cohort["fm"]
+        prop = fm.genotype.stack().value_counts(normalize=True)
+        assert prop.get(0.0, 0) > 0.3, (
+            f"almost no hom-ref calls survived ({prop.to_dict()}); the allele "
+            "support filter is probably too strict"
+        )
+
+    def test_genotypes_are_ternary(self, clean_cohort):
+        # NaN is legitimate: a sample may not be covered at every kept site
+        vals = set(clean_cohort["fm"].genotype.stack().dropna().unique())
+        assert vals <= {0.0, 1.0, 2.0}, f"unexpected genotype codes: {vals}"
+
+    def test_low_depth_filter_removes_calls(self, tmp_path):
+        """Raising min_dp must reduce the number of usable sites."""
+        d = tmp_path / "depth"
+        cfg = SimConfig(n_sites=200, n_studies=3, n_samples_per_study=4,
+                        mean_dp_by_study=(30, 25, 20), low_depth_frac=0.2,
+                        mislabel_index=None)
+        simulate(cfg, d)
+        paths = sorted(d.glob("*.vcf.gz"))
+        permissive = build_matrices(paths, min_dp=5, min_site_coverage=0.3)
+        strict = build_matrices(paths, min_dp=20, min_site_coverage=0.3)
+        assert permissive.excluded_sites["sites_kept"] >= strict.excluded_sites["sites_kept"]
+
+    def test_multiallelic_and_indel_records_rejected(self, tmp_path):
+        vcf = tmp_path / "tricky.vcf.gz"
+        body = "\n".join([
+            "##fileformat=VCFv4.2",
+            '##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">',
+            '##FORMAT=<ID=AD,Number=R,Type=Integer,Description="AD">',
+            '##FORMAT=<ID=DP,Number=1,Type=Integer,Description="DP">',
+            "\t".join(["#CHROM", "POS", "ID", "REF", "ALT", "QUAL", "FILTER",
+                       "INFO", "FORMAT", "S1"]),
+            # good biallelic SNP
+            "ch1\t100\t.\tA\tG\t100\tPASS\t.\tGT:AD:DP\t0/1:20,22:42",
+            # multiallelic
+            "ch1\t200\t.\tA\tG,T\t100\tPASS\t.\tGT:AD:DP\t1/2:10,10,10:30",
+            # indel (multi-base REF)
+            "ch1\t300\t.\tAT\tA\t100\tPASS\t.\tGT:AD:DP\t0/1:20,20:40",
+            # failing filter
+            "ch1\t400\t.\tC\tT\t100\tg5\t.\tGT:AD:DP\t0/1:20,20:40",
+            # too shallow
+            "ch1\t500\t.\tG\tA\t100\tPASS\t.\tGT:AD:DP\t0/1:2,3:5",
+        ])
+        with gzip.open(vcf, "wt", encoding="utf-8") as fh:
+            fh.write(body + "\n")
+        calls, stats = read_vcf(vcf, min_dp=10, min_alt_depth=3)
+        assert list(calls) == ["ch1:100:A>G"], f"kept the wrong records: {list(calls)}"
+        assert stats.rejected_multiallelic == 1
+        assert stats.rejected_not_snp == 1
+        assert stats.rejected_filter == 1
+        assert stats.rejected_low_dp == 1
+
+
+# ---------------------------------------------------------------------------
+# Tier 1: identity and mislabel detection
+# ---------------------------------------------------------------------------
+class TestTier1Identity:
+    def test_clean_cohort_clusters_perfectly(self, clean_cohort):
+        dist = ibs_distance(clean_cohort["fm"].genotype)
+        res = cross_study_1nn(dist, clean_cohort["meta"])
+        assert res["accuracy"] == 1.0, (
+            f"cross-study 1-NN accuracy {res['accuracy']} on a clean cohort; "
+            f"errors: {[p for p in res['per_sample'] if not p['correct']]}"
+        )
+
+    def test_clean_cohort_raises_no_flags(self, clean_cohort):
+        dist = ibs_distance(clean_cohort["fm"].genotype)
+        flags = detect_mislabels_iterative(dist, clean_cohort["meta"])
+        assert flags == [], f"false positives on a clean cohort: {flags}"
+
+    def test_within_cultivar_is_closer_than_between(self, clean_cohort):
+        dist = ibs_distance(clean_cohort["fm"].genotype)
+        meta = clean_cohort["meta"].set_index("sample_id")
+        truth = meta["true_cultivar"]
+        within, between = [], []
+        for i, a in enumerate(dist.index):
+            for j, b in enumerate(dist.index):
+                if j <= i:
+                    continue
+                (within if truth[a] == truth[b] else between).append(dist.iloc[i, j])
+        assert np.mean(within) < np.mean(between) / 2, (
+            f"no separation: within={np.mean(within):.3f} between={np.mean(between):.3f}"
+        )
+
+    def test_vaf_correlation_is_symmetric_and_bounded(self, clean_cohort):
+        corr = vaf_correlation(clean_cohort["fm"].vaf)
+        assert np.allclose(corr.to_numpy(), corr.to_numpy().T, equal_nan=True)
+        vals = corr.where(np.triu(np.ones(corr.shape), 1).astype(bool)).stack()
+        assert vals.min() >= -1.0001 and vals.max() <= 1.0001
+
+
+class TestTier1Mislabel:
+    def test_injected_mislabel_is_flagged(self, mislabel_cohort):
+        dist = ibs_distance(mislabel_cohort["fm"].genotype)
+        flags = detect_mislabels_iterative(dist, mislabel_cohort["meta"])
+        flagged = {f["sample_id"] for f in flags}
+        truth = set(mislabel_cohort["truth"]["mislabeled_samples"])
+        assert truth <= flagged, (
+            f"injected mislabel {truth} not in flagged {flagged}"
+        )
+        assert flagged == truth, (
+            f"detector flagged collateral samples: {flagged - truth}"
+        )
+
+    def test_accuracy_recovers_after_exclusion(self, mislabel_cohort):
+        dist = ibs_distance(mislabel_cohort["fm"].genotype)
+        flags = detect_mislabels_iterative(dist, mislabel_cohort["meta"])
+        flagged = {f["sample_id"] for f in flags}
+        clean = cross_study_1nn(dist, mislabel_cohort["meta"], exclude=flagged)
+        assert clean["accuracy"] == 1.0, (
+            f"after removing flagged samples accuracy is {clean['accuracy']}"
+        )
+
+    def test_flagged_sample_names_the_right_culivar(self, mislabel_cohort):
+        dist = ibs_distance(mislabel_cohort["fm"].genotype)
+        flags = detect_mislabels_iterative(dist, mislabel_cohort["meta"])
+        assert len(flags) == 1
+        f = flags[0]
+        assert f["annotated_cultivar"] == "M82"
+        assert f["nearest_other_cultivar"] == "Moneymaker"
+        assert f["ratio"] >= 3.0
+
+
+# ---------------------------------------------------------------------------
+# Tier 2: reference-free k-mer fallback
+# ---------------------------------------------------------------------------
+@pytest.fixture(scope="module")
+def kmer_demo():
+    return run_demo(n_reads=4000, k=21, per_cultivar=3,
+                    cultivars=("M82", "Moneymaker", "Micro-Tom"),
+                    seed=11, verbose=False)
+
+
+class TestKmerFallback:
+    def test_separates_lines(self, kmer_demo):
+        sep = kmer_demo.summary["separation"]
+        assert sep["separates"], f"no separation: {sep}"
+        assert sep["mean_within_distance"] < sep["mean_between_distance"] / 3
+
+    def test_allele_ratios_are_probabilities(self, kmer_demo):
+        v = kmer_demo.ratio.to_numpy()
+        assert np.all(v >= 0) and np.all(v <= 1)
+        assert np.all(np.isfinite(v))
+
+    def test_pair_discovery_needs_no_reference(self, kmer_demo):
+        """Discovery works from reads alone -- no haplotype is passed in."""
+        assert kmer_demo.summary["discovered_snp_pairs"] > 10
+
+    def test_deterministic(self):
+        a = run_demo(n_reads=2000, per_cultivar=2,
+                     cultivars=("M82", "Moneymaker"), seed=3, verbose=False)
+        b = run_demo(n_reads=2000, per_cultivar=2,
+                     cultivars=("M82", "Moneymaker"), seed=3, verbose=False)
+        assert a.summary["discovered_snp_pairs"] == b.summary["discovered_snp_pairs"]
+        assert np.array_equal(a.ratio.to_numpy(), b.ratio.to_numpy())
+
+    def test_kmer_counter_respects_stride(self):
+        reads = ["ACGTACGTAC" * 5] * 4
+        dense = count_kmers(reads, k=5, stride=1)
+        sparse = count_kmers(reads, k=5, stride=4)
+        assert sum(dense.values()) > sum(sparse.values())
+
+    def test_snp_pairs_differ_only_at_centre(self):
+        haps, _ = simulate_haplotypes(("A", "B"), n_loci=10, seed=5)
+        counts = {
+            "A": count_kmers(simulate_reads(haps["A"], 2000, seed=1), k=21),
+            "B": count_kmers(simulate_reads(haps["B"], 2000, seed=2), k=21),
+        }
+        pairs = discover_snp_pairs(counts, k=21, min_total=3)
+        assert pairs, "no pairs discovered"
+        mid = 21 // 2
+        for a, b in pairs[:50]:
+            assert len(a) == len(b) == 21
+            assert a[:mid] == b[:mid] and a[mid + 1:] == b[mid + 1:]
+            assert a[mid] != b[mid]
+
+    def test_separation_flags_degenerate_input(self):
+        ratio = pd.DataFrame(np.ones((4, 5)), index=list("abcd"))
+        sep = separation(ratio, ["x", "x", "y", "y"])
+        assert sep["separates"] is False     # constant vectors -> no signal

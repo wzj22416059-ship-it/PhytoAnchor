@@ -25,11 +25,21 @@ CLASSIFIER_C = 1.0
 MAX_ITER = 2000
 
 
-def _classifier() -> Pipeline:
-    return Pipeline([
-        ("scale", StandardScaler()),
-        ("clf", LogisticRegression(C=CLASSIFIER_C, max_iter=MAX_ITER)),
-    ])
+def _classifier(name: str = "logreg") -> Pipeline:
+    """Build the classifier pipeline. ``logreg`` is the historical default."""
+    if name in ("logreg", "logistic"):
+        est = LogisticRegression(C=CLASSIFIER_C, max_iter=MAX_ITER)
+    elif name in ("linsvc", "svm"):
+        from sklearn.svm import LinearSVC
+
+        est = LinearSVC(C=0.1, max_iter=5000, dual="auto")
+    elif name in ("centroid", "nearest_centroid"):
+        from sklearn.neighbors import NearestCentroid
+
+        est = NearestCentroid()
+    else:
+        raise ValueError(f"unknown classifier: {name}")
+    return Pipeline([("scale", StandardScaler()), ("clf", est)])
 
 
 def measure_single_sample_invariance(
@@ -107,7 +117,8 @@ class MethodResult:
         return d
 
 
-def _run_inflated(method: CrossStudyNormalizer, cohort, n_splits: int, seed: int) -> list[FoldResult]:
+def _run_inflated(method: CrossStudyNormalizer, cohort, n_splits: int, seed: int,
+                  classifier: str = "logreg") -> list[FoldResult]:
     y = cohort.meta["label"].to_numpy()
     skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
     out: list[FoldResult] = []
@@ -116,14 +127,15 @@ def _run_inflated(method: CrossStudyNormalizer, cohort, n_splits: int, seed: int
         m.fit(cohort.X[tr], cohort.meta.iloc[tr].reset_index(drop=True))
         Xtr = m.transform(cohort.X[tr], cohort.meta.iloc[tr].reset_index(drop=True))
         Xte = m.transform(cohort.X[te], cohort.meta.iloc[te].reset_index(drop=True))
-        clf = _classifier().fit(Xtr, y[tr])
+        clf = _classifier(classifier).fit(Xtr, y[tr])
         pred = clf.predict(Xte)
         out.append(FoldResult("inflated", f"fold{k}", _macro_f1(y[te], pred),
                               len(te), len(np.unique(y[te]))))
     return out
 
 
-def _run_loso(method: CrossStudyNormalizer, cohort) -> list[FoldResult]:
+def _run_loso(method: CrossStudyNormalizer, cohort,
+              classifier: str = "logreg") -> list[FoldResult]:
     y = cohort.meta["label"].to_numpy()
     studies = cohort.meta["study"].to_numpy()
     out: list[FoldResult] = []
@@ -134,7 +146,7 @@ def _run_loso(method: CrossStudyNormalizer, cohort) -> list[FoldResult]:
         m.fit(cohort.X[tr], cohort.meta.iloc[tr].reset_index(drop=True))
         Xtr = m.transform(cohort.X[tr], cohort.meta.iloc[tr].reset_index(drop=True))
         Xte = m.transform(cohort.X[te], cohort.meta.iloc[te].reset_index(drop=True))
-        clf = _classifier().fit(Xtr, y[tr])
+        clf = _classifier(classifier).fit(Xtr, y[tr])
         pred = clf.predict(Xte)
         out.append(FoldResult("loso", str(s), _macro_f1(y[te], pred),
                               len(te), len(np.unique(y[te]))))
@@ -148,6 +160,7 @@ def evaluate_method(
     n_splits: int = 5,
     seed: int = 2026,
     probe_rows: int = 12,
+    classifier: str = "logreg",
 ) -> MethodResult:
     """Run one method through both protocols, recording why it may be N/A."""
     proto = factory()
@@ -185,8 +198,8 @@ def evaluate_method(
         res.single_sample_invariant = None
         res.note = (res.note + " | invariance probe failed: " + type(exc).__name__).strip(" |")
 
-    res.folds += _run_inflated(factory(), cohort, n_splits, seed)
-    res.folds += _run_loso(factory(), cohort)
+    res.folds += _run_inflated(factory(), cohort, n_splits, seed, classifier)
+    res.folds += _run_loso(factory(), cohort, classifier)
     return res
 
 

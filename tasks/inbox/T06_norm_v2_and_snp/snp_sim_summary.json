@@ -1,0 +1,111 @@
+{
+  "task": "T06_subtask2_rna_snp",
+  "generated_at": "2026-12-07T21:35:40",
+  "tier1_vcf_fingerprint": {
+    "tier": 1,
+    "method": "coding-region RNA-SNP: VAF Pearson + IBS, cross-study 1-NN",
+    "simulation": {
+      "sites_requested": 500,
+      "sites_used": 490,
+      "studies": 4,
+      "samples_per_study": 6,
+      "samples_scored": 24,
+      "samples_dropped_low_depth": 0,
+      "injected_mislabels": [
+        "GSE91000_000"
+      ],
+      "mean_dp_by_study": [
+        70,
+        50,
+        40,
+        30
+      ],
+      "low_depth_frac": 0.05
+    },
+    "cross_study_1nn": {
+      "n_evaluated": 24,
+      "n_skipped_no_cross_study_neighbour": 0,
+      "n_correct": 21,
+      "accuracy": 0.875
+    },
+    "cross_study_1nn_after_excluding_flagged": {
+      "n_evaluated": 23,
+      "n_skipped_no_cross_study_neighbour": 0,
+      "n_correct": 23,
+      "accuracy": 1.0
+    },
+    "mislabels_flagged": [
+      "GSE91000_000"
+    ],
+    "mislabel_details": [
+      {
+        "sample_id": "GSE91000_000",
+        "annotated_cultivar": "M82",
+        "max_within_cultivar_distance": 0.30682,
+        "cultivar_p95_threshold": 0.30581,
+        "nearest_other_cultivar": "Moneymaker",
+        "nearest_other_distance": 0.02096,
+        "nearest_other_sample": "GSE91001_004",
+        "ratio": 14.64
+      }
+    ],
+    "mislabel_recall": 1.0,
+    "mislabel_precision": 1.0,
+    "vaf_pearson_summary": {
+      "min": -0.1045,
+      "median": 0.0087,
+      "max": 0.9378
+    },
+    "parameters": {
+      "min_dp": 10,
+      "min_alt_depth": 3,
+      "max_strand_bias": 60.0
+    }
+  },
+  "tier2_kmer_fallback": {
+    "tier": 2,
+    "method": "reference-free biallelic k-mer SNP-pair allele-ratio",
+    "k": 21,
+    "n_reads_per_sample": 50000,
+    "samples": [
+      "M82_rep1",
+      "M82_rep2",
+      "M82_rep3",
+      "Moneymaker_rep1",
+      "Moneymaker_rep2",
+      "Moneymaker_rep3",
+      "Micro-Tom_rep1",
+      "Micro-Tom_rep2",
+      "Micro-Tom_rep3"
+    ],
+    "cultivars": [
+      "M82",
+      "Moneymaker",
+      "Micro-Tom"
+    ],
+    "discovered_snp_pairs": 272,
+    "separation": {
+      "n_samples": 9,
+      "n_pairs": 272,
+      "n_within_pairs": 9,
+      "n_between_pairs": 27,
+      "mean_within_distance": 0.0016,
+      "mean_between_distance": 1.4215,
+      "separation_margin": 1.4198,
+      "separates": true
+    },
+    "runtime_seconds": 4.9,
+    "note": "teaching-grade prototype: no error correction, no coverage normalisation, no bubble-graph assembly"
+  },
+  "runtime_seconds": 5.2,
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "caveats": [
+    "Tier 1 is validated only on synthetic reads; no real FASTQ has been processed.",
+    "Tier 2 is a teaching-grade prototype: no error correction, no coverage normalisation, no bubble-graph assembly.",
+    "With only 2 lines every discovered biallelic pair is fixed-different, so the between-line distance saturates at its maximum; the demo uses 3 lines."
+  ]
+}
