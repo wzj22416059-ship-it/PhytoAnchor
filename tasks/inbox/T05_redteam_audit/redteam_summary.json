@@ -1,0 +1,269 @@
+{
+  "task": "T05_redteam_audit",
+  "auditor": "Zcode (GLM) (pc-20240723nbsk)",
+  "base_commit": "63f2f9e",
+  "date": "2026-12-07",
+  "counts": {
+    "P0": 3,
+    "P1": 9,
+    "P2": 10
+  },
+  "reference_itag4_0_cds": {
+    "url": "https://solgenomics.net/ftp/tomato_genome/annotation/ITAG4.0_release/ITAG4.0_CDS.fasta",
+    "bytes": 36274531,
+    "lines": 633471,
+    "records": 34075,
+    "sha256": "8ad9a0f858a940f78d0ff74eab11244a6718ab51d739bf6be1d53fb07ae23248"
+  },
+  "disk_peak_8_largest_gb": {
+    "temp_0x_fastq": 219,
+    "temp_1x_fastq": 352,
+    "temp_2x_fastq": 485,
+    "temp_10x_fastq": 1549
+  },
+  "findings": [
+    {
+      "id": "P0-1",
+      "severity": "P0",
+      "verdict": "BUG",
+      "title": "参考基因组下载地址返回 404（文件名大小写错误）",
+      "location": "scripts/cloud/00_setup_aws_tomato_env.sh:30",
+      "evidence": "两条独立网络路径读取 SGN 目录均只列出 ITAG4.0_CDS.fasta；原地址返回 HTTP 404",
+      "fix": "00_setup_aws_tomato_env.sh.patch",
+      "verified_by": "Zcode (GLM) 实测"
+    },
+    {
+      "id": "P0-2",
+      "severity": "P0",
+      "verdict": "BUG",
+      "title": "bcftools call -mv 不输出纯合参考 0/0 位点",
+      "location": "scripts/cloud/01_run_sample_worker.sh:144-145",
+      "evidence": "见 tasks/verified/T06_norm_v2_and_snp_verified.md 第 2 节",
+      "fix": "01_run_sample_worker.sh.patch (gVCF twin)",
+      "verified_by": "总控 T06 验收发现"
+    },
+    {
+      "id": "P0-3",
+      "severity": "P0",
+      "verdict": "BUG",
+      "title": "结果只在收尾时上传，Spot 默认中断行为为 terminate",
+      "location": "scripts/cloud/02_run_pilot_batch.sh:129-132",
+      "evidence": "AWS 文档：默认中断行为为 terminate；stop 需 persistent 请求",
+      "fix": "02_run_pilot_batch.sh.patch + README_AWS_RUNBOOK.md.patch",
+      "verified_by": "Zcode (GLM) 文档核实"
+    },
+    {
+      "id": "P1-1",
+      "severity": "P1",
+      "verdict": "BUG",
+      "title": "下载无重试与校验，残缺参考文件会被复用",
+      "location": "scripts/cloud/00_setup_aws_tomato_env.sh:29-51",
+      "evidence": "代码审阅：curl 无 --retry，完成判断仅为文件是否存在",
+      "fix": "00_setup_aws_tomato_env.sh.patch",
+      "verified_by": "代码审阅"
+    },
+    {
+      "id": "P1-2",
+      "severity": "P1",
+      "verdict": "RISK",
+      "title": "micromamba 安装目录对默认用户不可写，环境落在 8 GB 根卷",
+      "location": "scripts/cloud/00_setup_aws_tomato_env.sh:13-19",
+      "evidence": "依据 Ubuntu AMI 默认配置推断，未在 EC2 实测",
+      "fix": "00_setup_aws_tomato_env.sh.patch",
+      "verified_by": "推断"
+    },
+    {
+      "id": "P1-3",
+      "severity": "P1",
+      "verdict": "RISK",
+      "title": "叶绿体整条基因组与 rRNA 进入 Salmon 索引影响核基因 TPM 分母与偏倚模型",
+      "location": "scripts/cloud/00_setup_aws_tomato_env.sh:47-51; 01_run_sample_worker.sh:104-107",
+      "evidence": "Salmon 文档：序列偏倚模型默认从 1,000,000 条 reads 学习",
+      "fix": "00_setup_aws_tomato_env.sh.patch + 01_run_sample_worker.sh.patch (QUANT_MODE=split)",
+      "verified_by": "文档推断，待对照实验"
+    },
+    {
+      "id": "P1-4",
+      "severity": "P1",
+      "verdict": "BUG",
+      "title": "VCF 缺少 FORMAT/SP 等链偏倚字段，下游过滤未生效",
+      "location": "scripts/cloud/01_run_sample_worker.sh:144",
+      "evidence": "vcf_fingerprint.py:190-196 仅在存在 SP 字段时过滤",
+      "fix": "01_run_sample_worker.sh.patch",
+      "verified_by": "代码审阅"
+    },
+    {
+      "id": "P1-5",
+      "severity": "P1",
+      "verdict": "RISK",
+      "title": "8 并发下 400 GB 数据卷的磁盘峰值余量不足",
+      "location": "README_AWS_RUNBOOK.md:9-10; 02_run_pilot_batch.sh:76-81",
+      "evidence": "NCBI 文档：临时目录最坏为输出的 10 倍；清单统计 8 个最大样本并发需 219-352 GB",
+      "fix": "02_run_pilot_batch.sh.patch + README_AWS_RUNBOOK.md.patch",
+      "verified_by": "清单量化"
+    },
+    {
+      "id": "P1-6",
+      "severity": "P1",
+      "verdict": "RISK",
+      "title": "--resume-failed 按序号续跑，清单变化后会跳过错误样本",
+      "location": "scripts/cloud/02_run_pilot_batch.sh:80-81",
+      "evidence": "GNU parallel 手册：input/command/joblog 必须保持不变",
+      "fix": "02_run_pilot_batch.sh.patch",
+      "verified_by": "文档核实"
+    },
+    {
+      "id": "P1-7",
+      "severity": "P1",
+      "verdict": "BUG",
+      "title": "任一样本失败时聚合与上传不会执行；无任务级超时",
+      "location": "scripts/cloud/02_run_pilot_batch.sh:13,80-81",
+      "evidence": "set -e 与 parallel 非零退出码",
+      "fix": "02_run_pilot_batch.sh.patch + 01_run_sample_worker.sh.patch",
+      "verified_by": "代码审阅"
+    },
+    {
+      "id": "P1-8",
+      "severity": "P1",
+      "verdict": "BUG",
+      "title": "聚合会并入未完成样本，零样本时仍返回成功",
+      "location": "scripts/cloud/02_run_pilot_batch.sh:94-98,126",
+      "evidence": "本机运行原始代码段：无 .DONE 的样本被合并；空目录输出 Merged 0 samples 且退出码 0",
+      "fix": "02_run_pilot_batch.sh.patch",
+      "verified_by": "Zcode (GLM) 本机复现"
+    },
+    {
+      "id": "P1-9",
+      "severity": "P1",
+      "verdict": "BUG",
+      "title": "被终止的 worker 不清理中间目录",
+      "location": "scripts/cloud/01_run_sample_worker.sh:36-39",
+      "evidence": "本机实验：SIGTERM 与 SIGKILL 下 EXIT trap 均未执行",
+      "fix": "01_run_sample_worker.sh.patch + 02_run_pilot_batch.sh.patch",
+      "verified_by": "Zcode (GLM) 本机复现"
+    },
+    {
+      "id": "P2-1",
+      "severity": "P2",
+      "verdict": "RISK",
+      "title": "未加引号的 heredoc",
+      "location": "scripts/cloud/01_run_sample_worker.sh:149-195",
+      "evidence": "当前可正确运行；已复现 shell 会展开 Python 代码中的变量",
+      "fix": "01_run_sample_worker.sh.patch",
+      "verified_by": "本机复现"
+    },
+    {
+      "id": "P2-2",
+      "severity": "P2",
+      "verdict": "RISK",
+      "title": "5M 抽样目标按片段计；16 个 GSM reads 不足 5M 且无提示",
+      "location": "scripts/cloud/01_run_sample_worker.sh:80-81",
+      "evidence": "seqtk 源码 stk_sample 与本机编译实测",
+      "fix": "01_run_sample_worker.sh.patch",
+      "verified_by": "实测"
+    },
+    {
+      "id": "P2-3",
+      "severity": "P2",
+      "verdict": "RISK",
+      "title": "rRNA 参考与注释不符（两条独立基因记录，无 5.8S/5S）",
+      "location": "scripts/cloud/00_setup_aws_tomato_env.sh:40-45",
+      "evidence": "efetch 返回标题与长度",
+      "fix": "00_setup_aws_tomato_env.sh.patch",
+      "verified_by": "实测"
+    },
+    {
+      "id": "P2-4",
+      "severity": "P2",
+      "verdict": "RISK",
+      "title": "协议判定阈值 5% 未经校验",
+      "location": "scripts/cloud/01_run_sample_worker.sh:174",
+      "evidence": "经验阈值",
+      "fix": "无（需冒烟阶段校准）",
+      "verified_by": "代码审阅"
+    },
+    {
+      "id": "P2-5",
+      "severity": "P2",
+      "verdict": "RISK",
+      "title": "14 条 CDS 短于 Salmon 的 k=31",
+      "location": "—",
+      "evidence": "参考文件长度统计",
+      "fix": "无",
+      "verified_by": "实测"
+    },
+    {
+      "id": "P2-6",
+      "severity": "P2",
+      "verdict": "RISK",
+      "title": "以 CDS 而非 cDNA 做 SNP 比对，UTR reads 未利用",
+      "location": "scripts/cloud/01_run_sample_worker.sh:110-112,144",
+      "evidence": "代码审阅",
+      "fix": "无（可选项）",
+      "verified_by": "代码审阅"
+    },
+    {
+      "id": "P2-7",
+      "severity": "P2",
+      "verdict": "RISK",
+      "title": "混合布局样本的单端 reads 被静默丢弃",
+      "location": "scripts/cloud/01_run_sample_worker.sh:62-69",
+      "evidence": "当前清单每个 GSM 布局单一，暂不触发",
+      "fix": "01_run_sample_worker.sh.patch",
+      "verified_by": "清单核实"
+    },
+    {
+      "id": "P2-8",
+      "severity": "P2",
+      "verdict": "RISK",
+      "title": "冒烟样本选取与注释不一致",
+      "location": "scripts/cloud/02_run_pilot_batch.sh:60-67",
+      "evidence": "在真实清单上运行队列代码段",
+      "fix": "02_run_pilot_batch.sh.patch",
+      "verified_by": "实测"
+    },
+    {
+      "id": "P2-9",
+      "severity": "P2",
+      "verdict": "RISK",
+      "title": "15 个转录本 ID 多一段后缀",
+      "location": "—",
+      "evidence": "形如 Solyc01g008710.5.1.1；影响 T07a 的 ID 归一化",
+      "fix": "无",
+      "verified_by": "实测"
+    },
+    {
+      "id": "P2-10",
+      "severity": "P2",
+      "verdict": "RISK",
+      "title": "各步骤错误输出被丢弃，失败样本无日志",
+      "location": "scripts/cloud/01_run_sample_worker.sh 多处",
+      "evidence": "代码审阅",
+      "fix": "01_run_sample_worker.sh.patch",
+      "verified_by": "代码审阅"
+    }
+  ],
+  "passed_checks": [
+    "多 Run 样本先拼接再抽稀，单条 Run 深度不足不影响结果",
+    "seqtk sample 在 reads 不足时不报错、不重复、输出全部 reads（源码 + 实测）",
+    "同一种子下 R1/R2 选中的 read 一致，配对保持（实测）",
+    "fasterq-dump --split-3 的 orphan reads 被丢弃，不混入配对数据",
+    "heredoc <<PY 中 $(date +%s) 正确展开（实测）",
+    "任务队列在真实清单上生成 272 行，字段不含空格或引号",
+    ".DONE 标记在全部步骤完成后才写入，重跑幂等",
+    "脚本中不含密钥"
+  ],
+  "patches": [
+    "patches/00_setup_aws_tomato_env.sh.patch",
+    "patches/01_run_sample_worker.sh.patch",
+    "patches/02_run_pilot_batch.sh.patch",
+    "patches/README_AWS_RUNBOOK.md.patch"
+  ],
+  "not_verified": [
+    "补丁未在 EC2 上运行",
+    "fasterq-dump 实际临时空间占用未实测",
+    "Salmon 偏倚模型受细胞器 reads 影响的程度待对照实验",
+    "Salmon 对短于 31 bp 转录本的处理方式未实测",
+    "Ubuntu AMI 默认用户权限基于默认配置推断"
+  ]
+}
