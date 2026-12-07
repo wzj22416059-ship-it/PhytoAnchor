@@ -1,0 +1,13 @@
+gsm,gse,tissue_v2,canonical_cultivar,run_accession,study_accession,library_layout,instrument_model,sra_gb_est,fastq_gb,s3_odp_uri,why
+GSM932560,GSE38028,leaf,Moneymaker,SRR497894,PRJNA167102,SINGLE,Illumina Genome Analyzer IIx,0.0069,0.0106,s3://sra-pub-run-odp/sra/SRR497894/SRR497894,smallest-diverse-fill
+GSM8075944,GSE255611,stem/shoot,M82,SRR27966360,PRJNA1075767,SINGLE,NextSeq 500,0.0079,0.0121,s3://sra-pub-run-odp/sra/SRR27966360/SRR27966360,smallest-diverse-fill
+GSM932558,GSE38028,leaf,Moneymaker,SRR497892,PRJNA167102,SINGLE,Illumina Genome Analyzer IIx,0.0107,0.0164,s3://sra-pub-run-odp/sra/SRR497892/SRR497892,smallest-diverse-fill
+GSM8075947,GSE255611,stem/shoot,M82,SRR27966350,PRJNA1075767,SINGLE,NextSeq 500,0.0199,0.0306,s3://sra-pub-run-odp/sra/SRR27966350/SRR27966350,smallest-diverse-fill
+GSM3597336,GSE126372,leaf,M82,SRR8556655,PRJNA521720,SINGLE,NextSeq 500,0.054,0.0831,s3://sra-pub-run-odp/sra/SRR8556655/SRR8556655,smallest-diverse-fill
+GSM3597335,GSE126372,leaf,M82,SRR8556654,PRJNA521720,SINGLE,NextSeq 500,0.0581,0.0894,s3://sra-pub-run-odp/sra/SRR8556654/SRR8556654,smallest-diverse-fill
+GSM3577215,GSE125558,leaf,Moneymaker,SRR8481787,PRJNA516812,SINGLE,NextSeq 500,0.1117,0.1718,s3://sra-pub-run-odp/sra/SRR8481787/SRR8481787,smallest-diverse-fill
+GSM1365826,GSE56610,leaf,Moneymaker,SRR1223226,PRJNA244077,SINGLE,Illumina HiSeq 2000,0.3358,0.5166,s3://sra-pub-run-odp/sra/SRR1223226/SRR1223226,GSE56610 leaf
+GSM1564145,GSE64087,leaf,Ailsa Craig,SRR1706546,PRJNA270083,SINGLE,Illumina HiSeq 2000,0.3371,0.5186,s3://sra-pub-run-odp/sra/SRR1706546/SRR1706546,GSE64087 Ailsa Craig cross-study
+GSM1365825,GSE56610,flower/anther,Moneymaker,SRR1223225,PRJNA244077,SINGLE,Illumina HiSeq 2000,0.3593,0.5527,s3://sra-pub-run-odp/sra/SRR1223225/SRR1223225,GSE56610 flower/anther
+GSM6252610,GSE206365,leaf,Moneymaker,SRR19735883,PRJNA850379,SINGLE,NextSeq 500,0.4312,0.6634,s3://sra-pub-run-odp/sra/SRR19735883/SRR19735883,GSE206365 Moneymaker anchor
+GSM6252598,GSE206365,leaf,M82,SRR19735895,PRJNA850380,PAIRED,NextSeq 500,3.9906,6.1395,s3://sra-pub-run-odp/sra/SRR19735895/SRR19735895,GSE206365 M82 anchor

@@ -1,0 +1,14 @@
+{
+  "label_col": "tissue",
+  "n_samples": 76,
+  "n_genes": 18662,
+  "n_studies": 6,
+  "classes": [
+    "flower/anther",
+    "leaf",
+    "other/unknown",
+    "seed/kernel"
+  ],
+  "studies_scorable": 6,
+  "csv": "real_expanded_loso.csv"
+}

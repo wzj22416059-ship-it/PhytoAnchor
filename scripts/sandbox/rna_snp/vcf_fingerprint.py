@@ -99,6 +99,7 @@ class VCFStats:
     rejected_low_alt: int = 0
     rejected_strand_bias: int = 0
     rejected_missing_ad: int = 0
+    rejected_not_in_panel: int = 0
 
     def as_dict(self) -> dict:
         return {k: int(v) for k, v in self.__dict__.items()}
@@ -121,8 +122,15 @@ def read_vcf(
     min_alt_depth: int = 3,
     max_strand_bias: float = 60.0,
     require_pass: bool = True,
+    panel: dict[tuple[str, int], tuple[str, str]] | None = None,
+    max_block_len: int = 200,
 ) -> tuple[dict[str, SiteCall], VCFStats]:
-    """Parse one single-sample VCF(.gz) into ``{"chrom:pos:ref>alt": SiteCall}``."""
+    """Parse one single-sample VCF(.gz) into ``{"chrom:pos:ref>alt": SiteCall}``.
+
+    ``panel`` is required to read gVCF files: a ``<NON_REF>`` block knows its REF
+    but not the cohort's ALT, so it can only be converted into a comparable
+    hom-ref call by looking the position up in the cohort site list.
+    """
     stats = VCFStats()
     calls: dict[str, SiteCall] = {}
     opener = gzip.open if str(path).endswith(".gz") else open
@@ -141,6 +149,54 @@ def read_vcf(
                 continue
             stats.total_records += 1
             chrom, pos, _id, ref, alt, _qual, filt, _info, fmt, sample = parts[:10]
+            info = _parse_info(_info)
+            ref, alt = ref.upper(), alt.upper()
+
+            # ---------------------------------------------------------------
+            # gVCF reciprocal record (ALT = <NON_REF>/<*>).
+            #
+            # These carry the homozygous-reference evidence that `-mv` throws
+            # away, but a block only knows REF: it has no idea which ALT the
+            # cohort uses at that position. So it can only be turned into a
+            # comparable call when we have a *site panel* -- the cohort-wide
+            # (chrom, pos, ref, alt) list built from everyone's variant VCFs.
+            # ---------------------------------------------------------------
+            if alt in ("<NON_REF>", "<*>"):
+                if panel is None:
+                    stats.rejected_not_snp += 1
+                    continue
+                try:
+                    end = int(info.get("END", pos))
+                except (TypeError, ValueError):
+                    end = int(pos)
+                if end - int(pos) > max_block_len:
+                    stats.rejected_not_snp += 1
+                    continue
+                rec = dict(zip(fmt.split(":"), sample.split(":"), strict=False))
+                gt = rec.get("GT", "").replace("|", "/")
+                if gt not in ("0/0", "./.", "."):
+                    stats.rejected_not_snp += 1
+                    continue
+                try:
+                    dp = int(rec.get("DP", 0) or 0)
+                except (TypeError, ValueError):
+                    dp = 0
+                if dp < min_dp:
+                    stats.rejected_low_dp += 1
+                    continue
+                n_here = 0
+                for p in range(int(pos), end + 1):
+                    hit = panel.get((chrom, p))
+                    if hit is None:
+                        continue
+                    pr, pa = hit
+                    calls[f"{chrom}:{p}:{pr}>{pa}"] = SiteCall(
+                        ref=pr, alt=pa, ref_depth=dp, alt_depth=0, dp=dp)
+                    n_here += 1
+                stats.kept += n_here
+                if not n_here:
+                    stats.rejected_not_in_panel = getattr(stats, "rejected_not_in_panel", 0) + 1
+                continue
 
             if require_pass and filt not in ("PASS", "."):
                 stats.rejected_filter += 1
@@ -148,7 +204,6 @@ def read_vcf(
             if "," in alt or "," in ref:
                 stats.rejected_multiallelic += 1
                 continue
-            ref, alt = ref.upper(), alt.upper()
             if len(ref) != 1 or len(alt) != 1 or ref not in BASES or alt not in BASES:
                 stats.rejected_not_snp += 1
                 continue
@@ -227,6 +282,38 @@ class FingerprintMatrix:
     excluded_sites: dict = field(default_factory=dict)
 
 
+def load_site_panel(paths: list[Path]) -> dict[tuple[str, int], tuple[str, str]]:
+    """Build the cohort-wide ``(chrom, pos) -> (ref, alt)`` panel.
+
+    The panel is the union of every sample's *variant* VCF. It is what makes
+    gVCF reference blocks usable: a ``<NON_REF>`` block tells us "this sample is
+    0/0 here" but not "the cohort's ALT here is G", and only the panel knows
+    that second half.
+    """
+    panel: dict[tuple[str, int], tuple[str, str]] = {}
+    opener = gzip.open
+    for p in paths:
+        with opener(p, "rt", encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                if line.startswith("#"):
+                    continue
+                parts = line.rstrip("\n").split("\t")
+                if len(parts) < 5:
+                    continue
+                chrom, pos, _id, ref, alt = parts[:5]
+                ref, alt = ref.upper(), alt.upper()
+                if "," in alt or len(ref) != 1 or len(alt) != 1:
+                    continue
+                if ref not in BASES or alt not in BASES:
+                    continue
+                try:
+                    key = (chrom, int(pos))
+                except ValueError:
+                    continue
+                panel.setdefault(key, (ref, alt))
+    return panel
+
+
 def build_matrices(
     paths: list[Path],
     min_dp: int = 10,
@@ -235,6 +322,7 @@ def build_matrices(
     require_pass: bool = True,
     min_site_coverage: float = 0.6,
     require_hom_ref: bool = True,
+    panel: dict[tuple[str, int], tuple[str, str]] | None = None,
 ) -> FingerprintMatrix:
     """Load every VCF and align them on the common covered site set."""
     vaf_rows, gt_rows, dp_rows, stats = {}, {}, {}, {}
@@ -243,7 +331,8 @@ def build_matrices(
         sid = sample_id_from_path(p)
         try:
             calls, st = read_vcf(p, min_dp=min_dp, min_alt_depth=min_alt_depth,
-                                 max_strand_bias=max_strand_bias, require_pass=require_pass)
+                                 max_strand_bias=max_strand_bias, require_pass=require_pass,
+                                 panel=panel)
         except ValueError as exc:
             # A very low-depth sample can legitimately yield nothing; drop it
             # from the matrix instead of aborting the whole run, but say so.
@@ -505,6 +594,10 @@ def main() -> int:
     ap.add_argument("--allow-no-homref", action="store_true",
                     help="skip the guard that rejects `bcftools call -mv` output "
                          "(only if you truly expect no homozygous-reference calls)")
+    ap.add_argument("--site-panel", default=None,
+                    help="glob of variant-only VCFs whose union defines the cohort "
+                         "site panel; REQUIRED when reading gVCF (ALT=<NON_REF>) "
+                         "because a reference block carries no ALT")
     ap.add_argument("--cultivar-col", default="canonical_cultivar")
     ap.add_argument("--study-col", default="study")
     args = ap.parse_args()
@@ -514,11 +607,37 @@ def main() -> int:
     paths = [Path(p) for p in sorted(_glob.glob(args.vcfs))]
     if not paths:
         ap.error(f"no VCF matched {args.vcfs}")
+
+    panel = None
+    if args.site_panel:
+        panel_paths = [Path(p) for p in sorted(_glob.glob(args.site_panel))]
+        if not panel_paths:
+            ap.error(f"no panel VCF matched {args.site_panel}")
+        panel = load_site_panel(panel_paths)
+        print(f"site panel: {len(panel)} positions from {len(panel_paths)} VCF(s)")
+
+    # If the inputs are gVCF but no panel was supplied we would silently fall
+    # back to variant-only behaviour, i.e. exactly the -mv bug. Refuse instead.
+    if panel is None:
+        for p in paths[:3]:
+            with gzip.open(p, "rt", encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    if not line.startswith("#"):
+                        alt = line.split("\t")[4] if len(line.split("\t")) > 4 else ""
+                        if "<NON_REF>" in alt or "<*>" in alt:
+                            ap.error(
+                                f"{p.name} is a gVCF (ALT=<NON_REF>) but no --site-panel "
+                                "was given. A reference block does not carry the cohort "
+                                "ALT, so its 0/0 calls cannot be aligned without a panel."
+                            )
+                        break
+
     print(f"loading {len(paths)} VCF(s), min_dp={args.min_dp}")
 
     fm = build_matrices(paths, min_dp=args.min_dp, min_alt_depth=args.min_alt_depth,
                         max_strand_bias=args.max_strand_bias,
-                        require_hom_ref=not args.allow_no_homref)
+                        require_hom_ref=not args.allow_no_homref,
+                        panel=panel)
     print(f"sites: {fm.excluded_sites['sites_total']} -> "
           f"{fm.excluded_sites['sites_kept']} after coverage filter")
 
