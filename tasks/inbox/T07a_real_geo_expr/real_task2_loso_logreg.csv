@@ -3,3 +3,4 @@ raw_log2_tpm,A_single_sample,ok,logreg,16,4,20284,4,True,0.9111,0.1988,0.3333,0.
 yugene,A_single_sample,ok,logreg,16,4,20284,4,True,0.8444,0.2166,0.1458,0.1718,0.6986,
 tsp_rank,A_single_sample,ok,logreg,16,4,20284,4,True,0.8444,0.2166,0.3333,0.0,0.5111,
 upc_approx,A_single_sample,ok,logreg,16,4,20284,4,True,0.8444,0.2166,0.3167,0.0333,0.5277,
+qn_target,B_cross_study,ok,logreg,16,4,20284,4,True,0.8444,0.2166,0.3167,0.0333,0.5277,
