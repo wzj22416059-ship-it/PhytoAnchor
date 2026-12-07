@@ -263,3 +263,56 @@ class TestKmerFallback:
         ratio = pd.DataFrame(np.ones((4, 5)), index=list("abcd"))
         sep = separation(ratio, ["x", "x", "y", "y"])
         assert sep["separates"] is False     # constant vectors -> no signal
+
+
+# ---------------------------------------------------------------------------
+# Tier 1 guard: refuse `bcftools call -mv` output (P0 from the T06 audit)
+# ---------------------------------------------------------------------------
+class TestHomRefGuard:
+    """`-mv` drops 0/0 records, which silently deletes the diagnostic sites."""
+
+    @staticmethod
+    def _strip_hom_ref(src_dir, dst_dir):
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        for f in sorted(src_dir.glob("*.vcf.gz")):
+            kept = []
+            with gzip.open(f, "rt", encoding="utf-8") as fh:
+                for line in fh:
+                    if line.startswith("#"):
+                        kept.append(line)
+                        continue
+                    if line.rstrip("\n").split("\t")[9].startswith("0/0"):
+                        continue          # what `-v` does
+                    kept.append(line)
+            with gzip.open(dst_dir / f.name, "wt", encoding="utf-8") as fh:
+                fh.writelines(kept)
+
+    def test_normal_data_passes_with_high_hom_ref(self, clean_cohort):
+        frac = clean_cohort["fm"].excluded_sites["hom_ref_fraction"]
+        assert frac is not None and frac > 0.3, (
+            f"expected real cohort data to be dominated by 0/0, got {frac}"
+        )
+
+    def test_mv_style_input_is_rejected(self, tmp_path):
+        d = tmp_path / "src"
+        cfg = SimConfig(n_sites=120, n_studies=3, n_samples_per_study=4,
+                        mislabel_index=None)
+        simulate(cfg, d)
+        stripped = tmp_path / "mv"
+        self._strip_hom_ref(d, stripped)
+
+        with pytest.raises(ValueError) as ei:
+            build_matrices(sorted(stripped.glob("*.vcf.gz")))
+        msg = str(ei.value).lower()
+        assert "0/0" in msg, f"the guard must name the missing hom-ref calls: {ei.value}"
+        assert "two_pass" in msg or "two-pass" in msg, "guard must point at the fix"
+
+    def test_guard_can_be_disabled(self, tmp_path):
+        d = tmp_path / "src"
+        cfg = SimConfig(n_sites=120, n_studies=3, n_samples_per_study=4,
+                        mislabel_index=None)
+        simulate(cfg, d)
+        stripped = tmp_path / "mv"
+        self._strip_hom_ref(d, stripped)
+        fm = build_matrices(sorted(stripped.glob("*.vcf.gz")), require_hom_ref=False)
+        assert fm.excluded_sites["hom_ref_calls"] == 0    # and it ran anyway

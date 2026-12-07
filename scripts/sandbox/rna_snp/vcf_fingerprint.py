@@ -234,6 +234,7 @@ def build_matrices(
     max_strand_bias: float = 60.0,
     require_pass: bool = True,
     min_site_coverage: float = 0.6,
+    require_hom_ref: bool = True,
 ) -> FingerprintMatrix:
     """Load every VCF and align them on the common covered site set."""
     vaf_rows, gt_rows, dp_rows, stats = {}, {}, {}, {}
@@ -264,6 +265,39 @@ def build_matrices(
     n_samples = vaf.shape[0]
     cover = vaf.notna().sum(axis=0) / n_samples
     keep = cover >= min_site_coverage
+
+    # ------------------------------------------------------------------
+    # Guard against `bcftools call -mv` output.
+    #
+    # `-mv` emits variant sites only, so a sample that is homozygous-reference
+    # at a diagnostic position simply has no record there. The fingerprint then
+    # treats those positions as missing and a coverage filter drops exactly the
+    # sites that discriminate cultivars. The signature is unmistakable: almost
+    # no 0/0 calls anywhere. Real cohort data is dominated by hom-ref.
+    #
+    # See tasks/verified/T06_norm_v2_and_snp_verified.md section 2 and
+    # scripts/sandbox/rna_snp/two_pass_genotype.sh for the fix.
+    # ------------------------------------------------------------------
+    gt_all = gt.to_numpy(dtype=np.float64)
+    n_called = int(np.isfinite(gt_all).sum())
+    n_hom_ref = int((gt_all == 0).sum())
+    hom_ref_frac = (n_hom_ref / n_called) if n_called else float("nan")
+    excluded_extra = {
+        "n_genotype_calls": n_called,
+        "hom_ref_calls": n_hom_ref,
+        "hom_ref_fraction": round(float(hom_ref_frac), 4) if n_called else None,
+    }
+    if require_hom_ref and n_called and hom_ref_frac < 0.05:
+        raise ValueError(
+            f"only {n_hom_ref}/{n_called} genotype calls are 0/0 "
+            f"({hom_ref_frac:.1%}). This is the `bcftools call -mv` signature: "
+            "-v drops homozygous-reference sites, so every cultivar-diagnostic "
+            "position is missing. Re-genotype with the two-pass cohort scheme in "
+            "scripts/sandbox/rna_snp/two_pass_genotype.sh (mpileup -R sites.tsv "
+            "| bcftools call -m, no -v). Pass --allow-no-homref to override if "
+            "you genuinely expect no hom-ref calls."
+        )
+
     excluded = {
         "sites_total": int(vaf.shape[1]),
         "sites_kept": int(keep.sum()),
@@ -271,6 +305,7 @@ def build_matrices(
         "samples_kept": int(n_samples),
         "samples_dropped": len(skipped),
         "dropped": skipped,
+        **excluded_extra,
     }
     return FingerprintMatrix(vaf=vaf.loc[:, keep], genotype=gt.loc[:, keep],
                              depth=depth.loc[:, keep], stats=stats,
@@ -467,6 +502,9 @@ def main() -> int:
     ap.add_argument("--min-dp", type=int, default=10)
     ap.add_argument("--min-alt-depth", type=int, default=3)
     ap.add_argument("--max-strand-bias", type=float, default=60.0)
+    ap.add_argument("--allow-no-homref", action="store_true",
+                    help="skip the guard that rejects `bcftools call -mv` output "
+                         "(only if you truly expect no homozygous-reference calls)")
     ap.add_argument("--cultivar-col", default="canonical_cultivar")
     ap.add_argument("--study-col", default="study")
     args = ap.parse_args()
@@ -479,7 +517,8 @@ def main() -> int:
     print(f"loading {len(paths)} VCF(s), min_dp={args.min_dp}")
 
     fm = build_matrices(paths, min_dp=args.min_dp, min_alt_depth=args.min_alt_depth,
-                        max_strand_bias=args.max_strand_bias)
+                        max_strand_bias=args.max_strand_bias,
+                        require_hom_ref=not args.allow_no_homref)
     print(f"sites: {fm.excluded_sites['sites_total']} -> "
           f"{fm.excluded_sites['sites_kept']} after coverage filter")
 
