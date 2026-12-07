@@ -1,0 +1,54 @@
+﻿label	n_samples	n_studies	n_platforms	tissues	looks_mutant
+Moneymaker	200	14	6	flower/anther,leaf,other/unknown	False
+M82	176	13	3	leaf,other/unknown,root	False
+Ailsa Craig	107	8	3	leaf,meristem,other/unknown	False
+VF36	54	1	1	leaf	False
+Micro Tom	53	3	1	leaf,other/unknown	False
+MicroTom	48	3	3	leaf,other/unknown,seed/kernel	False
+Solunum lycopercicum L. cv. Carol 10	48	1	1	leaf,root	False
+MM	46	1	1	other/unknown,stem/shoot	False
+Micro-Tom	42	5	1	leaf,other/unknown,seed/kernel	False
+cv. Moneymaker background	36	2	1	leaf	False
+Guozhen No.1	24	1	1	leaf,root	False
+Fla. 8000	24	1	1	leaf	False
+Guizhen No.1	24	1	1	leaf,root	False
+Rutgers	22	3	2	flower/anther,leaf,meristem	False
+Micro-TOM	18	2	1	leaf	False
+Marmande	18	2	2	leaf,root	False
+Compound raceme	18	3	1	flower/anther,other/unknown	False
+Micro-TOM-EX	18	2	1	leaf	False
+Heinz 1706	16	1	1	leaf	False
+Red Setter	16	2	2	flower/anther	False
+cv M82	15	1	1	root	False
+monomaker	15	3	1	flower/anther,other/unknown	False
+cv. M82 (Tomato cultivar M82)	12	2	1	leaf	False
+Ailsa Craig cultivar	12	1	1	other/unknown	False
+root	12	1	1	root	False
+cv. Moneymaker	12	1	1	root,stem/shoot	False
+MoneyMarker	12	1	1	root	False
+cv. Alisa Craig	10	1	1	leaf,other/unknown	False
+FORL susceptible	9	1	1	leaf	False
+FORL resistant	9	1	1	leaf	False
+Pusa Ruby	7	2	2	leaf	False
+HG6-61	7	1	1	other/unknown	False
+Moneymaker'	6	1	1	leaf	False
+Heinz	6	1	1	other/unknown	False
+A T1	6	1	1	leaf	False
+LA3754 (Ailsa Craig background)	6	1	1	other/unknown	False
+MT	6	1	1	other/unknown	False
+San Marzano	6	1	1	other/unknown	False
+Vesuviano	6	1	1	other/unknown	False
+EKSTASIS F1 hybrid	4	1	1	stem/shoot	False
+NC 714	4	1	1	leaf	False
+NC CELBR1	4	1	1	leaf	False
+PI 270443	4	1	1	leaf	False
+NOR-12	3	1	1	other/unknown	False
+NOR-M138Q-18	3	1	1	other/unknown	False
+nor	3	1	1	other/unknown	False
+Belladonna F1 hybrid	2	1	1	leaf	False
+Ailsa Craig (AC)	2	1	1	leaf	False
+dst mutant (dst-1 / e137 allele)	1	1	1	stem/shoot	True
+cv. Rutgers	1	1	1	leaf	False
+sft mutant (n7187 allele)	1	1	1	stem/shoot	True
+sft, dst double mutant	1	1	1	stem/shoot	True
+uf mutant	1	1	1	stem/shoot	True

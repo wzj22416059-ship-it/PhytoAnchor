@@ -1,0 +1,277 @@
+﻿label	n_samples	n_studies	n_platforms	tissues	looks_mutant
+Nipponbare	592	47	7	callus/protoplast,flower/anther,inflorescence/tassel	False
+IR64	441	10	3	flower/anther,leaf,other/unknown	False
+Kitaake	146	8	4	callus/protoplast,other/unknown,root	False
+Indica	141	10	2	flower/anther,leaf,other/unknown	False
+Minghui 63	97	5	2	leaf,seedling	False
+cv. Nipponbare	75	4	2	leaf,root,stem/shoot	False
+Tsukinohikari	54	4	2	callus/protoplast,leaf,root	False
+ZH11	47	5	3	leaf,root,seedling	False
+japonica	46	3	3	leaf,other/unknown	False
+cv. Nipponbare (GSOR-100)	39	3	1	other/unknown,root	False
+indica	38	3	2	leaf,other/unknown,seed/kernel	False
+Dongjin	38	6	3	leaf,other/unknown,root	False
+Asian rice cultivar, Dongjin	36	1	1	leaf	False
+Rice, Indica, Pusa Basmati1 (PB1)	30	1	1	seedling	False
+IRBB61	28	1	1	leaf	False
+Koshihikari	27	4	3	leaf,other/unknown,root	False
+Illmi	24	3	1	other/unknown,root	False
+Japanese rice	24	1	1	root,stem/shoot	False
+DongJin	24	2	1	leaf,other/unknown	False
+Oryza sativa ssp. japonica cv. Nipponbare	24	1	1	root	False
+Nipponbare (Nipp)	20	1	1	root,stem/shoot	False
+Kinandang Patong	20	2	2	leaf,root	False
+NIL-Gn1	19	1	1	other/unknown	True
+9311	19	4	2	other/unknown,root	False
+Takanari	18	1	1	meristem	False
+NIL-MP3	18	1	1	meristem	True
+L. japonica cv. Nipponbare	18	1	1	leaf,root	False
+BPH6-transgenic line	18	2	1	leaf	True
+SE21s	17	1	1	leaf	False
+MH86	17	1	1	leaf	False
+LY2186	17	1	1	leaf	False
+Japponica	17	2	1	flower/anther,other/unknown,seedling	False
+Tainung 67	16	2	2	flower/anther,root	False
+PR403	15	1	1	leaf	False
+PY6	15	1	1	leaf	False
+Taichung 65	14	1	1	stem/shoot	False
+Lachit (derived from a cross between CRM 13-3241 and Kalinga 2)	12	1	1	leaf,root	False
+93-11	12	4	3	leaf,other/unknown,seedling	False
+Jowoon	12	1	1	seed/kernel	False
+XS134	12	1	1	root	False
+Gopum	12	1	1	seed/kernel	False
+93-11 (O. sativa ssp. indica)	12	1	1	seedling	False
+B157	12	1	1	leaf	False
+Vialone Nano	12	1	1	leaf,root	False
+Baldo	12	1	1	leaf,root	False
+P25	12	2	1	other/unknown	False
+Nipponbare (Oryza sativa L.)	12	1	1	flower/anther	False
+Pusa Basmati-1 (PB-1)	12	1	1	leaf	False
+IAPAR9	12	1	1	leaf	False
+Hacha (derived from a cross of CRM 53 X IR 64)	11	1	1	leaf,root	False
+C101LAC	10	2	1	leaf	False
+the hybrid rice Chunyou84 (CY84)	10	1	1	leaf	False
+CO39	10	2	1	leaf	False
+WY998 (WFB X R998)	9	1	1	other/unknown,seedling	False
+WFB (Parent)	9	1	1	other/unknown,seedling	False
+Teqing	9	1	1	callus/protoplast	False
+WY308 (WFB X R308)	9	1	1	other/unknown,seedling	False
+WR (WFB X RFB)	9	1	1	other/unknown,seedling	False
+R308 (Parent)	9	1	1	other/unknown,seedling	False
+RFB (Parent)	9	1	1	other/unknown,seedling	False
+RY308 (RFB X R308)	9	1	1	other/unknown,seedling	False
+RY998 (RFB X R998)	9	1	1	other/unknown,seedling	False
+R998 (Parent)	9	1	1	other/unknown,seedling	False
+Pusa basmati	9	1	1	flower/anther,leaf,root	False
+Zhongxian 3037	8	2	1	flower/anther,leaf	False
+IR 64	8	1	1	root,stem/shoot	False
+Taibei 309	8	2	1	seedling	False
+Nipponbare (GSOR-100)	8	1	1	stem/shoot	False
+Tainung67 (japonica)	8	1	1	leaf	False
+Zhong Jiazao-17	8	2	2	stem/shoot	False
+Ilmi variety	8	1	1	leaf	False
+Zhonghua11	8	1	1	seedling	False
+BRS Ligeirinho	8	1	1	leaf	False
+Nagina 22	8	1	1	root,stem/shoot	False
+IR29	7	3	1	root,seedling	False
+Ilmi	7	1	1	flower/anther,leaf,root	False
+APO	6	1	1	leaf	False
+WRC04	6	1	1	leaf	False
+WRC06	6	1	1	leaf	False
+WFYT025	6	1	1	seed/kernel	False
+WD20342 (WD)	6	1	1	leaf	False
+Varshadhan	6	1	1	leaf	False
+WRC09	6	1	1	leaf	False
+WRC05	6	1	1	leaf	False
+WRC01	6	1	1	leaf	False
+WRC28	6	1	1	leaf	False
+WRC27	6	1	1	leaf	False
+93-11 (Indica)	6	3	1	root	False
+ZH-11	6	1	1	leaf	False
+Changhui T025	6	1	1	seed/kernel	False
+ERYTHROCEROS HOKKAIDO	6	1	1	flower/anther	False
+Caidao (CD)	6	1	1	leaf	False
+IRGA 428	6	1	1	other/unknown	False
+II-32B	6	1	1	other/unknown	False
+N22	6	1	1	seed/kernel	False
+KP	6	1	1	leaf	False
+IL22	6	1	1	leaf	False
+Lijiangxintuanheigu (LTH)	6	1	1	leaf	False
+wuyujing7	6	1	1	leaf	False
+BR-IRGA 409	6	1	1	other/unknown	False
+glyphosate-tolerant CA21	6	1	1	leaf	False
+introgression line	6	1	1	other/unknown	False
+SANT ANDREA	6	1	1	flower/anther	False
+Nipponbare x HEG4 RI line	6	1	1	flower/anther,other/unknown	False
+WRC24	6	1	1	leaf	False
+WRC23	6	1	1	leaf	False
+Nipponbare (Nip; Japonica)	6	3	1	root	False
+WRC02	6	1	1	leaf	False
+WRC03	6	1	1	leaf	False
+WRC16	6	1	1	leaf	False
+WRC100	6	1	1	leaf	False
+WRC13	6	1	1	leaf	False
+WRC15	6	1	1	leaf	False
+Wufeng B	6	1	1	seed/kernel	False
+WRC33	6	1	1	leaf	False
+WRC32	6	1	1	leaf	False
+WRC31	6	1	1	leaf	False
+WRC57	6	1	1	leaf	False
+WRC55	6	1	1	leaf	False
+WRC51	6	1	1	leaf	False
+WRC50	6	1	1	leaf	False
+WRC48	6	1	1	leaf	False
+WRC47	6	1	1	leaf	False
+WRC46	6	1	1	leaf	False
+WRC44	6	1	1	leaf	False
+WRC42	6	1	1	leaf	False
+WRC37	6	1	1	leaf	False
+WRC36	6	1	1	leaf	False
+WRC35	6	1	1	leaf	False
+WRC34	6	1	1	leaf	False
+WRC22	6	1	1	leaf	False
+WRC21	6	1	1	leaf	False
+WRC19	6	1	1	leaf	False
+WRC18	6	1	1	leaf	False
+Rashpanjor	6	1	1	leaf	False
+WRC25	6	1	1	leaf	False
+Oryza sativa japonica Sea_Rice_86	6	1	1	root	False
+NIP	6	1	1	leaf	False
+PL12	6	1	1	leaf	False
+Dro1-NIL	5	1	1	leaf	True
+CGS	5	1	1	seed/kernel	False
+Taipei309	5	1	1	other/unknown,seedling	False
+CGSxSSA	4	1	1	seed/kernel	False
+Nipponbare transformed with Pi9 gene	4	1	1	leaf	False
+PB1	4	1	1	other/unknown	False
+Nakdong	4	1	1	leaf	False
+cv. Xieyou9308	4	1	1	root	False
+L. japonica	4	1	1	seedling	False
+Japonica	4	1	1	seedling	False
+cv. Nakdong	4	1	1	other/unknown	False
+Taichung Native 1 (TN1)	4	1	1	leaf	False
+Taipei	4	1	1	seed/kernel	False
+TP309	4	1	1	inflorescence/tassel	False
+cv.R9308	4	1	1	root	False
+BPT5204	4	1	1	leaf	False
+transgenic plants with Zhonghua11 as receptor	4	1	1	other/unknown	True
+Pokkali (Pok)	4	2	1	seedling	False
+cv.Xieqingzao B	4	1	1	root	False
+Nipponbre	4	1	1	leaf	False
+HHZ	3	1	1	root	False
+HH1	3	1	1	leaf	False
+CS2022	3	1	1	seedling	False
+XIY63	3	1	1	leaf	False
+XS11	3	1	1	leaf	False
+MH63	3	1	1	leaf	False
+Mulai	3	1	1	root	False
+JH1	3	1	1	leaf	False
+JY6	3	1	1	leaf	False
+KMD1	3	1	1	leaf	False
+Jiucaiqing	3	1	1	seed/kernel	False
+KMD2	3	1	1	leaf	False
+XXY63	3	1	1	leaf	False
+Xindao-18	3	1	1	seedling	False
+YIL25	3	1	1	callus/protoplast	False
+HT54	3	1	1	leaf	False
+T202	3	1	1	leaf	False
+T1C-19	3	1	1	leaf	False
+Shanyou 63	3	1	1	seedling	False
+TN1	3	1	1	seed/kernel	False
+SAT	3	1	1	seed/kernel	False
+SY63	3	1	1	leaf	False
+SSA	3	1	1	seed/kernel	False
+Oryza sativa japonica Normal_Rice_R1	3	1	1	root	False
+NIL-X	3	1	1	seed/kernel	True
+NIL-qigl1HD385	3	1	1	other/unknown	True
+NIL-D	3	1	1	seed/kernel	True
+NIL-qIGL1NIP	3	1	1	other/unknown	True
+SATxSSA	3	1	1	seed/kernel	False
+pCPL	3	1	1	callus/protoplast	False
+wild type nipponbare	3	1	1	other/unknown	False
+wild type vandana	3	1	1	other/unknown	False
+pOE	3	1	1	callus/protoplast	False
+nipponbare AP2 transgenic	3	1	1	other/unknown	True
+CJ03	3	1	1	leaf	False
+BR2655	2	1	1	leaf	False
+CARI Dhan 7	2	1	1	seedling	False
+spp japonica cv. Nipponbare	2	2	2	seedling	False
+the an elite inter-subspecific hybrid rice from a cross between the maternal Chunjiang 16 A (16 A), a japonica male-sterile line, and the paternal C84, an indica-japonica intermediate-type linehybrid rice Chunyou84 (CY84)	2	1	1	leaf	False
+93-11/Nipponbare	2	1	1	leaf	False
+Nipponbare/93-11	2	1	1	leaf	False
+Oryza sativa spp indica cv 93-11	2	1	1	other/unknown	False
+Oryza sativa spp indica cv NIL5 (near-isogenic line 5 of Zhu1s in the 93-11 background)	2	1	1	other/unknown	False
+Oryza sativa spp indica cv NIL8	2	1	1	other/unknown	False
+NARO WRC57	2	1	1	leaf,root	False
+NARO WRC98	2	1	1	leaf,root	False
+NARO WRC99	2	1	1	leaf,root	False
+Sharbati	2	1	1	root,seed/kernel	False
+NARO WRC39	2	1	1	leaf,root	False
+NARO WRC40	2	1	1	leaf,root	False
+NARO WRC41	2	1	1	leaf,root	False
+NARO WRC42	2	1	1	leaf,root	False
+NARO WRC43	2	1	1	leaf,root	False
+NARO WRC44	2	1	1	leaf,root	False
+NARO WRC45	2	1	1	leaf,root	False
+NARO WRC46	2	1	1	leaf,root	False
+NARO WRC47	2	1	1	leaf,root	False
+NARO WRC48	2	1	1	leaf,root	False
+NARO WRC49	2	1	1	leaf,root	False
+NARO WRC50	2	1	1	leaf,root	False
+NARO WRC51	2	1	1	leaf,root	False
+NARO WRC52	2	1	1	leaf,root	False
+NARO WRC53	2	1	1	leaf,root	False
+NARO WRC55	2	1	1	leaf,root	False
+NARO WRC23	2	1	1	leaf,root	False
+NARO WRC24	2	1	1	leaf,root	False
+NARO WRC25	2	1	1	leaf,root	False
+NARO WRC26	2	1	1	leaf,root	False
+NARO WRC27	2	1	1	leaf,root	False
+NARO WRC28	2	1	1	leaf,root	False
+NARO WRC29	2	1	1	leaf,root	False
+NARO WRC30	2	1	1	leaf,root	False
+NARO WRC31	2	1	1	leaf,root	False
+NARO WRC32	2	1	1	leaf,root	False
+NARO WRC33	2	1	1	leaf,root	False
+NARO WRC34	2	1	1	leaf,root	False
+NARO WRC35	2	1	1	leaf,root	False
+NARO WRC36	2	1	1	leaf,root	False
+NARO WRC37	2	1	1	leaf,root	False
+NARO WRC38	2	1	1	leaf,root	False
+NARO WRC07	2	1	1	leaf,root	False
+NARO WRC09	2	1	1	leaf,root	False
+NARO WRC10	2	1	1	leaf,root	False
+NARO WRC100	2	1	1	leaf,root	False
+NARO WRC11	2	1	1	leaf,root	False
+NARO WRC12	2	1	1	leaf,root	False
+NARO WRC13	2	1	1	leaf,root	False
+NARO WRC14	2	1	1	leaf,root	False
+NARO WRC15	2	1	1	leaf,root	False
+NARO WRC16	2	1	1	leaf,root	False
+NARO WRC17	2	1	1	leaf,root	False
+NARO WRC18	2	1	1	leaf,root	False
+NARO WRC19	2	1	1	leaf,root	False
+NARO WRC20	2	1	1	leaf,root	False
+NARO WRC21	2	1	1	leaf,root	False
+NARO WRC22	2	1	1	leaf,root	False
+LaGrue	2	1	1	seed/kernel	False
+Lalat	2	1	1	root,seed/kernel	False
+NARO WRC01	2	1	1	leaf,root	False
+NARO WRC02	2	1	1	leaf,root	False
+NARO WRC03	2	1	1	leaf,root	False
+NARO WRC04	2	1	1	leaf,root	False
+NARO WRC05	2	1	1	leaf,root	False
+NARO WRC06	2	1	1	leaf,root	False
+Hwayoung	2	1	1	root	False
+IR64 Dro1-NIL	2	1	1	leaf,root	True
+Ilpumbyeo	2	1	1	seed/kernel	False
+HR12	2	1	1	leaf	False
+DC90	2	1	1	other/unknown	False
+Zhonghua 11 (ZH11)	2	1	1	leaf	False
+YR15965	2	1	1	seed/kernel	False
+HXR450	2	1	1	seedling	False
+YD6; 9311	2	1	1	other/unknown	False
+IRBB5	1	1	1	leaf	False
+IR24	1	1	1	leaf	False
+Cypress	1	1	1	seed/kernel	False
+Zhenshan 97	1	1	1	seedling	False

@@ -1,0 +1,17 @@
+{
+ "n_samples": 48,
+ "n_genes": 20114,
+ "acc_genotype": 1.0,
+ "acc_condition": 0.9791666666666666,
+ "acc_transfer_by_condition": {
+  "Control": 0.9166666666666666,
+  "T.urticae": 1.0
+ },
+ "dist": {
+  "same_g_same_c": 0.08899164685031023,
+  "same_g_diff_c": 0.13901460466839277,
+  "diff_g_same_c": 0.1589832011439629,
+  "diff_g_diff_c": 0.20521527330889877
+ },
+ "chance_genotype": 0.2
+}

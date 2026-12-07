@@ -1,0 +1,412 @@
+﻿label	n_samples	n_studies	n_platforms	tissues	looks_mutant
+B73	2115	71	9	flower/anther,inflorescence/tassel,leaf	False
+W22	213	9	3	inflorescence/tassel,leaf,other/unknown	False
+Mo17	139	12	6	inflorescence/tassel,leaf,meristem	False
+B73/NR3357	112	1	1	seed/kernel	False
+wild type (B73)	58	2	2	leaf,other/unknown,root	False
+Mo17XB73	37	2	2	inflorescence/tassel,leaf,meristem	False
+Golden Bantam	36	3	1	leaf	False
+trisom+trisomy	34	1	1	leaf	False
+B104	34	5	2	flower/anther,leaf,seedling	False
+trisomy+monosmy	33	1	1	leaf	False
+B73 inbred line	31	5	3	leaf,root,seedling	False
+RILXRIL	30	1	1	other/unknown	False
+B73xMo17	26	2	2	seed/kernel,seedling	False
+VS-535	24	2	1	other/unknown,seed/kernel	False
+Ye478	24	1	1	leaf	False
+A188	24	1	1	flower/anther,inflorescence/tassel	False
+Mo17xB73	24	1	1	seed/kernel	False
+Near isogenic lines with Htn1 gene	24	1	1	leaf	True
+Recurrent parental line	24	1	1	leaf	False
+bzip60-2 mutant	24	1	1	leaf	True
+wild type (L03)	23	1	1	leaf,root	False
+Sierra Mixe	23	1	1	root	False
+wild type B73	23	1	1	other/unknown,seed/kernel	False
+B73 (wild type)	22	3	2	leaf,seed/kernel	False
+monosomy+monosomy	21	1	1	leaf	False
+transgenic line L100	18	3	1	leaf,seed/kernel	True
+B73_TIL25	18	1	1	inflorescence/tassel,leaf,stem/shoot	False
+high oil content	18	1	1	seed/kernel	False
+Xianyu 335	18	1	1	leaf	False
+Q319 wild type	18	3	1	leaf,seed/kernel	False
+low oil content	18	1	1	seed/kernel	False
+KN5585	18	3	2	leaf,other/unknown	False
+Monsanto Elite Hybrid NN6306	18	1	1	inflorescence/tassel	False
+B73 inbred	17	2	2	leaf,seedling	False
+commercially available 97-d maize hybrid that had glyphosate-resistance and maize rootworm/maize borer stacked traits	17	1	1	leaf	False
+Wild type_W23	17	1	1	flower/anther	False
+monosomy+trisomy	17	1	1	leaf	False
+B73_TIL14	16	1	1	inflorescence/tassel,leaf,stem/shoot	False
+pan1-ems/+ (R1/B73)	16	2	1	leaf	True
+pan1-ems/pan1-ems (R1)	16	2	1	leaf	True
+B73 wt	16	1	1	leaf	False
+maize inbred B73	16	3	1	leaf	False
+rmr6-1 mutant	16	1	1	leaf	True
+Mo17_TIL09	14	1	1	inflorescence/tassel,leaf,stem/shoot	False
+Oh43_TIL25	14	1	1	inflorescence/tassel,leaf,stem/shoot	False
+CML326	12	1	1	leaf	False
+B73_TIL05	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+B73_TIL01	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+wild-type B73	12	1	1	inflorescence/tassel	False
+zb10	12	1	1	leaf,seed/kernel	False
+GEMS15	12	1	1	leaf	False
+CML103_TIL03	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+W22_TIL03	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+Oh43_TIL11	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+Oh43_TIL09	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+dgk4	12	1	1	seed/kernel	False
+Oh43_TIL01	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+SS	12	1	1	root,stem/shoot	False
+ST	12	1	1	root,stem/shoot	False
+inbred line 104	12	1	1	inflorescence/tassel,leaf,seed/kernel	False
+inbred line	12	1	1	leaf	False
+Oh43_TIL10	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+Ki3_TIL09	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+maize hybrid DH3719	12	1	1	flower/anther,inflorescence/tassel	False
+Golden Queen	12	1	1	leaf	False
+Ufo1-1 expresser	12	1	1	leaf,seed/kernel,seedling	False
+Mo17_TIL14	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+Oh43_TIL15	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+Ki3_TIL11	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+W22_TIL11	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+B73_TIL11	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+W22 inbred	12	1	1	other/unknown,seed/kernel	False
+W22_TIL01	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+W22_TIL25	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+CML103_TIL14	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+CML103_TIL11	12	1	1	inflorescence/tassel,leaf,stem/shoot	False
+FR697	12	1	1	root	False
+Ki3_TIL03	10	1	1	inflorescence/tassel,leaf,stem/shoot	False
+Ki3_TIL14	10	1	1	inflorescence/tassel,leaf,stem/shoot	False
+B73_TIL09	10	1	1	inflorescence/tassel,leaf,stem/shoot	False
+Oh43_TIL03	10	1	1	inflorescence/tassel,leaf,stem/shoot	False
+W22_TIL14	10	1	1	inflorescence/tassel,leaf,stem/shoot	False
+zmccd8::Ds insertional mutant	9	1	1	root	True
+DAN3130	9	1	1	seed/kernel	False
+B97	9	1	1	leaf	False
+EtEC81	9	1	1	leaf	False
+EGB	9	1	1	leaf	False
+SRZ1+SRZ2	9	1	1	leaf	False
+ZmZFP69 knock down	9	1	1	leaf	True
+ZmEIP	9	1	1	leaf	False
+ZmCCT(+)	9	1	1	flower/anther	False
+ZmCCT(-)	9	1	1	flower/anther	False
+JI63	9	1	1	seed/kernel	False
+FB1+FB2	9	1	1	leaf	False
+M162w	9	1	1	leaf	False
+Mo18w	9	1	1	leaf	False
+rUSH	9	1	1	leaf	False
+A University of Guelph maize hybrid, CG108 x CG102	9	1	1	leaf	False
+nf-ya1	9	1	1	leaf	False
+Wild-type B73	9	1	1	root	False
+GFP	9	1	1	leaf	False
+Var. Golden Queen	8	1	1	leaf	False
+Mo17_TIL25	8	1	1	leaf,stem/shoot	False
+F1 B75	8	1	1	leaf	False
+ocl4 mutant	8	1	1	flower/anther	True
+inbred line B73	8	1	1	leaf,other/unknown	False
+B73_TIL03	8	1	1	inflorescence/tassel,leaf,stem/shoot	False
+F1 B96	8	1	1	leaf	False
+Mo17_TIL01	8	1	1	leaf,stem/shoot	False
+CML103_TIL25	8	1	1	leaf,stem/shoot	False
+B96	8	1	1	leaf	False
+B75	8	1	1	leaf	False
+CO441	8	1	1	seed/kernel	False
+hda108/hda108 mutant	7	2	1	flower/anther,leaf	True
+kn1-e1/kn1-e1	7	1	1	inflorescence/tassel,stem/shoot	False
+kn1-e1/+	7	1	1	inflorescence/tassel,stem/shoot	False
+fzt mutation	7	1	1	inflorescence/tassel,seedling	True
+Homozygous N sibling from segregating Trf population in W22 background	7	2	1	stem/shoot	True
+CML103	6	1	1	inflorescence/tassel,leaf,stem/shoot	False
+B73XMo17	6	1	1	seed/kernel	False
+EP1	6	1	1	root	False
+zmnrl1-m, mutant	6	1	1	root	True
+zmcryq mutant	6	1	1	leaf	True
+smk7a	6	1	1	seed/kernel	False
+rough endosperm3	6	1	1	root,stem/shoot	False
+zmuvr8-1 mutant	6	1	1	leaf	True
+WT ZmCCT	6	1	1	leaf	False
+N18	6	1	1	leaf	False
+NLP3.1 knockdown	6	1	1	root	True
+L012	6	1	1	leaf	False
+L043	6	1	1	leaf	False
+KN5585 maize inbred line	6	1	1	leaf	False
+Mop1 homozygous wildtype	6	1	1	seedling	True
+TIL09	6	1	1	inflorescence/tassel,leaf,stem/shoot	False
+TIL05	6	1	1	inflorescence/tassel,leaf,stem/shoot	False
+TIL01	6	1	1	inflorescence/tassel,leaf,stem/shoot	False
+TE insertion in the promoter of ZmCCT	6	1	1	leaf	False
+F7	6	1	1	root	False
+F160	6	1	1	root	False
+F142	6	1	1	root	False
+TIL10	6	1	1	inflorescence/tassel,leaf,stem/shoot	False
+TIL25	6	1	1	inflorescence/tassel,leaf,stem/shoot	False
+TIL11	6	1	1	inflorescence/tassel,leaf,stem/shoot	False
+TIL14	6	1	1	inflorescence/tassel,leaf,stem/shoot	False
+TIL15	6	1	1	inflorescence/tassel,leaf,stem/shoot	False
+MSH7 knockout	6	1	1	seed/kernel	True
+Maize B73	6	1	1	leaf	False
+L023	6	1	1	leaf	False
+Ki3	6	1	1	inflorescence/tassel,leaf,stem/shoot	False
+R1-g	6	1	1	seed/kernel	False
+P040	6	1	1	leaf	False
+P415	6	1	1	root	False
+P024	6	1	1	root	False
+Sdw3	6	1	1	leaf	False
+ZmPIS sense transgenic maize DH4866	6	1	1	leaf,root	True
+ZmADT2 mutation	6	1	1	leaf	True
+ZmNRL1-OE, overexpression	6	1	1	root	True
+NRT1.1B knockdown	6	1	1	root	True
+S067	6	1	1	leaf	False
+S058	6	1	1	leaf	False
+Oh43	6	1	1	inflorescence/tassel,leaf,stem/shoot	False
+rea1	6	3	1	seed/kernel	False
+S070	6	1	1	leaf	False
+R1-sc	6	1	1	seed/kernel	False
+ereb92 Knockout	6	1	1	seed/kernel	True
+Pgb1.1A	6	1	1	root	False
+Pgb1.1S	6	1	1	root	False
+SF1	6	1	1	root	False
+SM1	6	1	1	root	False
+low temperature sensitive line Mo17	6	1	1	seed/kernel	False
+low temperature resistant lines B73	6	1	1	seed/kernel	False
+paternal line	6	1	1	leaf	False
+r1-m3	6	1	1	seed/kernel	False
+mop1-1 homozygous mutant	6	1	1	seedling	True
+mexicana	6	1	1	root	False
+maternal line	6	1	1	leaf	False
+nkd (mutant)	6	1	1	seed/kernel	True
+B104 tml1;tml2	6	1	1	leaf	False
+An'nong 591 F1	6	1	1	leaf	False
+wide type DH4866	6	1	1	leaf,root	False
+B73/Hi-II	6	1	1	other/unknown	False
+ra3/ra3 (in B73)	5	1	1	inflorescence/tassel	False
+ra1/+;ra2/+;ra3/+ (in B73)	5	1	1	inflorescence/tassel	False
+ra1/ra1 (in B73)	5	1	1	inflorescence/tassel	False
+ra2/ra2 (in B73)	5	1	1	inflorescence/tassel	False
+L017	5	1	1	leaf	False
+Wildtype (W23)	5	2	1	flower/anther	False
+Bif1;Bif4 double heterozygous mutant	5	2	2	inflorescence/tassel	True
+Heterozygous Truffula, backcrossed in to W22	5	2	1	stem/shoot	True
+B73 Strain	4	1	1	seedling	False
+normal	4	1	1	seed/kernel	False
+nkd2-Ds	4	1	1	seed/kernel	False
+A632	4	1	1	root,stem/shoot	False
+1B	4	1	1	leaf	False
+ndl1/zmftsh10 mutant	4	1	1	inflorescence/tassel	True
+mop1	4	2	2	flower/anther	False
+nkd1-Ds	4	1	1	seed/kernel	False
+ramosa3_mutant (B73 background)	4	1	1	inflorescence/tassel	True
+ded1-ref	4	1	1	seed/kernel	False
+Reventador	4	1	1	leaf	False
+rbm48 umu1 -/-	4	1	1	seed/kernel	True
+opaque2	4	2	1	seed/kernel	False
+Puma hybrid	4	1	1	inflorescence/tassel,stem/shoot	False
+rbm48 umu2 -/-	4	1	1	seed/kernel	True
+Mushito	4	1	1	leaf	False
+TIL03	4	1	1	inflorescence/tassel,leaf,stem/shoot	False
+2B	4	1	1	leaf	False
+3B	4	1	1	leaf	False
+4B	4	1	1	leaf	False
+ms28	4	1	1	flower/anther,other/unknown	False
+ZmNF-YA1OE	4	1	1	leaf	False
+Nal-tel	4	1	1	leaf	False
+CML333	4	1	1	leaf	False
+KIL1 KIL2 knockout	4	1	1	seed/kernel	True
+Tabloncillo	4	1	1	leaf	False
+Zapalote	4	1	1	leaf	False
+M37W	4	1	1	leaf	False
+Gordo	4	1	1	leaf	False
+Palomero	4	1	1	leaf	False
+ZmNF-YB16 OE	4	1	1	leaf	False
+Bif3 mutant	4	1	1	inflorescence/tassel	True
+zmnf-ya1 mutant	4	1	1	leaf	True
+W22 inbred line	4	1	1	root	False
+B73/Mo17 mixed	4	2	1	seedling	False
+Jala	4	1	1	leaf	False
+qKRN5.04b maize	3	1	1	inflorescence/tassel	False
+edf1-D	3	1	1	leaf	False
+fdl1/Zmmyb94 mutant	3	1	1	other/unknown	True
+dek53-ref	3	1	1	seed/kernel	False
+les10-mutant	3	1	1	leaf	True
+les17-wt	3	1	1	leaf	False
+tsh1	3	1	1	inflorescence/tassel	False
+B73 x Mo17	3	1	1	root,stem/shoot	False
+qKRN5.04b teosinte	3	1	1	inflorescence/tassel	False
+les10-wt	3	1	1	leaf	False
+les17-mutant	3	1	1	leaf	True
+nacRNAi siblings (Ni4)	3	1	1	seed/kernel	False
+6B	3	1	1	leaf	False
+tsh1;tsh4 double mutant	3	1	1	inflorescence/tassel	True
+tsh4	3	1	1	inflorescence/tassel	False
+7B	3	1	1	leaf	False
+B73, WT	3	1	1	leaf	False
+wild-type (B73)	3	1	1	inflorescence/tassel	False
+zmbzip22 homozygous mutant	3	1	1	seed/kernel	True
+zmet1 mutant	3	1	1	other/unknown	True
+smk8-ref mutant	3	1	1	seed/kernel	True
+zmnac130	3	1	1	seed/kernel	False
+zmnac128	3	1	1	seed/kernel	False
+zmnac128 zmnac130	3	1	1	seed/kernel	False
+zmnac128/130	3	1	1	seed/kernel	False
+ra3;tpp4	3	1	1	inflorescence/tassel	False
+PbfRNAi;opaque2	3	1	1	seed/kernel	False
+les4-mutant	3	1	1	leaf	True
+Recombinant Inbred Line 165 from CML444 X SC Malawi (F7:S6)	3	1	1	leaf	False
+dek53-mu1	3	1	1	seed/kernel	False
+Recombinant Inbred Line 387 from CML444 X SC Malawi (F7:S6)	3	1	1	leaf	False
+dek42 mutant	3	1	1	seed/kernel	True
+dek15 homozygous mutant	3	1	1	seed/kernel	True
+line 610_16 (sterile)	3	1	1	flower/anther	False
+les4-wt	3	1	1	leaf	False
+line 610_2 (sterile)	3	1	1	flower/anther	False
+o11 homozygous mutant	3	1	1	seed/kernel	True
+pam1 mutant	3	1	1	flower/anther	True
+FB1_Sra1b1+SRZ2	3	1	1	leaf	False
+ZmRPN1 knockout	3	1	1	flower/anther	True
+apl	3	1	1	leaf	False
+IFC mutant	3	1	1	flower/anther	True
+Mo17 x B73	3	1	1	root,stem/shoot	False
+Ufo1-1 silent	3	1	1	seed/kernel	False
+Huangzao4	3	1	1	root	False
+P1-ww714	3	1	1	seedling	False
+PbfRNAi	3	1	1	seed/kernel	False
+P1-ww714/B73	3	1	1	seedling	False
+PP2C Knockout	3	1	1	leaf	True
+Zheng58	3	1	1	leaf	False
+GARR2KO	3	1	1	leaf	False
+Fdl1-/-	3	1	1	seedling	True
+FB1_Sra1b1+SRZ2_OE_Umhdp2	3	1	1	leaf	False
+W9706	3	1	1	leaf	False
+B73o2	3	1	1	seed/kernel	False
+GBetaKO	3	1	1	seedling	False
+FB1+SRZ2	3	1	1	leaf	False
+mac1	2	1	1	flower/anther	False
+ocl4	2	1	1	flower/anther	False
+line 610_19 (sterile)	2	1	1	flower/anther	False
+288	2	1	1	stem/shoot	False
+5B	2	1	1	leaf	False
+'+/+	2	1	1	leaf	False
+B7	2	2	1	seedling	False
+"A188 x B73 hybrid (""""HiII"""")"	2	1	1	seedling	False
+Kn1-N/+	2	1	1	leaf	False
+NIL-R	2	1	1	leaf	True
+NIL-S	2	1	1	leaf	True
+RHW1 overexpression	2	1	1	inflorescence/tassel	True
+RHW1 knockout	2	1	1	inflorescence/tassel	True
+a55	2	1	1	leaf,root	False
+ZmPIS antisense transgenic maize DH4866	2	1	1	leaf,root	True
+Kn1-N/Kn1-N	2	1	1	leaf	False
+Derivative_3-3	2	1	1	leaf,seedling	False
+Dp3a	2	1	1	leaf,seedling	False
+Sugar 75	2	1	1	leaf	False
+trisomy+tetrasomy	2	1	1	leaf	False
+A17	2	1	1	leaf,root	False
+Chuan 29	2	1	1	stem/shoot	False
+zmknl1 mutant	2	1	1	seed/kernel	True
+zmet2 mutant	2	1	1	inflorescence/tassel	True
+Wildtype (B73)	1	1	1	flower/anther	False
+ZmMADS47 knockdown	1	1	1	seed/kernel	True
+SX19S10-M0568	1	1	1	leaf	False
+SX19S10-M0573	1	1	1	leaf	False
+SX19S10-M0575	1	1	1	leaf	False
+SX19S10-M0583	1	1	1	leaf	False
+SX19S10-M0587	1	1	1	leaf	False
+SX19S10-M0588	1	1	1	leaf	False
+SX19S10-M0602	1	1	1	leaf	False
+SX19S10-M0609	1	1	1	leaf	False
+SX19S10-M0619	1	1	1	leaf	False
+SX19S10-M0623	1	1	1	leaf	False
+SX19S10-M0639	1	1	1	leaf	False
+SX19S10-M0641	1	1	1	leaf	False
+SX19S10-M0642	1	1	1	leaf	False
+SX19S10-M0645	1	1	1	leaf	False
+dek10	1	1	1	seed/kernel	False
+dek2 mutant	1	1	1	seed/kernel	True
+dek33	1	1	1	seed/kernel	False
+dek35	1	1	1	seed/kernel	False
+dek37	1	1	1	seed/kernel	False
+dek40	1	1	1	seed/kernel	False
+dek44	1	1	1	seed/kernel	False
+SX19S10-M0507	1	1	1	leaf	False
+SX19S10-M0512	1	1	1	leaf	False
+SX19S10-M0513	1	1	1	leaf	False
+SX19S10-M0517	1	1	1	leaf	False
+SX19S10-M0525	1	1	1	leaf	False
+SX19S10-M0537	1	1	1	leaf	False
+SX19S10-M0543	1	1	1	leaf	False
+SX19S10-M0545	1	1	1	leaf	False
+SX19S10-M0546	1	1	1	leaf	False
+SX19S10-M0559	1	1	1	leaf	False
+SX19S10-M0560	1	1	1	leaf	False
+SX19S10-M0561	1	1	1	leaf	False
+SX19S10-M0563	1	1	1	leaf	False
+SX19S10-M0565	1	1	1	leaf	False
+SX19S10-M0566	1	1	1	leaf	False
+SX19S10-M0567	1	1	1	leaf	False
+fl4 mutant	1	1	1	seed/kernel	True
+SX19S10-M0412	1	1	1	leaf	False
+SX19S10-M0428	1	1	1	leaf	False
+SX19S10-M0434	1	1	1	leaf	False
+SX19S10-M0442	1	1	1	leaf	False
+SX19S10-M0443	1	1	1	leaf	False
+SX19S10-M0448	1	1	1	leaf	False
+SX19S10-M0449	1	1	1	leaf	False
+SX19S10-M0450	1	1	1	leaf	False
+SX19S10-M0461	1	1	1	leaf	False
+SX19S10-M0463	1	1	1	leaf	False
+SX19S10-M0487	1	1	1	leaf	False
+SX19S10-M0490	1	1	1	leaf	False
+SX19S10-M0491	1	1	1	leaf	False
+SX19S10-M0494	1	1	1	leaf	False
+SX19S10-M0498	1	1	1	leaf	False
+SX19S10-M0500	1	1	1	leaf	False
+line 610_1 (sterile)	1	1	1	flower/anther	False
+mop1/mop1 (mutant)	1	1	1	stem/shoot	True
+SX19S10-M0212	1	1	1	leaf	False
+SX19S10-M0215	1	1	1	leaf	False
+SX19S10-M0218	1	1	1	leaf	False
+SX19S10-M0243	1	1	1	leaf	False
+SX19S10-M0244	1	1	1	leaf	False
+SX19S10-M0264	1	1	1	leaf	False
+SX19S10-M0267	1	1	1	leaf	False
+SX19S10-M0289	1	1	1	leaf	False
+SX19S10-M0303	1	1	1	leaf	False
+SX19S10-M0311	1	1	1	leaf	False
+SX19S10-M0316	1	1	1	leaf	False
+SX19S10-M0332	1	1	1	leaf	False
+SX19S10-M0345	1	1	1	leaf	False
+SX19S10-M0347	1	1	1	leaf	False
+SX19S10-M0349	1	1	1	leaf	False
+SX19S10-M0404	1	1	1	leaf	False
+pro1	1	1	1	seedling	False
+SX19S10-M0101	1	1	1	leaf	False
+SX19S10-M0103	1	1	1	leaf	False
+SX19S10-M0105	1	1	1	leaf	False
+SX19S10-M0112	1	1	1	leaf	False
+SX19S10-M0116	1	1	1	leaf	False
+SX19S10-M0119	1	1	1	leaf	False
+SX19S10-M0120	1	1	1	leaf	False
+SX19S10-M0145	1	1	1	leaf	False
+SX19S10-M0146	1	1	1	leaf	False
+SX19S10-M0156	1	1	1	leaf	False
+SX19S10-M0175	1	1	1	leaf	False
+SX19S10-M0198	1	1	1	leaf	False
+SX19S10-M0202	1	1	1	leaf	False
+SX19S10-M0206	1	1	1	leaf	False
+SX19S10-M0208	1	1	1	leaf	False
+SX19S10-M0210	1	1	1	leaf	False
+SX19S10-M0008	1	1	1	leaf	False
+SX19S10-M0009	1	1	1	leaf	False
+SX19S10-M0019	1	1	1	leaf	False
+SX19S10-M0034	1	1	1	leaf	False
+SX19S10-M0038	1	1	1	leaf	False
+SX19S10-M0047	1	1	1	leaf	False
+SX19S10-M0053	1	1	1	leaf	False
+SX19S10-M0078	1	1	1	leaf	False
+SX19S10-M0086	1	1	1	leaf	False
+SX19S10-M0092	1	1	1	leaf	False
+Mop1/mop1 (non-mutant)	1	1	1	stem/shoot	True
+Heterozygous Truffula, backcrossed in to W23	1	1	1	stem/shoot	True
+Heterozygous Truffula, backcrossed in to W24	1	1	1	stem/shoot	True
+tetrasomy+trisomy	1	1	1	leaf	False

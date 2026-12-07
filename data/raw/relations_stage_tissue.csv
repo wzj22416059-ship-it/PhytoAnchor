@@ -1,0 +1,11 @@
+﻿stage,callus/protoplast,flower/anther,inflorescence/tassel,leaf,meristem,other/unknown,root,seed/kernel,seedling,stem/shoot
+flowering,0,55,0,6,0,109,0,18,0,0
+fruit_breaker,0,0,0,0,0,23,0,22,0,0
+fruit_green,0,0,0,0,0,30,0,10,0,0
+fruit_ripe,0,0,0,74,0,85,0,4,0,0
+fruit_set,0,0,0,0,0,60,0,86,0,0
+not_stated,20,92,14,1105,48,334,330,108,0,315
+seed/germination,0,0,0,12,0,0,24,36,0,6
+seedling,0,0,0,113,0,36,0,0,72,0
+senescence,0,0,0,6,0,0,0,0,0,0
+vegetative,0,0,0,0,4,0,0,0,0,4

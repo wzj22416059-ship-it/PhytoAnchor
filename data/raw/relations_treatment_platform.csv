@@ -1,0 +1,13 @@
+﻿treatment,GA/MiSeq,HiSeq 2k,HiSeq 4k,HiSeq X,IonTorrent,MGI/BGI,NextSeq,NovaSeq,other
+chemical,0,0,0,0,0,0,0,45,0
+cold,0,0,0,0,0,9,0,12,0
+control,12,36,75,24,0,37,18,73,4
+drought,0,21,0,0,0,44,12,18,0
+heat,0,40,0,24,0,0,52,45,0
+herbivory,0,9,0,0,0,0,0,0,0
+hormone,0,3,0,0,0,3,0,0,0
+light,0,26,0,0,0,95,96,144,0
+not_stated,36,630,181,9,18,188,209,644,6
+nutrient,0,6,0,24,0,18,0,30,0
+pathogen,12,40,83,0,0,43,2,33,8
+salt,0,36,0,0,0,0,0,28,0
