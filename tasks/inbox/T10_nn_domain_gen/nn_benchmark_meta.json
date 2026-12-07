@@ -1,0 +1,52 @@
+{
+  "task": "T10_nn_domain_gen_prototype",
+  "n_genes": 1000,
+  "n_studies": 6,
+  "per_study": [
+    40,
+    60
+  ],
+  "epochs": 25,
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "protocol": "LOSO by study, single-class folds excluded",
+  "gate": "neural model promotes only if paired Wilcoxon vs tsp_rank p<0.05",
+  "real_smoke": {
+    "available": true,
+    "n_samples": 76,
+    "n_genes": 18662,
+    "models": {
+      "RankDANN": {
+        "probe_loso": 0.2353,
+        "n_folds": 1,
+        "unscorable": 5
+      },
+      "RankDANN+GroupDRO": {
+        "probe_loso": 0.32,
+        "n_folds": 1,
+        "unscorable": 5
+      },
+      "PathwaySparseNet": {
+        "probe_loso": 0.2581,
+        "n_folds": 1,
+        "unscorable": 5
+      },
+      "PathwaySparseDANN": {
+        "probe_loso": 0.32,
+        "n_folds": 1,
+        "unscorable": 5
+      },
+      "tsp_rank": {
+        "probe_loso": 0.1765
+      },
+      "raw_log2_tpm": {
+        "probe_loso": 0.2
+      }
+    }
+  }
+}
