@@ -45,3 +45,4 @@ GSE142713,2,no_mappable_table,GSE142713_WT-vs-J6.all.annot.txt.gz,GSE142713_WT-v
 GSE148526,2,no_mappable_table,GSE148526_JQVSWT.log2FC1.Pvalue0.05.txt.gz,GSE148526_JQVSWT.log2FC1.Pvalue0.05.txt.gz:peek_unmappable(0),,,,,,,,,,,,
 GSE161505,2,no_mappable_table,GSE161505_Gene_full_table.txt.gz;GSE161505_WT_vs_suc-11.annotation.txt.gz;GSE161505_WT_vs_suc-12.annotation.txt.gz;GSE161505_WT_vs_suc-27.annotation.txt.gz;GSE161505_suc-11_vs_suc-12.annotation.txt.gz,GSE161505_Gene_full_table.txt.gz:peek_unmappable(0),,,,,,,,,,,,
 GSE109772,2,no_mappable_table,GSE109772_processed_data.xlsx.gz;GSE109772_searchable_fold_change_only_match_any_FDR_pvalue_of_0.05_fold_2.csv.gz,GSE109772_searchable_fold_change_only_match_any_FDR_pvalue_of_0.05_fold_2.csv.gz:peek_unmappable(0),,,,,,,,,,,,
+GSE132280,2,no_mappable_table,GSE132280_GEO_counts.csv.gz;GSE132280_GEO_counts_HS.csv.gz,GSE132280_GEO_counts.csv.gz:peek_unmappable(0);GSE132280_GEO_counts_HS.csv.gz:peek_unmappable(0),,,,,,,,,,,,
