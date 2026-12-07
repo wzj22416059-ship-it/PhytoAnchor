@@ -66,7 +66,7 @@
 | `T04_tomato_sra_manifest_and_budget` | 番茄均衡抽样清单 + 348 SRR 体积反查 + AWS PI 报价单 | 总控 | **DONE** | `data/manifests/*`, `reports/T04_*` |
 | `T05_aws_pipeline_v1` | AWS `us-east-1` 流水线（已合入 Zcode 红队全部 4 补丁：SGN 404/gVCF/`QUANT_MODE=split`/Spot 增量同步/大样本分流） | 总控 + Zcode (GLM) 红队 | **HARDENED (VERIFIED)** | `scripts/cloud/*`, `tasks/verified/T05_redteam_verified.md` |
 | `T06_norm_v2_and_snp_engine` | **Phase 2A**：10 种子×3 分类器 + RUVSeq 核对 + RNA-SNP/k-mer 引擎（62 pytest） | 主力执行机 (`pc-20240723nbsk`) | **DONE (VERIFIED)** | `tasks/verified/T06_norm_v2_and_snp_verified.md` |
-| `T07a_real_geo_expr` | **Phase 2A+**：真实番茄 GEO 补充矩阵审计（84.5% 缺失）+ 23 样本/23,009 基因真实 LOSO（0.95–1.00 → 0.09–0.40） | `pc-deepseek` | **DONE (VERIFIED)** | `tasks/verified/T07a_real_geo_verified.md` |
+| `T07a_real_geo_expr` | **Phase 2A+**：真实番茄 GEO 补充矩阵审计（84.5% 缺失）+ 23 样本品种 LOSO（0.95→0.09–0.40）+ **76 样本/6 研究/18,662 基因真实组织 LOSO（`tsp_rank 0.434` / `qn 0.418` vs `fsqn 0.079` / `combat 0.032`）** | `pc-deepseek` | **DONE (VERIFIED)** | `tasks/verified/T07a_real_geo_verified.md`, `real_expanded_loso.csv` |
 | `T07b_unblock_gvcf_and_minipilot` | **Phase 2A+**：单类折守卫 + gVCF 解析支持 + 12 样本最小体积真实番茄 WSL2 迷你实跑（`tomato_minipilot_12_local.csv`） | `pc-deepseek` | **DISPATCHED** | `tasks/outbox/T07b_unblock_gvcf_and_minipilot.md` |
 | `T08_figures_and_t07a_audit` | **Phase 2A+**：独立复核 T07a + 绘制 3 张 300-DPI 出版级汇报主图 | `pc-zcode` | **DISPATCHED** | `tasks/outbox/T08_figures_and_t07a_audit.md` |
 | `T07_aws_smoke_and_ablation` | **Phase 2B**：12 样本云端冒烟（`< $1`）+ `head vs seqtk` 消融（Gate 1） | AWS `us-east-1` + 总控 | AWAITING_BUDGET | `reports/PhytoAnchor_PI_Pitch_2026-12-07.pptx` |
