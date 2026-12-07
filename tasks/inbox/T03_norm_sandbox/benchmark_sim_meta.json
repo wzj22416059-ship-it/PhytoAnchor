@@ -1,0 +1,69 @@
+{
+  "generated_by": "scripts/sandbox/norm_bench/run_benchmark.py",
+  "seed": 2026,
+  "cohort": {
+    "n_samples": 547,
+    "n_genes": 2000,
+    "n_studies": 8,
+    "target_cramers_v": 0.82,
+    "achieved_cramers_v": 0.8174,
+    "protocol_shift_frac": 0.1,
+    "sample_overlap_across_studies": false,
+    "genotypes_per_study": {
+      "GSE91000": [
+        "Ailsa Craig",
+        "M82"
+      ],
+      "GSE91001": [
+        "Heinz 1706",
+        "Moneymaker"
+      ],
+      "GSE91002": [
+        "LA1589",
+        "Micro-Tom"
+      ],
+      "GSE91003": [
+        "Ailsa Craig",
+        "M82"
+      ],
+      "GSE91004": [
+        "Heinz 1706",
+        "Moneymaker"
+      ],
+      "GSE91005": [
+        "LA1589",
+        "Micro-Tom"
+      ],
+      "GSE91006": [
+        "Ailsa Craig",
+        "M82"
+      ],
+      "GSE91007": [
+        "Heinz 1706",
+        "Moneymaker"
+      ]
+    }
+  },
+  "protocols": {
+    "inflated": "StratifiedKFold(5, shuffle, seed=2026) on all samples",
+    "loso": "leave-one-study-out; the held-out study is never seen in fit()"
+  },
+  "classifier": "StandardScaler + LogisticRegression(C=1.0, max_iter=2000)",
+  "metric": "macro-F1 (zero_division=0)",
+  "methods_a": [
+    "raw_log2_tpm",
+    "tsp_rank",
+    "upc_approx",
+    "yugene"
+  ],
+  "methods_b": [
+    "combat_addon",
+    "fsqn",
+    "pxn_nopair",
+    "pxn_paired",
+    "qn_target",
+    "ruvg_seg",
+    "tdm"
+  ],
+  "single_sample_tolerance": 1e-12
+}
