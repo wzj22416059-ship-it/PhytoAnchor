@@ -6,3 +6,4 @@ GSE245759,4,ok,,,counts,ITAG4.0(.3),34075.0,24.0,4.0,0.0,4.0,tasks/inbox/T07a_re
 GSE196951,4,no_usable_table,GSE196951_DESeq_normalized_abundance_matrix.xlsx,,,,,,,,,,,,,
 GSE125558,4,ok,,,FPKM_like,ITAG4.0(.3),18421.0,8.0,4.0,0.0,4.0,tasks/inbox/T07a_real_geo_expr/per_study/GSE125558.matched.tsv.gz,[],GSE125558_I18R030_Exp2_Expression.xlsx,expression (cpm),4131449.0
 GSE165807,4,no_usable_table,GSE165807_SigDE.txt.gz;GSE165807_bg_table.txt.gz,GSE165807_SigDE.txt.gz:peek_unmappable(0);GSE165807_bg_table.txt.gz:peek_unmappable(0),,,,,,,,,,,,
+GSE151277,4,no_usable_table,GSE151277_drought.fpkm.matrix.txt.gz;GSE151277_heat.fpkm.matrix.txt.gz,GSE151277_drought.fpkm.matrix.txt.gz:peek_unmappable(1);GSE151277_heat.fpkm.matrix.txt.gz:peek_unmappable(0),,,,,,,,,,,,
