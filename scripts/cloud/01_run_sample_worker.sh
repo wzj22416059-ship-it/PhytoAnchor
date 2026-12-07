@@ -71,18 +71,53 @@ for SRR in "${SRRS[@]}"; do
     SRA_FILE="${WORK_DIR}/${SRR}/${SRR}.sra"
   fi
 
-  fasterq-dump --split-3 --threads "$THREADS" --temp "$WORK_DIR" --outdir "$WORK_DIR" "$SRA_FILE" 2>>"${LOG_DIR}/fasterq_dump.log"
+  fasterq-dump --split-3 --threads "$THREADS" --temp "$WORK_DIR" --outdir "$WORK_DIR" "$SRA_FILE" 2>>"${LOG_DIR}/fasterq_dump.log" || true
   rm -f "$SRA_FILE"
 
-  if [ -f "${WORK_DIR}/${SRR}_1.fastq" ] && [ -f "${WORK_DIR}/${SRR}_2.fastq" ]; then
+  # Guard against NCBI alignment-only SRAs (e.g., GSE206365) that dump 0-byte or 0-length reads:
+  # Check if dumped FASTQ actually has non-empty sequence lines; if not, try ENA FASTQ mirror fallback!
+  has_real_seq=0
+  for fq in "${WORK_DIR}/${SRR}_1.fastq" "${WORK_DIR}/${SRR}.fastq"; do
+    if [ -s "$fq" ]; then
+      seq_len=$(awk 'NR==2{print length($0); exit}' "$fq")
+      if [ "${seq_len:-0}" -ge 20 ]; then
+        has_real_seq=1
+        break
+      fi
+    fi
+  done
+
+  if [ "$has_real_seq" -eq 0 ]; then
+    echo "  [${GSM}] ${SRR} dumped empty/0-bp reads (likely NCBI alignment-only SRA); trying ENA FASTQ fallback..." >&2
+    rm -f "${WORK_DIR}/${SRR}_1.fastq" "${WORK_DIR}/${SRR}_2.fastq" "${WORK_DIR}/${SRR}.fastq"
+    ena_urls=$(curl -fsSL "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=${SRR}&result=read_run&fields=fastq_ftp&format=tsv" 2>>"${LOG_DIR}/fasterq_dump.log" | awk 'NR==2{print $2}')
+    if [ -n "$ena_urls" ]; then
+      IFS=';' read -ra FQS <<< "$ena_urls"
+      if [ "${#FQS[@]}" -ge 2 ]; then
+        curl -fL --retry 3 "https://${FQS[0]}" 2>>"${LOG_DIR}/fasterq_dump.log" | gzip -dc > "${WORK_DIR}/${SRR}_1.fastq" || true
+        curl -fL --retry 3 "https://${FQS[1]}" 2>>"${LOG_DIR}/fasterq_dump.log" | gzip -dc > "${WORK_DIR}/${SRR}_2.fastq" || true
+      elif [ "${#FQS[@]}" -eq 1 ]; then
+        curl -fL --retry 3 "https://${FQS[0]}" 2>>"${LOG_DIR}/fasterq_dump.log" | gzip -dc > "${WORK_DIR}/${SRR}.fastq" || true
+      fi
+    fi
+  fi
+
+  if [ -s "${WORK_DIR}/${SRR}_1.fastq" ] && [ -s "${WORK_DIR}/${SRR}_2.fastq" ]; then
     cat "${WORK_DIR}/${SRR}_1.fastq" >> "${WORK_DIR}/all_1.fastq"
     cat "${WORK_DIR}/${SRR}_2.fastq" >> "${WORK_DIR}/all_2.fastq"
-    rm -f "${WORK_DIR}/${SRR}_1.fastq" "${WORK_DIR}/${SRR}_2.fastq" "${SRR}.fastq"
-  elif [ -f "${WORK_DIR}/${SRR}.fastq" ]; then
+    rm -f "${WORK_DIR}/${SRR}_1.fastq" "${WORK_DIR}/${SRR}_2.fastq" "${WORK_DIR}/${SRR}.fastq"
+  elif [ -s "${WORK_DIR}/${SRR}.fastq" ]; then
     cat "${WORK_DIR}/${SRR}.fastq" >> "${WORK_DIR}/all_se.fastq"
     rm -f "${WORK_DIR}/${SRR}.fastq"
   fi
 done
+
+# Fail fast with explicit diagnostic if no valid reads were recovered from S3 or ENA
+if [ ! -s "${WORK_DIR}/all_1.fastq" ] && [ ! -s "${WORK_DIR}/all_se.fastq" ]; then
+  echo "{\"gsm\":\"${GSM}\",\"srr_list\":\"${SRR_LIST}\",\"status\":\"NO_RAW_READS_ALIGNMENT_ONLY\"}" > "${SAMPLE_OUT}/${GSM}_NO_READS.json"
+  echo "[FAIL_NO_READS] ${GSM} (${SRR_LIST}) yielded 0 usable reads from both ODP S3 and ENA." >&2
+  exit 2
+fi
 
 # Detect actual dumped layout
 ACTUAL_LAYOUT="SINGLE"
@@ -117,8 +152,14 @@ if [ "$ACTUAL_LAYOUT" = "PAIRED" ]; then
     HEAD_LINES=$((SUBSAMPLE_READS * 4))
     head -n "$HEAD_LINES" "${WORK_DIR}/all_1.fastq" > "${WORK_DIR}/head_1.fastq"
     head -n "$HEAD_LINES" "${WORK_DIR}/all_2.fastq" > "${WORK_DIR}/head_2.fastq"
-    salmon_run pe "$MAIN_INDEX" "${SAMPLE_OUT}/salmon_head_ablation" --validateMappings --gcBias --seqBias
-    rm -f "${WORK_DIR}/head_1.fastq" "${WORK_DIR}/head_2.fastq"
+    fastp -i "${WORK_DIR}/head_1.fastq" -I "${WORK_DIR}/head_2.fastq" \
+      -o "${WORK_DIR}/head_clean_1.fastq.gz" -O "${WORK_DIR}/head_clean_2.fastq.gz" \
+      -j /dev/null -h /dev/null -w "$THREADS" >>"${LOG_DIR}/fastp_head.log" 2>&1
+    salmon quant -i "$MAIN_INDEX" -l A \
+      -1 "${WORK_DIR}/head_clean_1.fastq.gz" -2 "${WORK_DIR}/head_clean_2.fastq.gz" \
+      -p "$THREADS" --validateMappings --gcBias --seqBias \
+      -o "${SAMPLE_OUT}/salmon_head_ablation" >>"${LOG_DIR}/salmon_head.log" 2>&1
+    rm -f "${WORK_DIR}/head_1.fastq" "${WORK_DIR}/head_2.fastq" "${WORK_DIR}/head_clean_1.fastq.gz" "${WORK_DIR}/head_clean_2.fastq.gz"
   fi
 
   rm -f "${WORK_DIR}/all_1.fastq" "${WORK_DIR}/all_2.fastq"
@@ -145,8 +186,14 @@ else
   if [ "$ABLATION_HEAD" = "1" ]; then
     HEAD_LINES=$((SUBSAMPLE_READS * 4))
     head -n "$HEAD_LINES" "${WORK_DIR}/all_se.fastq" > "${WORK_DIR}/head_se.fastq"
-    salmon_run se "$MAIN_INDEX" "${SAMPLE_OUT}/salmon_head_ablation" --validateMappings --seqBias
-    rm -f "${WORK_DIR}/head_se.fastq"
+    fastp -i "${WORK_DIR}/head_se.fastq" \
+      -o "${WORK_DIR}/head_clean_se.fastq.gz" \
+      -j /dev/null -h /dev/null -w "$THREADS" >>"${LOG_DIR}/fastp_head.log" 2>&1
+    salmon quant -i "$MAIN_INDEX" -l A \
+      -r "${WORK_DIR}/head_clean_se.fastq.gz" \
+      -p "$THREADS" --validateMappings --seqBias \
+      -o "${SAMPLE_OUT}/salmon_head_ablation" >>"${LOG_DIR}/salmon_head.log" 2>&1
+    rm -f "${WORK_DIR}/head_se.fastq" "${WORK_DIR}/head_clean_se.fastq.gz"
   fi
 
   rm -f "${WORK_DIR}/all_se.fastq"
@@ -167,8 +214,9 @@ else
 fi
 
 samtools index "${WORK_DIR}/cds.bam"
+# Note: bcftools >=1.20 rejects INFO/AD,INFO/DP in -a (INFO/DP is emitted by default); fixed per T07b real WSL2 run!
 MPILEUP=(bcftools mpileup -Ou -q 20 -Q 20 -d 250
-  -a FORMAT/AD,FORMAT/DP,FORMAT/SP,FORMAT/ADF,FORMAT/ADR,INFO/AD,INFO/DP
+  -a FORMAT/AD,FORMAT/DP,FORMAT/SP,FORMAT/ADF,FORMAT/ADR
   -f "${REF_DIR}/ITAG4.0_cds.fasta" "${WORK_DIR}/cds.bam")
 # FORMAT/SP, ADF and ADR give the downstream engine the strand-bias evidence it needs to drop
 # ASE / mis-mapping artefacts; they cost nothing to record.
