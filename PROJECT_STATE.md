@@ -1,6 +1,6 @@
 # PhytoAnchor 全局状态账本（PROJECT_STATE）
 
-> **最后更新**：2026-12-07 23:35（T07a 真实番茄 GEO 实证验收通过：84.5% 无补充表 + 23 样本真实品种 LOSO 从 0.95–1.00 崩至 0.09–0.40；已解锁派发 T07b `[to:pc-deepseek]` 与 T08 可视化复核 `[to:pc-zcode]`）
+> **最后更新**：2026-12-08 00:40（T07b 真实 FASTQ 消融 & T08 独立复核+3图 全部验收通过！已修正 84.5% 勘误、将 T07b 3处 bug 回写 `scripts/cloud/`，并定向派发 `T09` 16 样本跨研究真实 RNA-SNP 闭环 `[to:pc-deepseek]` 与 `T08b` 图表微调+Fig4 `[to:pc-zcode]`）
 > **GitHub 仓库**：`https://github.com/wzj22416059-ship-it/PhytoAnchor`
 > **双机 Tailscale 拓扑**：笔记本总控 `laptop-4g54j6lm` (`100.75.39.126`) ↔ 主力执行机 `pc-20240723nbsk` (`100.123.68.103`)（形态 2 桌面端 Harness，主通道走 GitHub 黑板，SSH 修复中）
 > **维护原则**：本项目唯一真相源。任何路线变更、新确立数字、已闭环风险、派发任务均在此登记。
@@ -64,11 +64,13 @@
 | `T02_tomato_meta_llm_extract` | 批量抽取番茄缺失的扰动/发育期/建库元数据 | DeepSeek / GLM API | **CODE_READY** | `scripts/dispatch/run_T02_*`, `scripts/verify/verify_T02_*` |
 | `T03_pxn_and_norm_sandbox` | **Part A (PXN) & Part B (标准化沙箱) 全部 VERIFIED** | 主力执行机 (`pc-20240723nbsk`) | **DONE** | `tasks/verified/T03_partA_*`, `T03_partB_*` |
 | `T04_tomato_sra_manifest_and_budget` | 番茄均衡抽样清单 + 348 SRR 体积反查 + AWS PI 报价单 | 总控 | **DONE** | `data/manifests/*`, `reports/T04_*` |
-| `T05_aws_pipeline_v1` | AWS `us-east-1` 流水线（已合入 Zcode 红队全部 4 补丁：SGN 404/gVCF/`QUANT_MODE=split`/Spot 增量同步/大样本分流） | 总控 + Zcode (GLM) 红队 | **HARDENED (VERIFIED)** | `scripts/cloud/*`, `tasks/verified/T05_redteam_verified.md` |
-| `T06_norm_v2_and_snp_engine` | **Phase 2A**：10 种子×3 分类器 + RUVSeq 核对 + RNA-SNP/k-mer 引擎（62 pytest） | 主力执行机 (`pc-20240723nbsk`) | **DONE (VERIFIED)** | `tasks/verified/T06_norm_v2_and_snp_verified.md` |
-| `T07a_real_geo_expr` | **Phase 2A+**：真实番茄 GEO 补充矩阵审计（84.5% 缺失）+ 23 样本品种 LOSO（0.95→0.09–0.40）+ **76 样本/6 研究/18,662 基因真实组织 LOSO（`tsp_rank 0.434` / `qn 0.418` vs `fsqn 0.079` / `combat 0.032`）** | `pc-deepseek` | **DONE (VERIFIED)** | `tasks/verified/T07a_real_geo_verified.md`, `real_expanded_loso.csv` |
-| `T07b_unblock_gvcf_and_minipilot` | **Phase 2A+**：单类折守卫 + gVCF 解析支持 + 12 样本最小体积真实番茄 WSL2 迷你实跑（`tomato_minipilot_12_local.csv`） | `pc-deepseek` | **DISPATCHED** | `tasks/outbox/T07b_unblock_gvcf_and_minipilot.md` |
-| `T08_figures_and_t07a_audit` | **Phase 2A+**：独立复核 T07a + 绘制 3 张 300-DPI 出版级汇报主图 | `pc-zcode` | **DISPATCHED** | `tasks/outbox/T08_figures_and_t07a_audit.md` |
+| `T05_aws_pipeline_v1` | AWS `us-east-1` 流水线（已合入 Zcode 4 补丁 + **T07b 3 处实测修复：`bcftools 1.25`、`ABLATION_HEAD`、`alignment-only` ENA 兜底**，commit `560fd2b`） | 总控 + Zcode + DeepSeek | **BATTLE_TESTED** | `scripts/cloud/*`, `tasks/verified/T05_redteam_verified.md` |
+| `T06_norm_v2_and_snp_engine` | **Phase 2A**：10 种子×3 分类器 + RUVSeq 核对 + RNA-SNP/k-mer 引擎（69 pytest） | `pc-deepseek` | **DONE (VERIFIED)** | `tasks/verified/T06_norm_v2_and_snp_verified.md` |
+| `T07a_real_geo_expr` | **Phase 2A+**：真实番茄 GEO 补充矩阵审计（41/71 快照仅 8 匹配且混杂 CPM/FPKM；**已依 T08 复核撤回 84.5% 误算**）+ 23 样本品种 LOSO（0.95→0.09–0.40）+ 76 样本组织 LOSO（均附单类折限定） | `pc-deepseek` + `pc-zcode` 复核 | **DONE (VERIFIED)** | `tasks/verified/T07a_real_geo_verified.md`, `T08_figures_verified.md` |
+| `T07b_unblock_gvcf_and_minipilot` | **Phase 2A+**：单类折守卫 + gVCF 解析 + **6 样本 WSL2 真实 FASTQ（`head 5M` vs `seqtk 5M` 11.3% 转录本 >2× / p95 5.5× 填补缺口 #3！叶绿体 0.05–2.38%；揪出 `GSE206365` 无原始读段）** | `pc-deepseek` | **DONE (VERIFIED)** | `tasks/verified/T07b_minipilot_verified.md` |
+| `T08_figures_and_t07a_audit` | **Phase 2A+**：独立复核 T07a（揪出 84.5% 勘误与单类折限定）+ 3 张 300-DPI 主图 | `pc-zcode` | **DONE (VERIFIED)** | `tasks/verified/T08_figures_verified.md` |
+| `T08b_polish_figures` | **Phase 2A+**：修复 Fig1/2 字面 `\_` 瑕疵 + 新增真实 `head vs seqtk` 消融 Fig4 | `pc-zcode` | **DISPATCHED** | `tasks/outbox/T08b_polish_figures.md` |
+| `T09_real_snp_cross_study_16` | **Phase 2A+**：16 样本 / 8 现代研究（4 品种×2 研究，跨器官+跨平台）真实番茄 RNA-SNP vs 表达谱决胜 | `pc-deepseek` | **DISPATCHED** | `tasks/outbox/T09_real_snp_cross_study_16.md`, `data/manifests/tomato_snp_proof_16.csv` |
 | `T07_aws_smoke_and_ablation` | **Phase 2B**：12 样本云端冒烟（`< $1`）+ `head vs seqtk` 消融（Gate 1） | AWS `us-east-1` + 总控 | AWAITING_BUDGET | `reports/PhytoAnchor_PI_Pitch_2026-12-07.pptx` |
 | `T08_aws_stage1_tomato_272` | **Phase 2B**：272 样本全量（3.2–7.0h，`$2.5–5.85` Spot） | AWS `us-east-1` | AWAITING_GATE1 | `/scratch/out/` → S3 → 执行机 |
 | `T09–T12_real_benchmarks_h2` | **Phase 2C**：真实番茄 Task 1/2/4 决胜 + 混系筛查 + H2 裁决（Gate 2） | 主力执行机 + 总控 | QUEUED | `reports/` |

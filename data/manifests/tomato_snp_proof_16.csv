@@ -1,0 +1,17 @@
+gsm,gse,canonical_cultivar,tissue_v2,library_layout,instrument_model,srr_list,tot_sra_gb,tot_fq_gb,s3_odp_uri,cohort_note
+GSM1564145,GSE64087,Ailsa Craig,leaf,SINGLE,Illumina HiSeq 2000,SRR1706546,0.3371,0.5186,s3://sra-pub-run-odp/sra/SRR1706546/SRR1706546,already_done_in_T07b_leaf
+GSM1564146,GSE64087,Ailsa Craig,leaf,SINGLE,Illumina HiSeq 2000,SRR1706547,0.3375,0.5192,s3://sra-pub-run-odp/sra/SRR1706547/SRR1706547,already_done_in_T07b_leaf
+GSM7493339,GSE235023,Ailsa Craig,leaf,PAIRED,Illumina NovaSeq 6000,SRR24938659,1.4513,2.2328,s3://sra-pub-run-odp/sra/SRR24938659/SRR24938659,novaseq_fruit_cross_organ
+GSM7493331,GSE235023,Ailsa Craig,fruit,PAIRED,Illumina NovaSeq 6000,SRR24938667,1.5338,2.3596,s3://sra-pub-run-odp/sra/SRR24938667/SRR24938667,novaseq_fruit_cross_organ
+GSM5050311,GSE165807,Moneymaker,leaf,PAIRED,Illumina HiSeq 2500,SRR13579228,0.9373,1.442,s3://sra-pub-run-odp/sra/SRR13579228/SRR13579228,hiseq2500_paired_leaf
+GSM5050310,GSE165807,Moneymaker,leaf,PAIRED,Illumina HiSeq 2500,SRR13579227,0.997,1.5338,s3://sra-pub-run-odp/sra/SRR13579227/SRR13579227,hiseq2500_paired_leaf
+GSM8920650,GSE294808,Moneymaker,leaf,PAIRED,Illumina NovaSeq 6000,SRR33186329,1.7957,2.7626,s3://sra-pub-run-odp/sra/SRR33186329/SRR33186329,novaseq6000_paired_leaf
+GSM8920648,GSE294808,Moneymaker,leaf,PAIRED,Illumina NovaSeq 6000,SRR33186358,1.9591,3.0139,s3://sra-pub-run-odp/sra/SRR33186358/SRR33186358,novaseq6000_paired_leaf
+GSM5903717,GSE196887,M82,root,PAIRED,Illumina NovaSeq 6000,SRR18052882,1.5051,2.3155,s3://sra-pub-run-odp/sra/SRR18052882/SRR18052882,novaseq6000_paired_root_cross_organ
+GSM5903716,GSE196887,M82,root,PAIRED,Illumina NovaSeq 6000,SRR18052905,1.6562,2.5481,s3://sra-pub-run-odp/sra/SRR18052905/SRR18052905,novaseq6000_paired_root_cross_organ
+GSM8209505,GSE264066,M82,leaf,PAIRED,Illumina NovaSeq 6000,SRR28704532,2.2447,3.4534,s3://sra-pub-run-odp/sra/SRR28704532/SRR28704532,novaseq6000_paired_leaf
+GSM8209506,GSE264066,M82,leaf,PAIRED,Illumina NovaSeq 6000,SRR28704531,2.5632,3.9434,s3://sra-pub-run-odp/sra/SRR28704531/SRR28704531,novaseq6000_paired_leaf
+GSM5320374,GSE174607,Micro-Tom,leaf,PAIRED,Illumina NovaSeq 6000,SRR14575352,1.7211,2.6479,s3://sra-pub-run-odp/sra/SRR14575352/SRR14575352,novaseq6000_paired_leaf
+GSM5320372,GSE174607,Micro-Tom,leaf,PAIRED,Illumina NovaSeq 6000,SRR14575350,1.7643,2.7143,s3://sra-pub-run-odp/sra/SRR14575350/SRR14575350,novaseq6000_paired_leaf
+GSM4485164,GSE148887,Micro-Tom,leaf,PAIRED,BGISEQ-500,SRR11566607,1.9551,3.0078,s3://sra-pub-run-odp/sra/SRR11566607/SRR11566607,bgiseq500_paired_leaf_cross_platform
+GSM4485162,GSE148887,Micro-Tom,leaf,PAIRED,BGISEQ-500,SRR11566605,1.9825,3.05,s3://sra-pub-run-odp/sra/SRR11566605/SRR11566605,bgiseq500_paired_leaf_cross_platform
