@@ -1,0 +1,66 @@
+{
+  "task2": {
+    "n_samples": 16,
+    "n_genes": 20284,
+    "n_studies": 4,
+    "labels": [
+      "flower/anther",
+      "leaf",
+      "root",
+      "stem/shoot"
+    ],
+    "studies": [
+      "GSE117185",
+      "GSE126372",
+      "GSE167407",
+      "GSE267088"
+    ],
+    "units": {
+      "GSE126372": "TPM(rescaled FPKM)",
+      "GSE117185": "TPM(rescaled FPKM)",
+      "GSE167407": "CPM(from counts)",
+      "GSE267088": "CPM(from counts)"
+    },
+    "gene_intersection": 20399,
+    "fold_diagnostics": {
+      "GSE117185": {
+        "n_samples": 4,
+        "test_classes": [
+          "flower/anther",
+          "leaf"
+        ],
+        "n_test_classes": 2,
+        "single_class_fold": false
+      },
+      "GSE126372": {
+        "n_samples": 4,
+        "test_classes": [
+          "leaf",
+          "root"
+        ],
+        "n_test_classes": 2,
+        "single_class_fold": false
+      },
+      "GSE167407": {
+        "n_samples": 4,
+        "test_classes": [
+          "root",
+          "stem/shoot"
+        ],
+        "n_test_classes": 2,
+        "single_class_fold": false
+      },
+      "GSE267088": {
+        "n_samples": 4,
+        "test_classes": [
+          "leaf",
+          "stem/shoot"
+        ],
+        "n_test_classes": 2,
+        "single_class_fold": false
+      }
+    },
+    "seed": 2026,
+    "folds": 5
+  }
+}
