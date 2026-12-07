@@ -4,3 +4,4 @@ GSE125558,4,ok,,,FPKM_like,ITAG4.0(.3),18421.0,8.0,4.0,0.0,4.0,tasks/inbox/T07a_
 GSE206365,12,no_mappable_table,filelist.txt,filelist.txt:peek_unmappable(0),,,,,,,,,,,,
 GSE294808,4,no_mappable_table,GSE294808_tomato_gene_fpkm.txt.gz,GSE294808_tomato_gene_fpkm.txt.gz:peek_unmappable(0),,,,,,,,,,,,
 GSE200978,4,no_mappable_table,filelist.txt,filelist.txt:peek_unmappable(0),,,,,,,,,,,,
+GSE196951,4,no_mappable_table,GSE196951_DESeq_normalized_abundance_matrix.xlsx,,,,,,,,,,,,,
