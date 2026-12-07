@@ -252,7 +252,7 @@ def main():
                              "suppl_files": ";".join(cands)[:200], "skipped_large": ";".join(skipped_large)[:200]})
         pd.DataFrame(rows).to_csv(audit_path, index=False)
         pushed_since += 1
-        if not args.no_push and (rows[-1].get("status") == "ok" or pushed_since >= 8):
+        if not args.no_push:
             payload = {"tasks/inbox/T07a_real_geo_expr/geo_suppl_audit.csv": audit_path.read_bytes()}
             if rows[-1].get("status") == "ok":
                 p = rows[-1]["matched_path"]; payload[p] = Path(p).read_bytes()
