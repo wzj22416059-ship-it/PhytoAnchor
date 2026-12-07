@@ -4,6 +4,10 @@
 !.env.example
 *.key
 
+# Office temp lock files
+~$*
+*.tmp
+
 # Python & caches
 __pycache__/
 *.pyc
