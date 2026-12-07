@@ -54,3 +54,4 @@ GSE109672,2,no_mappable_table,GSE109672_TPM_values_MACE_pollen.csv.gz;filelist.t
 GSE117733,2,no_mappable_table,filelist.txt,filelist.txt:peek_unmappable(0),,,,,,,,,,,,
 GSE163914,2,no_suppl_table,GSE163914_processed_files.xls.gz;https://www.hhs.gov/vulnerability-disclosure-policy/index.html,,,,,,,,,,,,,
 GSE164382,2,no_mappable_table,GSE164382_processed_file_yhh_9.xlsx,GSE164382_processed_file_yhh_9.xlsx:15224560,,,,,,,,,,,,
+GSE185583,2,no_mappable_table,GSE185583_fpkm.txt.gz;GSE185583_readcounts.txt.gz,GSE185583_fpkm.txt.gz:peek_unmappable(2);GSE185583_readcounts.txt.gz:peek_unmappable(2),,,,,,,,,,,,
