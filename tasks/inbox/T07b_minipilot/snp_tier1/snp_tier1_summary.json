@@ -1,0 +1,148 @@
+{
+  "sites": {
+    "sites_total": 13827,
+    "sites_kept": 1651,
+    "min_site_coverage": 0.6,
+    "samples_kept": 6,
+    "samples_dropped": 0,
+    "dropped": [],
+    "n_genotype_calls": 26709,
+    "hom_ref_calls": 15753,
+    "hom_ref_fraction": 0.5898
+  },
+  "n_samples": 6,
+  "per_sample_vcf_stats": {
+    "GSM1365825": {
+      "total_records": 4354,
+      "kept": 348,
+      "rejected_not_snp": 21,
+      "rejected_multiallelic": 0,
+      "rejected_filter": 0,
+      "rejected_low_dp": 4049,
+      "rejected_low_alt": 3,
+      "rejected_strand_bias": 0,
+      "rejected_missing_ad": 0,
+      "rejected_not_in_panel": 1
+    },
+    "GSM1365826": {
+      "total_records": 4449,
+      "kept": 349,
+      "rejected_not_snp": 34,
+      "rejected_multiallelic": 0,
+      "rejected_filter": 0,
+      "rejected_low_dp": 4123,
+      "rejected_low_alt": 0,
+      "rejected_strand_bias": 0,
+      "rejected_missing_ad": 0,
+      "rejected_not_in_panel": 1
+    },
+    "GSM1564143": {
+      "total_records": 41652,
+      "kept": 5342,
+      "rejected_not_snp": 581,
+      "rejected_multiallelic": 10,
+      "rejected_filter": 0,
+      "rejected_low_dp": 35914,
+      "rejected_low_alt": 23,
+      "rejected_strand_bias": 0,
+      "rejected_missing_ad": 0,
+      "rejected_not_in_panel": 4
+    },
+    "GSM1564144": {
+      "total_records": 43970,
+      "kept": 6403,
+      "rejected_not_snp": 672,
+      "rejected_multiallelic": 8,
+      "rejected_filter": 0,
+      "rejected_low_dp": 37347,
+      "rejected_low_alt": 26,
+      "rejected_strand_bias": 0,
+      "rejected_missing_ad": 0,
+      "rejected_not_in_panel": 3
+    },
+    "GSM1564145": {
+      "total_records": 43912,
+      "kept": 6409,
+      "rejected_not_snp": 658,
+      "rejected_multiallelic": 11,
+      "rejected_filter": 0,
+      "rejected_low_dp": 37161,
+      "rejected_low_alt": 28,
+      "rejected_strand_bias": 0,
+      "rejected_missing_ad": 0,
+      "rejected_not_in_panel": 3
+    },
+    "GSM1564146": {
+      "total_records": 43940,
+      "kept": 7858,
+      "rejected_not_snp": 765,
+      "rejected_multiallelic": 11,
+      "rejected_filter": 0,
+      "rejected_low_dp": 35636,
+      "rejected_low_alt": 36,
+      "rejected_strand_bias": 0,
+      "rejected_missing_ad": 0,
+      "rejected_not_in_panel": 1
+    }
+  },
+  "cross_study_1nn": {
+    "n_evaluated": 6,
+    "n_skipped_no_cross_study_neighbour": 0,
+    "n_correct": 0,
+    "accuracy": 0.0
+  },
+  "cross_study_1nn_after_excluding_flagged": {
+    "n_evaluated": 0,
+    "n_skipped_no_cross_study_neighbour": 2,
+    "n_correct": 0,
+    "accuracy": null
+  },
+  "mislabels_flagged": 4,
+  "mislabel_details": [
+    {
+      "sample_id": "GSM1365825",
+      "annotated_cultivar": "Moneymaker",
+      "max_within_cultivar_distance": 0.22603,
+      "cultivar_p95_threshold": 0.00641,
+      "nearest_other_cultivar": "Ailsa Craig",
+      "nearest_other_distance": 0.0,
+      "nearest_other_sample": "GSM1365825",
+      "ratio": Infinity
+    },
+    {
+      "sample_id": "GSM1365826",
+      "annotated_cultivar": "Moneymaker",
+      "max_within_cultivar_distance": 0.21774,
+      "cultivar_p95_threshold": 0.00641,
+      "nearest_other_cultivar": "Ailsa Craig",
+      "nearest_other_distance": 0.0,
+      "nearest_other_sample": "GSM1365826",
+      "ratio": Infinity
+    },
+    {
+      "sample_id": "GSM1564146",
+      "annotated_cultivar": "Ailsa Craig",
+      "max_within_cultivar_distance": 0.28185,
+      "cultivar_p95_threshold": 0.27607,
+      "nearest_other_cultivar": "Moneymaker",
+      "nearest_other_distance": 0.0,
+      "nearest_other_sample": "GSM1564146",
+      "ratio": Infinity
+    },
+    {
+      "sample_id": "GSM1564145",
+      "annotated_cultivar": "Ailsa Craig",
+      "max_within_cultivar_distance": 0.23905,
+      "cultivar_p95_threshold": 0.23798,
+      "nearest_other_cultivar": "Moneymaker",
+      "nearest_other_distance": 0.0,
+      "nearest_other_sample": "GSM1564145",
+      "ratio": Infinity
+    }
+  ],
+  "parameters": {
+    "min_dp": 10,
+    "min_alt_depth": 3,
+    "max_strand_bias": 60.0
+  }
+}

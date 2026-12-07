@@ -1,0 +1,7 @@
+sample_id,annotated,nearest,nearest_cultivar,distance,correct
+GSM1365825,Moneymaker,GSM1564144,Ailsa Craig,0.18557,False
+GSM1365826,Moneymaker,GSM1564144,Ailsa Craig,0.17788,False
+GSM1564143,Ailsa Craig,GSM1365826,Moneymaker,0.21028,False
+GSM1564144,Ailsa Craig,GSM1365826,Moneymaker,0.17788,False
+GSM1564145,Ailsa Craig,GSM1365826,Moneymaker,0.21296,False
+GSM1564146,Ailsa Craig,GSM1365826,Moneymaker,0.21774,False

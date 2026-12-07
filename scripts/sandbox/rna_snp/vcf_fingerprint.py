@@ -161,7 +161,7 @@ def read_vcf(
             # comparable call when we have a *site panel* -- the cohort-wide
             # (chrom, pos, ref, alt) list built from everyone's variant VCFs.
             # ---------------------------------------------------------------
-            if alt in ("<NON_REF>", "<*>"):
+            if alt in ("<NON_REF>", "<*>", "."):
                 if panel is None:
                     stats.rejected_not_snp += 1
                     continue
@@ -177,8 +177,12 @@ def read_vcf(
                 if gt not in ("0/0", "./.", "."):
                     stats.rejected_not_snp += 1
                     continue
+                # gVCF blocks expose MIN_DP for the whole block; fall back to DP.
+                depth_raw = rec.get("MIN_DP")
+                if depth_raw in (None, ".", ""):
+                    depth_raw = rec.get("DP")
                 try:
-                    dp = int(rec.get("DP", 0) or 0)
+                    dp = int(depth_raw or 0)
                 except (TypeError, ValueError):
                     dp = 0
                 if dp < min_dp:

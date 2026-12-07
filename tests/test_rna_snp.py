@@ -36,6 +36,7 @@ from scripts.sandbox.rna_snp.vcf_fingerprint import (
     cross_study_1nn,
     detect_mislabels_iterative,
     ibs_distance,
+    load_site_panel,
     read_vcf,
     vaf_correlation,
 )
@@ -316,3 +317,126 @@ class TestHomRefGuard:
         self._strip_hom_ref(d, stripped)
         fm = build_matrices(sorted(stripped.glob("*.vcf.gz")), require_hom_ref=False)
         assert fm.excluded_sites["hom_ref_calls"] == 0    # and it ran anyway
+
+# ---------------------------------------------------------------------------
+# gVCF support: `<NON_REF>` reference blocks must recover the 0/0 calls
+# ---------------------------------------------------------------------------
+def _is_hom_ref_by_data(sample_field):
+    """Decide hom-ref from AD, the way bcftools would.
+
+    The simulator writes the *true* GT string but samples AD binomially, so the
+    two can disagree at low VAF. bcftools derives GT from the data, and so does
+    read_vcf -- therefore the fixture must convert on AD, not on the GT string.
+    """
+    rec = dict(zip(["GT", "AD", "DP", "SP"][:len(sample_field.split(":"))],
+                   sample_field.split(":")))
+    ad = rec.get("AD", "")
+    if "," not in ad:
+        return False
+    try:
+        ref_d, alt_d = (int(x) for x in ad.split(",")[:2])
+    except ValueError:
+        return False
+    return alt_d == 0
+
+
+def _to_gvcf(src_dir, dst_dir, alt_marker="<NON_REF>"):
+    """Turn hom-ref records into reference blocks, like `bcftools call -m -g 10`."""
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    for f in sorted(src_dir.glob("*.vcf.gz")):
+        out = []
+        with gzip.open(f, "rt", encoding="utf-8") as fh:
+            for line in fh:
+                if line.startswith("#"):
+                    if line.startswith("##fileformat"):
+                        out.append(line)
+                        out.append('##INFO=<ID=END,Number=1,Type=Integer,'
+                                   'Description="End position of the variant">\n')
+                    else:
+                        out.append(line)
+                    continue
+                p = line.rstrip("\n").split("\t")
+                if _is_hom_ref_by_data(p[9]):
+                    p[4] = alt_marker
+                    p[7] = f"END={p[1]}"
+                out.append("\t".join(p) + "\n")
+        with gzip.open(dst_dir / f.name, "wt", encoding="utf-8") as fh:
+            fh.writelines(out)
+
+
+class TestGVCF:
+    """`-mv` drops 0/0; the gVCF twin keeps it, but only a panel can decode it."""
+
+    def test_gvcf_recovers_hom_ref_and_keeps_identity(self, tmp_path):
+        d = tmp_path / "src"
+        cfg = SimConfig(n_sites=200, n_studies=3, n_samples_per_study=5,
+                        mislabel_index=None)
+        simulate(cfg, d)
+        var = sorted(d.glob("*.vcf.gz"))
+        meta = pd.read_csv(d / "manifest.csv")
+
+        plain = build_matrices(var)
+        gdir = tmp_path / "g"
+        _to_gvcf(d, gdir)
+        panel = load_site_panel(var)
+        assert len(panel) > 50, "panel should contain the cohort variant sites"
+
+        gv = build_matrices(sorted(gdir.glob("*.vcf.gz")), panel=panel)
+
+        # the gVCF must carry the hom-ref calls, not just the variants
+        frac = gv.excluded_sites["hom_ref_fraction"]
+        assert frac is not None and frac > 0.3, f"hom-ref not recovered (frac={frac})"
+
+        # and the genotypes must agree with what the plain VCFs said
+        sites = plain.genotype.columns.intersection(gv.genotype.columns)
+        samples = plain.genotype.index.intersection(gv.genotype.index)
+        assert len(sites) > 30 and len(samples) >= 10
+        a = plain.genotype.loc[samples, sites]
+        b = gv.genotype.loc[samples, sites]
+        both = (a.notna() & b.notna()).to_numpy()
+        av = a.to_numpy()[both]
+        bv = b.to_numpy()[both]
+        agree = float((av == bv).mean())
+        assert agree > 0.99, f"gVCF genotypes disagree with the plain VCFs: {agree:.3f}"
+
+        # identity must still be perfect
+        res = cross_study_1nn(ibs_distance(gv.genotype), meta)
+        assert res["accuracy"] == 1.0, (
+            f"gVCF cohort lost identity: {res['accuracy']} "
+            f"{[p for p in res['per_sample'] if not p['correct']]}"
+        )
+
+    def test_gvcf_without_panel_loses_the_reference_calls(self, tmp_path):
+        """No panel -> every <NON_REF> block is unusable, so most calls vanish."""
+        d = tmp_path / "src"
+        cfg = SimConfig(n_sites=120, n_studies=3, n_samples_per_study=4,
+                        mislabel_index=None)
+        simulate(cfg, d)
+        var = sorted(d.glob("*.vcf.gz"))
+        gdir = tmp_path / "g"
+        _to_gvcf(d, gdir)
+        gv = sorted(gdir.glob("*.vcf.gz"))
+
+        panel = load_site_panel(var)
+        with_panel = build_matrices(gv, panel=panel, require_hom_ref=False)
+        without = build_matrices(gv, require_hom_ref=False)
+
+        n_with = with_panel.excluded_sites["n_genotype_calls"]
+        n_without = without.excluded_sites["n_genotype_calls"]
+        assert n_with > 0 and n_without < 0.5 * n_with, (
+            f"panel made no difference: {n_without} vs {n_with} calls"
+        )
+
+    def test_alt_dot_blocks_are_accepted(self, tmp_path):
+        """Some writers use ALT='.' instead of <NON_REF>."""
+        d = tmp_path / "src"
+        cfg = SimConfig(n_sites=80, n_studies=3, n_samples_per_study=4,
+                        mislabel_index=None)
+        simulate(cfg, d)
+        var = sorted(d.glob("*.vcf.gz"))
+        panel = load_site_panel(var)
+        gdir = tmp_path / "gd"
+        _to_gvcf(d, gdir, alt_marker=".")
+        fm = build_matrices(sorted(gdir.glob("*.vcf.gz")), panel=panel)
+        assert fm.excluded_sites["hom_ref_fraction"] > 0.3
+

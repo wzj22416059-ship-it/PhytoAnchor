@@ -1,0 +1,2 @@
+srr,n_transcripts,pearson_log1p_tpm,spearman_tpm,median_abs_log2fc,p95_abs_log2fc,frac_genes_fc_gt_2x,top100_overlap,top1000_overlap
+SRR1706546,19864,0.977,0.94747,0.16976,3.54943,0.11307,0.99,0.963

@@ -316,3 +316,42 @@ def test_loso_fit_never_receives_the_held_out_study(cohort):
             f"LOSO fold {fold.fold}: the held-out study leaked into fit()"
         )
         assert len(seen) == len(cohort.meta["study"].unique()) - 1
+
+# ---------------------------------------------------------------------------
+# Single-class held-out study must be recorded as unscorable, not scored 1.0
+# ---------------------------------------------------------------------------
+class TestSingleClassFoldGuard:
+    """A single-class test fold makes macro-F1 degenerate (predict it, score 1)."""
+
+    @staticmethod
+    def _cohort_with_single_class_study():
+        from scripts.sandbox.norm_bench import simulate_cohort
+
+        sim = simulate_cohort(n_genes=200, n_studies=4, seed=5)
+        meta = sim.meta.copy()
+        victim = meta["study"].unique()[0]
+        meta.loc[meta["study"] == victim, "label"] = meta.loc[meta["study"] == victim,
+                                                         "label"].iloc[0]
+        return type("C", (), {"X": sim.X, "meta": meta, "n_genes": sim.n_genes})()
+
+    def test_single_class_fold_is_excluded_from_the_mean(self):
+        from scripts.sandbox.norm_bench import evaluate_method, GROUP_A
+
+        coh = self._cohort_with_single_class_study()
+        res = evaluate_method(GROUP_A["raw_log2_tpm"], coh, "A_single_sample",
+                              n_splits=3, seed=2026)
+        d = res.summary()
+
+        assert d["n_folds_loso_unscorable"] >= 1, (
+            "the single-class study was scored instead of being marked unscorable"
+        )
+        assert d["unscorable_folds"], "no fold names were reported"
+        # and the surviving mean must be computed only over scorable folds
+        scored = [f for f in res.folds
+                  if f.protocol == "loso" and f.macro_f1 == f.macro_f1]
+        assert d["n_folds_loso"] == len(scored)
+        if scored:
+            # summary() rounds to 4 dp, so compare with a rounding tolerance
+            assert abs(d["f1_loso_mean"]
+                       - sum(f.macro_f1 for f in scored) / len(scored)) < 1e-3
+
