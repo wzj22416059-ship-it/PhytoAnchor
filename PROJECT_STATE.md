@@ -1,6 +1,6 @@
 # PhytoAnchor 全局状态账本（PROJECT_STATE）
 
-> **最后更新**：2026-12-07（第二阶段 Wave 2A 正式启动：T06 & T05 红队任务单已派发，PI 汇报 PPT 与摘要已产出）
+> **最后更新**：2026-12-07（T06 验收通过 + 双机自动沟通套件上线 + 派发 T07a/b 台式机真实番茄快轨实跑）
 > **GitHub 仓库**：`https://github.com/wzj22416059-ship-it/PhytoAnchor`
 > **双机 Tailscale 拓扑**：笔记本总控 `laptop-4g54j6lm` (`100.75.39.126`) ↔ 主力执行机 `pc-20240723nbsk` (`100.123.68.103`)（形态 2 桌面端 Harness，主通道走 GitHub 黑板，SSH 修复中）
 > **维护原则**：本项目唯一真相源。任何路线变更、新确立数字、已闭环风险、派发任务均在此登记。
@@ -65,7 +65,8 @@
 | `T03_pxn_and_norm_sandbox` | **Part A (PXN) & Part B (标准化沙箱) 全部 VERIFIED** | 主力执行机 (`pc-20240723nbsk`) | **DONE** | `tasks/verified/T03_partA_*`, `T03_partB_*` |
 | `T04_tomato_sra_manifest_and_budget` | 番茄均衡抽样清单 + 348 SRR 体积反查 + AWS PI 报价单 | 总控 | **DONE** | `data/manifests/*`, `reports/T04_*` |
 | `T05_aws_pipeline_v1` | AWS `us-east-1` 流水线（含叶绿体协议检测 + 5M 抽稀 + RNA-SNP） | 总控 + Qwen/Zcode 红队审计 | **REDTEAM_DISPATCHED** | `scripts/cloud/*`, `tasks/outbox/T05_redteam_audit.md` |
-| `T06_norm_v2_and_snp_engine` | **Phase 2A**：`norm_bench` v2 升级 + RNA-SNP 遗传指纹与无参 k-mer 引擎 | 主力执行机 (`pc-20240723nbsk`) | **DISPATCHED** | `tasks/outbox/T06_norm_v2_and_snp_engine.md` |
-| `T07_aws_smoke_and_ablation` | **Phase 2B**：12 样本冒烟（`< $1`）+ `head vs seqtk` 消融（Gate 1） | AWS `us-east-1` + 总控 | AWAITING_BUDGET | `reports/PhytoAnchor_PI_Pitch_2026-12-07.pptx` |
+| `T06_norm_v2_and_snp_engine` | **Phase 2A**：10 种子×3 分类器 + RUVSeq 核对 + RNA-SNP/k-mer 引擎（62 pytest） | 主力执行机 (`pc-20240723nbsk`) | **DONE (VERIFIED)** | `tasks/verified/T06_norm_v2_and_snp_verified.md` |
+| `T07a/b_pc_real_tomato_fasttrack` | **Phase 2A+**：台式机直跑真实 GEO 番茄表达矩阵 LOSO + WSL2 12 样本真实 FASTQ 迷你实跑（含 `bcftools 0/0` 修复与 `head vs seqtk` 消融） | 主力执行机 (`pc-20240723nbsk`) | **DISPATCHED** | `tasks/outbox/T07a_real_geo_expr_and_wsl_minipilot.md` |
+| `T07_aws_smoke_and_ablation` | **Phase 2B**：12 样本云端冒烟（`< $1`）+ `head vs seqtk` 消融（Gate 1） | AWS `us-east-1` + 总控 | AWAITING_BUDGET | `reports/PhytoAnchor_PI_Pitch_2026-12-07.pptx` |
 | `T08_aws_stage1_tomato_272` | **Phase 2B**：272 样本全量（3.2–7.0h，`$2.5–5.85` Spot） | AWS `us-east-1` | AWAITING_GATE1 | `/scratch/out/` → S3 → 执行机 |
 | `T09–T12_real_benchmarks_h2` | **Phase 2C**：真实番茄 Task 1/2/4 决胜 + 混系筛查 + H2 裁决（Gate 2） | 主力执行机 + 总控 | QUEUED | `reports/` |
