@@ -109,7 +109,7 @@ def header_mappable(header, gsm_title, manifest_gsms):
         n = len(header.split(sep))
         if n > bn: best_sep, bn = sep, n
     cols = [c.strip().strip('"') for c in header.split(best_sep)[1:]]
-    t2g = {norm_key(t): g for g, t in gsm_title.items()}
+    t2g = build_title_keys(gsm_title)
     hit = 0
     for c in cols:
         m = GSM.search(c)
@@ -143,6 +143,20 @@ def series_gsm_titles(gse, raw_dir):
     return {}
 
 def norm_key(s): return re.sub(r"[^a-z0-9]", "", str(s).lower())
+
+def build_title_keys(gsm_title):
+    from collections import Counter
+    keys = {norm_key(t): g for g, t in gsm_title.items()}
+    br = []
+    for g, t in gsm_title.items():
+        for m in re.findall(r"[\[\(]([^\]\)]+)[\]\)]", str(t)):
+            br.append((norm_key(m), g))
+    cnt = Counter(k for k, _ in br)
+    for k, g in br:
+        if cnt[k] == 1 and k not in keys:
+            keys[k] = g
+    return keys
+
 
 def sniff_read(path):
     opener = gzip.open if str(path).endswith(".gz") else open
@@ -202,7 +216,7 @@ def process_table(gse, fname, sheet, df, gsm_title, manifest_gsms, t2, t4, per_s
         if v.notna().mean() >= 0.9:
             df[c] = v; num_cols.append(c)
     if len(num_cols) < 3: return None
-    title2gsm = {norm_key(t): g for g, t in gsm_title.items()}
+    title2gsm = build_title_keys(gsm_title)
     col2gsm, unmapped = {}, []
     for c in num_cols:
         m = GSM.search(str(c))
@@ -248,7 +262,8 @@ def main():
     args.raw_dir.mkdir(parents=True, exist_ok=True)
     audit_path = args.out / "geo_suppl_audit.csv"
     rows = pd.read_csv(audit_path).to_dict("records") if audit_path.exists() else []
-    done = {r["gse"] for r in rows}
+    done = {r["gse"] for r in rows if r.get("status") != "no_usable_table"}
+    rows = [r for r in rows if r.get("status") != "no_usable_table"]
     nman = pd.concat([t2df, t4df]).drop_duplicates("gsm").groupby("gse").size().to_dict()
     print(f"{len(gses)} GSEs total, {len(done)} already audited", flush=True)
     pushed_since = 0
