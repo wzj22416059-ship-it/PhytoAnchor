@@ -262,8 +262,7 @@ def main():
     args.raw_dir.mkdir(parents=True, exist_ok=True)
     audit_path = args.out / "geo_suppl_audit.csv"
     rows = pd.read_csv(audit_path).to_dict("records") if audit_path.exists() else []
-    done = {r["gse"] for r in rows if r.get("status") != "no_usable_table"}
-    rows = [r for r in rows if r.get("status") != "no_usable_table"]
+    done = {r["gse"] for r in rows}
     nman = pd.concat([t2df, t4df]).drop_duplicates("gsm").groupby("gse").size().to_dict()
     print(f"{len(gses)} GSEs total, {len(done)} already audited", flush=True)
     pushed_since = 0
