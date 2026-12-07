@@ -20,3 +20,4 @@ GSE148353,4,no_mappable_table,GSE148353_PROCESSED_DATA.csv.gz,GSE148353_PROCESSE
 GSE148530,4,no_suppl_table,GSE148530_PROCESSED_DATA_FILES_.xls.gz;https://www.hhs.gov/vulnerability-disclosure-policy/index.html,,,,,,,,,,,,,
 GSE148887,4,no_suppl_table,GSE148887_PROCESSED_DATA_FILES.xls.gz;https://www.hhs.gov/vulnerability-disclosure-policy/index.html,,,,,,,,,,,,,
 GSE64087,4,no_mappable_table,GSE64087_processed_data.txt.gz,GSE64087_processed_data.txt.gz:peek_unmappable(0),,,,,,,,,,,,
+GSE235023,4,no_mappable_table,GSE235023_All_gene_counts.txt.gz;GSE235023_All_gene_fpkm.txt.gz,GSE235023_All_gene_counts.txt.gz:peek_unmappable(0);GSE235023_All_gene_fpkm.txt.gz:peek_unmappable(0),,,,,,,,,,,,
