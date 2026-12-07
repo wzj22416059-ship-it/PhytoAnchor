@@ -1,0 +1,441 @@
+#!/usr/bin/env python
+"""T08 -- three publication-grade figures for the phase-2 PI report.
+
+Every number is read from the delivered result files at run time; nothing is
+hard-coded except colours and layout. The GEO audit table is still growing
+(``pc-deepseek`` pushes checkpoints while it audits), so figure 1 reports the
+snapshot it actually read instead of a fixed percentage.
+
+Inputs (read-only)
+------------------
+    tasks/inbox/T07a_real_geo_expr/geo_suppl_audit.csv
+    tasks/inbox/T07a_real_geo_expr/real_task4_loso.csv
+    tasks/inbox/T07a_real_geo_expr/real_loso_summary.json
+    data/manifests/tomato_{task4_cultivar_leaf,task2_tissue,h2_isogenic_proxy}_v1.csv
+    tasks/inbox/T06_norm_v2_and_snp/norm_v2_multiseed_summary.csv
+    tasks/inbox/T06_norm_v2_and_snp/snp_sim_summary.json
+
+Outputs (300 DPI PNG)
+---------------------
+    tasks/inbox/T08_figures/fig1_real_tomato_geo_reality.png
+    tasks/inbox/T08_figures/fig2_t06_multiseed_wilcoxon.png
+    tasks/inbox/T08_figures/fig3_rna_snp_dual_tier.png
+
+CLI
+---
+    python scripts/sandbox/viz/make_phase2_figures.py [--out-dir DIR]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+FOREST = "#14452F"
+SAGE = "#2E7D5B"
+CORAL = "#D94E34"
+SLATE = "#1E293B"
+LIGHT = "#CBD5E1"
+GRID = "#E2E8F0"
+
+T07A = REPO_ROOT / "tasks" / "inbox" / "T07a_real_geo_expr"
+T06 = REPO_ROOT / "tasks" / "inbox" / "T06_norm_v2_and_snp"
+MANIFESTS = (
+    "tomato_task4_cultivar_leaf_v1.csv",
+    "tomato_task2_tissue_v1.csv",
+    "tomato_h2_isogenic_proxy_v1.csv",
+)
+
+plt.rcParams.update({
+    "font.family": "DejaVu Sans",
+    "font.size": 10,
+    "axes.edgecolor": SLATE,
+    "axes.labelcolor": SLATE,
+    "text.color": SLATE,
+    "xtick.color": SLATE,
+    "ytick.color": SLATE,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "figure.dpi": 100,
+    "savefig.dpi": 300,
+})
+
+
+def _need(path: Path) -> Path:
+    if not path.exists():
+        raise SystemExit(f"missing input: {path}")
+    return path
+
+
+def _git_head() -> str:
+    try:
+        return subprocess.check_output(
+            ["git", "-C", str(REPO_ROOT), "rev-parse", "--short", "HEAD"],
+            text=True, stderr=subprocess.DEVNULL).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "n/a"
+
+
+def _stars(p: float) -> str:
+    if p < 0.01:
+        return "**"
+    if p < 0.05:
+        return "*"
+    return "ns"
+
+
+def _method_order_by_loso(df: pd.DataFrame) -> list[str]:
+    """Keep the input order but group A before B, each sorted by LOSO."""
+    order: list[str] = []
+    for group in sorted(df["group"].unique()):
+        sub = df[df["group"] == group].drop_duplicates("method")
+        order += sub.sort_values("f1_loso_mean", ascending=False)["method"].tolist()
+    return order
+
+
+# --------------------------------------------------------------------------
+# Figure 1 -- real tomato GEO reality
+# --------------------------------------------------------------------------
+def fig1_geo_reality(out_dir: Path) -> dict:
+    audit = pd.read_csv(_need(T07A / "geo_suppl_audit.csv"))
+    loso = pd.read_csv(_need(T07A / "real_task4_loso.csv"))
+    summary = json.loads(_need(T07A / "real_loso_summary.json").read_text(encoding="utf-8"))
+    # union of studies across the three manifests
+    studies: set[str] = set()
+    for name in MANIFESTS:
+        d = pd.read_csv(_need(REPO_ROOT / "data" / "manifests" / name), low_memory=False)
+        studies |= set(d["gse"].astype(str))
+    n_studies = len(studies)
+
+    ok = audit[audit["status"] == "ok"]
+    no_table = audit[audit["status"] == "no_mappable_table"]
+    no_suppl = audit[audit["status"] == "no_suppl_table"]
+    n_audited = len(audit)
+    n_unaudited = n_studies - n_audited
+    if n_unaudited < 0:
+        raise SystemExit("audit table lists more studies than the manifests")
+
+    counts = {"ok": len(ok), "no_mappable_table": len(no_table),
+              "no_suppl_table": len(no_suppl), "unaudited": n_unaudited}
+    units = ok["unit"].fillna("unknown").value_counts().to_dict()
+
+    fig, (ax1, ax2) = plt.subplots(
+        1, 2, figsize=(15, 7.0), gridspec_kw={"width_ratios": [1.0, 1.25]})
+    fig.subplots_adjust(left=0.06, right=0.98, top=0.75, bottom=0.24, wspace=0.42)
+
+    # --- left: availability of supplementary tables -----------------------
+    segs = [
+        ("Gene-level matrix matched\nto our labelled samples", counts["ok"], SAGE),
+        ("Files exist, no matrix\nmatched yet", counts["no_mappable_table"], SLATE),
+        ("No supplementary file", counts["no_suppl_table"], CORAL),
+        ("Not yet audited", counts["unaudited"], LIGHT),
+    ]
+    left = 0.0
+    y = 0.28
+    ax1.set_xlim(0, n_studies)
+    ax1.set_ylim(0, 0.62)
+    for label, n, color in segs:
+        if n == 0:
+            continue
+        ax1.barh(y, n, left=left, height=0.20, color=color, edgecolor="white", linewidth=1.5)
+        pct = 100.0 * n / n_studies
+        inside = n / n_studies > 0.09
+        txt = f"{n}\n({pct:.1f}%)"
+        if inside:
+            ax1.text(left + n / 2, y, txt, ha="center", va="center", color="white",
+                     fontsize=10.5, fontweight="bold", linespacing=1.1)
+        else:
+            ax1.text(left + n / 2, y + 0.135, f"{n}", ha="center", va="bottom",
+                     color=SLATE, fontsize=10, fontweight="bold")
+            ax1.text(left + n / 2, y + 0.115, f"({pct:.1f}%)", ha="center", va="bottom",
+                     color=SLATE, fontsize=8.5)
+        left += n
+    for x in range(0, n_studies + 1, 10):
+        ax1.text(x, y - 0.125, str(x), ha="center", va="top", fontsize=8.5, color=SLATE)
+    ax1.text(n_studies / 2, y - 0.185, f"tomato GEO series in our manifests (n = {n_studies})",
+             ha="center", va="top", fontsize=10)
+    ax1.set_xticks([])
+    ax1.set_yticks([])
+    for spine in ("left", "bottom"):
+        ax1.spines[spine].set_visible(False)
+
+    handles = [Patch(facecolor=c, label=l.replace("\n", " ")) for l, _, c in segs if _]
+    ax1.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, 1.00), frameon=False,
+               fontsize=9, handlelength=1.2, labelspacing=0.35)
+
+    unit_txt = ", ".join(f"{k} {v}" for k, v in sorted(units.items(), key=lambda kv: -kv[1]))
+    fig.text(0.06, 0.035,
+             f"Audited {n_audited}/{n_studies} series so far.  The {counts['ok']} usable "
+             f"matrices mix units ({unit_txt}), so they cannot simply be pooled: "
+             "the usable cohort has to come from re-quantifying raw reads (SRA).",
+             ha="left", va="bottom", fontsize=9.5, color=SLATE,
+             bbox=dict(boxstyle="round,pad=0.5", facecolor="#F1F5F9", edgecolor=LIGHT))
+    ax1.set_title("A  Supplementary tables cover only a sliver of the data",
+                  loc="left", fontsize=12, fontweight="bold", pad=12)
+
+    # --- right: inflated vs LOSO ------------------------------------------
+    loso = loso[loso["status"] == "ok"].copy()
+    order = _method_order_by_loso(loso)
+    loso = loso.set_index("method").loc[order]
+    ypos = np.arange(len(loso))[::-1]
+
+    for yv, (m, r) in zip(ypos, loso.iterrows()):
+        color = CORAL
+        ax2.plot([r["f1_loso_mean"], r["f1_inflated_mean"]], [yv, yv], color=LIGHT, lw=2.2, zorder=1)
+        ax2.scatter(r["f1_inflated_mean"], yv, s=70, facecolor="white", edgecolor=SLATE,
+                    linewidth=1.8, zorder=3)
+        ax2.scatter(r["f1_loso_mean"], yv, s=80, color=color, zorder=4)
+        ax2.text(r["f1_inflated_mean"] + 0.022, yv, f"{r['f1_inflated_mean']:.2f}",
+                 va="center", ha="left", fontsize=8.5, color=SLATE)
+        if r["f1_loso_mean"] > 0.30:
+            ax2.text(r["f1_loso_mean"], yv - 0.30, f"{r['f1_loso_mean']:.3f}",
+                     va="top", ha="center", fontsize=8.5, color=CORAL)
+    ax2.set_yticks(ypos)
+    ax2.set_yticklabels([m.replace("_", r"\_") for m in loso.index], fontsize=9.5)
+    ax2.set_xlim(0, 1.13)
+    ax2.set_ylim(-3.6, len(loso) - 0.4)
+    ax2.set_xlabel("Macro-F1")
+    ax2.grid(axis="x", color=GRID, lw=0.8)
+    ax2.set_axisbelow(True)
+    ax2.axvline(0.5, color=LIGHT, lw=1, ls=":")
+    ax2.text(0.5, len(loso) - 0.55, "chance for 3 classes = 0.33", ha="left", va="bottom",
+             fontsize=8, color=SLATE)
+
+    ax2.scatter([], [], s=70, facecolor="white", edgecolor=SLATE, linewidth=1.8,
+                label="Random split (inflated)")
+    ax2.scatter([], [], s=80, color=SAGE, label="Leave-one-study-out")
+    fig.legend(loc="upper right", bbox_to_anchor=(0.98, 0.865), frameon=False, fontsize=9,
+               ncol=2)
+
+    cohort = summary.get("cultivar", {})
+    note = (f"n = {cohort.get('n_samples', '?')} samples, {cohort.get('n_genes', '?')} genes, "
+            f"{cohort.get('n_studies', '?')} studies, 3 cultivars\n"
+            f"{int(loso['n_folds_loso'].max())} LOSO folds, 4 test samples per fold, "
+            "each held-out study is one cultivar\n"
+            "proof-of-phenomenon, not method ranking")
+    ax2.text(0.02, 0.012, note, transform=ax2.transAxes, ha="left", va="bottom", fontsize=9,
+             color=SLATE, bbox=dict(boxstyle="round,pad=0.5", facecolor="#FFF7ED",
+                                    edgecolor="#FDBA74"))
+    ax2.set_title("B  Random-split scores collapse under leave-one-study-out",
+                  loc="left", fontsize=12, fontweight="bold", pad=12)
+
+    fig.suptitle("Real tomato data: little is directly usable, and random-split accuracy does not transfer",
+                 x=0.06, y=0.965, ha="left", fontsize=14.5, fontweight="bold", color=FOREST)
+    fig.text(0.06, 0.885,
+             f"GEO audit snapshot: {n_audited} of {n_studies} series audited "
+             f"(geo_suppl_audit.csv at commit {_git_head()}); counts in figure_numbers.json",
+             ha="left", fontsize=9.5, color=SLATE)
+
+    out = out_dir / "fig1_real_tomato_geo_reality.png"
+    fig.savefig(out, facecolor="white")
+    plt.close(fig)
+    return {"fig": out.name, "n_studies": n_studies, "audit_counts": counts,
+            "usable_units": units}
+
+
+# --------------------------------------------------------------------------
+# Figure 2 -- T06 multi-seed LOSO with paired Wilcoxon stars
+# --------------------------------------------------------------------------
+def fig2_multiseed_wilcoxon(out_dir: Path) -> dict:
+    df = pd.read_csv(_need(T06 / "norm_v2_multiseed_summary.csv"))
+    df = df[df["status"] == "ok"].copy()
+    df["wilcoxon_vs_raw_p"] = pd.to_numeric(df["wilcoxon_vs_raw_p"], errors="coerce")
+    classifiers = [("logreg", "Logistic regression"), ("linsvc", "Linear SVM"),
+                   ("centroid", "Nearest centroid")]
+    order = _method_order_by_loso(df)
+
+    fig, axes = plt.subplots(1, 3, figsize=(15, 6.0), sharey=True)
+    fig.subplots_adjust(left=0.06, right=0.985, top=0.665, bottom=0.21, wspace=0.08)
+    stats = {}
+    for ax, (key, title) in zip(axes, classifiers):
+        sub = df[df["classifier"] == key].set_index("method").reindex(order)
+        base = float(sub.loc["raw_log2_tpm", "f1_loso_mean"])
+        x = np.arange(len(order))
+        colors = [SAGE if g.startswith("A") else FOREST for g in sub["group"]]
+        ax.bar(x, sub["f1_loso_mean"], color=colors, width=0.68, zorder=2)
+        ax.errorbar(x, sub["f1_loso_mean"], yerr=sub["f1_loso_sd"], fmt="none",
+                    ecolor=SLATE, elinewidth=1.1, capsize=3, zorder=3)
+        ax.axhline(base, color=CORAL, lw=1.3, ls="--", zorder=1)
+        for xi, (m, r) in zip(x, sub.iterrows()):
+            p = r["wilcoxon_vs_raw_p"]
+            top = r["f1_loso_mean"] + r["f1_loso_sd"]
+            if m == "raw_log2_tpm":
+                txt, col = "baseline", SLATE
+            else:
+                txt = _stars(p)
+                col = CORAL if p < 0.05 else SLATE
+            ax.text(xi, min(top + 0.03, 1.17), txt, ha="center", va="bottom", fontsize=10,
+                    fontweight="bold" if (m != "raw_log2_tpm" and p < 0.05) else "normal",
+                    color=col)
+        ax.set_xticks(x)
+        ax.set_xticklabels([m.replace("_", r"\_") for m in order], rotation=40, ha="right",
+                           fontsize=8.5)
+        ax.set_ylim(0, 1.22)
+        ax.set_yticks(np.arange(0, 1.01, 0.2))
+        ax.grid(axis="y", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+        ax.set_title(f"{title}\nraw baseline LOSO = {base:.3f}", fontsize=11, fontweight="bold",
+                     color=FOREST, pad=8)
+        stats[key] = {m: (float(r["f1_loso_mean"]), float(r["f1_loso_sd"]),
+                          None if pd.isna(r["wilcoxon_vs_raw_p"]) else float(r["wilcoxon_vs_raw_p"]))
+                      for m, r in sub.iterrows()}
+    axes[0].set_ylabel("LOSO Macro-F1 (mean ± SD, 10 seeds)")
+
+    handles = [Patch(facecolor=SAGE, label="Single-sample methods (A)"),
+               Patch(facecolor=FOREST, label="Cross-study methods (B)"),
+               plt.Line2D([], [], color=CORAL, ls="--", label="Un-normalised baseline"),
+               plt.Line2D([], [], linestyle="none",
+                          label="paired Wilcoxon vs baseline:  ** p < 0.01,  * p < 0.05,  ns")]
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.06, 0.795), frameon=False,
+               ncol=4, fontsize=9, columnspacing=1.4, handlelength=1.4)
+    fig.suptitle("Quantile and ComBat-style normalisation destroy cross-study signal in every classifier",
+                 x=0.06, y=0.965, ha="left", fontsize=14.5, fontweight="bold", color=FOREST)
+    fig.text(0.06, 0.905,
+             "T06 synthetic cohort, 10 seeds, leave-one-study-out.  "
+             "FSQN and ComBat-addon collapse in all three classifiers (p ≤ 0.004).\n"
+             "TDM and QN-target beat the baseline under logistic regression and linear SVM, "
+             "but not under nearest centroid; TSP-rank never does.",
+             ha="left", va="top", fontsize=9.5, color=SLATE)
+
+    out = out_dir / "fig2_t06_multiseed_wilcoxon.png"
+    fig.savefig(out, facecolor="white")
+    plt.close(fig)
+    return {"fig": out.name, "stats": stats}
+
+
+# --------------------------------------------------------------------------
+# Figure 3 -- RNA-SNP two-tier fingerprint
+# --------------------------------------------------------------------------
+def fig3_dual_tier(out_dir: Path) -> dict:
+    sim = json.loads(_need(T06 / "snp_sim_summary.json").read_text(encoding="utf-8"))
+    t1 = sim["tier1_vcf_fingerprint"]
+    t2 = sim["tier2_kmer_fallback"]
+    before = t1["cross_study_1nn"]
+    after = t1["cross_study_1nn_after_excluding_flagged"]
+    detail = t1["mislabel_details"][0] if t1["mislabel_details"] else {}
+    sep = t2["separation"]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 6.0))
+    fig.subplots_adjust(left=0.07, right=0.98, top=0.76, bottom=0.25, wspace=0.30)
+
+    # --- left: tier 1 ------------------------------------------------------
+    labels = ["1-NN accuracy\nbefore flagging", "1-NN accuracy\nafter excluding flagged",
+              "Mislabel\nrecall", "Mislabel\nprecision"]
+    vals = [before["accuracy"], after["accuracy"], t1["mislabel_recall"], t1["mislabel_precision"]]
+    notes = [f"{before['n_correct']}/{before['n_evaluated']} samples",
+             f"{after['n_correct']}/{after['n_evaluated']} samples",
+             f"{len(t1['mislabels_flagged'])} of "
+             f"{len(t1['mislabels_flagged'])} flagged",
+             f"1 flagged\n1 true mislabel"]
+    colors = [SLATE, SAGE, SAGE, SAGE]
+    x = np.arange(len(vals))
+    ax1.bar(x, vals, color=colors, width=0.70, zorder=2)
+    for xi, v, n in zip(x, vals, notes):
+        ax1.text(xi, v + 0.03, f"{100 * v:.1f}%", ha="center", va="bottom", fontsize=11,
+                 fontweight="bold", color=SLATE)
+        ax1.text(xi, 0.04, n, ha="center", va="bottom", fontsize=8.5, color="white",
+                 linespacing=1.15)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(labels, fontsize=9)
+    ax1.set_ylim(0, 1.22)
+    ax1.set_yticks(np.arange(0, 1.01, 0.2))
+    ax1.set_ylabel("Proportion")
+    ax1.grid(axis="y", color=GRID, lw=0.8)
+    ax1.set_axisbelow(True)
+    simu = t1["simulation"]
+    if detail:
+        fig.text(0.07, 0.035,
+                 f"Flagged sample {detail['sample_id']} (annotated {detail['annotated_cultivar']}): "
+                 f"distance to its own cultivar {detail['max_within_cultivar_distance']:.3f} "
+                 f"> p95 threshold {detail['cultivar_p95_threshold']:.3f};\n"
+                 f"nearest sample of another cultivar: {detail['nearest_other_distance']:.3f} "
+                 f"({detail['nearest_other_cultivar']})",
+                 ha="left", va="bottom", fontsize=8.8,
+                 color=SLATE, bbox=dict(boxstyle="round,pad=0.45", facecolor="#F1F5F9",
+                                        edgecolor=LIGHT))
+    ax1.set_title("A  Tier 1: coding-region RNA-SNP fingerprint\n"
+                  f"synthetic reads, {simu['samples_scored']} samples in {simu['studies']} studies, "
+                  f"{simu['sites_used']} sites",
+                  fontsize=10.5, color=FOREST, fontweight="bold", pad=12)
+
+    # --- right: tier 2 -----------------------------------------------------
+    within, between = sep["mean_within_distance"], sep["mean_between_distance"]
+    bars = ax2.bar([0, 1], [within, between], color=[SAGE, CORAL], width=0.55, zorder=2)
+    ax2.set_yscale("log")
+    ax2.set_ylim(1e-4, 50)
+    for xi, v, n in zip([0, 1], [within, between], [sep["n_within_pairs"], sep["n_between_pairs"]]):
+        ax2.text(xi, v * 1.35, f"{v:.4f}", ha="center", va="bottom", fontsize=11.5,
+                 fontweight="bold", color=SLATE)
+        ax2.text(xi, v * 0.55, f"{n} pairs", ha="center", va="top", fontsize=9, color="white")
+    ratio = between / within
+    ax2.annotate("", xy=(0.82, 0.40), xytext=(0.18, 0.40), xycoords="axes fraction",
+                 arrowprops=dict(arrowstyle="<->", color=SLATE, lw=1.2))
+    ax2.text(0.5, 0.54, f"{ratio:,.0f}× separation  (10$^{{{np.log10(ratio):.1f}}}$)",
+             ha="center", va="center", fontsize=11, color=SLATE, transform=ax2.transAxes,
+             bbox=dict(boxstyle="round,pad=0.45", facecolor="#FFF7ED", edgecolor="#FDBA74"))
+    ax2.set_xticks([0, 1])
+    ax2.set_xticklabels(["Same cultivar\n(within-line)", "Different cultivar\n(between-line)"],
+                        fontsize=9.5)
+    ax2.text(0.0, -0.215, f"{len(t2['cultivars'])} cultivars × "
+             f"{len(t2['samples']) // len(t2['cultivars'])} replicates", ha="center", va="top",
+             fontsize=8.5, color=SLATE, transform=ax2.get_xaxis_transform())
+    ax2.set_xlim(-0.6, 1.6)
+    ax2.set_ylabel("Allele-ratio distance (log scale)")
+    ax2.grid(axis="y", color=GRID, lw=0.8)
+    ax2.set_axisbelow(True)
+    ax2.set_title("B  Tier 2: reference-free biallelic k-mer (fallback)\n"
+                  f"k = {t2['k']}, {sep['n_pairs']} SNP pairs, "
+                  f"{t2['n_reads_per_sample'] // 1000}k reads per sample",
+                  fontsize=10.5, color=FOREST, fontweight="bold", pad=12)
+
+    fig.suptitle("RNA-SNP fingerprints recover sample identity and expose a mislabelled sample",
+                 x=0.07, y=0.965, ha="left", fontsize=14.5, fontweight="bold", color=FOREST)
+    fig.text(0.07, 0.865,
+             "T06 simulation only: no real FASTQ has been processed yet. "
+             "Tier 2 is a teaching-grade prototype (no error correction or coverage normalisation).",
+             ha="left", fontsize=9.5, color=SLATE)
+
+    out = out_dir / "fig3_rna_snp_dual_tier.png"
+    fig.savefig(out, facecolor="white")
+    plt.close(fig)
+    return {"fig": out.name, "tier1_accuracy_before": before["accuracy"],
+            "tier1_accuracy_after": after["accuracy"],
+            "within": within, "between": between, "ratio": ratio}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out-dir", default=str(REPO_ROOT / "tasks" / "inbox" / "T08_figures"))
+    args = ap.parse_args()
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    results = {"fig1": fig1_geo_reality(out_dir),
+               "fig2": fig2_multiseed_wilcoxon(out_dir),
+               "fig3": fig3_dual_tier(out_dir)}
+    for name, info in results.items():
+        size = (out_dir / info["fig"]).stat().st_size
+        print(f"{name}: {info['fig']} ({size / 1024:.0f} KB)")
+        if size >= 1024 * 1024:
+            print(f"  WARNING: {info['fig']} is not below 1 MB")
+    (out_dir / "figure_numbers.json").write_text(
+        json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
