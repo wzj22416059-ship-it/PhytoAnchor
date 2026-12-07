@@ -1,0 +1,17 @@
+{
+  "tissue": {
+    "status": "scored",
+    "n_samples": 14,
+    "n_genes": 20869,
+    "n_studies": 4,
+    "n_classes": 3,
+    "csv": "real_task2_loso.csv"
+  },
+  "cultivar": {
+    "status": "confounded",
+    "n_samples": 10,
+    "n_studies": 2,
+    "n_classes": 2,
+    "reason": "label is perfectly confounded with study: holding out any study leaves a single class in training, so LOSO cannot be fitted at all"
+  }
+}

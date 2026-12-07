@@ -1,0 +1,9 @@
+gse,n_samples,n_genes,id_space,units,status,failures,n_labelled_tissue,n_labelled_cultivar,tissues,cultivars
+GSE102374,17,34727,solyc,unknown,ok,,2,0,flower/anther,
+GSE106337,24,30302,entrez,log2_cpm,ok,,2,0,fruit,
+GSE109672,12,34725,solyc,counts+cpm,ok,,2,2,flower/anther,Red Setter
+GSE117733,4,117637,raw+solyc,counts,ok,,2,0,flower/anther,
+GSE117766,8,34729,solyc,counts,ok,,0,0,,
+GSE119493,6,23709,solyc,fpkm,ok,,2,0,fruit,
+GSE200978,31,310488,raw,counts,ok,,4,4,leaf,Moneymaker
+GSE273944,29,34692,solyc,counts,ok,,8,8,fruit;leaf,Micro-Tom

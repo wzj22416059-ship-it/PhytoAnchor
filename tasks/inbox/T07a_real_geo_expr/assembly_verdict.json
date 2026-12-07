@@ -1,0 +1,8 @@
+{
+  "n_extracted_series": 8,
+  "n_parsed_ok": 8,
+  "n_solyc_series": 5,
+  "min_studies_required": 2,
+  "loso_possible": true,
+  "common_genes": 21012
+}
