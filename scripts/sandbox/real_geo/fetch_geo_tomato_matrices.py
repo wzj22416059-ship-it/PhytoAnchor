@@ -57,7 +57,7 @@ def _range(url, a, b):
             time.sleep(1 + attempt)
     raise IOError(f"range {a}-{b} failed: {url}")
 
-def download(url, dest, workers=10):
+def download(url, dest, workers=6):
     if dest.exists() and dest.stat().st_size > 0: return dest.stat().st_size
     sz = head_size(url)
     if sz and sz <= 256 * 1024:
