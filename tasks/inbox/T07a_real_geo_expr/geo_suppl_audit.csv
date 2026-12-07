@@ -16,3 +16,4 @@ GSE232676,8,no_mappable_table,GSE232676_MW_all_probes.txt.gz,GSE232676_MW_all_pr
 GSE174607,4,ok,,,FPKM,ITAG4.0(.3),34075.0,12.0,4.0,0.0,4.0,tasks/inbox/T07a_real_geo_expr/per_study/GSE174607.matched.tsv.gz,[],GSE174607_FPKM_anno.txt.gz,,3484421.0
 GSE273944,8,no_mappable_table,filelist.txt,filelist.txt:peek_unmappable(0),,,,,,,,,,,,
 GSE303938,4,no_mappable_table,GSE303938_RNAseq_AllSamples_raw_read_counts.txt.gz,GSE303938_RNAseq_AllSamples_raw_read_counts.txt.gz:peek_unmappable(0),,,,,,,,,,,,
+GSE148353,4,no_mappable_table,GSE148353_PROCESSED_DATA.csv.gz,GSE148353_PROCESSED_DATA.csv.gz:peek_unmappable(0),,,,,,,,,,,,
