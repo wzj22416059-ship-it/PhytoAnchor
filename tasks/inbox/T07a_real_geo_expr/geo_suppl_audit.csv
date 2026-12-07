@@ -32,3 +32,4 @@ GSE195546,4,no_mappable_table,GSE195546_root_exprs.txt.gz;GSE195546_shoot_exprs.
 GSE196887,4,no_mappable_table,GSE196887_raw_counts.txt.gz,GSE196887_raw_counts.txt.gz:peek_unmappable(0),,,,,,,,,,,,
 GSE217631,4,no_suppl_table,GSE217631_fpkm_sample.xls.gz;https://www.hhs.gov/vulnerability-disclosure-policy/index.html,,,,,,,,,,,,,
 GSE220056,4,no_mappable_table,GSE220056_FPKM_iDEP.xlsx,GSE220056_FPKM_iDEP.xlsx:15087290,,,,,,,,,,,,
+GSE245512,4,no_mappable_table,GSE245512_lasy-seq_map_result_DEseq2_MGF.txt.gz;GSE245512_lasy-seq_map_result_rawCounts_MGF.txt.gz,GSE245512_lasy-seq_map_result_rawCounts_MGF.txt.gz:peek_unmappable(0),,,,,,,,,,,,
