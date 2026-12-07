@@ -48,3 +48,4 @@ GSE109772,2,no_mappable_table,GSE109772_processed_data.xlsx.gz;GSE109772_searcha
 GSE132280,2,no_mappable_table,GSE132280_GEO_counts.csv.gz;GSE132280_GEO_counts_HS.csv.gz,GSE132280_GEO_counts.csv.gz:peek_unmappable(0);GSE132280_GEO_counts_HS.csv.gz:peek_unmappable(0),,,,,,,,,,,,
 GSE153345,2,no_mappable_table,GSE153345_TIS_counts.txt.gz,GSE153345_TIS_counts.txt.gz:peek_unmappable(0),,,,,,,,,,,,
 GSE160971,2,no_suppl_table,GSE160971_12m-VS-12inf.DEseq2_Method.GeneDiffExp.xls.gz;GSE160971_6m-VS-6inf.DEseq2_Method.GeneDiffExp.xls.gz;https://www.hhs.gov/vulnerability-disclosure-policy/index.html,,,,,,,,,,,,,
+GSE296870,2,no_mappable_table,GSE296870_FPKM_10_Days_PT.txt.gz;GSE296870_FPKM_6_hours_PT.txt.gz,GSE296870_FPKM_10_Days_PT.txt.gz:peek_unmappable(0);GSE296870_FPKM_6_hours_PT.txt.gz:peek_unmappable(0),,,,,,,,,,,,
