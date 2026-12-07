@@ -80,6 +80,43 @@ def download(url, dest, workers=10):
             buf[a:a + len(data)] = data
     dest.write_bytes(bytes(buf)); return sz
 
+
+import zlib
+
+def peek_header(url, fname, nbytes=65536):
+    """Fetch first 64 KB and return the header line (works for .gz via zlib prefix)."""
+    try:
+        r = S.get(url, timeout=60, headers={"Range": f"bytes=0-{nbytes-1}"})
+        if r.status_code not in (200, 206): return None
+        data = r.content
+        if fname.endswith(".gz"):
+            d = zlib.decompressobj(31)
+            try: text = d.decompress(data).decode("utf-8", errors="replace")
+            except Exception: return None
+        else:
+            text = data.decode("utf-8", errors="replace")
+        for line in text.splitlines():
+            if line.strip() and not line.lstrip().startswith(("#", "!")):
+                return line
+    except Exception:
+        return None
+    return None
+
+def header_mappable(header, gsm_title, manifest_gsms):
+    if not header: return None
+    best_sep, bn = "\t", 0
+    for sep in ("\t", ",", ";"):
+        n = len(header.split(sep))
+        if n > bn: best_sep, bn = sep, n
+    cols = [c.strip().strip('"') for c in header.split(best_sep)[1:]]
+    t2g = {norm_key(t): g for g, t in gsm_title.items()}
+    hit = 0
+    for c in cols:
+        m = GSM.search(c)
+        if m and m.group(0) in manifest_gsms: hit += 1
+        elif norm_key(c) in t2g and t2g[norm_key(c)] in manifest_gsms: hit += 1
+    return hit
+
 def series_gsm_titles(gse, raw_dir):
     dest = raw_dir / gse / f"{gse}_series_matrix.txt.gz"
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -232,6 +269,13 @@ def main():
                 sz = head_size(url)
                 if sz is not None and sz > MAX_BYTES:
                     skipped_large.append(f"{fname}:{sz}"); continue
+                if not fname.lower().endswith((".xlsx", ".xlsx.gz")):
+                    hdr = peek_header(url, fname)
+                    hm = header_mappable(hdr, gsm_title, all_gsm)
+                    if hm is not None and hm < 3:
+                        skipped_large.append(f"{fname}:peek_unmappable({hm})")
+                        print(f"  peek skip {fname}: only {hm} mappable manifest cols", flush=True)
+                        continue
                 dest = args.raw_dir / gse / fname; dest.parent.mkdir(parents=True, exist_ok=True)
                 try: sz = download(url, dest)
                 except Exception as e:
