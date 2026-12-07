@@ -34,3 +34,4 @@ GSE217631,4,no_suppl_table,GSE217631_fpkm_sample.xls.gz;https://www.hhs.gov/vuln
 GSE220056,4,no_mappable_table,GSE220056_FPKM_iDEP.xlsx,GSE220056_FPKM_iDEP.xlsx:15087290,,,,,,,,,,,,
 GSE245512,4,no_mappable_table,GSE245512_lasy-seq_map_result_DEseq2_MGF.txt.gz;GSE245512_lasy-seq_map_result_rawCounts_MGF.txt.gz,GSE245512_lasy-seq_map_result_rawCounts_MGF.txt.gz:peek_unmappable(0),,,,,,,,,,,,
 GSE267088,4,ok,,,counts,ITAG4.0(.3),34075.0,72.0,4.0,4.0,0.0,tasks/inbox/T07a_real_geo_expr/per_study/GSE267088.matched.tsv.gz,[],GSE267088_HTSeqcounts_WT_pif8a_pifq_6h.csv.gz,,2923445.0
+GSE320482,4,no_mappable_table,GSE320482_ReadCountsNormalised_allSamples.txt.gz;GSE320482_ReadCountsRaw_allSamples.txt.gz,GSE320482_ReadCountsNormalised_allSamples.txt.gz:peek_unmappable(0);GSE320482_ReadCountsRaw_allSamples.txt.gz:peek_unmappable(0),,,,,,,,,,,,
