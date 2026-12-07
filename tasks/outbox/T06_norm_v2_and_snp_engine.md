@@ -13,17 +13,10 @@
 
 ---
 
-## 子任务 1：`norm_bench` v2 升级（面向真实番茄 TPM 矩阵）
+## 子任务 1：`norm_bench` 统计强化与真实矩阵直连
 
-请按 `tasks/verified/T03_partB_norm_sandbox_verified.md` 第 2 节的 3 条审计意见升级 `scripts/sandbox/norm_bench/`：
+> **状态更新（2026-12-07 21:10）**：你刚在 commit `08b01f9` 中已经超速完成了审计单里的 1–3 项（`TSPRank` 零值安全 + B 组公平 `log2` 尺度 + train-fold 探测，44 pytest 通过）！因此本子任务直接从第 4、5 项起跑：
 
-1. **修复 `TSPRank` 零值并列偏倚（必改）**：
-   - 将 `methods_a.py` 中的 `np.argsort(..., kind="stable")` 替换为 `scipy.stats.rankdata(row, method="average")`，确保真实 RNA-seq 中 30%–50% 的零表达基因共享完全一致的平均秩，且仍满足单样本不变性 `diff == 0.0`。
-   - 补充 1 项 `pytest`：构造含 40% 全零基因的样本，验证所有零表达基因输出秩完全相等。
-2. **统一 `log2(TPM+1)` 公平尺度（必改）**：
-   - 将 B 组 `ComBatAddon`、`RUVgSEG`、`QNTarget`、`TDM`、`FSQN` 统一在 `log2(TPM+1)` 尺度拟合与变换（保留构造参数 `log_transform: bool = True` 以便回溯），避免重尾线性 TPM 拉偏 B 组。
-3. **清理 `evaluate.py` L160 探测方式**：
-   - 改为用首个训练切片探测 `MethodUnavailable`，不传全量 `cohort.X`。
 4. **增强统计功效与交叉核对**：
    - 跑 **10 个随机种子**（`seed = 1..10`）+ **3 个分类器**（`LogisticRegression`、`LinearSVC`、`NearestCentroid`），输出均值/标准差与配对 Wilcoxon 显著性检验，消除单种子 `sd ≈ 0.30` 的不确定性；
    - 利用本机已就绪的 R 环境，补写 `scripts/sandbox/norm_bench/r_crosscheck.R` 对照 Bioconductor `RUVSeq::RUVg`（以及可选 `SCAN.UPC`），验证 Python 实现趋势一致。

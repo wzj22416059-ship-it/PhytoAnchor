@@ -251,14 +251,14 @@ try {
 
     $bars = @(
         @("upc_approx (A组)", 0.794, $C_DARK_GREEN, "0.794  (n=1 严格不变)"),
-        @("tsp_rank (A组)",   0.786, $C_DARK_GREEN, "0.786  (n=1 严格不变)"),
+        @("tsp_rank (A组)",   0.786, $C_DARK_GREEN, "0.786  (n=1 零值安全)"),
+        @("qn_target (B组)",  0.781, $C_MID_GREEN,  "0.781  (log2下n=1可用)"),
+        @("tdm (B组)",        0.781, $C_SLATE_BAR,  "0.781  (需整批, 不可n=1)"),
         @("yugene (A组)",     0.752, $C_MID_GREEN,  "0.752  (n=1 严格不变)"),
-        @("tdm (B组)",        0.749, $C_SLATE_BAR,  "0.749  (需整批, 不可n=1)"),
         @("raw_log2 (A组)",   0.722, $C_MID_GREEN,  "0.722  (裸数据基准)"),
-        @("qn_target (B组)",  0.711, $C_SLATE_BAR,  "0.711  (跑输裸数据)"),
-        @("ruvg_seg (B组)",   0.433, $C_AMBER,      "0.433  (跌幅 -0.55)"),
-        @("combat_addon (B)", 0.242, $C_TOMATO,     "0.242  (跌幅 -0.74 崩塌)"),
-        @("fsqn (B组)",       0.239, $C_TOMATO,     "0.239  (跌幅 -0.75 崩塌)")
+        @("ruvg_seg (B组)",   0.538, $C_AMBER,      "0.538  (跌幅 -0.44)"),
+        @("combat_addon (B)", 0.254, $C_TOMATO,     "0.254  (跌幅 -0.73 崩塌)"),
+        @("fsqn (B组)",       0.248, $C_TOMATO,     "0.248  (跌幅 -0.74 崩塌)")
     )
     $y0 = 178
     $maxBarW = 205.0
@@ -281,8 +281,8 @@ try {
     Add-Text $s4 590 152 320 132 "• 核实官方 MIT R 包 (zhiningsui/PXN)，18.1 秒复现论文 Table 2 至 3 位小数 (0.1596 vs 0.1597)；`r`n• 关键隐患：在零配对输入下不报错、静默降级！打乱/不相交样本 MSE 劣化 1.95–2.20×；`r`n• 工程定性：列为 B 组负对照，绝不进主线。" 11 $C_NAVY | Out-Null
 
     Add-Rect $s4 574 308 350 188 $C_LIGHT_GRN $C_MID_GREEN $true | Out-Null
-    Add-Text $s4 590 320 320 26 "沙箱固化 3 条方法学铁律（33 pytest 通过）" 13.5 $C_DARK_GREEN $true | Out-Null
-    Add-Text $s4 590 352 320 136 "1. 评审只看 LOSO：同研究随机切分虚高至 0.99，严禁作为选型依据；`r`n2. 主线仅保留 A 组单样本 n=1（精确不变性 = 0.0），FSQN / ComBat 列为永久负对照；`r`n3. 已完成逐行代码审计：进入真实番茄 TPM 前升级 TSPRank 零值并列处理与 B 组 log2 公平尺度。" 11 $C_NAVY | Out-Null
+    Add-Text $s4 590 320 320 26 "沙箱固化 3 条方法学铁律（44 pytest 通过）" 13.5 $C_DARK_GREEN $true | Out-Null
+    Add-Text $s4 590 352 320 136 "1. 评审只看 LOSO：同研究随机切分虚高至 0.99，严禁作为选型依据；`r`n2. 逐基因对齐（FSQN / ComBat）即使迁至公平 log2 尺度仍崩到 0.25，列为永久负对照；`r`n3. 已完成 v2 闭环修正（TSPRank 零值并列回归测试 + B 组公平 log2 尺度），可直接接真实番茄 TPM。" 11 $C_NAVY | Out-Null
 
     # =========================================================================
     # SLIDE 5: DUAL-ANCHOR ARCHITECTURE
@@ -393,7 +393,7 @@ try {
 
     $waves = @(
         @("Wave 2A · 零等待预热", "本周立即启动（¥0–5）", $C_MID_GREEN, $C_LIGHT_GRN,
-          "• T06 [台式机 DeepSeek]：`r`n  修复沙箱 v2（TSPRank 零值并列 + B 组 log2 尺度）+ 提前建成 RNA-SNP 遗传指纹与无参 k-mer 引擎。`r`n• T02 [API + 本机验真]：`r`n  批量重抽 3,206 条番茄缺失的扰动与发育期，过逐字引证防幻觉门禁。`r`n• T05 红队 [Qwen / Zcode]：`r`n  上线前边界体检，确保云端开机零浪费。"),
+          "• T06 [台式机 DeepSeek]：`r`n  补 10 种子/多分类器/R 侧交叉核对 + 提前建成 RNA-SNP 遗传指纹与无参 k-mer 引擎。`r`n• T02 [API + 本机验真]：`r`n  批量重抽 3,206 条番茄缺失的扰动与发育期，过逐字引证防幻觉门禁。`r`n• T05 红队 [Qwen / Zcode]：`r`n  上线前边界体检，确保云端开机零浪费。"),
         @("Wave 2B · AWS 云端实跑", "批款后 1 天内闭环 (`$3–6)", $C_TOMATO, $C_LIGHT_TOM,
           "• T07 Stage 0 冒烟 (< `$1)：`r`n  先跑 12 样本（含 GSE206365 桥接）+ head vs seqtk 5M 真实消融。`r`n• [Gate 1 硬验收门]：`r`n  ≥11/12 成功且叶绿体分离正常才放行全量！`r`n• T08 Stage 1 全量 (`$3–6)：`r`n  8 并发跑完 272 样本 → 同步 <2 GB 矩阵/VCF 回本地 → 立即销毁 EC2。"),
         @("Wave 2C · 真实数据实证", "落盘后 2–4 天出核心主图", $C_DARK_GREEN, $C_LIGHT_GRN,

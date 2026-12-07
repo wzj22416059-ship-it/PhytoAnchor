@@ -50,7 +50,7 @@
 - [x] **M1.5. 核验文献底座入库**：71 篇核验文献与方法矩阵入库 `docs/`，完成路线二次校准。
 - [ ] **M2. 元数据 LLM 重挖**：调度器与原文逐字引证验真器已就绪（`scripts/dispatch/run_T02_extract_tomato_meta.py` + `scripts/verify/verify_T02_meta.py`），待填入 API Key（或 `--export-packets` 交执行机）执行。
 - [x] **M3. SRA 体积反查与 AWS 报价单**：272/284 GSM 精确映射至 348 条 `SRR`（538.1 GB SRA），PI 审批报价单已生成（`reports/T04_aws_us_east_1_budget_quote.md`，Spot \$2.51–\$5.85，建议预算 \$25）。
-- [x] **M4. 外部算法探路回收（PXN + 标准化沙箱）**：**Part A（PXN）与 Part B（11 方法标准化沙箱 + 33 项 `pytest` 防泄露）已全部验收通过**（验收单：`tasks/verified/T03_partA_pxn_verified.md`、`T03_partB_norm_sandbox_verified.md`）。在模拟番茄高共线（`V = 0.8174` + 零重叠 + 10% 协议偏移）下，`inflated` 全员 `0.98–0.99` 失效，LOSO 下 A 组单样本方法（`0.72–0.79`，单样本不变性精确 `0.0`）远胜 `fsqn (0.239)` / `combat_addon (0.242)`（暴跌 0.74）；已登记接真实番茄矩阵前的 v2 修正（`TSPRank` 改 `rankdata(average)`、`ComBatAddon/RUVgSEG` 改 `log2(TPM+1)` 尺度）。
+- [x] **M4. 外部算法探路回收（PXN + 标准化沙箱 v2）**：**Part A（PXN）与 Part B v2（11 方法标准化沙箱 + 44 项 `pytest`，commit `08b01f9`）已全部验收闭环**。在公平 `log2(TPM+1)` 尺度下复测模拟番茄高共线（`V = 0.8174` + 零重叠 + 10% 协议偏移）：`inflated` 全员 `0.98–0.99` 无区分度；LOSO 下 **A 组单样本（0.72–0.79）及 `qn_target (0.781)`** 稳健，而逐基因强制对齐的 **`fsqn (0.248)` / `combat_addon (0.254)` 依然暴跌 0.74 崩塌**，永久列为负对照。
 - [x] **M5. 云端流水线就绪**：AWS `us-east-1` 全套脚本（`scripts/cloud/00_setup_aws_tomato_env.sh`、`01_run_sample_worker.sh`、`02_run_pilot_batch.sh`、`README_AWS_RUNBOOK.md`）已完工，含叶绿体协议检测 + `seqtk 5M` + `head` 消融开关 + 轻量编码区 RNA-SNP + Spot 断点续跑。
 
 ---
