@@ -1,2 +1,3 @@
 method,group,status,classifier,n_samples,n_studies,n_genes,n_labels,single_sample_invariant,f1_inflated_mean,f1_inflated_sd,f1_loso_mean,f1_loso_sd,f1_drop,note
 raw_log2_tpm,A_single_sample,ok,linsvc,16,4,20284,4,True,0.9111,0.1988,0.2833,0.0638,0.6278,
+yugene,A_single_sample,ok,linsvc,16,4,20284,4,True,0.8444,0.2166,0.1333,0.1633,0.7111,
