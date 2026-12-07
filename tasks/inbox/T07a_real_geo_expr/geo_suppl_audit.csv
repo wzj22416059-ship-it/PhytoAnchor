@@ -47,3 +47,4 @@ GSE161505,2,no_mappable_table,GSE161505_Gene_full_table.txt.gz;GSE161505_WT_vs_s
 GSE109772,2,no_mappable_table,GSE109772_processed_data.xlsx.gz;GSE109772_searchable_fold_change_only_match_any_FDR_pvalue_of_0.05_fold_2.csv.gz,GSE109772_searchable_fold_change_only_match_any_FDR_pvalue_of_0.05_fold_2.csv.gz:peek_unmappable(0),,,,,,,,,,,,
 GSE132280,2,no_mappable_table,GSE132280_GEO_counts.csv.gz;GSE132280_GEO_counts_HS.csv.gz,GSE132280_GEO_counts.csv.gz:peek_unmappable(0);GSE132280_GEO_counts_HS.csv.gz:peek_unmappable(0),,,,,,,,,,,,
 GSE153345,2,no_mappable_table,GSE153345_TIS_counts.txt.gz,GSE153345_TIS_counts.txt.gz:peek_unmappable(0),,,,,,,,,,,,
+GSE160971,2,no_suppl_table,GSE160971_12m-VS-12inf.DEseq2_Method.GeneDiffExp.xls.gz;GSE160971_6m-VS-6inf.DEseq2_Method.GeneDiffExp.xls.gz;https://www.hhs.gov/vulnerability-disclosure-policy/index.html,,,,,,,,,,,,,
