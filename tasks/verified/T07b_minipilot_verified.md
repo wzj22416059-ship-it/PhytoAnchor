@@ -14,7 +14,7 @@
    - `evaluate.py` 单类别测试折守卫已落地（`n_test_cls < 2` 记为 `NaN` 不计入均值，输出 `n_folds_loso_unscorable` 与 `unscorable_folds`）；
    - `vcf_fingerprint.py` 完整支持 gVCF（`<NON_REF>` / `<*>` / `ALT='.'`、`INFO/END` 展开、`MIN_DP` 优先、强制 `--site-panel` + `hom_ref < 5%` 守卫）。
 2. **Step 2 真实番茄 FASTQ 三大硬成果（已核对 CSV）**：
-   - **文献证据缺口 #3 正式填补（`head_vs_seqtk_ablation.csv`）**：在真实番茄叶片 `SRR1706546`（19,864 转录本）上，`head 5M` vs `seqtk 5M` 全局 Pearson `0.977` 看似很高，但 **11.3%（>2,200 个）转录本偏差 > 2 倍，`p95 |log2FC| = 3.55`（≈ 5.5 倍）**！
+   - **文献证据缺口 #3 正式填补（`head_vs_seqtk_ablation.csv`）**：在真实番茄叶片 `SRR1706546`（19,864 转录本）上，`head 5M` vs `seqtk 5M` 全局 Pearson `0.977` 看似很高，但 **11.3%（>2,200 个）转录本偏差 > 2 倍，`p95 |log2FC| = 3.549`（$2^{3.549} \approx \mathbf{11.7\times}$！2026-12-08 依 `pc-zcode` 复核已将原笔误 `5.5×` 更正为 `11.7×`）**！
    - **真实叶绿体协议指纹（`real_qc_fingerprints.csv`）**：6 个样本叶绿体占比 `0.05%–2.38%`，全部稳定判定 `polyA_likely`；单样本 WSL2 仅耗时 ~75 秒！
    - **真实 gVCF 实证**：单样本 `GSM1564145` 实测 **916 万条 `0/0` hom-ref** vs 1.65 万条变异，直接证明了 `-mv` 漏 `0/0` 的致命性。
 3. **提前拦截 4 个上云大坑（全部已处理）**：

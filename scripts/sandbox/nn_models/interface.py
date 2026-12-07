@@ -109,7 +109,16 @@ def load_pathway_gmt(
     Unannotated genes (not covered by any retained pathway) connect only to the
     ``n_sink_nodes`` residual sink nodes.
     """
-    gene_to_idx = {g: i for i, g in enumerate(gene_names)}
+    gene_to_idx: dict[str, list[int]] = {}
+    import re
+    solyc_re = re.compile(r"^(Solyc\d+g\d+)")
+    for i, g in enumerate(gene_names):
+        gene_to_idx.setdefault(g, []).append(i)
+        m = solyc_re.match(g)
+        if m:
+            base = m.group(1)
+            if base != g:
+                gene_to_idx.setdefault(base, []).append(i)
     p = len(gene_names)
 
     kept_names: list[str] = []
@@ -122,7 +131,10 @@ def load_pathway_gmt(
             if len(parts) < 3:
                 continue
             pid = parts[0].strip()
-            idxs = [gene_to_idx[g] for g in parts[2:] if g in gene_to_idx]
+            idxs = []
+            for g in parts[2:]:
+                if g in gene_to_idx:
+                    idxs.extend(gene_to_idx[g])
             idxs = sorted(set(idxs))
             if min_genes <= len(idxs) <= max_genes:
                 row = np.zeros(p, dtype=np.float64)

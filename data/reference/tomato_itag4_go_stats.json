@@ -1,0 +1,117 @@
+{
+  "source_urls": [
+    "https://solgenomics.net/ftp/tomato_genome/annotation/ITAG4.1_release/ITAG4.1_goterms.txt",
+    "https://solgenomics.net/ftp/tomato_genome/annotation/ITAG4.0_release/ITAG4.0_goterms.txt"
+  ],
+  "gene_id_normalization": "canonical base Solyc\\d+g\\d+",
+  "total_itag4_genes": 37860,
+  "total_go_annotated_genes": 13457,
+  "total_raw_go_terms": 1071,
+  "filter_min_genes": 5,
+  "filter_max_genes": 500,
+  "kept_pathways": 445,
+  "genes_covered_by_kept_pathways": 9849,
+  "coverage_of_all_itag4_genes": 0.2601,
+  "median_pathway_size": 11,
+  "max_pathway_size": 459,
+  "total_nonzero_edges": 15778,
+  "sparsity_vs_dense": 0.999063,
+  "aspect_breakdown": {
+    "molecular_function": 227,
+    "biological_process": 161,
+    "cellular_component": 48,
+    "unknown": 9
+  },
+  "top_15_pathways": [
+    {
+      "go_id": "GO:0016491",
+      "name": "oxidoreductase activity",
+      "aspect": "molecular_function",
+      "n_genes": 459
+    },
+    {
+      "go_id": "GO:0003676",
+      "name": "nucleic acid binding",
+      "aspect": "molecular_function",
+      "n_genes": 428
+    },
+    {
+      "go_id": "GO:0005506",
+      "name": "iron ion binding",
+      "aspect": "molecular_function",
+      "n_genes": 372
+    },
+    {
+      "go_id": "GO:0003700",
+      "name": "DNA-binding transcription factor activity",
+      "aspect": "molecular_function",
+      "n_genes": 349
+    },
+    {
+      "go_id": "GO:0016705",
+      "name": "oxidoreductase activity, acting on paired donors, with incorporation or reduction of molecular oxygen",
+      "aspect": "molecular_function",
+      "n_genes": 338
+    },
+    {
+      "go_id": "GO:0003824",
+      "name": "catalytic activity",
+      "aspect": "molecular_function",
+      "n_genes": 336
+    },
+    {
+      "go_id": "GO:0008270",
+      "name": "zinc ion binding",
+      "aspect": "molecular_function",
+      "n_genes": 335
+    },
+    {
+      "go_id": "GO:0003735",
+      "name": "structural constituent of ribosome",
+      "aspect": "molecular_function",
+      "n_genes": 334
+    },
+    {
+      "go_id": "GO:0006412",
+      "name": "translation",
+      "aspect": "biological_process",
+      "n_genes": 331
+    },
+    {
+      "go_id": "GO:0005975",
+      "name": "carbohydrate metabolic process",
+      "aspect": "biological_process",
+      "n_genes": 324
+    },
+    {
+      "go_id": "GO:0005840",
+      "name": "ribosome",
+      "aspect": "cellular_component",
+      "n_genes": 321
+    },
+    {
+      "go_id": "GO:0006508",
+      "name": "proteolysis",
+      "aspect": "biological_process",
+      "n_genes": 291
+    },
+    {
+      "go_id": "GO:0005634",
+      "name": "nucleus",
+      "aspect": "cellular_component",
+      "n_genes": 289
+    },
+    {
+      "go_id": "GO:0046983",
+      "name": "protein dimerization activity",
+      "aspect": "molecular_function",
+      "n_genes": 231
+    },
+    {
+      "go_id": "GO:0016787",
+      "name": "hydrolase activity",
+      "aspect": "molecular_function",
+      "n_genes": 223
+    }
+  ]
+}
