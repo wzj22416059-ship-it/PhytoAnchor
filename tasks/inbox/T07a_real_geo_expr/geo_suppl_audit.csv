@@ -5,3 +5,4 @@ GSE200978,4,no_usable_table,filelist.txt,filelist.txt:peek_unmappable(0),,,,,,,,
 GSE245759,4,ok,,,counts,ITAG4.0(.3),34075.0,24.0,4.0,0.0,4.0,tasks/inbox/T07a_real_geo_expr/per_study/GSE245759.matched.tsv.gz,[],GSE245759_normalized_counts.txt.gz,,3856270.0
 GSE196951,4,no_usable_table,GSE196951_DESeq_normalized_abundance_matrix.xlsx,,,,,,,,,,,,,
 GSE125558,4,ok,,,FPKM_like,ITAG4.0(.3),18421.0,8.0,4.0,0.0,4.0,tasks/inbox/T07a_real_geo_expr/per_study/GSE125558.matched.tsv.gz,[],GSE125558_I18R030_Exp2_Expression.xlsx,expression (cpm),4131449.0
+GSE165807,4,no_usable_table,GSE165807_SigDE.txt.gz;GSE165807_bg_table.txt.gz,GSE165807_SigDE.txt.gz:peek_unmappable(0);GSE165807_bg_table.txt.gz:peek_unmappable(0),,,,,,,,,,,,
