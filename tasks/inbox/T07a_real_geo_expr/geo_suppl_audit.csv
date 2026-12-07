@@ -1,4 +1,5 @@
-gse,n_manifest_gsm,status,suppl_files,skipped_large
-GSE206365,12,no_usable_table,filelist.txt,filelist.txt:peek_unmappable(0)
-GSE294808,4,no_usable_table,GSE294808_tomato_gene_fpkm.txt.gz,GSE294808_tomato_gene_fpkm.txt.gz:peek_unmappable(0)
-GSE200978,4,no_usable_table,filelist.txt,filelist.txt:peek_unmappable(0)
+gse,n_manifest_gsm,status,suppl_files,skipped_large,unit,itag_guess,n_genes_total,n_samples_in_file,n_gsm_matched,matched_task2,matched_task4,matched_path,unmapped_example,file,sheet,bytes
+GSE206365,12,no_usable_table,filelist.txt,filelist.txt:peek_unmappable(0),,,,,,,,,,,,
+GSE294808,4,no_usable_table,GSE294808_tomato_gene_fpkm.txt.gz,GSE294808_tomato_gene_fpkm.txt.gz:peek_unmappable(0),,,,,,,,,,,,
+GSE200978,4,no_usable_table,filelist.txt,filelist.txt:peek_unmappable(0),,,,,,,,,,,,
+GSE245759,4,ok,,,counts,ITAG4.0(.3),34075.0,24.0,4.0,0.0,4.0,tasks/inbox/T07a_real_geo_expr/per_study/GSE245759.matched.tsv.gz,[],GSE245759_normalized_counts.txt.gz,,3856270.0
