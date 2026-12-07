@@ -1,6 +1,6 @@
 # PhytoAnchor 全局状态账本（PROJECT_STATE）
 
-> **最后更新**：2026-12-07（晚间更新：T01 完成 + 71 篇核验文献入库 + T03 回收任务单 + T04 番茄三套 Pilot 清单生成）
+> **最后更新**：2026-12-07（深夜更新：T04 SRA 精确体量与 AWS 报价单完成 + T02 抽取器/验真器就绪 + T05 AWS `us-east-1` 云端流水线脚本就绪）
 > **GitHub 仓库**：`https://github.com/wzj22416059-ship-it/PhytoAnchor`
 > **双机 Tailscale 拓扑**：笔记本总控 `laptop-4g54j6lm` (`100.75.39.126`) ↔ 主力执行机 `pc-20240723nbsk` (`100.123.68.103`)（形态 2 桌面端 Harness，主通道走 GitHub 黑板，SSH 修复中）
 > **维护原则**：本项目唯一真相源。任何路线变更、新确立数字、已闭环风险、派发任务均在此登记。
@@ -39,7 +39,8 @@
   - `data/manifests/tomato_task2_tissue_v1.csv`：**107 样本 / 37 研究**（5 大器官，含 18 个多组织桥接研究）
   - `data/manifests/tomato_task4_cultivar_leaf_v1.csv`：**111 样本 / 25 研究**（Moneymaker 36 / M82 36 / Micro-Tom 28 / Ailsa Craig 7 / Heinz 1706 4，含叶桥接与茎跨器官桥接）
   - `data/manifests/tomato_h2_isogenic_proxy_v1.csv`：**86 样本 / 15 配对研究**（同研究同品种同组织 WT vs 单基因突变/过表达）
-  - **三表去重并集**：**284 个唯一 GSM / 71 个独立研究**（单次 AWS Spot 计算全覆盖 Task 1–4 + H2）。
+  - **三表去重并集**：**284 个唯一 GSM / 71 个独立研究** → 实测映射至 **272/284 (95.8%)** 公开 SRA/ENA，共 **348 条 Run（100% 为 `SRR`，直连 AWS `us-east-1` ODP 免费桶）**，原始压缩 SRA **538.1 GB** / FASTQ **826.6 GB**（中位深度 22.5M reads）。
+  - **AWS `us-east-1` 精确报价单**（`reports/T04_aws_us_east_1_budget_quote.md`）：本地 0.3 MB/s 需连下 **21.3 天**；云端 `c6i.8xlarge` Spot 仅需 **3.2–7.0 小时、\$2.51–\$5.85**（On-Demand 封顶 \$11.52，建议向 PI 申请 **\$25 ≈ ¥180 RMB** 含 2× 复算/玉米对照缓冲）。
 
 ---
 
@@ -47,10 +48,10 @@
 
 - [x] **M1. 数据去污与番茄标签规范化**：完成三物种非 bulk 清洗、`tissue_v2` 抢救、`p1_manifest_300` 质控与番茄 53 标签规范化字典（`T01 DONE`）。
 - [x] **M1.5. 核验文献底座入库**：71 篇核验文献与方法矩阵入库 `docs/`，完成路线二次校准。
-- [ ] **M2. 元数据 LLM 重挖**：通过 API 调度器调用 DeepSeek/GLM 重抽番茄 3,206 条洁净 Bulk 的 `chars/title`，补全 Task 3（扰动）与发育期标注。
-- [ ] **M3. SRA 体积反查与 AWS 报价单**：将 `T04` 的 284 个唯一 GSM 映射至 SRR 与精确 GB 体积，产出给老板审批的 AWS `us-east-1` Spot 预算单。
+- [ ] **M2. 元数据 LLM 重挖**：调度器与原文逐字引证验真器已就绪（`scripts/dispatch/run_T02_extract_tomato_meta.py` + `scripts/verify/verify_T02_meta.py`），待填入 API Key（或 `--export-packets` 交执行机）执行。
+- [x] **M3. SRA 体积反查与 AWS 报价单**：272/284 GSM 精确映射至 348 条 `SRR`（538.1 GB SRA），PI 审批报价单已生成（`reports/T04_aws_us_east_1_budget_quote.md`，Spot \$2.51–\$5.85，建议预算 \$25）。
 - [ ] **M4. 外部算法探路回收（PXN + 标准化沙箱）**：从执行机回收已跑完的 PXN 验证产物并验收，补齐 `YuGene / UPC / TSP / Raw` vs `FSQN / TDM / ComBat-addon / RUVg / PXN` 统一沙箱。
-- [ ] **M5. 云端流水线就绪**：产出 AWS `us-east-1` 无人值守流水线脚本（S3 → `fasterq-dump` → `seqtk 5M` → `fastp` → `Salmon` 含叶绿体/rRNA decoy → 编码区 RNA-SNP）。
+- [x] **M5. 云端流水线就绪**：AWS `us-east-1` 全套脚本（`scripts/cloud/00_setup_aws_tomato_env.sh`、`01_run_sample_worker.sh`、`02_run_pilot_batch.sh`、`README_AWS_RUNBOOK.md`）已完工，含叶绿体协议检测 + `seqtk 5M` + `head` 消融开关 + 轻量编码区 RNA-SNP + Spot 断点续跑。
 
 ---
 
@@ -60,7 +61,7 @@
 |---|---|---|---|---|
 | `T00_workspace_init` | 建立规范化工作区与拉通协议 | 总控 | **DONE** | `phytoanchor/` |
 | `T01_clean_audit_and_tomato_labels` | 三物种去污 + 番茄 `tissue_v2` 抢救 + 53 标签规范化 | 总控 | **DONE** | `data/canonical/*`, `reports/T01_*` |
-| `T02_tomato_meta_llm_extract` | 批量抽取番茄缺失的扰动/发育期/建库元数据 | DeepSeek / GLM API | READY | `scripts/dispatch/` → `tasks/inbox/` |
+| `T02_tomato_meta_llm_extract` | 批量抽取番茄缺失的扰动/发育期/建库元数据 | DeepSeek / GLM API | **CODE_READY** | `scripts/dispatch/run_T02_*`, `scripts/verify/verify_T02_*` |
 | `T03_pxn_and_norm_sandbox` | 回收已跑完的 PXN 验证 + 文献校准版标准化沙箱 | 主力执行机 (`pc-20240723nbsk`) | **IN_PROGRESS** | `tasks/outbox/T03_*` → `tasks/inbox/T03_*` |
-| `T04_tomato_sra_manifest_and_budget` | Step1 清单已冻结（284 GSM）；Step2 拉取 SRR 体积算 AWS 预算 | 总控 | **IN_PROGRESS (50%)** | `data/manifests/*`, `reports/T04_*` |
-| `T05_aws_pipeline_v1` | AWS `us-east-1` 流水线（含叶绿体协议检测 + 5M 抽稀 + RNA-SNP） | 总控 + DeepSeek 红队审计 | PENDING | `scripts/cloud/` |
+| `T04_tomato_sra_manifest_and_budget` | 番茄均衡抽样清单 + 348 SRR 体积反查 + AWS PI 报价单 | 总控 | **DONE** | `data/manifests/*`, `reports/T04_*` |
+| `T05_aws_pipeline_v1` | AWS `us-east-1` 流水线（含叶绿体协议检测 + 5M 抽稀 + RNA-SNP） | 总控 + DeepSeek 红队审计 | **CODE_READY** | `scripts/cloud/*` |
