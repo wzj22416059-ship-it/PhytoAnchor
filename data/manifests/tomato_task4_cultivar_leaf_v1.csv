@@ -1,0 +1,112 @@
+task,cohort_role,gse,gsm,tissue_v2,canonical_cultivar,raw_label,platform,instrument,pdat,title
+Task4_Cultivar,leaf_bridge_anchor,GSE206365,GSM6252601,leaf,Moneymaker,cv. Moneymaker background,NextSeq,NextSeq 500,2023/01/03,MM-WT-HS-0h Rep1
+Task4_Cultivar,leaf_bridge_anchor,GSE206365,GSM6252602,leaf,Moneymaker,cv. Moneymaker background,NextSeq,NextSeq 500,2023/01/03,MM-WT-HS-0h Rep2
+Task4_Cultivar,leaf_bridge_anchor,GSE206365,GSM6252603,leaf,Moneymaker,cv. Moneymaker background,NextSeq,NextSeq 500,2023/01/03,MM-WT-HS-0h Rep3
+Task4_Cultivar,leaf_bridge_anchor,GSE206365,GSM6252610,leaf,Moneymaker,cv. Moneymaker background,NextSeq,NextSeq 500,2023/01/03,MM-WT-HS-1h Rep1
+Task4_Cultivar,leaf_bridge_anchor,GSE206365,GSM6252611,leaf,Moneymaker,cv. Moneymaker background,NextSeq,NextSeq 500,2023/01/03,MM-WT-HS-1h Rep2
+Task4_Cultivar,leaf_bridge_anchor,GSE206365,GSM6252612,leaf,Moneymaker,cv. Moneymaker background,NextSeq,NextSeq 500,2023/01/03,MM-WT-HS-1h Rep3
+Task4_Cultivar,leaf_cross_study,GSE294808,GSM8920647,leaf,Moneymaker,Moneymaker,NovaSeq,Illumina NovaSeq 6000,2025/12/03,CT1_rep1
+Task4_Cultivar,leaf_cross_study,GSE294808,GSM8920648,leaf,Moneymaker,Moneymaker,NovaSeq,Illumina NovaSeq 6000,2025/12/03,CT1_rep2
+Task4_Cultivar,leaf_cross_study,GSE294808,GSM8920649,leaf,Moneymaker,Moneymaker,NovaSeq,Illumina NovaSeq 6000,2025/12/03,CT1_rep3
+Task4_Cultivar,leaf_cross_study,GSE294808,GSM8920650,leaf,Moneymaker,Moneymaker,NovaSeq,Illumina NovaSeq 6000,2025/12/03,S_rep1
+Task4_Cultivar,leaf_cross_study,GSE200978,GSM6047734,leaf,Moneymaker,Moneymaker,MGI/BGI,DNBSEQ-G400,2022/04/21,"FTAZ:IT-M, PC1"
+Task4_Cultivar,leaf_cross_study,GSE200978,GSM6047735,leaf,Moneymaker,Moneymaker,MGI/BGI,DNBSEQ-G400,2022/04/21,"FTAZ:IT-M, PC2"
+Task4_Cultivar,leaf_cross_study,GSE200978,GSM6047736,leaf,Moneymaker,Moneymaker,MGI/BGI,DNBSEQ-G400,2022/04/21,"FTAZ:IT-M, PC3"
+Task4_Cultivar,leaf_cross_study,GSE200978,GSM6047737,leaf,Moneymaker,Moneymaker,MGI/BGI,DNBSEQ-G400,2022/04/21,"FTAZ:IT-M, PC4"
+Task4_Cultivar,leaf_cross_study,GSE245759,GSM7848640,leaf,Moneymaker,Moneymaker,NovaSeq,Illumina NovaSeq 6000,2024/12/31,control [CT-1]
+Task4_Cultivar,leaf_cross_study,GSE245759,GSM7848641,leaf,Moneymaker,Moneymaker,NovaSeq,Illumina NovaSeq 6000,2024/12/31,control [CT-2]
+Task4_Cultivar,leaf_cross_study,GSE245759,GSM7848642,leaf,Moneymaker,Moneymaker,NovaSeq,Illumina NovaSeq 6000,2024/12/31,control [CT-3]
+Task4_Cultivar,leaf_cross_study,GSE245759,GSM7848643,leaf,Moneymaker,Moneymaker,NovaSeq,Illumina NovaSeq 6000,2024/12/31,control + Pseudomonas putida  [CT+Pp-1]
+Task4_Cultivar,leaf_cross_study,GSE196951,GSM5905615,leaf,Moneymaker,Moneymaker,HiSeq 2k,Illumina HiSeq 2500,2022/02/20,"Uninfested control, rep 1 [C1_S49]"
+Task4_Cultivar,leaf_cross_study,GSE196951,GSM5905616,leaf,Moneymaker,Moneymaker,HiSeq 2k,Illumina HiSeq 2500,2022/02/20,"Uninfested control, rep 2 [C2_S50]"
+Task4_Cultivar,leaf_cross_study,GSE196951,GSM5905617,leaf,Moneymaker,Moneymaker,HiSeq 2k,Illumina HiSeq 2500,2022/02/20,"Uninfested control, rep 3 [C5_S51]"
+Task4_Cultivar,leaf_cross_study,GSE196951,GSM5905618,leaf,Moneymaker,Moneymaker,HiSeq 2k,Illumina HiSeq 2500,2022/02/20,"Infested with Lso-free psyllids, rep 1 [J1-1_S52]"
+Task4_Cultivar,leaf_cross_study,GSE125558,GSM3577213,leaf,Moneymaker,Moneymaker,NextSeq,NextSeq 500,2019/12/01,Brg11ΔDBD* rep1 [I18R030c01_01]
+Task4_Cultivar,leaf_cross_study,GSE125558,GSM3577214,leaf,Moneymaker,Moneymaker,NextSeq,NextSeq 500,2019/12/01,Brg11ΔDBD* rep2 [I18R030c02_01]
+Task4_Cultivar,leaf_cross_study,GSE125558,GSM3577215,leaf,Moneymaker,Moneymaker,NextSeq,NextSeq 500,2019/12/01,Brg11ΔDBD* rep3 [I18R030c03_01]
+Task4_Cultivar,leaf_cross_study,GSE125558,GSM3577216,leaf,Moneymaker,Moneymaker,NextSeq,NextSeq 500,2019/12/01,Brg11ΔDBD* rep4 [I18R030c04_01]
+Task4_Cultivar,leaf_cross_study,GSE165807,GSM5050310,leaf,Moneymaker,Moneymaker,HiSeq 2k,Illumina HiSeq 2500,2021/01/30,C_3_S28_L001_R1_001
+Task4_Cultivar,leaf_cross_study,GSE165807,GSM5050311,leaf,Moneymaker,Moneymaker,HiSeq 2k,Illumina HiSeq 2500,2021/01/30,C_4_S29_L001_R1_001
+Task4_Cultivar,leaf_cross_study,GSE165807,GSM5050312,leaf,Moneymaker,Moneymaker,HiSeq 2k,Illumina HiSeq 2500,2021/01/30,C_5_S30_L001_R1_001
+Task4_Cultivar,leaf_cross_study,GSE165807,GSM5050313,leaf,Moneymaker,Moneymaker,HiSeq 2k,Illumina HiSeq 2500,2021/01/30,J1_3_S31_L001_R1_001
+Task4_Cultivar,leaf_bridge_anchor,GSE206365,GSM6252595,leaf,M82,cv. M82 (Tomato cultivar M82),NextSeq,NextSeq 500,2023/01/03,RNA_M82_HS_0h_rep1
+Task4_Cultivar,leaf_bridge_anchor,GSE206365,GSM6252596,leaf,M82,cv. M82 (Tomato cultivar M82),NextSeq,NextSeq 500,2023/01/03,RNA_M82_HS_0h_rep2
+Task4_Cultivar,leaf_bridge_anchor,GSE206365,GSM6252597,leaf,M82,cv. M82 (Tomato cultivar M82),NextSeq,NextSeq 500,2023/01/03,RNA_M82_HS_1h_rep1
+Task4_Cultivar,leaf_bridge_anchor,GSE206365,GSM6252598,leaf,M82,cv. M82 (Tomato cultivar M82),NextSeq,NextSeq 500,2023/01/03,RNA_M82_HS_1h_rep2
+Task4_Cultivar,leaf_bridge_anchor,GSE206365,GSM6252599,leaf,M82,cv. M82 (Tomato cultivar M82),NextSeq,NextSeq 500,2023/01/03,RNA_M82_HS_6h_rep1
+Task4_Cultivar,leaf_bridge_anchor,GSE206365,GSM6252600,leaf,M82,cv. M82 (Tomato cultivar M82),NextSeq,NextSeq 500,2023/01/03,RNA_M82_HS_6h_rep2
+Task4_Cultivar,leaf_cross_study,GSE151277,GSM4570167,leaf,M82,M82,HiSeq 2k,Illumina HiSeq 2500,2020/12/30,D-0d-1
+Task4_Cultivar,leaf_cross_study,GSE151277,GSM4570168,leaf,M82,M82,HiSeq 2k,Illumina HiSeq 2500,2020/12/30,D-0d-2
+Task4_Cultivar,leaf_cross_study,GSE151277,GSM4570169,leaf,M82,M82,HiSeq 2k,Illumina HiSeq 2500,2020/12/30,D-0d-3
+Task4_Cultivar,leaf_cross_study,GSE151277,GSM4570170,leaf,M82,M82,HiSeq 2k,Illumina HiSeq 2500,2020/12/30,D-1d-1
+Task4_Cultivar,leaf_cross_study,GSE264066,GSM8209505,leaf,M82,M82,NovaSeq,Illumina NovaSeq 6000,2024/04/17,CC_WW_3
+Task4_Cultivar,leaf_cross_study,GSE264066,GSM8209506,leaf,M82,M82,NovaSeq,Illumina NovaSeq 6000,2024/04/17,CC_WW_6
+Task4_Cultivar,leaf_cross_study,GSE264066,GSM8209507,leaf,M82,M82,NovaSeq,Illumina NovaSeq 6000,2024/04/17,CC_WW_7
+Task4_Cultivar,leaf_cross_study,GSE264066,GSM8209508,leaf,M82,M82,NovaSeq,Illumina NovaSeq 6000,2024/04/17,CC_S1_16
+Task4_Cultivar,leaf_cross_study,GSE143999,GSM4277876,leaf,M82,M82,HiSeq 2k,Illumina HiSeq 2500,2021/09/09,"Guard cells, M82_1_WT"
+Task4_Cultivar,leaf_cross_study,GSE143999,GSM4277877,leaf,M82,M82,HiSeq 2k,Illumina HiSeq 2500,2021/09/09,"Guard cells, M82_2_WT"
+Task4_Cultivar,leaf_cross_study,GSE143999,GSM4277878,leaf,M82,M82,HiSeq 2k,Illumina HiSeq 2500,2021/09/09,"Guard cells, M82_3_WT"
+Task4_Cultivar,leaf_cross_study,GSE143999,GSM4277879,leaf,M82,M82,HiSeq 2k,Illumina HiSeq 2500,2021/09/09,"Guard cells, pro_1_pro"
+Task4_Cultivar,leaf_cross_study,GSE201432,GSM6063601,leaf,M82,M82,NextSeq,NextSeq 500,2023/08/01,leaf-control rep1
+Task4_Cultivar,leaf_cross_study,GSE201432,GSM6063602,leaf,M82,M82,NextSeq,NextSeq 500,2023/08/01,leaf-control rep2
+Task4_Cultivar,leaf_cross_study,GSE201432,GSM6063603,leaf,M82,M82,NextSeq,NextSeq 500,2023/08/01,leaf-control rep3
+Task4_Cultivar,leaf_cross_study,GSE201432,GSM6063604,leaf,M82,M82,NextSeq,NextSeq 500,2023/08/01,leaf-defoliation 48 rep1
+Task4_Cultivar,leaf_cross_study,GSE126372,GSM3597335,leaf,M82,M82,NextSeq,NextSeq 500,2019/08/01,Leaf_P5_Mock_1
+Task4_Cultivar,leaf_cross_study,GSE126372,GSM3597336,leaf,M82,M82,NextSeq,NextSeq 500,2019/08/01,Leaf_P5_Mock_2
+Task4_Cultivar,leaf_cross_study,GSE126372,GSM3597337,leaf,M82,M82,NextSeq,NextSeq 500,2019/08/01,Leaf_P5_Mock_3
+Task4_Cultivar,leaf_cross_study,GSE126372,GSM3597338,leaf,M82,M82,NextSeq,NextSeq 500,2019/08/01,Leaf_P5_Aux_1
+Task4_Cultivar,leaf_cross_study,GSE137303,GSM4074979,leaf,M82,M82,HiSeq 2k,Illumina HiSeq 2500,2019/09/13,"Leaf, STV-free, rep1"
+Task4_Cultivar,leaf_cross_study,GSE137303,GSM4074980,leaf,M82,M82,HiSeq 2k,Illumina HiSeq 2500,2019/09/13,"Leaf, STV-free, rep2"
+Task4_Cultivar,leaf_cross_study,GSE137303,GSM4074981,leaf,M82,M82,HiSeq 2k,Illumina HiSeq 2500,2019/09/13,"Leaf, STV-free, rep3"
+Task4_Cultivar,leaf_cross_study,GSE137303,GSM4074982,leaf,M82,M82,HiSeq 2k,Illumina HiSeq 2500,2019/09/13,"Leaf, STV-infected, rep1"
+Task4_Cultivar,leaf_cross_study,GSE232676,GSM7371687,leaf,Micro-Tom,MicroTom,NovaSeq,Illumina NovaSeq 6000,2025/10/03,Control tomato sample from 6-week-old intensive vegetative growth phase (biol rep 1)
+Task4_Cultivar,leaf_cross_study,GSE232676,GSM7371688,leaf,Micro-Tom,MicroTom,NovaSeq,Illumina NovaSeq 6000,2025/10/03,Control tomato sample from 6-week-old intensive vegetative growth phase (biol rep 2)
+Task4_Cultivar,leaf_cross_study,GSE232676,GSM7371689,leaf,Micro-Tom,MicroTom,NovaSeq,Illumina NovaSeq 6000,2025/10/03,Control tomato sample from 6-week-old intensive vegetative growth phase (biol rep 3)
+Task4_Cultivar,leaf_cross_study,GSE232676,GSM7371693,leaf,Micro-Tom,MicroTom,NovaSeq,Illumina NovaSeq 6000,2025/10/03,Control tomato sapmle from beginning of berry formation phase (biol rep 1)
+Task4_Cultivar,leaf_cross_study,GSE174607,GSM5320372,leaf,Micro-Tom,Micro-Tom,NovaSeq,Illumina NovaSeq 6000,2021/05/19,Mic_Tom_0h_1
+Task4_Cultivar,leaf_cross_study,GSE174607,GSM5320373,leaf,Micro-Tom,Micro-Tom,NovaSeq,Illumina NovaSeq 6000,2021/05/19,Mic_Tom_0h_2
+Task4_Cultivar,leaf_cross_study,GSE174607,GSM5320374,leaf,Micro-Tom,Micro-Tom,NovaSeq,Illumina NovaSeq 6000,2021/05/19,Mic_Tom_0h_3
+Task4_Cultivar,leaf_cross_study,GSE174607,GSM5320375,leaf,Micro-Tom,Micro-Tom,NovaSeq,Illumina NovaSeq 6000,2021/05/19,Mic_Tom_24h_1
+Task4_Cultivar,leaf_cross_study,GSE273944,GSM8440184,leaf,Micro-Tom,Micro Tom,NovaSeq,Illumina NovaSeq 6000,2024/11/17,W1M_T1_leaf_Water_Mock_1
+Task4_Cultivar,leaf_cross_study,GSE273944,GSM8440185,leaf,Micro-Tom,Micro Tom,NovaSeq,Illumina NovaSeq 6000,2024/11/17,W2M_T1_leaf_Water_Mock_2
+Task4_Cultivar,leaf_cross_study,GSE273944,GSM8440186,leaf,Micro-Tom,Micro Tom,NovaSeq,Illumina NovaSeq 6000,2024/11/17,W3M_T1_leaf_Water_Mock_3
+Task4_Cultivar,leaf_cross_study,GSE273944,GSM8440187,leaf,Micro-Tom,Micro Tom,NovaSeq,Illumina NovaSeq 6000,2024/11/17,W1I_T1_leaf_Water_Infected_1
+Task4_Cultivar,leaf_cross_study,GSE303938,GSM9139254,leaf,Micro-Tom,Micro Tom,NovaSeq,Illumina NovaSeq X Plus,2025/09/22,"RNAseq, control, rep1"
+Task4_Cultivar,leaf_cross_study,GSE303938,GSM9139255,leaf,Micro-Tom,Micro Tom,NovaSeq,Illumina NovaSeq X Plus,2025/09/22,"RNAseq, control, rep2"
+Task4_Cultivar,leaf_cross_study,GSE303938,GSM9139256,leaf,Micro-Tom,Micro Tom,NovaSeq,Illumina NovaSeq X Plus,2025/09/22,"RNAseq, control, rep3"
+Task4_Cultivar,leaf_cross_study,GSE303938,GSM9139257,leaf,Micro-Tom,Micro Tom,NovaSeq,Illumina NovaSeq X Plus,2025/09/22,"RNAseq, ultrasound, rep1"
+Task4_Cultivar,leaf_cross_study,GSE148353,GSM4462432,leaf,Micro-Tom,Micro-TOM,MGI/BGI,BGISEQ-500,2020/04/10,CK01 0h
+Task4_Cultivar,leaf_cross_study,GSE148353,GSM4462433,leaf,Micro-Tom,Micro-TOM,MGI/BGI,BGISEQ-500,2020/04/10,CK02 0h
+Task4_Cultivar,leaf_cross_study,GSE148353,GSM4462434,leaf,Micro-Tom,Micro-TOM,MGI/BGI,BGISEQ-500,2020/04/10,CK03 0h
+Task4_Cultivar,leaf_cross_study,GSE148353,GSM4462435,leaf,Micro-Tom,Micro-TOM,MGI/BGI,BGISEQ-500,2020/04/10,CK21 2h
+Task4_Cultivar,leaf_cross_study,GSE148530,GSM4473194,leaf,Micro-Tom,Micro-TOM,MGI/BGI,BGISEQ-500,2020/04/13,CK01_0h
+Task4_Cultivar,leaf_cross_study,GSE148530,GSM4473195,leaf,Micro-Tom,Micro-TOM,MGI/BGI,BGISEQ-500,2020/04/13,CK02_0h
+Task4_Cultivar,leaf_cross_study,GSE148530,GSM4473196,leaf,Micro-Tom,Micro-TOM,MGI/BGI,BGISEQ-500,2020/04/13,CK03_0h
+Task4_Cultivar,leaf_cross_study,GSE148530,GSM4473197,leaf,Micro-Tom,Micro-TOM,MGI/BGI,BGISEQ-500,2020/04/13,CK31_3h
+Task4_Cultivar,leaf_cross_study,GSE148887,GSM4485162,leaf,Micro-Tom,Micro-TOM,MGI/BGI,BGISEQ-500,2020/04/19,"Leaf, CK01 0h"
+Task4_Cultivar,leaf_cross_study,GSE148887,GSM4485163,leaf,Micro-Tom,Micro-TOM,MGI/BGI,BGISEQ-500,2020/04/19,"Leaf, CK02 0h"
+Task4_Cultivar,leaf_cross_study,GSE148887,GSM4485164,leaf,Micro-Tom,Micro-TOM,MGI/BGI,BGISEQ-500,2020/04/19,"Leaf, CK03 0h"
+Task4_Cultivar,leaf_cross_study,GSE148887,GSM4485165,leaf,Micro-Tom,Micro-TOM,MGI/BGI,BGISEQ-500,2020/04/19,"Leaf, CK41 4h"
+Task4_Cultivar,leaf_cross_study,GSE64087,GSM1564143,leaf,Ailsa Craig,Ailsa Craig,HiSeq 2k,Illumina HiSeq 2000,2015/09/14,Control 1
+Task4_Cultivar,leaf_cross_study,GSE64087,GSM1564144,leaf,Ailsa Craig,Ailsa Craig,HiSeq 2k,Illumina HiSeq 2000,2015/09/14,Control 2
+Task4_Cultivar,leaf_cross_study,GSE64087,GSM1564145,leaf,Ailsa Craig,Ailsa Craig,HiSeq 2k,Illumina HiSeq 2000,2015/09/14,Control 3
+Task4_Cultivar,leaf_cross_study,GSE64087,GSM1564146,leaf,Ailsa Craig,Ailsa Craig,HiSeq 2k,Illumina HiSeq 2000,2015/09/14,DC3000 1
+Task4_Cultivar,leaf_cross_study,GSE235023,GSM7493338,leaf,Ailsa Craig,cv. Alisa Craig,NovaSeq,Illumina NovaSeq 6000,2023/06/20,ACY1
+Task4_Cultivar,leaf_cross_study,GSE235023,GSM7493339,leaf,Ailsa Craig,cv. Alisa Craig,NovaSeq,Illumina NovaSeq 6000,2023/06/20,ACY2
+Task4_Cultivar,leaf_cross_study,GSE90747,GSM2411747,leaf,Ailsa Craig,Ailsa Craig (AC),HiSeq 2k,Illumina HiSeq 2500,2016/12/02,SlCycB2-OE
+Task4_Cultivar,reference_genome_anchor,GSE140537,GSM4173803,leaf,Heinz 1706,Heinz 1706,HiSeq 2k,Illumina HiSeq 2500,2022/10/01,0dpi-L1
+Task4_Cultivar,reference_genome_anchor,GSE140537,GSM4173804,leaf,Heinz 1706,Heinz 1706,HiSeq 2k,Illumina HiSeq 2500,2022/10/01,0dpi-L2
+Task4_Cultivar,reference_genome_anchor,GSE140537,GSM4173805,leaf,Heinz 1706,Heinz 1706,HiSeq 2k,Illumina HiSeq 2500,2022/10/01,0dpi-L3
+Task4_Cultivar,reference_genome_anchor,GSE140537,GSM4173806,leaf,Heinz 1706,Heinz 1706,HiSeq 2k,Illumina HiSeq 2500,2022/10/01,0dpi-L4
+Task4_Cultivar,stem_bridge_cross_organ,GSE255611,GSM8075942,stem/shoot,M82,M82,NextSeq,NextSeq 500,2024/02/29,M82FR06hInternode rep1
+Task4_Cultivar,stem_bridge_cross_organ,GSE255611,GSM8075943,stem/shoot,M82,M82,NextSeq,NextSeq 500,2024/02/29,M82FR30hPith rep1
+Task4_Cultivar,stem_bridge_cross_organ,GSE255611,GSM8075944,stem/shoot,M82,M82,NextSeq,NextSeq 500,2024/02/29,M82FR48hPith rep1
+Task4_Cultivar,stem_bridge_cross_organ,GSE255611,GSM8075945,stem/shoot,M82,M82,NextSeq,NextSeq 500,2024/02/29,M82FR06hInternode rep2
+Task4_Cultivar,stem_bridge_cross_organ,GSE255611,GSM8075946,stem/shoot,M82,M82,NextSeq,NextSeq 500,2024/02/29,M82FR24hInternode rep2
+Task4_Cultivar,stem_bridge_cross_organ,GSE255611,GSM8075947,stem/shoot,M82,M82,NextSeq,NextSeq 500,2024/02/29,M82FR30hInternode rep2
+Task4_Cultivar,stem_bridge_cross_organ,GSE255611,GSM8075982,stem/shoot,Moneymaker,MM,NextSeq,NextSeq 500,2024/02/29,MMFR06hInternode rep1
+Task4_Cultivar,stem_bridge_cross_organ,GSE255611,GSM8075983,stem/shoot,Moneymaker,MM,NextSeq,NextSeq 500,2024/02/29,MMFR24hInternode rep1
+Task4_Cultivar,stem_bridge_cross_organ,GSE255611,GSM8075984,stem/shoot,Moneymaker,MM,NextSeq,NextSeq 500,2024/02/29,MMFR30hInternode rep1
+Task4_Cultivar,stem_bridge_cross_organ,GSE255611,GSM8075985,stem/shoot,Moneymaker,MM,NextSeq,NextSeq 500,2024/02/29,MMFR48hInternode rep1
+Task4_Cultivar,stem_bridge_cross_organ,GSE255611,GSM8075986,stem/shoot,Moneymaker,MM,NextSeq,NextSeq 500,2024/02/29,MMFR30hPith rep1
+Task4_Cultivar,stem_bridge_cross_organ,GSE255611,GSM8075987,stem/shoot,Moneymaker,MM,NextSeq,NextSeq 500,2024/02/29,MMFR48hPith rep1

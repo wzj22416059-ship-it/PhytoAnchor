@@ -1,0 +1,759 @@
+[
+  {
+    "doi": "10.1093/biostatistics/kxj037",
+    "title": "Adjusting batch effects in microarray expression data using empirical Bayes methods",
+    "journal": "Biostatistics",
+    "year": 2007,
+    "authors": "Johnson W. Evan, Li Cheng, Rabinovic Ariel",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1093/nargab/lqaa078",
+    "title": "ComBat-seq: batch effect adjustment for RNA-seq count data",
+    "journal": "NAR Genomics and Bioinformatics",
+    "year": 2020,
+    "authors": "Zhang Yuqing, Parmigiani Giovanni, Johnson W Evan",
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>The benefit of integrating batches of genomic data to increase statistical power is often hindered by batch effects, or unwanted variation in data caused by differences in technical factors across batches. It is therefore critical to effectively address batch effects in genomic data to overcome these challenges. Many existing methods for batch effects adjustment assume the data follow a continuous, bell-shaped Gaussian distribution. However in RNA-seq studies the data are typically skewed, over-dispersed counts, so this assumption is not appropriate and may lead to erroneous results. Negative binomial regression models have been used previously to better capture the properties of counts. We developed a batch correction method, ComBat-seq, using a negative binomial regression model that retains the integer nature of count data in RNA-seq studies, making the batch adjusted data compatible with common differential expression software packages that require integer counts. We show in realistic simulations that the ComBat-seq adjusted data results in better statistical power and control of false positives in differential expression compared to data adjusted by the other available methods. We further demonstrated in a real data example that ComBat-seq successfully removes batch effects and recovers the biological signal in the data.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1371/journal.pgen.0030161",
+    "title": "Capturing Heterogeneity in Gene Expression Studies by Surrogate Variable Analysis",
+    "journal": "PLoS Genetics",
+    "year": 2007,
+    "authors": "Leek Jeffrey T, Storey John D",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1093/bioinformatics/bts034",
+    "title": "The\n                    <tt>sva</tt>\n                    package for removing batch effects and other unwanted variation in high-throughput experiments",
+    "journal": "Bioinformatics",
+    "year": 2012,
+    "authors": "Leek Jeffrey T., Johnson W. Evan, Parker Hilary S., Jaffe Andrew E.",
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>Summary: Heterogeneity and latent variables are now widely recognized as major sources of bias and variability in high-throughput experiments. The most well-known source of latent variation in genomic experiments are batch effects—when samples are processed on different days, in different groups or by different people. However, there are also a large number of other variables that may have a major impact on high-throughput measurements. Here we describe the sva package for identifying, estimating and removing unwanted sources of variation in high-throughput experiments. The sva package supports surrogate variable estimation with the sva function, direct adjustment for known batch effects with the ComBat function and adjustment for batch and latent variables in prediction problems with the fsva function.</jats:p>\n                  <jats:p>Availability: The R package sva is freely available from http://www.bioconductor.org.</jats:p>\n                  <jats:p>Contact:  jleek@jhsph.edu</jats:p>\n                  <jats:p>Supplementary information:  Supplementary data are available at Bioinformatics online.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.7717/peerj.561",
+    "title": "Removing batch effects for prediction problems with frozen surrogate variable analysis",
+    "journal": "PeerJ",
+    "year": 2014,
+    "authors": "Parker Hilary S., Corrada Bravo Héctor, Leek Jeffrey T.",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1038/nbt.2931",
+    "title": "Normalization of RNA-seq data using factor analysis of control genes or samples",
+    "journal": "Nature Biotechnology",
+    "year": 2014,
+    "authors": "Risso Davide, Ngai John, Speed Terence P, Dudoit Sandrine",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1093/biostatistics/kxr034",
+    "title": "Using control genes to correct for unwanted variation in microarray data",
+    "journal": "Biostatistics",
+    "year": 2012,
+    "authors": "Gagnon-Bartsch J. A., Speed T. P.",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1093/nar/gkz433",
+    "title": "A new normalization for Nanostring nCounter gene expression data",
+    "journal": "Nucleic Acids Research",
+    "year": 2019,
+    "authors": "Molania Ramyar, Gagnon-Bartsch Johann A, Dobrovic Alexander, Speed Terence P",
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>The Nanostring nCounter gene expression assay uses molecular barcodes and single molecule imaging to detect and count hundreds of unique transcripts in a single reaction. These counts need to be normalized to adjust for the amount of sample, variations in assay efficiency and other factors. Most users adopt the normalization approach described in the nSolver analysis software, which involves background correction based on the observed values of negative control probes, a within-sample normalization using the observed values of positive control probes and normalization across samples using reference (housekeeping) genes. Here we present a new normalization method, Removing Unwanted Variation-III (RUV-III), which makes vital use of technical replicates and suitable control genes. We also propose an approach using pseudo-replicates when technical replicates are not available. The effectiveness of RUV-III is illustrated on four different datasets. We also offer suggestions on the design and analysis of studies involving this technology.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1038/s41587-022-01440-w",
+    "title": "Removing unwanted variation from large-scale RNA sequencing data with PRPS",
+    "journal": "Nature Biotechnology",
+    "year": 2023,
+    "authors": "Molania Ramyar, Foroutan Momeneh, Gagnon-Bartsch Johann A., Gandolfo Luke C.",
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>Accurate identification and effective removal of unwanted variation is essential to derive meaningful biological results from RNA sequencing (RNA-seq) data, especially when the data come from large and complex studies. Using RNA-seq data from The Cancer Genome Atlas (TCGA), we examined several sources of unwanted variation and demonstrate here how these can significantly compromise various downstream analyses, including cancer subtype identification, association between gene expression and survival outcomes and gene co-expression analysis. We propose a strategy, called pseudo-replicates of pseudo-samples (PRPS), for deploying our recently developed normalization method, called removing unwanted variation III (RUV-III), to remove the variation caused by library size, tumor purity and batch effects in TCGA RNA-seq data. We illustrate the value of our approach by comparing it to the standard TCGA normalizations on several TCGA RNA-seq datasets. RUV-III with PRPS can be used to integrate and normalize other large transcriptomic datasets coming from multiple laboratories or platforms.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1093/nar/gkac486",
+    "title": "RUV-III-NB: normalization of single cell RNA-seq data",
+    "journal": "Nucleic Acids Research",
+    "year": 2022,
+    "authors": "Salim Agus, Molania Ramyar, Wang Jianan, De Livera Alysha",
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>Normalization of single cell RNA-seq data remains a challenging task. The performance of different methods can vary greatly between datasets when unwanted factors and biology are associated. Most normalization methods also only remove the effects of unwanted variation for the cell embedding but not from gene-level data typically used for differential expression (DE) analysis to identify marker genes. We propose RUV-III-NB, a method that can be used to remove unwanted variation from both the cell embedding and gene-level counts. Using pseudo-replicates, RUV-III-NB explicitly takes into account potential association with biology when removing unwanted variation. The method can be used for both UMI or read counts and returns adjusted counts that can be used for downstream analyses such as clustering, DE and pseudotime analyses. Using published datasets with different technological platforms, kinds of biology and levels of association between biology and unwanted variation, we show that RUV-III-NB manages to remove library size and batch effects, strengthen biological signals, improve DE analyses, and lead to results exhibiting greater concordance with independent datasets of the same kind. The performance of RUV-III-NB is consistent and is not sensitive to the number of factors assumed to contribute to the unwanted variation.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1093/bioinformatics/19.2.185",
+    "title": "A comparison of normalization methods for high density\noligonucleotide array data based on variance and bias",
+    "journal": "Bioinformatics",
+    "year": 2003,
+    "authors": "Bolstad B.M., Irizarry R.A, Åstrand M., Speed T.P.",
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>Motivation: When running experiments that involve multiple high density oligonucleotide arrays, it is important to remove sources of variation between arrays of non-biological origin. Normalization is a process for reducing this variation. It is common to see non-linear relations between arrays and the standard normalization provided by Affymetrix does not perform well in these situations.</jats:p>\n                  <jats:p>Results: We present three methods of performing normalization at the probe intensity level. These methods are called complete data methods because they make use of data from all arrays in an experiment to form the normalizing relation. These algorithms are compared to two methods that make use of a baseline array: a one number scaling based algorithm and a method that uses a non-linear normalizing relation by comparing the variability and bias of an expression measure. Two publicly available datasets are used to carry out the comparisons. The simplest and quickest complete data method is found to perform favorably.</jats:p>\n                  <jats:p>Availability: Software implementing all three of the complete data normalization methods is available as part of the R package Affy, which is a part of the Bioconductor project http://www.bioconductor.org.</jats:p>\n                  <jats:p>Contact: bolstad@stat.berkeley.edu.</jats:p>\n                  <jats:p>Supplementary information: Additional figures may be found at http://www.stat.berkeley.edu/~bolstad/normalize/index.html</jats:p>\n                  <jats:p>* To whom correspondence should be addressed.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1093/bioinformatics/bty026",
+    "title": "Feature specific quantile normalization enables cross-platform classification of molecular subtypes using gene expression data",
+    "journal": "Bioinformatics",
+    "year": 2018,
+    "authors": "Franks Jennifer M, Cai Guoshuai, Whitfield Michael L",
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:sec>\n                    <jats:title>Motivation</jats:title>\n                    <jats:p>Molecular subtypes of cancers and autoimmune disease, defined by transcriptomic profiling, have provided insight into disease pathogenesis, molecular heterogeneity and therapeutic responses. However, technical biases inherent to different gene expression profiling platforms present a unique problem when analyzing data generated from different studies. Currently, there is a lack of effective methods designed to eliminate platform-based bias. We present a method to normalize and classify RNA-seq data using machine learning classifiers trained on DNA microarray data and molecular subtypes in two datasets: breast invasive carcinoma (BRCA) and colorectal cancer (CRC).</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Results</jats:title>\n                    <jats:p>Multiple analyses show that feature specific quantile normalization (FSQN) successfully removes platform-based bias from RNA-seq data, regardless of feature scaling or machine learning algorithm. We achieve up to 98% accuracy for BRCA data and 97% accuracy for CRC data in assigning molecular subtypes to RNA-seq data normalized using FSQN and a support vector machine trained exclusively on DNA microarray data. We find that maximum accuracy was achieved when normalizing RNA-seq datasets that contain at least 25 samples. FSQN allows comparison of RNA-seq data to existing DNA microarray datasets. Using these techniques, we can successfully leverage information from existing gene expression data in new analyses despite different platforms used for gene expression profiling.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Availability and implementation</jats:title>\n                    <jats:p>FSQN has been submitted as an R package to CRAN. All code used for this study is available on Github (https://github.com/jenniferfranks/FSQN).</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Supplementary information</jats:title>\n                    <jats:p>Supplementary data are available at Bioinformatics online.</jats:p>\n                  </jats:sec>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1093/biostatistics/kxp059",
+    "title": "Frozen robust multiarray analysis (fRMA)",
+    "journal": "Biostatistics",
+    "year": 2010,
+    "authors": "McCall M. N., Bolstad B. M., Irizarry R. A.",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.7717/peerj.1621",
+    "title": "Cross-platform normalization of microarray and RNA-seq data for machine learning applications",
+    "journal": "PeerJ",
+    "year": 2016,
+    "authors": "Thompson Jeffrey A., Tan Jie, Greene Casey S.",
+    "abstract": "<jats:p>\n                    Large, publicly available gene expression datasets are often analyzed with the aid of machine learning algorithms. Although RNA-seq is increasingly the technology of choice, a wealth of expression data already exist in the form of microarray data. If machine learning models built from legacy data can be applied to RNA-seq data, larger, more diverse training datasets can be created and validation can be performed on newly generated data. We developed Training Distribution Matching (TDM), which transforms RNA-seq data for use with models constructed from legacy platforms. We evaluated TDM, as well as quantile normalization, nonparanormal transformation, and a simple\n                    <jats:italic>log</jats:italic>\n                    <jats:sub>2</jats:sub>\n                    transformation, on both simulated and biological datasets of gene expression. Our evaluation included both supervised and unsupervised machine learning approaches. We found that TDM exhibited consistently strong performance across settings and that quantile normalization also performed well in many circumstances. We also provide a TDM package for the R programming language.\n                  </jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1016/j.ygeno.2014.03.001",
+    "title": "YuGene: A simple approach to scale gene expression data derived from different platforms for integrated analyses",
+    "journal": "Genomics",
+    "year": 2014,
+    "authors": "Lê Cao Kim-Anh, Rohart Florian, McHugh Leo, Korn Othmar",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1093/nar/gkab554",
+    "title": "Rank-in: enabling integrative analysis across microarray and RNA-seq for cancer",
+    "journal": "Nucleic Acids Research",
+    "year": 2021,
+    "authors": "Tang Kailin, Ji Xuejie, Zhou Mengdi, Deng Zeliang",
+    "abstract": "<jats:title>Abstract</jats:title>\n               <jats:p>Though transcriptomics technologies evolve rapidly in the past decades, integrative analysis of mixed data between microarray and RNA-seq remains challenging due to the inherent variability difference between them. Here, Rank-In was proposed to correct the nonbiological effects across the two technologies, enabling freely blended data for consolidated analysis. Rank-In was rigorously validated via the public cell and tissue samples tested by both technologies. On the two reference samples of the SEQC project, Rank-In not only perfectly classified the 44 profiles but also achieved the best accuracy of 0.9 on predicting TaqMan-validated DEGs. More importantly, on 327 Glioblastoma (GBM) profiles and 248, 523 heterogeneous colon cancer profiles respectively, only Rank-In can successfully discriminate every single cancer profile from normal controls, while the others cannot. Further on different sizes of mixed seq-array GBM profiles, Rank-In can robustly reproduce a median range of DEG overlapping from 0.74 to 0.83 among top genes, whereas the others never exceed 0.72. Being the first effective method enabling mixed data of cross-technology analysis, Rank-In welcomes hybrid of array and seq profiles for integrative study on large/small, paired/unpaired and balanced/imbalanced samples, opening possibility to reduce sampling space of clinical cancer patients. Rank-In can be accessed at http://www.badd-cao.net/rank-in/index.html.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1093/bioinformatics/btn083",
+    "title": "Merging two gene-expression studies via cross-platform normalization",
+    "journal": "Bioinformatics",
+    "year": 2008,
+    "authors": "Shabalin Andrey A., Tjelmeland Håkon, Fan Cheng, Perou Charles M.",
+    "abstract": "<jats:title>Abstract</jats:title>\n               <jats:p>Motivation: Gene-expression microarrays are currently being applied in a variety of biomedical applications. This article considers the problem of how to merge datasets arising from different gene-expression studies of a common organism and phenotype. Of particular interest is how to merge data from different technological platforms.</jats:p>\n               <jats:p>Results: The article makes two contributions to the problem. The first is a simple cross-study normalization method, which is based on linked gene/sample clustering of the given datasets. The second is the introduction and description of several general validation measures that can be used to assess and compare cross-study normalization methods. The proposed normalization method is applied to three existing breast cancer datasets, and is compared to several competing normalization methods using the proposed validation measures.</jats:p>\n               <jats:p>Availability: The supplementary materials and XPN Matlab code are publicly available at website: https://genome.unc.edu/xpn</jats:p>\n               <jats:p>Contact:  shabalin@email.unc.edu</jats:p>\n               <jats:p>Supplementary information: Supplementary data are available at Bioinformatics online.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.64898/2026.05.11.724309",
+    "title": "PXN Unlocks the Power of Public Gene Expression Data Through Cross-Technology Integration",
+    "err": "list index out of range",
+    "year": "2026",
+    "pmcid": "PMC13192934",
+    "isOA": true,
+    "authors": "Sui, Yu, Erdengasileng, Zhang, Qiu",
+    "abstract": "<jats:title>Abstract</jats:title>\n                <jats:p>The immense value of public gene expression repositories is constrained by the lack of compatibility among datasets generated from diverse experimental technologies. Differences in measurement scales, probe chemistries, and signal distributions create systematic discrepancies across platforms and laboratories. These inconsistencies make large-scale integrative analysis nearly impossible, even though such studies could achieve great statistical power and improved reproducibility. We introduce PXN, a probabilistic machine learning framework that captures a unified representation of biological signal across multiple gene expression technologies. Once trained, PXN can seamlessly translate data between multiple platforms, preserving informative biological variation while removing technology-specific biases. In benchmarking studies, PXN consistently outperforms existing normalization methods in cross-platform accuracy and substantially enhances the power of differential expression analysis. Importantly, we show that PXN is powerful enough to bridge even the most challenging technological divide—between microarray and RNA-seq. This capability provides a scalable route for integrating legacy microarray data with modern RNA-seq studies. By enabling direct comparison and integration of heterogeneous datasets, PXN unlocks the full potential of public repositories for future biological discovery and therapeutic innovation.</jats:p>"
+  },
+  {
+    "doi": "10.1093/bioinformatics/btw650",
+    "title": "Improving cross-study prediction through addon batch effect adjustment or addon normalization",
+    "journal": "Bioinformatics",
+    "year": 2017,
+    "authors": "Hornung Roman, Causeur David, Bernau Christoph, Boulesteix Anne-Laure",
+    "abstract": "<jats:title>Abstract</jats:title>\n               <jats:sec>\n                  <jats:title>Motivation</jats:title>\n                  <jats:p>To date most medical tests derived by applying classification methods to high-dimensional molecular data are hardly used in clinical practice. This is partly because the prediction error resulting when applying them to external data is usually much higher than internal error as evaluated through within-study validation procedures. We suggest the use of addon normalization and addon batch effect removal techniques in this context to reduce systematic differences between external data and the original dataset with the aim to improve prediction performance.</jats:p>\n               </jats:sec>\n               <jats:sec>\n                  <jats:title>Results</jats:title>\n                  <jats:p>We evaluate the impact of addon normalization and seven batch effect removal methods on cross-study prediction performance for several common classifiers using a large collection of microarray gene expression datasets, showing that some of these techniques reduce prediction error.</jats:p>\n               </jats:sec>\n               <jats:sec>\n                  <jats:title>Availability and Implementation</jats:title>\n                  <jats:p>All investigated addon methods are implemented in our R package bapred.</jats:p>\n               </jats:sec>\n               <jats:sec>\n                  <jats:title>Supplementary information</jats:title>\n                  <jats:p>Supplementary data are available at Bioinformatics online.</jats:p>\n               </jats:sec>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1093/bioinformatics/btg385",
+    "title": "Adjustment of systematic microarray data biases",
+    "journal": "Bioinformatics",
+    "year": 2004,
+    "authors": "Benito Monica, Parker Joel, Du Quan, Wu Junyuan",
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>Motivation: Systematic differences due to experimental features of microarray experiments are present in most large microarray data sets. Many different experimental features can cause biases including different sources of RNA, different production lots of microarrays or different microarray platforms. These systematic effects present a substantial hurdle to the analysis of microarray data.</jats:p>\n                  <jats:p>Results: We present here a new method for the identification and adjustment of systematic biases that are present within microarray data sets. Our approach is based on modern statistical discrimination methods and is shown to be very effective in removing systematic biases present in a previously published breast tumor cDNA microarray data set. The new method of ‘Distance Weighted Discrimination (DWD)’ is shown to be better than Support Vector Machines and Singular Value Decomposition for the adjustment of systematic microarray effects. In addition, it is shown to be of general use as a tool for the discrimination of systematic problems present in microarray data sets, including the merging of two breast tumor data sets completed on different microarray platforms.</jats:p>\n                  <jats:p>Availability: Matlab software to perform DWD can be retrieved from https://genome.unc.edu/pubsup/dwd/</jats:p>\n                  <jats:p>Supplementary information: The complete figures that represent the cluster diagrams in Figure 6 and other figures are available at https://genome.unc.edu/pubsup/dwd/</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1016/j.ygeno.2012.08.003",
+    "title": "A single-sample microarray normalization method to facilitate personalized-medicine workflows",
+    "journal": "Genomics",
+    "year": 2012,
+    "authors": "Piccolo Stephen R., Sun Ying, Campbell Joshua D., Lenburg Marc E.",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1073/pnas.1305823110",
+    "title": "Multiplatform single-sample estimates of transcriptional activation",
+    "journal": "Proceedings of the National Academy of Sciences",
+    "year": 2013,
+    "authors": "Piccolo Stephen R., Withers Michelle R., Francis Owen E., Bild Andrea H.",
+    "abstract": "<jats:title>Significance</jats:title>\n                  <jats:p>We present our Universal exPression Code (UPC) approach for deriving “barcodes,” which estimate the active/inactive state of genes in a sample. UPCs normalize for technological variance and standardize data so they can be combined across microarray and RNA-sequencing experiments with high concordance. Because our method is applied to one sample at a time and thus bypasses the need to standardize samples together, it is distinctively suitable for situations in which samples arrive serially rather than in batches. We demonstrate our method’s utility in various biomedical research applications and compare against technology-specific approaches.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1093/nar/gkv007",
+    "title": "limma powers differential expression analyses for RNA-sequencing and microarray studies",
+    "journal": "Nucleic Acids Research",
+    "year": 2015,
+    "authors": "Ritchie Matthew E., Phipson Belinda, Wu Di, Hu Yifang",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1093/biostatistics/kxv027",
+    "title": "Methods that remove batch effects while retaining group differences may lead to exaggerated confidence in downstream analyses",
+    "journal": "Biostatistics",
+    "year": 2016,
+    "authors": "Nygaard Vegard, Rødland Einar Andreas, Hovig Eivind",
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>Removal of, or adjustment for, batch effects or center differences is generally required when such effects are present in data. In particular, when preparing microarray gene expression data from multiple cohorts, array platforms, or batches for later analyses, batch effects can have confounding effects, inducing spurious differences between study groups. Many methods and tools exist for removing batch effects from data. However, when study groups are not evenly distributed across batches, actual group differences may induce apparent batch differences, in which case batch adjustments may bias, usually deflate, group differences. Some tools therefore have the option of preserving the difference between study groups, e.g. using a two-way ANOVA model to simultaneously estimate both group and batch effects. Unfortunately, this approach may systematically induce incorrect group differences in downstream analyses when groups are distributed between the batches in an unbalanced manner. The scientific community seems to be largely unaware of how this approach may lead to false discoveries.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1038/nbt.4091",
+    "title": "Batch effects in single-cell RNA-sequencing data are corrected by matching mutual nearest neighbors",
+    "journal": "Nature Biotechnology",
+    "year": 2018,
+    "authors": "Haghverdi Laleh, Lun Aaron T L, Morgan Michael D, Marioni John C",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1038/s41592-019-0619-0",
+    "title": "Fast, sensitive and accurate integration of single-cell data with Harmony",
+    "journal": "Nature Methods",
+    "year": 2019,
+    "authors": "Korsunsky Ilya, Millard Nghia, Fan Jean, Slowikowski Kamil",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1038/s41467-026-70582-1",
+    "title": "A metrological foundation for absolute transcriptomics using International System of Units-anchored calibrators",
+    "journal": "Nature Communications",
+    "year": 2026,
+    "authors": "Zhang Yu, Yang Bingwen, Yu Ying, Wang Xia",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1186/1471-2164-15-419",
+    "title": "Comparison of RNA-Seq by poly (A) capture, ribosomal RNA depletion, and DNA microarray for expression profiling",
+    "journal": "BMC Genomics",
+    "year": 2014,
+    "authors": "Zhao Wei, He Xiaping, Hoadley Katherine A, Parker Joel S",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1038/s41598-018-23226-4",
+    "title": "Evaluation of two main RNA-seq approaches for gene quantification in clinical RNA sequencing: polyA+ selection versus rRNA depletion",
+    "journal": "Scientific Reports",
+    "year": 2018,
+    "authors": "Zhao Shanrong, Zhang Ying, Gamini Ramya, Zhang Baohong",
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>To allow efficient transcript/gene detection, highly abundant ribosomal RNAs (rRNA) are generally removed from total RNA either by positive polyA+ selection or by rRNA depletion (negative selection) before sequencing. Comparisons between the two methods have been carried out by various groups, but the assessments have relied largely on non-clinical samples. In this study, we evaluated these two RNA sequencing approaches using human blood and colon tissue samples. Our analyses showed that rRNA depletion captured more unique transcriptome features, whereas polyA+ selection outperformed rRNA depletion with higher exonic coverage and better accuracy of gene quantification. For blood- and colon-derived RNAs, we found that 220% and 50% more reads, respectively, would have to be sequenced to achieve the same level of exonic coverage in the rRNA depletion method compared with the polyA+ selection method. Therefore, in most cases we strongly recommend polyA+ selection over rRNA depletion for gene quantification in clinical RNA sequencing. Our evaluation revealed that a small number of lncRNAs and small RNAs made up a large fraction of the reads in the rRNA depletion RNA sequencing data. Thus, we recommend that these RNAs are specifically depleted to improve the sequencing depth of the remaining RNAs.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1186/gb-2011-12-2-r16",
+    "title": "Genomewide characterization of non-polyadenylated RNAs",
+    "journal": "Genome Biology",
+    "year": 2011,
+    "authors": "Yang Li, Duff Michael O, Graveley Brenton R, Carmichael Gordon G",
+    "abstract": "<jats:title>Abstract</jats:title><jats:sec>\n                        <jats:title>Background</jats:title>\n                        <jats:p>RNAs can be physically classified into poly(A)+ or poly(A)- transcripts according to the presence or absence of a poly(A) tail at their 3' ends. Current deep sequencing approaches largely depend on the enrichment of transcripts with a poly(A) tail, and therefore offer little insight into the nature and expression of transcripts that lack poly(A) tails.</jats:p>\n                     </jats:sec><jats:sec>\n                        <jats:title>Results</jats:title>\n                        <jats:p>We have used deep sequencing to explore the repertoire of both poly(A)+ and poly(A)- RNAs from HeLa cells and H9 human embryonic stem cells (hESCs). Using stringent criteria, we found that while the majority of transcripts are poly(A)+, a significant portion of transcripts are either poly(A)- or bimorphic, being found in both the poly(A)+ and poly(A)- populations. Further analyses revealed that many mRNAs may not contain classical long poly(A) tails and such messages are overrepresented in specific functional categories. In addition, we surprisingly found that a few excised introns accumulate in cells and thus constitute a new class of non-polyadenylated long non-coding RNAs. Finally, we have identified a specific subset of poly(A)- histone mRNAs, including two histone H1 variants, that are expressed in undifferentiated hESCs and are rapidly diminished upon differentiation; further, these same histone genes are induced upon reprogramming of fibroblasts to induced pluripotent stem cells.</jats:p>\n                     </jats:sec><jats:sec>\n                        <jats:title>Conclusions</jats:title>\n                        <jats:p>We offer a rich source of data that allows a deeper exploration of the poly(A)- landscape of the eukaryotic transcriptome. The approach we present here also applies to the analysis of the poly(A)- transcriptomes of other organisms.</jats:p>\n                     </jats:sec>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1186/1471-2164-15-675",
+    "title": "Influence of RNA extraction methods and library selection schemes on RNA-seq data",
+    "journal": "BMC Genomics",
+    "year": 2014,
+    "authors": "Sultan Marc, Amstislavskiy Vyacheslav, Risch Thomas, Schuette Moritz",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1186/s12864-017-3827-y",
+    "title": "A comprehensive assessment of RNA-seq protocols for degraded and low-quantity samples",
+    "journal": "BMC Genomics",
+    "year": 2017,
+    "authors": "Schuierer Sven, Carbone Walter, Knehr Judith, Petitjean Virginie",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1093/nar/gkv005",
+    "title": "Interaction between the RNA-dependent ATPase and poly(A) polymerase subunits of the TRAMP complex is mediated by short peptides and important for snoRNA processing",
+    "journal": "Nucleic Acids Research",
+    "year": 2015,
+    "authors": "Losh Jillian S., King Alejandra Klauer, Bakelar Jeremy, Taylor Lacy",
+    "abstract": "<jats:title>Abstract</jats:title>\n               <jats:p>The RNA exosome is one of the main 3′ to 5′ exoribonucleases in eukaryotic cells. Although it is responsible for degradation or processing of a wide variety of substrate RNAs, it is very specific and distinguishes between substrate and non-substrate RNAs as well as between substrates that need to be 3′ processed and those that need to be completely degraded. This specificity does not appear to be determined by the exosome itself but rather by about a dozen other proteins. Four of these exosome cofactors have enzymatic activity, namely, the nuclear RNA-dependent ATPase Mtr4, its cytoplasmic paralog Ski2 and the nuclear non-canonical poly(A) polymerases, Trf4 and Trf5. Mtr4 and either Trf4 or Trf5 assemble into a TRAMP complex. However, how these enzymes assemble into a TRAMP complex and the functional consequences of TRAMP complex assembly remain unknown. Here, we identify an important interaction site between Mtr4 and Trf5, and show that disrupting the Mtr4/Trf interaction disrupts specific TRAMP and exosome functions, including snoRNA processing.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1038/nbt.2957",
+    "title": "A comprehensive assessment of RNA-seq accuracy, reproducibility and information content by the Sequencing Quality Control Consortium",
+    "journal": "Nature Biotechnology",
+    "year": 2014,
+    "authors": "",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1016/j.cell.2012.10.012",
+    "title": "Revisiting Global Gene Expression Analysis",
+    "journal": "Cell",
+    "year": 2012,
+    "authors": "Lovén Jakob, Orlando David A., Sigova Alla A., Lin Charles Y.",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1101/gr.121095.111",
+    "title": "Synthetic spike-in standards for RNA-seq experiments",
+    "journal": "Genome Research",
+    "year": 2011,
+    "authors": "Jiang Lichun, Schlesinger Felix, Davis Carrie A., Zhang Yu",
+    "abstract": "<jats:p>\n                    High-throughput sequencing of cDNA (RNA-seq) is a widely deployed transcriptome profiling and annotation technique, but questions about the performance of different protocols and platforms remain. We used a newly developed pool of 96 synthetic RNAs with various lengths, and GC content covering a 2\n                    <jats:sup>20</jats:sup>\n                    concentration range as spike-in controls to measure sensitivity, accuracy, and biases in RNA-seq experiments as well as to derive standard curves for quantifying the abundance of transcripts. We observed linearity between read density and RNA input over the entire detection range and excellent agreement between replicates, but we observed significantly larger imprecision than expected under pure Poisson sampling errors. We use the control RNAs to directly measure reproducible protocol-dependent biases due to GC content and transcript length as well as stereotypic heterogeneity in coverage across transcripts correlated with position relative to RNA termini and priming sequence bias. These effects lead to biased quantification for short transcripts and individual exons, which is a serious problem for measurements of isoform abundances, but that can partially be corrected using appropriate models of bias. By using the control RNAs, we derive limits for the discovery and detection of rare transcripts in RNA-seq experiments. By using data collected as part of the model organism and human Encyclopedia of DNA Elements projects (ENCODE and modENCODE), we demonstrate that external RNA controls are a useful resource for evaluating sensitivity and accuracy of RNA-seq experiments for transcriptome discovery and quantification. These quality metrics facilitate comparable analysis across different samples, protocols, and platforms.\n                  </jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1104/pp.105.063743",
+    "title": "Genome-Wide Identification and Testing of Superior Reference Genes for Transcript Normalization in Arabidopsis",
+    "journal": "Plant Physiology",
+    "year": 2005,
+    "authors": "Czechowski Tomasz, Stitt Mark, Altmann Thomas, Udvardi Michael K.",
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>Gene transcripts with invariant abundance during development and in the face of environmental stimuli are essential reference points for accurate gene expression analyses, such as RNA gel-blot analysis or quantitative reverse transcription-polymerase chain reaction (PCR). An exceptionally large set of data from Affymetrix ATH1 whole-genome GeneChip studies provided the means to identify a new generation of reference genes with very stable expression levels in the model plant species Arabidopsis (Arabidopsis thaliana). Hundreds of Arabidopsis genes were found that outperform traditional reference genes in terms of expression stability throughout development and under a range of environmental conditions. Most of these were expressed at much lower levels than traditional reference genes, making them very suitable for normalization of gene expression over a wide range of transcript levels. Specific and efficient primers were developed for 22 genes and tested on a diverse set of 20 cDNA samples. Quantitative reverse transcription-PCR confirmed superior expression stability and lower absolute expression levels for many of these genes, including genes encoding a protein phosphatase 2A subunit, a coatomer subunit, and an ubiquitin-conjugating enzyme. The developed PCR primers or hybridization probes for the novel reference genes will enable better normalization and quantification of transcript levels in Arabidopsis in the future.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1016/j.tig.2013.05.010",
+    "title": "Human housekeeping genes, revisited",
+    "journal": "Trends in Genetics",
+    "year": 2013,
+    "authors": "Eisenberg Eli, Levanon Erez Y.",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.3389/fpls.2026.1846139",
+    "title": "Calm in the midst of the storm: inferring gene expression stability in flowering plants",
+    "journal": "Frontiers in Plant Science",
+    "year": 2026,
+    "authors": "Klepikova Anna V., Kasianova Alexandra M., Kasianov Artem S., Penin Aleksey A.",
+    "abstract": "<jats:sec>\n                    <jats:title>Introduction</jats:title>\n                    <jats:p>Gene expression in plants is inherently dynamic, shifting rapidly during development and in response to environmental stimuli. However, many essential cellular processes require remarkable transcriptomic stability. The identity, genomic features, and evolutionary conservation of stably expressed genes (SEGs) in plants across broad evolutionary scales remain poorly understood.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Results</jats:title>\n                    <jats:p>\n                      We analyzed comprehensive transcriptome atlases from five species representing major clades of angiosperms (\n                      <jats:italic>Arabidopsis thaliana</jats:italic>\n                      ,\n                      <jats:italic>Fagopyrum esculentum</jats:italic>\n                      ,\n                      <jats:italic>Solanum lycopersicum</jats:italic>\n                      ,\n                      <jats:italic>Phalaenopsis equestris</jats:italic>\n                      , and\n                      <jats:italic>Zea mays</jats:italic>\n                      ) to identify genes with consistently low expression variation across organs, developmental stages, and environmental conditions. We identified 672 orthogroups that are universally stable across angiosperms; these are predominantly single-copy genes enriched for fundamental cellular functions including DNA repair, mRNA splicing, and translation. Validation using independent datasets and additional species confirmed that stability is maintained across diverse genotypes, conditions, and species. SEGs tend to be longer, have more exons, and exhibit lower GC content than other expressed genes. Using multiomics information available for\n                      <jats:italic>Arabidopsis</jats:italic>\n                      , we also explored epigenetic and functional characteristics associated with stability. Loss-of-function mutations in SEGs result in lethality far more frequently than in ubiquitously expressed genes, and protein abundance is similarly stable. SEGs have a significantly higher level of gene body methylation and H3K4me1 marks.\n                    </jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Conclusions</jats:title>\n                    <jats:p>Our results reveal several genomic and epigenetic features that distinguish SEGs from ubiquitously expressed genes. They also suggest that SEG stability is not governed by specific regulatory motifs, but is rather “by default” state driven by a distinctive chromatin architecture.</jats:p>\n                  </jats:sec>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1093/nargab/lqae184",
+    "title": "Phenotype prediction in plants is improved by integrating large-scale transcriptomic datasets",
+    "journal": "NAR Genomics and Bioinformatics",
+    "year": 2024,
+    "authors": "Wu Zefeng, Sun Yali, Zhao Xiaoqiang, Liu Zigang",
+    "abstract": "<jats:title>Abstract</jats:title>\n               <jats:p>Research on the dynamic expression of genes in plants is important for understanding different biological processes. We used the large amounts of transcriptomic data from various plant sample sources that are publicly available to investigate whether the expression levels of a subset of highly variable genes (HVGs) can be used to accurately identify the phenotypes of plants. Using maize (Zea mays L.) as an example, we built machine learning (ML) models to predict phenotypes using a gene expression dataset of 21 612 bulk RNA sequencing samples. We showed that the ML models achieved excellent prediction accuracy using only the HVGs to identify different phenotypes, including tissue types, developmental stages, cultivars and stress conditions. By ML models, several important functional genes were found to be associated with different phenotypes. We performed a similar analysis in rice (Orzya sativa L.) and found that the ML models could be generalized across species. However, the models trained from maize did not perform well in rice, probably because of the expression divergence of the conserved HVGs between the two species. Overall, our results provide an ML framework for phenotype prediction using gene expression profiles, which may contribute to precision management of crops in agricultural practices.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.64898/2026.08.21.746324",
+    "title": "On the robustness of scRNA-seq foundation models for plant perturbation response prediction under cross-experiment shift",
+    "err": "list index out of range",
+    "year": "2026",
+    "authors": "Burda, Bonazzola, Valli, Castrillo, Stegmayer",
+    "abstract": "<jats:title>Abstract</jats:title>\n                <jats:p>\n                  Foundation models for single-cell transcriptomics promise to learn generalizable representations of cellular states. However, recent evidence suggests they often fail to outperform simple machine learning baselines. Furthermore, their ability to generalize across unseen experimental conditions remains poorly understood, particularly in plants, where rigorous evaluation beyond cell type annotation and batch integration is lacking. To address this, we introduce an\n                  <jats:italic>Arabidopsis thaliana</jats:italic>\n                  foundation model, scAraFM, and benchmark it across several perturbation conditions under three increasingly challenging protocols: random splits from a single experiment, replicate-based splits, and cross-experiment transfer learning. We found that random splits overestimate performance by up to 30 points relative to cross-experiment evaluations. Across representation strategies, preserving gene identity consistently outperforms the standard pooled embeddings. Moreover, simple baselines using raw reads remain competitive in single-experiment settings, challenging current claims of universal advantage of foundation models. In contrast, under cross-experiment transfer, pretrained representations show added value, particularly with few labelled samples, suggesting that the benefits of foundation models emerge precisely in the regimes that matter for practical deployment. Overall, our results demonstrate that conclusions about foundation models depend critically on the evaluation design, and that preserving per-gene structure aids generalization in downstream tasks, supporting robust predictions across unseen experimental contexts.\n                </jats:p>"
+  },
+  {
+    "doi": "10.1016/j.cell.2016.06.044",
+    "title": "Epigenomic Diversity in a Global Collection of Arabidopsis thaliana Accessions",
+    "journal": "Cell",
+    "year": 2016,
+    "authors": "Kawakatsu Taiji, Huang Shao-shan Carol, Jupe Florian, Sasaki Eriko",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1073/pnas.1309606110",
+    "title": "Comparative transcriptomics reveals patterns of selection in domesticated and wild tomato",
+    "journal": "Proceedings of the National Academy of Sciences",
+    "year": 2013,
+    "authors": "Koenig Daniel, Jiménez-Gómez José M., Kimura Seisuke, Fulop Daniel",
+    "abstract": "<jats:title>Significance</jats:title>\n                  <jats:p>One of the most important technological advances by humans is the domestication of plant species for the production of food. We have used high-throughput sequencing to identify changes in DNA sequence and gene expression that differentiate cultivated tomato and its wild relatives. We also identify hundreds of candidate genes that have evolved new protein sequences or have changed expression levels in response to natural selection in wild tomato relatives. Taken together, our analyses provide a snapshot of genome evolution under artificial and natural conditions.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1105/tpc.19.00332",
+    "title": "Transcriptome-Based Prediction of Complex Traits in Maize",
+    "journal": "The Plant Cell",
+    "year": 2020,
+    "authors": "Azodi Christina B., Pardo Jeremy, VanBuren Robert, de los Campos Gustavo",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1038/nature25966",
+    "title": "Dysregulation of expression correlates with rare-allele burden and fitness loss in maize",
+    "journal": "Nature",
+    "year": 2018,
+    "authors": "Kremling Karl A. G., Chen Shu-Yun, Su Mei-Hsiu, Lepak Nicholas K.",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1038/s41586-020-1997-2",
+    "title": "The strength and pattern of natural selection on gene expression in rice",
+    "journal": "Nature",
+    "year": 2020,
+    "authors": "Groen Simon C., Ćalić Irina, Joly-Lopez Zoé, Platts Adrian E.",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1371/journal.pone.0157942",
+    "title": "RNA-Seq Based Analysis of Population Structure within the Maize Inbred B73",
+    "journal": "PLOS ONE",
+    "year": 2016,
+    "authors": "Liang Zhikai, Schnable James C.",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.7554/eLife.90481",
+    "err": "HTTP Error 404: Not Found"
+  },
+  {
+    "doi": "10.1101/2024.02.05.578943",
+    "title": "Deep Normative Tractometry for Identifying Joint White Matter Macro- and Micro-structural Abnormalities in Alzheimer’s Disease",
+    "err": "list index out of range"
+  },
+  {
+    "doi": "10.1093/nar/gky102",
+    "title": "Improving the value of public RNA-seq expression data by phenotype prediction",
+    "journal": "Nucleic Acids Research",
+    "year": 2018,
+    "authors": "Ellis Shannon E, Collado-Torres Leonardo, Jaffe Andrew, Leek Jeffrey T",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1093/nar/gkx193",
+    "title": "NGSCheckMate: software for validating sample identity in next-generation sequencing studies within and across data types.",
+    "year": "2017",
+    "journal": "Nucleic acids research",
+    "pmcid": "PMC5499645",
+    "pmid": "28369524",
+    "isOA": "Y",
+    "authors": "Lee S, Lee S, Ouellette S, Park WY, Lee EA, Park PJ.",
+    "abstract": "In many next-generation sequencing (NGS) studies, multiple samples or data types are profiled for each individual. An important quality control (QC) step in these studies is to ensure that datasets from the same subject are properly paired. Given the heterogeneity of data types, file types and sequencing depths in a multi-dimensional study, a robust program that provides a standardized metric for genotype comparisons would be useful. Here, we describe NGSCheckMate, a user-friendly software package for verifying sample identities from FASTQ, BAM or VCF files. This tool uses a model-based method to compare allele read fractions at known single-nucleotide polymorphisms, considering depth-dependent behavior of similarity metrics for identical and unrelated samples. Our evaluation shows that NGSCheckMate is effective for a variety of data types, including exome sequencing, whole-genome sequencing, RNA-seq, ChIP-seq, targeted sequencing and single-cell whole-genome sequencing, with a minimal requirement for sequencing depth (>0.5X). An alignment-free module can be run directly on FASTQ files for a quick initial check. We recommend using this software as a QC step in NGS studies.<h4>Availability</h4>https://github.com/parklab/NGSCheckMate.",
+    "src": "epmc"
+  },
+  {
+    "doi": "10.1093/bioinformatics/btx074",
+    "title": "MBV: a method to solve sample mislabeling and detect technical bias in large combined genotype and sequencing assay datasets.",
+    "year": "2017",
+    "journal": "Bioinformatics (Oxford, England)",
+    "pmcid": "PMC6044394",
+    "pmid": "28186259",
+    "isOA": "N",
+    "authors": "Fort A, Panousis NI, Garieri M, Antonarakis SE, Lappalainen T, Dermitzakis ET, Delaneau O.",
+    "abstract": "<h4>Motivation</h4>Large genomic datasets combining genotype and sequence data, such as for expression quantitative trait loci (eQTL) detection, require perfect matching between both data types.<h4>Results</h4>We described here MBV (Match BAM to VCF); a method to quickly solve sample mislabeling and detect cross-sample contamination and PCR amplification bias.<h4>Availability and implementation</h4>MBV is implemented in C ++ as an independent component of the QTLtools software package, the binary and source codes are freely available at https://qtltools.github.io/qtltools/ .<h4>Contact</h4>olivier.delaneau@unige.ch or emmanouil.dermitzakis@unige.ch.<h4>Supplementary information</h4>Supplementary data are available at Bioinformatics online.",
+    "src": "epmc"
+  },
+  {
+    "doi": "10.1016/j.csbj.2025.10.039",
+    "title": "RNA-seq-derived sequence variations are excellent features for cell line identification.",
+    "year": "2025",
+    "journal": "Computational and structural biotechnology journal",
+    "pmcid": "PMC12800365",
+    "pmid": "41542088",
+    "isOA": "Y",
+    "authors": "Müller L, Müller S, Mir KUI, Lange J, Hagemann S, Wedler A, Hause F, Misiak C, Misiak D, Gutschner T, Hüttelmaier S, Glaß M.",
+    "abstract": "Cell lines are indispensable models for analyzing molecular mechanisms underlying human diseases. However, incorrect annotation and cross-contamination can introduce severe bias in respective studies. Accordingly, various publishers request authentication of cell lines before publication. Short tandem repeat profiling is commonly used to verify cell line identity and purity but does not guarantee that published results are based on the samples tested by this method. In this study, we demonstrate that RNA-seq-derived sequence variation information is eligible for unambiguous cell line-specific clustering. Based on this finding, we propose methods for reliable cell line identification from RNA-seq data using supervised machine learning methods. In addition, we demonstrate the ability to detect cross-contamination of human cell lines. The presented methods are insensitive to different data pre-processing steps and quality measures. The proposed topFracCCLE algorithm for cell line identification and detection of cross-contamination is available as R-script at https://github.com/HuettelmaierLab/topFracCCLE.",
+    "src": "epmc"
+  },
+  {
+    "doi": "10.1038/ng.2248",
+    "title": "Bayesian method to predict individual SNP genotypes from gene  expression data.",
+    "year": "2012",
+    "journal": "Nature genetics",
+    "pmcid": null,
+    "pmid": "22484626",
+    "isOA": "N",
+    "authors": "Schadt EE, Woo S, Hao K.",
+    "abstract": "RNA profiling can be used to capture the expression patterns of many genes that are associated with expression quantitative trait loci (eQTLs). Employing published putative cis eQTLs, we developed a Bayesian approach to predict SNP genotypes that is based only on RNA expression data. We show that predicted genotypes can accurately and uniquely identify individuals in large populations. When inferring genotypes from an expression data set using eQTLs of the same tissue type (but from an independent cohort), we were able to resolve 99% of the identities of individuals in the cohort at P(adjusted) ≤ 1 × 10(-5). When eQTLs derived from one tissue were used to predict genotypes using expression data from a different tissue, the identities of 90% of the study subjects could be resolved at P(adjusted) ≤ 1 × 10(-5). We discuss the implications of deriving genotypic information from RNA data deposited in the public domain.",
+    "src": "epmc"
+  },
+  {
+    "doi": "10.1016/j.fsigen.2025.103242",
+    "title": "Differences of tsRNA expression profiles efficiently discriminate monozygotic twins in peripheral blood.",
+    "year": "2025",
+    "journal": "Forensic science international. Genetics",
+    "pmcid": null,
+    "pmid": "39999615",
+    "isOA": "N",
+    "authors": "Tian M, Liu X, Wang D, Wang Y, Wang S, Wei J, Guan D, Yao J.",
+    "abstract": "Monozygotic twins (MZTs) share nearly identical genomic DNA sequences, making traditional forensic short tandem repeats (STR) genotyping methods ineffective for distinguishing between them. In recent years, the use of epigenetic factors in forensic applications has gained traction. The dynamic epigenetic factors can be influenced by inherited traits or acquired environmental factors. This study analyzed the expression profiles of transfer RNA-derived small RNAs (tsRNAs) in peripheral blood from four pairs of adult MZTs using Panoramic RNA Display by Overcoming RNA Modification Aborted Sequencing (PANDORA-seq). Differentially expressed tsRNAs (DEtsRNAs) were identified and validated using the reverse-transcriptase quantitative polymerase chain reaction (RT-qPCR) and droplet digital PCR (ddPCR) in both adult and newborn MZTs. The study also evaluated the longitudinal temporal stability, resistance to degradation, and suitability of DEtsRNAs for aged bloodstains. A total of 8795 expressed tsRNAs were identified in the four pairs of adult MZTs by PANDORA-seq. After screening with a normalized | log<sub>2</sub> (fold change) | > 1 and an adjusted p-value < 0.05, 10, 187, and 1520 DEtsRNAs were shared by 4, 3, and 2 pairs of MZTs. RT-qPCR and ddPCR confirmed the expression of the 10 DEtsRNAs identified by PANDORA-seq. Six candidate tsRNAs (tRNA-Gly-GCC, tRNA-Leu-TAA, tRNA-Lys-CTT, tRNA-Val-AAC_5_end, tRNA-iMet-CAT_5_end, and tsRNA-3023a/b-PheGAA) were identified as effective discrimination markers, even in neonatal MZTs which are largely unaffected by environment factors. Forensic applicability assessment revealed that tRNA-Gly-GCC and tRNA-Leu-TAA remained detectable in the 180-day-series bloodstains, while tRNA-Lys-CTT, tRNA-Val-AAC_5_end, and tRNA-iMet-CAT_5_end were relatively stable after 15 times of freeze-thaw cycles. Additionally, tRNA-Gly-GCC and tRNA-Lys-CTT exhibited long-term stability, with consistent expression over six months. In conclusion, this study demonstrates that differential tsRNAs expression can serve as a novel biomarker for MZT identification in forensic medicine.",
+    "src": "epmc"
+  },
+  {
+    "doi": "10.1016/j.fsigen.2012.01.009",
+    "title": "A multiplex (m)RNA-profiling system for the forensic identification of body fluids and contact traces.",
+    "year": "2012",
+    "journal": "Forensic science international. Genetics",
+    "pmcid": null,
+    "pmid": "22361234",
+    "isOA": "N",
+    "authors": "Lindenbergh A, de Pagter M, Ramdayal G, Visser M, Zubakov D, Kayser M, Sijen T.",
+    "abstract": "In current forensic practice, information about the possible biological origin of forensic traces is mostly determined using protein-based presumptive testing. Recently, messenger RNA-profiling has emerged as an alternative strategy to examine the biological origin. Here we describe the development of a single multiplex mRNA-based system for the discrimination of the most common forensic body fluids as well as skin cells. A DNA/RNA co-isolation protocol was established that results in DNA yields equivalent to our standard in-house validated DNA extraction procedure which uses silica-based columns. An endpoint RT-PCR assay was developed that simultaneously amplifies 19 (m)RNA markers. This multiplex assay analyses three housekeeping, three blood, two saliva, two semen, two menstrual secretion, two vaginal mucosa, three general mucosa and two skin markers. The assay has good sensitivity as full RNA profiles for blood, semen and saliva were obtained when using ≥0.05 μL body fluid starting material whereas full DNA profiles were obtained with ≥0.1 μL. We investigated the specificity of the markers by analysing 15 different sets of each type of body fluid and skin with each set consisting of 8 individuals. Since skin markers have not been incorporated in multiplex endpoint PCR assays previously, we analysed these markers in more detail. Interestingly, both skin markers gave a positive result in samplings of the hands, feet, back and lips but negative in tongue samplings. Positive identification (regarding both DNA- and RNA-profiling) was obtained for specimens stored for many years, e.g. blood (28 years-old), semen (28 years-old), saliva (6 years-old), skin (10 years-old) and menstrual secretion (4 years-old). The described approach of combined DNA- and RNA-profiling of body fluids and contact traces assists in the interpretation of forensic stains by providing information about not only the donor(s) that contributed to the stain but also by indicating which cell types are present.",
+    "src": "epmc"
+  },
+  {
+    "doi": "10.1101/gr.124321.111",
+    "title": "Differential expression in RNA-seq: a matter of depth.",
+    "year": "2011",
+    "journal": "Genome research",
+    "pmcid": "PMC3227109",
+    "pmid": "21903743",
+    "isOA": "N",
+    "authors": "Tarazona S, García-Alcalde F, Dopazo J, Ferrer A, Conesa A.",
+    "abstract": "Next-generation sequencing (NGS) technologies are revolutionizing genome research, and in particular, their application to transcriptomics (RNA-seq) is increasingly being used for gene expression profiling as a replacement for microarrays. However, the properties of RNA-seq data have not been yet fully established, and additional research is needed for understanding how these data respond to differential expression analysis. In this work, we set out to gain insights into the characteristics of RNA-seq data analysis by studying an important parameter of this technology: the sequencing depth. We have analyzed how sequencing depth affects the detection of transcripts and their identification as differentially expressed, looking at aspects such as transcript biotype, length, expression level, and fold-change. We have evaluated different algorithms available for the analysis of RNA-seq and proposed a novel approach--NOISeq--that differs from existing methods in that it is data-adaptive and nonparametric. Our results reveal that most existing methodologies suffer from a strong dependency on sequencing depth for their differential expression calls and that this results in a considerable number of false positives that increases as the number of reads grows. In contrast, our proposed method models the noise distribution from the actual data, can therefore better adapt to the size of the data set, and is more effective in controlling the rate of false discoveries. This work discusses the true potential of RNA-seq for studying regulation at low expression ranges, the noise within RNA-seq data, and the issue of replication.",
+    "src": "epmc"
+  },
+  {
+    "doi": "10.1101/gr.116335.110",
+    "title": "RNA-sequence analysis of human B-cells.",
+    "year": "2011",
+    "journal": "Genome research",
+    "pmcid": "PMC3106332",
+    "pmid": "21536721",
+    "isOA": "N",
+    "authors": "Toung JM, Morley M, Li M, Cheung VG.",
+    "abstract": "RNA-sequencing (RNA-seq) allows quantitative measurement of expression levels of genes and their transcripts. In this study, we sequenced complementary DNA fragments of cultured human B-cells and obtained 879 million 50-bp reads comprising 44 Gb of sequence. The results allowed us to study the gene expression profile of B-cells and to determine experimental parameters for sequencing-based expression studies. We identified 20,766 genes and 67,453 of their alternatively spliced transcripts. More than 90% of the genes with multiple exons are alternatively spliced; for most genes, one isoform is predominantly expressed. We found that while chromosomes differ in gene density, the percentage of transcribed genes in each chromosome is less variable. In addition, genes involved in related biological processes are expressed at more similar levels than genes with different functions. Besides characterizing gene expression, we also used the data to investigate the effect of sequencing depth on gene expression measurements. While 100 million reads are sufficient to detect most expressed genes and transcripts, about 500 million reads are needed to measure accurately their expression levels. We provide examples in which deep sequencing is needed to determine the relative abundance of genes and their isoforms. With data from 20 individuals and about 40 million sequence reads per sample, we uncovered only 21 alternatively spliced, multi-exon genes that are not in databases; this result suggests that at this sequence coverage, we can detect most of the known genes. Results from this project are available on the UCSC Genome Browser to allow readers to study the expression and structure of genes in human B-cells.",
+    "src": "epmc"
+  },
+  {
+    "doi": "10.1093/bioinformatics/btt688",
+    "title": "RNA-seq differential expression studies: more sequence or more replication?",
+    "year": "2014",
+    "journal": "Bioinformatics (Oxford, England)",
+    "pmcid": "PMC3904521",
+    "pmid": "24319002",
+    "isOA": "N",
+    "authors": "Liu Y, Zhou J, White KP.",
+    "abstract": "<h4>Motivation</h4>RNA-seq is replacing microarrays as the primary tool for gene expression studies. Many RNA-seq studies have used insufficient biological replicates, resulting in low statistical power and inefficient use of sequencing resources.<h4>Results</h4>We show the explicit trade-off between more biological replicates and deeper sequencing in increasing power to detect differentially expressed (DE) genes. In the human cell line MCF7, adding more sequencing depth after 10 M reads gives diminishing returns on power to detect DE genes, whereas adding biological replicates improves power significantly regardless of sequencing depth. We also propose a cost-effectiveness metric for guiding the design of large-scale RNA-seq DE studies. Our analysis showed that sequencing less reads and performing more biological replication is an effective strategy to increase power and accuracy in large-scale differential expression RNA-seq studies, and provided new insights into efficient experiment design of RNA-seq studies.<h4>Availability and implementation</h4>The code used in this paper is provided on: http://home.uchicago.edu/∼jiezhou/replication/. The expression data is deposited in the Gene Expression Omnibus under the accession ID GSE51403.",
+    "src": "epmc"
+  },
+  {
+    "doi": "10.1261/rna.046011.114",
+    "title": "Power analysis and sample size estimation for RNA-Seq differential expression.",
+    "year": "2014",
+    "journal": "RNA (New York, N.Y.)",
+    "pmcid": "PMC4201821",
+    "pmid": "25246651",
+    "isOA": "Y",
+    "authors": "Ching T, Huang S, Garmire LX.",
+    "abstract": "It is crucial for researchers to optimize RNA-seq experimental designs for differential expression detection. Currently, the field lacks general methods to estimate power and sample size for RNA-Seq in complex experimental designs, under the assumption of the negative binomial distribution. We simulate RNA-Seq count data based on parameters estimated from six widely different public data sets (including cell line comparison, tissue comparison, and cancer data sets) and calculate the statistical power in paired and unpaired sample experiments. We comprehensively compare five differential expression analysis packages (DESeq, edgeR, DESeq2, sSeq, and EBSeq) and evaluate their performance by power, receiver operator characteristic (ROC) curves, and other metrics including areas under the curve (AUC), Matthews correlation coefficient (MCC), and F-measures. DESeq2 and edgeR tend to give the best performance in general. Increasing sample size or sequencing depth increases power; however, increasing sample size is more potent than sequencing depth to increase power, especially when the sequencing depth reaches 20 million reads. Long intergenic noncoding RNAs (lincRNA) yields lower power relative to the protein coding mRNAs, given their lower expression level in the same RNA-Seq experiment. On the other hand, paired-sample RNA-Seq significantly enhances the statistical power, confirming the importance of considering the multifactor experimental design. Finally, a local optimal power is achievable for a given budget constraint, and the dominant contributing factor is sample size rather than the sequencing depth. In conclusion, we provide a power analysis tool (http://www2.hawaii.edu/~lgarmire/RNASeqPowerCalculator.htm) that captures the dispersion in the data and can serve as a practical reference under the budget constraint of RNA-Seq experiments.",
+    "src": "epmc"
+  },
+  {
+    "doi": "10.1186/s13059-019-1671-x",
+    "title": "BRB-seq: ultra-affordable high-throughput transcriptomics enabled by bulk RNA barcoding and sequencing",
+    "journal": "Genome Biology",
+    "year": 2019,
+    "authors": "Alpern Daniel, Gardeux Vincent, Russeil Julie, Mangeat Bastien",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1186/1471-2105-13-S13-S5",
+    "title": "Accuracy of RNA-Seq and its dependence on sequencing depth",
+    "journal": "BMC Bioinformatics",
+    "year": 2012,
+    "authors": "Cai Guoshuai, Li Hua, Lu Yue, Huang Xuelin",
+    "abstract": "<jats:title>Abstract</jats:title><jats:sec><jats:title>Background</jats:title><jats:p>The cost of DNA sequencing has undergone a dramatical reduction in the past decade. As a result, sequencing technologies have been increasingly applied to genomic research. RNA-Seq is becoming a common technique for surveying gene expression based on DNA sequencing. As it is not clear how increased sequencing capacity has affected measurement accuracy of mRNA, we sought to investigate that relationship.</jats:p></jats:sec><jats:sec><jats:title>Result</jats:title><jats:p>We empirically evaluate the accuracy of repeated gene expression measurements using RNA-Seq. We identify library preparation steps prior to DNA sequencing as the main source of error in this process. Studying three datasets, we show that the accuracy indeed improves with the sequencing depth. However, the rate of improvement as a function of sequence reads is generally slower than predicted by the binomial distribution. We therefore used the beta-binomial distribution to model the overdispersion. The overdispersion parameters we introduced depend explicitly on the number of reads so that the resulting statistical uncertainty is consistent with the empirical data that measurement accuracy increases with the sequencing depth. The overdispersion parameters were determined by maximizing the likelihood. We shown that our modified beta-binomial model had lower false discovery rate than the binomial or the pure beta-binomial models.</jats:p></jats:sec><jats:sec><jats:title>Conclusion</jats:title><jats:p>We proposed a novel form of overdispersion guaranteeing that the accuracy improves with sequencing depth. We demonstrated that the new form provides a better fit to the data.</jats:p></jats:sec>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1186/s12859-017-1780-z",
+    "title": "Local sequence and sequencing depth dependent accuracy of RNA-seq reads",
+    "journal": "BMC Bioinformatics",
+    "year": 2017,
+    "authors": "Cai Guoshuai, Liang Shoudan, Zheng Xiaofeng, Xiao Feifei",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1186/s12864-024-10330-y",
+    "err": "HTTP Error 404: Not Found"
+  },
+  {
+    "doi": "10.1093/nar/gkag653",
+    "title": "RNA sequencing depth guidelines for the study of alternative splicing",
+    "journal": "Nucleic Acids Research",
+    "year": 2026,
+    "authors": "Chervontseva Zoe, Tsoy Olga, Hackl Lena Maria, Ameling Sabine",
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>A key parameter in the experimental design of RNA-seq projects is the choice of sequencing depth. Considering a limited budget, one needs to find a trade-off between the number of samples and the sensitivity of the analysis, particularly concerning lowly expressed genes. While previous studies have proposed a lower bound for the comprehensive analysis of differential gene expression, for the analysis of alternative splicing, it has only been proposed for human adipose tissue. However, alternative splicing differs across tissues and conditions. We analyzed publicly available and newly generated deep-sequenced paired-end RNA-seq samples (between 150 and &amp;gt;500 million reads, read length 50–150 bp) from human buffy coat cells and diverse sets of tissues, including gluteal subcutaneous fat, heart, and hypothalamus. Our results show that the sequencing depth typically used in published cohorts is not sufficient to comprehensively capture the landscape of alternative splicing. This motivates the use of deeper sequencing or long-read technologies in future studies. Toward this goal, we offer guidelines and a website (https://sequencing-depth4splicing.com/) for choosing a suitable sequencing depth.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1261/rna.080915.125",
+    "title": "The impact of read depth and read length on RNA-seq splicing analysis",
+    "journal": "RNA",
+    "year": 2026,
+    "authors": "Ladwig Annika, Klostermann Melina, Zarnack Kathi",
+    "abstract": "<jats:p>Alternative splicing (AS) is a key layer of regulation in eukaryotic gene expression that is investigated in all areas of life sciences. Differences in AS between conditions can be quantified from transcriptome-wide short-read RNA sequencing (RNA-seq) data with designated computational tools. However, not all short-read RNA-seq data are equally suited for AS analysis. Here, we perform an exemplary AS analysis to showcase the impact of the RNA-seq library characteristics on the obtained results. Using two standard ENCODE data sets with widespread AS changes, we modulate read length and read depth and compare their influence on the detection, quantification and classification of AS events with the state-of-the-art AS algorithm MAJIQ. We find that both longer reads and higher read depth are effective measures to improve the sensitivity and precision of the\nAS analysis. Our results provide valuable insights to help researchers make informed decisions when choosing the short-read RNA-seq library specifications for AS analysis.</jats:p>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1186/1471-2105-9-250",
+    "title": "TileQC: A system for tile-based quality control of Solexa data",
+    "journal": "BMC Bioinformatics",
+    "year": 2008,
+    "authors": "Dolan Peter C, Denver Dee R",
+    "abstract": null,
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1186/1471-2105-12-451",
+    "title": "Identification and correction of systematic error in high-throughput sequence data",
+    "journal": "BMC Bioinformatics",
+    "year": 2011,
+    "authors": "Meacham Frazer, Boffelli Dario, Dhahbi Joseph, Martin David IK",
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:sec>\n                    <jats:title>Background</jats:title>\n                    <jats:p>\n                      A feature common to all DNA sequencing technologies is the presence of base-call errors in the sequenced reads. The implications of such errors are application specific, ranging from minor informatics nuisances to major problems affecting biological inferences. Recently developed \"next-gen\" sequencing technologies have greatly reduced the cost of sequencing, but have been shown to be more error prone than previous technologies. Both position specific (depending on the location in the read) and sequence specific (depending on the sequence in the read) errors have been identified in Illumina and Life Technology sequencing platforms. We describe a new type of\n                      <jats:italic>systematic</jats:italic>\n                      error that manifests as statistically unlikely accumulations of errors at specific genome (or transcriptome) locations.\n                    </jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Results</jats:title>\n                    <jats:p>We characterize and describe systematic errors using overlapping paired reads from high-coverage data. We show that such errors occur in approximately 1 in 1000 base pairs, and that they are highly replicable across experiments. We identify motifs that are frequent at systematic error sites, and describe a classifier that distinguishes heterozygous sites from systematic error. Our classifier is designed to accommodate data from experiments in which the allele frequencies at heterozygous sites are not necessarily 0.5 (such as in the case of RNA-Seq), and can be used with single-end datasets.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Conclusions</jats:title>\n                    <jats:p>Systematic errors can easily be mistaken for heterozygous sites in individuals, or for SNPs in population analyses. Systematic errors are particularly problematic in low coverage experiments, or in estimates of allele-specific expression from RNA-Seq data. Our characterization of systematic error has allowed us to develop a program, called SysCall, for identifying and correcting such errors. We conclude that correction of systematic errors is important to consider in the design and interpretation of high-throughput sequencing experiments.</jats:p>\n                  </jats:sec>",
+    "src": "crossref"
+  },
+  {
+    "doi": "10.1016/j.csbj.2024.12.010",
+    "title": "Highly effective batch effect correction method for RNA-seq count data",
+    "year": "2024",
+    "journal": "Computational and Structural Biotechnology Journal",
+    "pmcid": "PMC11718288",
+    "pmid": null,
+    "isOA": true,
+    "authors": "Zhang",
+    "abstract": ""
+  },
+  {
+    "doi": "10.1093/nar/gku864",
+    "title": "svaseq: removing batch effects and other unwanted noise from sequencing data",
+    "year": "2014",
+    "journal": "Nucleic Acids Research",
+    "pmcid": "PMC4245966",
+    "pmid": null,
+    "isOA": true,
+    "authors": "Leek",
+    "abstract": ""
+  },
+  {
+    "doi": "10.1186/s12859-015-0870-z",
+    "title": "Combining location-and-scale batch effect adjustment with data cleaning by latent factor adjustment",
+    "year": "2016",
+    "journal": "BMC Bioinformatics",
+    "pmcid": "PMC4710051",
+    "pmid": null,
+    "isOA": true,
+    "authors": "Hornung, Boulesteix, Causeur",
+    "abstract": "<jats:title>Abstract</jats:title><jats:sec>\n                <jats:title>Background</jats:title>\n                <jats:p>In the context of high-throughput molecular data analysis it is common that the observations included in a dataset form distinct groups; for example, measured at different times, under different conditions or even in different labs. These groups are generally denoted as batches. Systematic differences between these batches not attributable to the biological signal of interest are denoted as batch effects. If ignored when conducting analyses on the combined data, batch effects can lead to distortions in the results. In this paper we present FAbatch, a general, model-based method for correcting for such batch effects in the case of an analysis involving a binary target variable. It is a combination of two commonly used approaches: location-and-scale adjustment and data cleaning by adjustment for distortions due to latent factors. We compare FAbatch extensively to the most commonly applied competitors on the basis of several performance metrics. FAbatch can also be used in the context of prediction modelling to eliminate batch effects from new test data. This important application is illustrated using real and simulated data. We implemented FAbatch and various other functionalities in the R package  available online from CRAN.</jats:p>\n              </jats:sec><jats:sec>\n                <jats:title>Results</jats:title>\n                <jats:p>FAbatch is seen to be competitive in many cases and above average in others. In our analyses, the only cases where it failed to adequately preserve the biological signal were when there were extremely outlying batches and when the batch effects were very weak compared to the biological signal.</jats:p>\n              </jats:sec><jats:sec>\n                <jats:title>Conclusions</jats:title>\n                <jats:p>As seen in this paper batch effect structures found in real datasets are diverse. Current batch effect adjustment methods are often either too simplistic or make restrictive assumptions, which can be violated in real datasets. Due to the generality of its underlying model and its ability to perform well FAbatch represents a reliable tool for batch effect adjustment for most situations found in practice.</jats:p>\n              </jats:sec>"
+  },
+  {
+    "doi": "10.1093/nar/gkq224",
+    "title": "Biases in Illumina transcriptome sequencing caused by random hexamer priming",
+    "year": "2010",
+    "journal": "Nucleic Acids Research",
+    "pmcid": "PMC2896536",
+    "pmid": null,
+    "isOA": true,
+    "authors": "Hansen, Brenner, Dudoit",
+    "abstract": ""
+  },
+  {
+    "doi": "10.7554/eLife.106930",
+    "title": "Weak evidence for heritable changes in response to selection by aphids in Arabidopsis accessions",
+    "year": "2025",
+    "journal": "eLife",
+    "pmcid": "PMC12342813",
+    "pmid": null,
+    "isOA": true,
+    "authors": "Schmid, Kropivšek, Wuest, Schmid, Grossniklaus",
+    "abstract": "<jats:p>\n                    In plants, transgenerational inheritance of certain epialleles has been observed but experimental evidence for selection of epigenetic variation independent of genetic variation is scarce. We extended an experiment simulating selection in response to herbivory in\n                    <jats:italic>Arabidopsis thaliana</jats:italic>\n                    to assess a potential contribution of epigenetic variation to the selected phenotypes within three accessions. To minimize maternal effects, we grew offspring from replicate populations and their ancestors for two generations in a common environment and assessed the phenotypes in the second generation. We found weak evidence for the selection of epigenetic variation: bolting time differed significantly in one accession. Significant differences between maternal lines suggested random residual or novel genetic and/or epigenetic variation. Our results are in conflict with those of a recent study reporting that environment-induced heritable variation is common in\n                    <jats:italic>Arabidopsis</jats:italic>\n                    . Reanalyzing the data from that study showed that the reported findings resulted from a mix-up of accessions and, thus, reflected genetic rather than epigenetic variation between accessions. To avoid future misinterpretations of studies investigating epigenetic inheritance, we provide guidelines to design experiments that clearly differentiate between epigenetic and genetic variation and distinguish standing variation from de novo variation acquired during an experiment.\n                  </jats:p>"
+  },
+  {
+    "doi": "10.1186/s12859-024-05801-x",
+    "title": "A comparison of RNA-Seq data preprocessing pipelines for transcriptomic predictions across independent studies",
+    "year": "2024",
+    "journal": "BMC Bioinformatics",
+    "pmcid": "PMC11080237",
+    "pmid": null,
+    "isOA": true,
+    "authors": "Van, Alvarez, Mize, Gannavarapu, Chintham Reddy",
+    "abstract": "<jats:title>Abstract</jats:title><jats:sec><jats:title>Background</jats:title><jats:p>RNA sequencing combined with machine learning techniques has provided a modern approach to the molecular classification of cancer. Class predictors, reflecting the disease class, can be constructed for known tissue types using the gene expression measurements extracted from cancer patients. One challenge of current cancer predictors is that they often have suboptimal performance estimates when integrating molecular datasets generated from different labs. Often, the quality of the data is variable, procured differently, and contains unwanted noise hampering the ability of a predictive model to extract useful information. Data preprocessing methods can be applied in attempts to reduce these systematic variations and harmonize the datasets before they are used to build a machine learning model for resolving tissue of origins.</jats:p></jats:sec><jats:sec><jats:title>Results</jats:title><jats:p>We aimed to investigate the impact of data preprocessing steps—focusing on normalization, batch effect correction, and data scaling—through trial and comparison. Our goal was to improve the cross-study predictions of tissue of origin for common cancers on large-scale RNA-Seq datasets derived from thousands of patients and over a dozen tumor types. The results showed that the choice of data preprocessing operations affected the performance of the associated classifier models constructed for tissue of origin predictions in cancer.</jats:p></jats:sec><jats:sec><jats:title>Conclusion</jats:title><jats:p>By using TCGA as a training set and applying data preprocessing methods, we demonstrated that batch effect correction improved performance measured by weighted F1-score in resolving tissue of origin against an independent GTEx test dataset. On the other hand, the use of data preprocessing operations worsened classification performance when the independent test dataset was aggregated from separate studies in ICGC and GEO. Therefore, based on our findings with these publicly available large-scale RNA-Seq datasets, the application of data preprocessing techniques to a machine learning pipeline is not always appropriate.</jats:p></jats:sec>"
+  },
+  {
+    "doi": "10.3390/ijms27052300",
+    "title": "Library Preparation Biases Plant Virome Detection: Poly(A) mRNA Enrichment vs. rRNA Depletion in Pepper and Garlic",
+    "year": "2026",
+    "journal": "International Journal of Molecular Sciences",
+    "pmcid": "PMC12985341",
+    "pmid": null,
+    "isOA": true,
+    "authors": "Choi, Kang, Jo, Park, Min",
+    "abstract": "<jats:p>High-throughput RNA sequencing reveals plant viromes, but library preparation methods may bias viral detection. Here, we compared rRNA-depleted total RNA-seq and poly(A)-selected mRNA-seq using field-collected pepper leaves (Anseong and Jincheon) and garlic cloves (Hoengseong) from Korean commercial fields. rRNA-depleted total RNA-seq consistently recovered more viruses, longer contigs, and complete multipartite DNA virus genomes (e.g., milk vetch dwarf virus components, tomato spotted wilt virus segments), while mRNA-seq was dominated by highly expressed polyadenylated viruses like broad bean wilt virus 2. In Jincheon pepper, mRNA-seq missed hot pepper endornavirus, pepper cryptic virus 2, and multiple milk vetch dwarf virus segments revealed by total RNA-seq. Garlic libraries showed similar patterns, with total RNA-seq additionally detecting low-titer RNA viruses likely representing contamination. rRNA-depleted total RNA-seq provides a more complete, less biased view of plant viromes and is recommended for comprehensive virus discovery and genome reconstruction, while mRNA-seq remains useful for polyadenylated virus quantification and host gene expression analysis alongside virome profiling.</jats:p>"
+  },
+  {
+    "doi": "10.1186/s12859-016-1323-z",
+    "title": "variancePartition: interpreting drivers of variation in complex gene expression studies",
+    "year": "2016",
+    "journal": "BMC Bioinformatics",
+    "pmcid": "PMC5123296",
+    "pmid": null,
+    "isOA": true,
+    "authors": "Hoffman, Schadt",
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:sec>\n                    <jats:title>Background</jats:title>\n                    <jats:p>As large-scale studies of gene expression with multiple sources of biological and technical variation become widely adopted, characterizing these drivers of variation becomes essential to understanding disease biology and regulatory genetics.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Results</jats:title>\n                    <jats:p>We describe a statistical and visualization framework, variancePartition, to prioritize drivers of variation based on a genome-wide summary, and identify genes that deviate from the genome-wide trend. Using a linear mixed model, variancePartition quantifies variation in each expression trait attributable to differences in disease status, sex, cell or tissue type, ancestry, genetic background, experimental stimulus, or technical variables. Analysis of four large-scale transcriptome profiling datasets illustrates that variancePartition recovers striking patterns of biological and technical variation that are reproducible across multiple datasets.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Conclusions</jats:title>\n                    <jats:p>\n                      Our open source software, variancePartition, enables rapid interpretation of complex gene expression studies as well as other high-throughput genomics assays. variancePartition is available from Bioconductor:\n                      <jats:ext-link xmlns:xlink=\"http://www.w3.org/1999/xlink\" ext-link-type=\"uri\" xlink:href=\"http://bioconductor.org/packages/variancePartition\">http://bioconductor.org/packages/variancePartition</jats:ext-link>\n                      .\n                    </jats:p>\n                  </jats:sec>"
+  },
+  {
+    "doi": "10.7554/eLife.05255",
+    "title": "DNA methylation in Arabidopsis has a genetic basis and shows evidence of local adaptation",
+    "year": "2015",
+    "journal": "eLife",
+    "pmcid": "PMC4413256",
+    "pmid": null,
+    "isOA": true,
+    "authors": "Dubin, Zhang, Meng, Remigereau, Osborne",
+    "abstract": "<jats:p>Epigenome modulation potentially provides a mechanism for organisms to adapt, within and between generations. However, neither the extent to which this occurs, nor the mechanisms involved are known. Here we investigate DNA methylation variation in Swedish Arabidopsis thaliana accessions grown at two different temperatures. Environmental effects were limited to transposons, where CHH methylation was found to increase with temperature. Genome-wide association studies (GWAS) revealed that the extensive CHH methylation variation was strongly associated with genetic variants in both cis and trans, including a major trans-association close to the DNA methyltransferase CMT2. Unlike CHH methylation, CpG gene body methylation (GBM) was not affected by growth temperature, but was instead correlated with the latitude of origin. Accessions from colder regions had higher levels of GBM for a significant fraction of the genome, and this was associated with increased transcription for the genes affected. GWAS revealed that this effect was largely due to trans-acting loci, many of which showed evidence of local adaptation.</jats:p>"
+  },
+  {
+    "doi": "10.1126/science.aaa0355",
+    "title": "The human transcriptome across tissues and individuals",
+    "year": "2015",
+    "journal": "Science",
+    "pmcid": "PMC4547472",
+    "isOA": true,
+    "authors": "Melé, Ferreira, Reverter, DeLuca, Monlong",
+    "abstract": "<jats:title>Expression, genetic variation, and tissues</jats:title>\n                  <jats:p>\n                    Human genomes show extensive genetic variation across individuals, but we have only just started documenting the effects of this variation on the regulation of gene expression. Furthermore, only a few tissues have been examined per genetic variant. In order to examine how genetic expression varies among tissues within individuals, the Genotype-Tissue Expression (GTEx) Consortium collected 1641 postmortem samples covering 54 body sites from 175 individuals. They identified quantitative genetic traits that affect gene expression and determined which of these exhibit tissue-specific expression patterns. Melé\n                    <jats:italic>et al.</jats:italic>\n                    measured how transcription varies among tissues, and Rivas\n                    <jats:italic>et al.</jats:italic>\n                    looked at how truncated protein variants affect expression across tissues.\n                  </jats:p>\n                  <jats:p>\n                    <jats:italic>Science</jats:italic>\n                    , this issue p.\n                    <jats:related-article xmlns:xlink=\"http://www.w3.org/1999/xlink\" ext-link-type=\"doi\" issue=\"6235\" page=\"648\" related-article-type=\"in-this-issue\" vol=\"348\" xlink:href=\"10.1126/science.1262110\">648</jats:related-article>\n                    , p.\n                    <jats:related-article xmlns:xlink=\"http://www.w3.org/1999/xlink\" ext-link-type=\"doi\" issue=\"6235\" page=\"660\" related-article-type=\"in-this-issue\" vol=\"348\" xlink:href=\"10.1126/science.aaa0355\">660</jats:related-article>\n                    , p.\n                    <jats:related-article xmlns:xlink=\"http://www.w3.org/1999/xlink\" ext-link-type=\"doi\" issue=\"6235\" page=\"666\" related-article-type=\"in-this-issue\" vol=\"348\" xlink:href=\"10.1126/science.1261877\">666</jats:related-article>\n                    ; see also p.\n                    <jats:related-article xmlns:xlink=\"http://www.w3.org/1999/xlink\" ext-link-type=\"doi\" issue=\"6235\" page=\"640\" related-article-type=\"in-this-issue\" vol=\"348\" xlink:href=\"10.1126/science.aab3002\">640</jats:related-article>\n                  </jats:p>"
+  },
+  {
+    "doi": "10.1186/s12859-024-05728-3",
+    "title": "Machine learning on alignment features for parent-of-origin classification of simulated hybrid RNA-seq",
+    "year": "2024",
+    "journal": "BMC Bioinformatics",
+    "pmcid": "PMC10929170",
+    "isOA": true,
+    "authors": "Miller, Adjeroh",
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:sec>\n                    <jats:title>Background</jats:title>\n                    <jats:p>Parent-of-origin allele-specific gene expression (ASE) can be detected in interspecies hybrids by virtue of RNA sequence variants between the parental haplotypes. ASE is detectable by differential expression analysis (DEA) applied to the counts of RNA-seq read pairs aligned to parental references, but aligners do not always choose the correct parental reference.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Results</jats:title>\n                    <jats:p>We used public data for species that are known to hybridize. We measured our ability to assign RNA-seq read pairs to their proper transcriptome or genome references. We tested software packages that assign each read pair to a reference position and found that they often favored the incorrect species reference. To address this problem, we introduce a post process that extracts alignment features and trains a random forest classifier to choose the better alignment. On each simulated hybrid dataset tested, our machine-learning post-processor achieved higher accuracy than the aligner by itself at choosing the correct parent-of-origin per RNA-seq read pair.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Conclusions</jats:title>\n                    <jats:p>For the parent-of-origin classification of RNA-seq, machine learning can improve the accuracy of alignment-based methods. This approach could be useful for enhancing ASE detection in interspecies hybrids, though RNA-seq from real hybrids may present challenges not captured by our simulations. We believe this is the first application of machine learning to this problem domain.</jats:p>\n                  </jats:sec>"
+  },
+  {
+    "doi": "10.1534/genetics.117.300374",
+    "title": "Beyond Genomic Prediction: Combining Different Types of\n                    <i>omics</i>\n                    Data Can Improve Prediction of Hybrid Performance in Maize",
+    "year": "2018",
+    "journal": "Genetics",
+    "pmcid": "PMC5887136",
+    "isOA": true,
+    "authors": "Schrag, Westhues, Schipprack, Seifert, Thiemann",
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>The ability to predict the agronomic performance of single-crosses with high precision is essential for selecting superior candidates for hybrid breeding. With recent technological advances, thousands of new parent lines, and, consequently, millions of new hybrid combinations are possible in each breeding cycle, yet only a few hundred can be produced and phenotyped in multi-environment yield trials. Well established prediction approaches such as best linear unbiased prediction (BLUP) using pedigree data and whole-genome prediction using genomic data are limited in capturing epistasis and interactions occurring within and among downstream biological strata such as transcriptome and metabolome. Because mRNA and small RNA (sRNA) sequences are involved in transcriptional, translational and post-translational processes, we expect them to provide information influencing several biological strata. However, using sRNA data of parent lines to predict hybrid performance has not yet been addressed. Here, we gathered genomic, transcriptomic (mRNA and sRNA) and metabolomic data of parent lines to evaluate the ability of the data to predict the performance of untested hybrids for important agronomic traits in grain maize. We found a considerable interaction for predictive ability between predictor and trait, with mRNA data being a superior predictor for grain yield and genomic data for grain dry matter content, while sRNA performed relatively poorly for both traits. Combining mRNA and genomic data as predictors resulted in high predictive abilities across both traits and combining other predictors improved prediction over that of the individual predictors alone. We conclude that downstream “omics” can complement genomics for hybrid prediction, and, thereby, contribute to more efficient selection of hybrid candidates.</jats:p>"
+  }
+]

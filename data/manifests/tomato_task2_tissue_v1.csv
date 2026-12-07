@@ -1,0 +1,108 @@
+task,cohort_role,gse,gsm,tissue_v2,canonical_cultivar,is_engineered_or_mutant,platform,instrument,pdat,title
+Task2_Tissue,multi_tissue_bridge,GSE117185,GSM3273129,flower/anther,,False,HiSeq 2k,Illumina HiSeq 2000,2018/07/27,MPG1
+Task2_Tissue,multi_tissue_bridge,GSE117185,GSM3273124,flower/anther,,False,HiSeq 2k,Illumina HiSeq 2000,2018/07/27,PI2
+Task2_Tissue,multi_tissue_bridge,GSE117185,GSM3273118,leaf,,False,HiSeq 2k,Illumina HiSeq 2000,2018/07/27,Leaf2
+Task2_Tissue,multi_tissue_bridge,GSE117185,GSM3273119,leaf,,False,HiSeq 2k,Illumina HiSeq 2000,2018/07/27,Leaf3
+Task2_Tissue,multi_tissue_bridge,GSE126372,GSM3597338,leaf,M82,False,NextSeq,NextSeq 500,2019/08/01,Leaf_P5_Aux_1
+Task2_Tissue,multi_tissue_bridge,GSE126372,GSM3597340,leaf,M82,False,NextSeq,NextSeq 500,2019/08/01,Leaf_P5_Aux_3
+Task2_Tissue,multi_tissue_bridge,GSE126372,GSM3597332,root,M82,False,NextSeq,NextSeq 500,2019/08/01,RootTip_Mock_2
+Task2_Tissue,multi_tissue_bridge,GSE126372,GSM3597333,root,M82,False,NextSeq,NextSeq 500,2019/08/01,RootTip_Aux_1
+Task2_Tissue,multi_tissue_bridge,GSE139405,GSM4140713,leaf,Guizhen No.1,False,HiSeq X,HiSeq X Ten,2019/10/31,GUCNL7dR3
+Task2_Tissue,multi_tissue_bridge,GSE139405,GSM4140695,leaf,Guozhen No.1,False,HiSeq X,HiSeq X Ten,2019/10/31,GOCNL1dR3
+Task2_Tissue,multi_tissue_bridge,GSE139405,GSM4140715,root,Guizhen No.1,False,HiSeq X,HiSeq X Ten,2019/10/31,GULNR7dR1
+Task2_Tissue,multi_tissue_bridge,GSE139405,GSM4140707,root,Guizhen No.1,False,HiSeq X,HiSeq X Ten,2019/10/31,GUCNR7dR2
+Task2_Tissue,multi_tissue_bridge,GSE167407,GSM5104836,root,Moneymaker,False,NextSeq,NextSeq 500,2022/03/01,PA-treated root rep 3 [P3R]
+Task2_Tissue,multi_tissue_bridge,GSE167407,GSM5104835,root,Moneymaker,False,NextSeq,NextSeq 500,2022/03/01,PA-treated root rep 2 [P2R]
+Task2_Tissue,multi_tissue_bridge,GSE167407,GSM5104828,stem/shoot,Moneymaker,False,NextSeq,NextSeq 500,2022/03/01,PA-treated shoot rep 1 [P1S]
+Task2_Tissue,multi_tissue_bridge,GSE167407,GSM5104830,stem/shoot,Moneymaker,False,NextSeq,NextSeq 500,2022/03/01,PA-treated shoot rep 3 [P3S]
+Task2_Tissue,multi_tissue_bridge,GSE186754,GSM5660450,root,,False,HiSeq 4k,Illumina HiSeq 4000,2022/03/25,RF1
+Task2_Tissue,multi_tissue_bridge,GSE186754,GSM5660451,root,,False,HiSeq 4k,Illumina HiSeq 4000,2022/03/25,RF2
+Task2_Tissue,multi_tissue_bridge,GSE186754,GSM5660458,stem/shoot,,False,HiSeq 4k,Illumina HiSeq 4000,2022/03/25,CS3
+Task2_Tissue,multi_tissue_bridge,GSE186754,GSM5660456,stem/shoot,,False,HiSeq 4k,Illumina HiSeq 4000,2022/03/25,CS1
+Task2_Tissue,multi_tissue_bridge,GSE195546,GSM5840345,root,UNMAPPED_WEAK_OR_OTHER,False,NovaSeq,Illumina NovaSeq 6000,2022/08/01,sdg34_plusN_Root_3
+Task2_Tissue,multi_tissue_bridge,GSE195546,GSM5840346,root,,False,NovaSeq,Illumina NovaSeq 6000,2022/08/01,WT_plusN_Root_1
+Task2_Tissue,multi_tissue_bridge,GSE195546,GSM5840356,stem/shoot,,False,NovaSeq,Illumina NovaSeq 6000,2022/08/01,WT_minusN_Shoot_2
+Task2_Tissue,multi_tissue_bridge,GSE195546,GSM5840354,stem/shoot,UNMAPPED_WEAK_OR_OTHER,False,NovaSeq,Illumina NovaSeq 6000,2022/08/01,sdg34_minusN_Shoot_3
+Task2_Tissue,multi_tissue_bridge,GSE196887,GSM5903716,root,M82,False,NovaSeq,Illumina NovaSeq 6000,2023/11/08,"root-N_mRNA, Rep2"
+Task2_Tissue,multi_tissue_bridge,GSE196887,GSM5903717,root,M82,False,NovaSeq,Illumina NovaSeq 6000,2023/11/08,"root-N_mRNA, Rep3"
+Task2_Tissue,multi_tissue_bridge,GSE196887,GSM5903725,stem/shoot,M82,False,NovaSeq,Illumina NovaSeq 6000,2023/11/08,"shoot+N_mRNA, Rep2"
+Task2_Tissue,multi_tissue_bridge,GSE196887,GSM5903723,stem/shoot,M82,False,NovaSeq,Illumina NovaSeq 6000,2023/11/08,"shoot-N_mRNA, Rep3"
+Task2_Tissue,multi_tissue_bridge,GSE217631,GSM6723101,leaf,,False,NovaSeq,Illumina NovaSeq 6000,2022/11/16,Untreated Leaf tissue replicate 2
+Task2_Tissue,multi_tissue_bridge,GSE217631,GSM6723100,leaf,,False,NovaSeq,Illumina NovaSeq 6000,2022/11/16,Untreated Leaf tissue replicate 1
+Task2_Tissue,multi_tissue_bridge,GSE217631,GSM6723110,root,,False,NovaSeq,Illumina NovaSeq 6000,2022/11/16,PSI-475 Treated Root tissue replicate 2
+Task2_Tissue,multi_tissue_bridge,GSE217631,GSM6723107,root,,False,NovaSeq,Illumina NovaSeq 6000,2022/11/16,Untreated Root tissue replicate 2
+Task2_Tissue,multi_tissue_bridge,GSE220056,GSM6784461,leaf,Carol 10,False,NovaSeq,Illumina NovaSeq 6000,2026/12/04,Hydroponics_LowerLeaf_Cont_rep1 [HydLLCont1]
+Task2_Tissue,multi_tissue_bridge,GSE220056,GSM6784441,leaf,Carol 10,False,NovaSeq,Illumina NovaSeq 6000,2026/12/04,Long-term-cultivation_Leaf_Jan_MED_rep2 [LtcLJanMid4]
+Task2_Tissue,multi_tissue_bridge,GSE220056,GSM6784445,root,Carol 10,False,NovaSeq,Illumina NovaSeq 6000,2026/12/04,Long-term-cultivation_Root_Jan_MED_rep3 [LtcRJanMid7]
+Task2_Tissue,multi_tissue_bridge,GSE220056,GSM6784449,root,Carol 10,False,NovaSeq,Illumina NovaSeq 6000,2026/12/04,Long-term-cultivation_Root_Jan_HEAVY_rep1 [LtcRJanHeavy1]
+Task2_Tissue,multi_tissue_bridge,GSE232676,GSM7371690,flower/anther,Micro-Tom,False,NovaSeq,Illumina NovaSeq 6000,2025/10/03,Control tomato sample from blooming phase (biol rep 1)
+Task2_Tissue,multi_tissue_bridge,GSE232676,GSM7371691,flower/anther,Micro-Tom,False,NovaSeq,Illumina NovaSeq 6000,2025/10/03,Control tomato sample from blooming phase (biol rep 2)
+Task2_Tissue,multi_tissue_bridge,GSE232676,GSM7371703,leaf,Micro-Tom,False,NovaSeq,Illumina NovaSeq 6000,2025/10/03,Magnetized water treated tomato sample from 6-week-old intensive vegetative growth phase (biol rep 2)
+Task2_Tissue,multi_tissue_bridge,GSE232676,GSM7371697,leaf,Micro-Tom,False,NovaSeq,Illumina NovaSeq 6000,2025/10/03,Control tomato sample from full ripening of berries phase (biol rep 2)
+Task2_Tissue,multi_tissue_bridge,GSE235023,GSM7493331,fruit,Ailsa Craig,False,NovaSeq,Illumina NovaSeq 6000,2023/06/20,ACHR2
+Task2_Tissue,multi_tissue_bridge,GSE235023,GSM7493337,fruit,Ailsa Craig,False,NovaSeq,Illumina NovaSeq 6000,2023/06/20,ACLP2
+Task2_Tissue,multi_tissue_bridge,GSE235023,GSM7493338,leaf,Ailsa Craig,False,NovaSeq,Illumina NovaSeq 6000,2023/06/20,ACY1
+Task2_Tissue,multi_tissue_bridge,GSE235023,GSM7493339,leaf,Ailsa Craig,False,NovaSeq,Illumina NovaSeq 6000,2023/06/20,ACY2
+Task2_Tissue,multi_tissue_bridge,GSE245512,GSM7844258,fruit,,False,HiSeq X,HiSeq X Ten,2024/03/13,E3H150m_rep6_MGF
+Task2_Tissue,multi_tissue_bridge,GSE245512,GSM7844248,fruit,,False,HiSeq X,HiSeq X Ten,2024/03/13,W3H150m_rep2_MGF
+Task2_Tissue,multi_tissue_bridge,GSE245512,GSM7844267,leaf,,False,HiSeq X,HiSeq X Ten,2024/03/13,E3H150m_rep3_MGF_leaf
+Task2_Tissue,multi_tissue_bridge,GSE245512,GSM7844259,leaf,,False,HiSeq X,HiSeq X Ten,2024/03/13,W3H150m_rep1_MGF_leaf
+Task2_Tissue,multi_tissue_bridge,GSE267088,GSM8259653,leaf,UNMAPPED_WEAK_OR_OTHER,False,NovaSeq,Illumina NovaSeq 6000,2025/03/15,slpif8a_6h_L_WL_1
+Task2_Tissue,multi_tissue_bridge,GSE267088,GSM8259611,leaf,,False,NovaSeq,Illumina NovaSeq 6000,2025/03/15,WT_6h_C_WL_1
+Task2_Tissue,multi_tissue_bridge,GSE267088,GSM8259647,stem/shoot,UNMAPPED_WEAK_OR_OTHER,False,NovaSeq,Illumina NovaSeq 6000,2025/03/15,slpif8a_6h_h_WL_1
+Task2_Tissue,multi_tissue_bridge,GSE267088,GSM8259650,stem/shoot,UNMAPPED_WEAK_OR_OTHER,False,NovaSeq,Illumina NovaSeq 6000,2025/03/15,slpif8a_6h_h_FR_1
+Task2_Tissue,multi_tissue_bridge,GSE273944,GSM8440211,fruit,Micro-Tom,False,NovaSeq,Illumina NovaSeq 6000,2024/11/17,R66_T3_fruit_Water_Infected_2
+Task2_Tissue,multi_tissue_bridge,GSE273944,GSM8440201,fruit,Micro-Tom,False,NovaSeq,Illumina NovaSeq 6000,2024/11/17,R78_T3_fruit_BABA2_Mock_3
+Task2_Tissue,multi_tissue_bridge,GSE273944,GSM8440193,leaf,Micro-Tom,False,NovaSeq,Illumina NovaSeq 6000,2024/11/17,B1I_T1_leaf_BABA_Infected_1
+Task2_Tissue,multi_tissue_bridge,GSE273944,GSM8440194,leaf,Micro-Tom,False,NovaSeq,Illumina NovaSeq 6000,2024/11/17,B2I_T1_leaf_BABA_Infected_2
+Task2_Tissue,multi_tissue_bridge,GSE320482,GSM9544099,fruit,UNMAPPED_WEAK_OR_OTHER,False,MGI/BGI,DNBSEQ-T7,2026/07/22,"Fruit tissue, FR light treatment, Time 96 h, replica 2"
+Task2_Tissue,multi_tissue_bridge,GSE320482,GSM9544038,fruit,UNMAPPED_WEAK_OR_OTHER,False,MGI/BGI,DNBSEQ-T7,2026/07/22,"Fruit tissue, FR light treatment, Time 6 h, replica 4"
+Task2_Tissue,multi_tissue_bridge,GSE320482,GSM9544044,leaf,UNMAPPED_WEAK_OR_OTHER,False,MGI/BGI,DNBSEQ-T7,2026/07/22,"Leaf tissue, FR light treatment, Time 6 h, replica 2"
+Task2_Tissue,multi_tissue_bridge,GSE320482,GSM9544070,leaf,UNMAPPED_WEAK_OR_OTHER,False,MGI/BGI,DNBSEQ-T7,2026/07/22,"Leaf tissue, NFR light treatment, Time 24 h, replica 1"
+Task2_Tissue,multi_tissue_bridge,GSE341900,GSM9918976,leaf,UNMAPPED_WEAK_OR_OTHER,False,NovaSeq,Illumina NovaSeq X Plus,2026/08/01,"Tomato leaf, OE-CRP1-2, rep3"
+Task2_Tissue,multi_tissue_bridge,GSE341900,GSM9918973,leaf,,False,NovaSeq,Illumina NovaSeq X Plus,2026/08/01,"Tomato leaf, WT, rep3"
+Task2_Tissue,multi_tissue_bridge,GSE341900,GSM9918978,root,,False,NovaSeq,Illumina NovaSeq X Plus,2026/08/01,"Tomato root, WT, rep2"
+Task2_Tissue,multi_tissue_bridge,GSE341900,GSM9918982,root,UNMAPPED_WEAK_OR_OTHER,False,NovaSeq,Illumina NovaSeq X Plus,2026/08/01,"Tomato root, OE-CRP1-2, rep3"
+Task2_Tissue,multi_tissue_bridge,GSE56610,GSM1365825,flower/anther,Moneymaker,False,HiSeq 2k,Illumina HiSeq 2000,2014/08/01,Anther_MACE
+Task2_Tissue,multi_tissue_bridge,GSE56610,GSM1365826,leaf,Moneymaker,False,HiSeq 2k,Illumina HiSeq 2000,2014/08/01,Leaf_MACE
+Task2_Tissue,multi_tissue_bridge,GSE68500,GSM1673890,flower/anther,Moneymaker,False,HiSeq 2k,Illumina HiSeq 2000,2016/02/22,Anther_WT_Control_MACE
+Task2_Tissue,multi_tissue_bridge,GSE68500,GSM1673891,flower/anther,Moneymaker,False,HiSeq 2k,Illumina HiSeq 2000,2016/02/22,Anther_WT_Heatstress_MACE
+Task2_Tissue,multi_tissue_bridge,GSE68500,GSM1673886,leaf,Moneymaker,False,HiSeq 2k,Illumina HiSeq 2000,2016/02/22,Leaf_WT_Control_MACE
+Task2_Tissue,multi_tissue_bridge,GSE68500,GSM1673888,leaf,Moneymaker,False,HiSeq 2k,Illumina HiSeq 2000,2016/02/22,Leaf_A2AS_Control_MACE
+Task2_Tissue,single_tissue_diversity,GSE106337,GSM2836228,fruit,,False,HiSeq 2k,Illumina HiSeq 2000,2018/11/01,Sound wave treated tomato fruit Tomato-1KHZ_2D_01
+Task2_Tissue,single_tissue_diversity,GSE106337,GSM2836229,fruit,,False,HiSeq 2k,Illumina HiSeq 2000,2018/11/01,Sound wave treated tomato fruit Tomato-1KHZ_2D_02
+Task2_Tissue,single_tissue_diversity,GSE119493,GSM3375624,fruit,,False,HiSeq 2k,Illumina HiSeq 2000,2020/12/01,WT_1
+Task2_Tissue,single_tissue_diversity,GSE119493,GSM3375625,fruit,,False,HiSeq 2k,Illumina HiSeq 2000,2020/12/01,WT_2
+Task2_Tissue,single_tissue_diversity,GSE128739,GSM3684207,fruit,Moneymaker,False,HiSeq 2k,Illumina HiSeq 2000,2019/03/23,F8-1
+Task2_Tissue,single_tissue_diversity,GSE128739,GSM3684208,fruit,Moneymaker,False,HiSeq 2k,Illumina HiSeq 2000,2019/03/23,F8-2
+Task2_Tissue,single_tissue_diversity,GSE142713,GSM4238143,fruit,UNMAPPED_WEAK_OR_OTHER,False,HiSeq 4k,Illumina HiSeq 4000,2020/04/13,WT rep1
+Task2_Tissue,single_tissue_diversity,GSE142713,GSM4238144,fruit,UNMAPPED_WEAK_OR_OTHER,False,HiSeq 4k,Illumina HiSeq 4000,2020/04/13,WT rep2
+Task2_Tissue,single_tissue_diversity,GSE148526,GSM4473172,fruit,,False,NovaSeq,Illumina NovaSeq 6000,2021/07/10,WT rep1
+Task2_Tissue,single_tissue_diversity,GSE148526,GSM4473173,fruit,,False,NovaSeq,Illumina NovaSeq 6000,2021/07/10,WT rep2
+Task2_Tissue,single_tissue_diversity,GSE161505,GSM4908895,fruit,,False,HiSeq 2k,Illumina HiSeq 2000,2020/11/16,WT-1
+Task2_Tissue,single_tissue_diversity,GSE161505,GSM4908896,fruit,,False,HiSeq 2k,Illumina HiSeq 2000,2020/11/16,WT-2
+Task2_Tissue,single_tissue_diversity,GSE109772,GSM2967018,root,,False,HiSeq 2k,Illumina HiSeq 2500,2018/01/30,root control 1
+Task2_Tissue,single_tissue_diversity,GSE109772,GSM2967019,root,,False,HiSeq 2k,Illumina HiSeq 2500,2018/01/30,root control 2
+Task2_Tissue,single_tissue_diversity,GSE132280,GSM3855530,stem/shoot,UNMAPPED_WEAK_OR_OTHER,False,HiSeq 2k,Illumina HiSeq 2500,2019/07/04,Graft wt//wt-rep1
+Task2_Tissue,single_tissue_diversity,GSE132280,GSM3855534,stem/shoot,UNMAPPED_WEAK_OR_OTHER,False,HiSeq 2k,Illumina HiSeq 2500,2019/07/04,Graft wt//wt-rep2
+Task2_Tissue,single_tissue_diversity,GSE153345,GSM4641272,stem/shoot,,False,HiSeq 4k,Illumina HiSeq 4000,2021/08/24,wild-type_mock_T12h_rep1
+Task2_Tissue,single_tissue_diversity,GSE153345,GSM4641273,stem/shoot,,False,HiSeq 4k,Illumina HiSeq 4000,2021/08/24,wild-type_mock_T12h_rep2
+Task2_Tissue,single_tissue_diversity,GSE160971,GSM4887078,stem/shoot,EKSTASIS F1,False,MGI/BGI,BGISEQ-500,2021/08/10,mock treated 6dpi
+Task2_Tissue,single_tissue_diversity,GSE160971,GSM4887079,stem/shoot,EKSTASIS F1,False,MGI/BGI,BGISEQ-500,2021/08/10,Cmm inoculated 6dpi
+Task2_Tissue,single_tissue_diversity,GSE255611,GSM8075942,stem/shoot,M82,False,NextSeq,NextSeq 500,2024/02/29,M82FR06hInternode rep1
+Task2_Tissue,single_tissue_diversity,GSE255611,GSM8075943,stem/shoot,M82,False,NextSeq,NextSeq 500,2024/02/29,M82FR30hPith rep1
+Task2_Tissue,single_tissue_diversity,GSE296870,GSM8979093,stem/shoot,Ailsa Craig,False,MGI/BGI,DNBSEQ-G400,2025/07/01,C6H_1
+Task2_Tissue,single_tissue_diversity,GSE296870,GSM8979094,stem/shoot,Ailsa Craig,False,MGI/BGI,DNBSEQ-G400,2025/07/01,C6H_2
+Task2_Tissue,single_tissue_diversity,GSE102374,GSM2735617,flower/anther,,False,HiSeq 2k,Illumina HiSeq 2500,2017/08/10,ms1035_st1_rep1
+Task2_Tissue,single_tissue_diversity,GSE102374,GSM2735618,flower/anther,,False,HiSeq 2k,Illumina HiSeq 2500,2017/08/10,ms1035_st2_rep1
+Task2_Tissue,single_tissue_diversity,GSE109672,GSM2948293,flower/anther,Red Setter,False,HiSeq 2k,Illumina HiSeq 2000,2018/05/15,ct1mace
+Task2_Tissue,single_tissue_diversity,GSE109672,GSM2948294,flower/anther,Red Setter,False,HiSeq 2k,Illumina HiSeq 2000,2018/05/15,ct2mace
+Task2_Tissue,single_tissue_diversity,GSE117733,GSM3307877,flower/anther,,False,HiSeq 2k,Illumina HiSeq 2000,2019/01/27,Mature pollen grains-control conditions (MPGs_C)
+Task2_Tissue,single_tissue_diversity,GSE117733,GSM3307878,flower/anther,,False,HiSeq 2k,Illumina HiSeq 2000,2019/01/27,Immature pollen grains-control conditions (IPGs_C)
+Task2_Tissue,single_tissue_diversity,GSE163914,GSM4990628,flower/anther,Moneymaker,False,MGI/BGI,BGISEQ-500,2021/08/11,controlM1A
+Task2_Tissue,single_tissue_diversity,GSE163914,GSM4990629,flower/anther,Moneymaker,False,MGI/BGI,BGISEQ-500,2021/08/11,controlM1B
+Task2_Tissue,single_tissue_diversity,GSE164382,GSM5008775,flower/anther,EXCLUDED_PHENOTYPE_GROUP,False,MGI/BGI,BGISEQ-500,2021/02/27,OE1
+Task2_Tissue,single_tissue_diversity,GSE164382,GSM5008776,flower/anther,EXCLUDED_PHENOTYPE_GROUP,False,MGI/BGI,BGISEQ-500,2021/02/27,OE30
+Task2_Tissue,single_tissue_diversity,GSE185583,GSM5618933,flower/anther,,False,NovaSeq,Illumina NovaSeq 6000,2022/03/27,WT_C1
+Task2_Tissue,single_tissue_diversity,GSE185583,GSM5618934,flower/anther,,False,NovaSeq,Illumina NovaSeq 6000,2022/03/27,WT_C2
+Task2_Tissue,single_tissue_diversity,GSE185629,GSM5620919,flower/anther,,False,NovaSeq,Illumina NovaSeq 6000,2023/01/01,C1D

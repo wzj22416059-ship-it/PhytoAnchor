@@ -1,0 +1,54 @@
+raw_label	canonical_cultivar	label_class	include_for_task4_rule	n_samples_raw_audit	n_studies_raw_audit	n_samples_bulk_wt	n_studies_bulk_wt	notes
+Moneymaker	Moneymaker	natural_cultivar	True	274	17	266	17	Canonical major cultivar
+M82	M82	natural_cultivar	True	195	16	188	16	Canonical major cultivar
+Ailsa Craig	Ailsa Craig	natural_cultivar	True	119	9	72	9	Canonical major cultivar
+VF36	VF36	natural_cultivar	True	54	1	54	1	Natural cultivar (single study GSE123543)
+Micro Tom	Micro-Tom	natural_cultivar	True	53	3	53	3	Space variant of Micro-Tom
+Micro-Tom	Micro-Tom	natural_cultivar	True	51	6	43	6	Canonical major cultivar
+MicroTom	Micro-Tom	natural_cultivar	True	48	3	48	3	No-hyphen variant of Micro-Tom
+Solunum lycopercicum L. cv. Carol 10	Carol 10	natural_cultivar	True	48	1	48	1	Cultivar Carol 10 with species typo in raw GEO (GSE220056)
+MM	Moneymaker	natural_cultivar	True	46	1	46	1	Standard abbreviation for Moneymaker (verified GSE255611)
+cv. Moneymaker background	Moneymaker	natural_cultivar	True	36	2	12	2	Moneymaker genetic background (filter WT vs mutant via is_engineered_or_mutant)
+Micro-TOM	Micro-Tom	natural_cultivar	True	27	3	27	3	Uppercase variant of Micro-Tom
+Micro-TOM-EX	Micro-Tom	breeding_or_subline	False	27	3	27	3	Micro-Tom derivative/experimental subline (GSE148353/148530/148887); keep separate from WT Task4 core
+Fla. 8000	Fla. 8000	natural_cultivar	True	24	1	24	1	Fresh-market tomato cultivar Fla. 8000
+Guizhen No.1	Guizhen No.1	natural_cultivar	True	24	1	24	1	Rootstock/cultivar Guizhen No.1 (GSE139405; distinct from Guozhen No.1 in same study: GOCN vs GUCN)
+Guozhen No.1	Guozhen No.1	natural_cultivar	True	24	1	24	1	Rootstock/cultivar Guozhen No.1 (GSE139405)
+Rutgers	Rutgers	natural_cultivar	True	22	3	14	3	Natural cultivar (multi-study)
+Compound raceme	EXCLUDED_PHENOTYPE_GROUP	phenotype_group	False	18	3	18	3	Inflorescence architecture phenotype/line label, not a standard cultivar name
+Marmande	Marmande	natural_cultivar	True	18	2	18	2	Natural cultivar (2 studies)
+cv. Moneymaker	Moneymaker	natural_cultivar	True	18	2	18	2	Prefix variant of Moneymaker
+Heinz 1706	Heinz 1706	natural_cultivar	True	16	1	16	1	Reference genome cultivar
+Red Setter	Red Setter	natural_cultivar	True	16	2	16	2	Natural cultivar (2 studies)
+cv M82	M82	natural_cultivar	True	15	1	3	1	Prefix variant of M82
+monomaker	Moneymaker	natural_cultivar	True	15	3	15	3	Typo variant of Moneymaker (GSE163914/164164/164382)
+Ailsa Craig cultivar	Ailsa Craig	natural_cultivar	True	12	1	6	1	Suffix variant of Ailsa Craig
+MoneyMarker	Moneymaker	natural_cultivar	True	12	1	12	1	Typo variant of Moneymaker (GSE204888)
+cv. M82 (Tomato cultivar M82)	M82	natural_cultivar	True	12	2	12	2	Verbose variant of M82
+root	EXCLUDED_NON_CULTIVAR_METADATA	non_cultivar_error	False	12	1	6	1	Tissue name mistakenly placed in GEO 'strain' field (GSE168433 slstop1 mutant)
+cv. Alisa Craig	Ailsa Craig	natural_cultivar	True	10	1	10	1	Typo variant ('Alisa') of Ailsa Craig (GSE235023)
+FORL resistant	EXCLUDED_PHENOTYPE_GROUP	phenotype_group	False	9	1	9	1	Disease resistance phenotype group (GSE171219), not a cultivar name
+FORL susceptible	EXCLUDED_PHENOTYPE_GROUP	phenotype_group	False	9	1	9	1	Disease resistance phenotype group (GSE171219), not a cultivar name
+MT	Micro-Tom	natural_cultivar	True	8	2	8	2	Standard abbreviation for Micro-Tom (GSE212774/GSE223674)
+HG6-61	HG6-61	breeding_or_accession	True	7	1	7	1	Inbred breeding line HG6-61 (GSE64981)
+Pusa Ruby	Pusa Ruby	natural_cultivar	True	7	2	7	2	Natural cultivar (2 studies)
+A T1	A T1	ambiguous	False	6	1	4	1	Unclear line identifier 'A T1' in GSE303360; requires study text verification
+Heinz	Heinz 1706	natural_cultivar	True	6	1	6	1	Short form for Heinz (GSE75273 fruit); note possible Heinz sub-variety ambiguity
+LA3754 (Ailsa Craig background)	Ailsa Craig	mutant_or_transgenic	False	6	1	0	0	TGRC LA3754 is rin mutant in Ailsa Craig background (GSE49289); excluded from WT Task4
+Moneymaker'	Moneymaker	natural_cultivar	True	6	1	3	1	Trailing apostrophe variant (GSE97697; contains WT + ELP4 OE)
+San Marzano	San Marzano	natural_cultivar	True	6	1	6	1	Heirloom Italian cultivar
+Vesuviano	Vesuviano	natural_cultivar	True	6	1	6	1	Italian cultivar
+EKSTASIS F1 hybrid	EKSTASIS F1	f1_hybrid	False	4	1	4	1	Commercial F1 hybrid (heterozygous); excluded from inbred/natural cultivar Task4 core
+NC 714	NC 714	breeding_or_accession	True	4	1	4	1	Breeding line NC 714 (GSE135232)
+NC CELBR1	NC CELBR1	breeding_or_accession	True	4	1	4	1	Breeding line NC CELBR1 (GSE135232)
+PI 270443	PI 270443	breeding_or_accession	True	4	1	4	1	USDA PI accession PI 270443 (GSE135232)
+NOR-12	EXCLUDED_MUTANT_OR_TRANSGENIC	mutant_or_transgenic	False	3	1	0	0	NOR transgenic/edited line (GSE140853)
+NOR-M138Q-18	EXCLUDED_MUTANT_OR_TRANSGENIC	mutant_or_transgenic	False	3	1	0	0	NOR point-mutation transgenic line M138Q (GSE140853)
+nor	EXCLUDED_MUTANT_OR_TRANSGENIC	mutant_or_transgenic	False	3	1	0	0	Ripening mutant nor (GSE140853)
+Ailsa Craig (AC)	Ailsa Craig	natural_cultivar	True	2	1	1	1	Parenthetical abbreviation variant of Ailsa Craig
+Belladonna F1 hybrid	Belladonna F1	f1_hybrid	False	2	1	2	1	Commercial F1 hybrid (heterozygous); excluded from inbred/natural cultivar Task4 core
+cv. Rutgers	Rutgers	natural_cultivar	True	1	1	1	1	Prefix variant of Rutgers
+dst mutant (dst-1 / e137 allele)	EXCLUDED_MUTANT_OR_TRANSGENIC	mutant_or_transgenic	False	1	1	0	0	Mutant + single meristem (GSE166929)
+sft mutant (n7187 allele)	EXCLUDED_MUTANT_OR_TRANSGENIC	mutant_or_transgenic	False	1	1	0	0	Mutant + single meristem (GSE166929)
+sft, dst double mutant	EXCLUDED_MUTANT_OR_TRANSGENIC	mutant_or_transgenic	False	1	1	0	0	Double mutant + single meristem (GSE166929)
+uf mutant	EXCLUDED_MUTANT_OR_TRANSGENIC	mutant_or_transgenic	False	1	1	0	0	Mutant + single meristem (GSE166929)
