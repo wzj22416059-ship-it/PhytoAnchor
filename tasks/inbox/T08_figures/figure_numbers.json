@@ -3,15 +3,40 @@
     "fig": "fig1_real_tomato_geo_reality.png",
     "n_studies": 71,
     "audit_counts": {
-      "ok": 7,
-      "no_mappable_table": 23,
+      "ok": 8,
+      "no_mappable_table": 29,
       "no_suppl_table": 4,
-      "unaudited": 37
+      "unaudited": 30
     },
     "usable_units": {
-      "counts": 3,
+      "counts": 4,
       "FPKM_like": 3,
       "FPKM": 1
+    },
+    "expanded_cohort": {
+      "n_samples": 76,
+      "single_tissue_studies": 5,
+      "composition": {
+        "GSE102374": {
+          "other/unknown": 17
+        },
+        "GSE109672": {
+          "flower/anther": 12
+        },
+        "GSE117733": {
+          "flower/anther": 4
+        },
+        "GSE117766": {
+          "leaf": 8
+        },
+        "GSE119493": {
+          "seed/kernel": 6
+        },
+        "GSE273944": {
+          "leaf": 12,
+          "other/unknown": 17
+        }
+      }
     }
   },
   "fig2": {

@@ -58,6 +58,10 @@ MANIFESTS = (
     "tomato_task2_tissue_v1.csv",
     "tomato_h2_isogenic_proxy_v1.csv",
 )
+# series used by real_expanded_loso.csv (see UNIT_FALLBACK in
+# scripts/sandbox/real_geo/run_real_loso_expanded.py, minus the two excluded ones)
+EXPANDED_STUDIES = ("GSE109672", "GSE117766", "GSE119493", "GSE273944", "GSE102374",
+                    "GSE117733")
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -109,9 +113,47 @@ def _method_order_by_loso(df: pd.DataFrame) -> list[str]:
 # --------------------------------------------------------------------------
 # Figure 1 -- real tomato GEO reality
 # --------------------------------------------------------------------------
+def _dumbbell(ax, loso: pd.DataFrame, order: list[str], title: str, note: str,
+              chance: float, show_ylabels: bool = True) -> None:
+    """Inflated vs LOSO Macro-F1 for every method, one row per method."""
+    loso = loso[loso["status"] == "ok"].set_index("method")
+    ypos = np.arange(len(order))[::-1]
+    for yv, m in zip(ypos, order):
+        r = loso.loc[m]
+        ax.plot([r["f1_loso_mean"], r["f1_inflated_mean"]], [yv, yv], color=LIGHT, lw=2.2, zorder=1)
+        ax.scatter(r["f1_inflated_mean"], yv, s=70, facecolor="white", edgecolor=SLATE,
+                   linewidth=1.8, zorder=3)
+        ax.scatter(r["f1_loso_mean"], yv, s=80, color=CORAL, zorder=4)
+        ax.text(r["f1_inflated_mean"] + 0.022, yv, f"{r['f1_inflated_mean']:.2f}",
+                va="center", ha="left", fontsize=8.5, color=SLATE)
+        if r["f1_loso_mean"] > 0.30:
+            ax.text(r["f1_loso_mean"], yv - 0.30, f"{r['f1_loso_mean']:.3f}",
+                    va="top", ha="center", fontsize=8.5, color=CORAL)
+    ax.set_yticks(ypos)
+    ax.set_yticklabels([m.replace("_", r"\_") for m in order] if show_ylabels else [],
+                       fontsize=9.5)
+    ax.set_xlim(0, 1.13)
+    ax.set_ylim(-4.4, len(order) - 0.4)
+    ax.set_xlabel("Macro-F1")
+    ax.grid(axis="x", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    ax.axvline(chance, color=LIGHT, lw=1, ls=":")
+    ax.text(chance + 0.012, len(order) - 0.55, f"chance = {chance:.2f}", ha="left", va="bottom",
+            fontsize=8, color=SLATE)
+    ax.text(0.02, 0.012, note, transform=ax.transAxes, ha="left", va="bottom", fontsize=8.6,
+            color=SLATE, linespacing=1.35,
+            bbox=dict(boxstyle="round,pad=0.5", facecolor="#FFF7ED", edgecolor="#FDBA74"))
+    ax.set_title(title, loc="left", fontsize=12, fontweight="bold", pad=12)
+
+
+def ax2_note(ax):
+    return ax.transAxes
+
+
 def fig1_geo_reality(out_dir: Path) -> dict:
     audit = pd.read_csv(_need(T07A / "geo_suppl_audit.csv"))
-    loso = pd.read_csv(_need(T07A / "real_task4_loso.csv"))
+    cultivar = pd.read_csv(_need(T07A / "real_task4_loso.csv"))
+    expanded = pd.read_csv(_need(T07A / "real_expanded_loso.csv"))
     summary = json.loads(_need(T07A / "real_loso_summary.json").read_text(encoding="utf-8"))
     # union of studies across the three manifests
     studies: set[str] = set()
@@ -132,15 +174,30 @@ def fig1_geo_reality(out_dir: Path) -> dict:
               "no_suppl_table": len(no_suppl), "unaudited": n_unaudited}
     units = ok["unit"].fillna("unknown").value_counts().to_dict()
 
-    fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(15, 7.0), gridspec_kw={"width_ratios": [1.0, 1.25]})
-    fig.subplots_adjust(left=0.06, right=0.98, top=0.75, bottom=0.24, wspace=0.42)
+    # composition of the expanded cohort: curated tissue labels of the six
+    # series it uses (the two series with incompatible gene ids are excluded)
+    clean = pd.read_csv(REPO_ROOT / "data" / "canonical" / "tomato_samples_clean.csv",
+                        low_memory=False)
+    six = clean[clean["gse"].astype(str).isin(EXPANDED_STUDIES)]
+    comp = pd.crosstab(six["gse"].astype(str), six["tissue"].fillna("").astype(str))
+    n_exp = int(expanded["n_samples"].dropna().iloc[0])
+    if len(six) != n_exp:
+        raise SystemExit(f"expanded cohort composition changed: {len(six)} labels vs "
+                         f"{n_exp} samples in real_expanded_loso.csv")
+    single = int((comp.gt(0).sum(axis=1) == 1).sum())
+
+    fig = plt.figure(figsize=(19.5, 7.2))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.0, 1.15, 1.15], left=0.05, right=0.965,
+                          top=0.75, bottom=0.24, wspace=0.30)
+    ax1 = fig.add_subplot(gs[0, 0])
+    ax2 = fig.add_subplot(gs[0, 1])
+    ax3 = fig.add_subplot(gs[0, 2])
 
     # --- left: availability of supplementary tables -----------------------
     segs = [
         ("Gene-level matrix matched\nto our labelled samples", counts["ok"], SAGE),
         ("Files exist, no matrix\nmatched yet", counts["no_mappable_table"], SLATE),
-        ("No supplementary file", counts["no_suppl_table"], CORAL),
+        ("No parsable table", counts["no_suppl_table"], CORAL),
         ("Not yet audited", counts["unaudited"], LIGHT),
     ]
     left = 0.0
@@ -152,15 +209,13 @@ def fig1_geo_reality(out_dir: Path) -> dict:
             continue
         ax1.barh(y, n, left=left, height=0.20, color=color, edgecolor="white", linewidth=1.5)
         pct = 100.0 * n / n_studies
-        inside = n / n_studies > 0.09
-        txt = f"{n}\n({pct:.1f}%)"
-        if inside:
-            ax1.text(left + n / 2, y, txt, ha="center", va="center", color="white",
-                     fontsize=10.5, fontweight="bold", linespacing=1.1)
+        if n / n_studies > 0.09:
+            ax1.text(left + n / 2, y, f"{n}\n({pct:.1f}%)", ha="center", va="center",
+                     color="white", fontsize=10.5, fontweight="bold", linespacing=1.1)
         else:
-            ax1.text(left + n / 2, y + 0.135, f"{n}", ha="center", va="bottom",
+            ax1.text(left + n / 2, y + 0.125, f"{n}", ha="center", va="bottom",
                      color=SLATE, fontsize=10, fontweight="bold")
-            ax1.text(left + n / 2, y + 0.115, f"({pct:.1f}%)", ha="center", va="bottom",
+            ax1.text(left + n / 2, y + 0.135, f"({pct:.1f}%)", ha="center", va="top",
                      color=SLATE, fontsize=8.5)
         left += n
     for x in range(0, n_studies + 1, 10):
@@ -172,12 +227,12 @@ def fig1_geo_reality(out_dir: Path) -> dict:
     for spine in ("left", "bottom"):
         ax1.spines[spine].set_visible(False)
 
-    handles = [Patch(facecolor=c, label=l.replace("\n", " ")) for l, _, c in segs if _]
+    handles = [Patch(facecolor=c, label=l.replace("\n", " ")) for l, _, c in segs]
     ax1.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, 1.00), frameon=False,
                fontsize=9, handlelength=1.2, labelspacing=0.35)
 
     unit_txt = ", ".join(f"{k} {v}" for k, v in sorted(units.items(), key=lambda kv: -kv[1]))
-    fig.text(0.06, 0.035,
+    fig.text(0.05, 0.035,
              f"Audited {n_audited}/{n_studies} series so far.  The {counts['ok']} usable "
              f"matrices mix units ({unit_txt}), so they cannot simply be pooled: "
              "the usable cohort has to come from re-quantifying raw reads (SRA).",
@@ -186,55 +241,45 @@ def fig1_geo_reality(out_dir: Path) -> dict:
     ax1.set_title("A  Supplementary tables cover only a sliver of the data",
                   loc="left", fontsize=12, fontweight="bold", pad=12)
 
-    # --- right: inflated vs LOSO ------------------------------------------
-    loso = loso[loso["status"] == "ok"].copy()
-    order = _method_order_by_loso(loso)
-    loso = loso.set_index("method").loc[order]
-    ypos = np.arange(len(loso))[::-1]
-
-    for yv, (m, r) in zip(ypos, loso.iterrows()):
-        color = CORAL
-        ax2.plot([r["f1_loso_mean"], r["f1_inflated_mean"]], [yv, yv], color=LIGHT, lw=2.2, zorder=1)
-        ax2.scatter(r["f1_inflated_mean"], yv, s=70, facecolor="white", edgecolor=SLATE,
-                    linewidth=1.8, zorder=3)
-        ax2.scatter(r["f1_loso_mean"], yv, s=80, color=color, zorder=4)
-        ax2.text(r["f1_inflated_mean"] + 0.022, yv, f"{r['f1_inflated_mean']:.2f}",
-                 va="center", ha="left", fontsize=8.5, color=SLATE)
-        if r["f1_loso_mean"] > 0.30:
-            ax2.text(r["f1_loso_mean"], yv - 0.30, f"{r['f1_loso_mean']:.3f}",
-                     va="top", ha="center", fontsize=8.5, color=CORAL)
-    ax2.set_yticks(ypos)
-    ax2.set_yticklabels([m.replace("_", r"\_") for m in loso.index], fontsize=9.5)
-    ax2.set_xlim(0, 1.13)
-    ax2.set_ylim(-3.6, len(loso) - 0.4)
-    ax2.set_xlabel("Macro-F1")
-    ax2.grid(axis="x", color=GRID, lw=0.8)
-    ax2.set_axisbelow(True)
-    ax2.axvline(0.5, color=LIGHT, lw=1, ls=":")
-    ax2.text(0.5, len(loso) - 0.55, "chance for 3 classes = 0.33", ha="left", va="bottom",
-             fontsize=8, color=SLATE)
-
-    ax2.scatter([], [], s=70, facecolor="white", edgecolor=SLATE, linewidth=1.8,
-                label="Random split (inflated)")
-    ax2.scatter([], [], s=80, color=SAGE, label="Leave-one-study-out")
-    fig.legend(loc="upper right", bbox_to_anchor=(0.98, 0.865), frameon=False, fontsize=9,
-               ncol=2)
-
+    # --- middle and right: inflated vs LOSO in the two real cohorts -------
+    order = _method_order_by_loso(cultivar[cultivar["status"] == "ok"])
     cohort = summary.get("cultivar", {})
-    note = (f"n = {cohort.get('n_samples', '?')} samples, {cohort.get('n_genes', '?')} genes, "
-            f"{cohort.get('n_studies', '?')} studies, 3 cultivars\n"
-            f"{int(loso['n_folds_loso'].max())} LOSO folds, 4 test samples per fold, "
-            "each held-out study is one cultivar\n"
-            "proof-of-phenomenon, not method ranking")
-    ax2.text(0.02, 0.012, note, transform=ax2.transAxes, ha="left", va="bottom", fontsize=9,
-             color=SLATE, bbox=dict(boxstyle="round,pad=0.5", facecolor="#FFF7ED",
-                                    edgecolor="#FDBA74"))
-    ax2.set_title("B  Random-split scores collapse under leave-one-study-out",
-                  loc="left", fontsize=12, fontweight="bold", pad=12)
+    chance3 = 1.0 / 3.0
+    _dumbbell(ax2, cultivar, order,
+              "B  Cultivar cohort: random-split scores collapse",
+              f"n = {cohort.get('n_samples', '?')} samples, "
+              f"{int(cohort.get('n_genes', 0)):,} genes, "
+              f"{cohort.get('n_studies', '?')} studies, 3 cultivars\n"
+              f"{int(cultivar['n_folds_loso'].max())} LOSO folds, 4-7 test samples per fold; "
+              "every held-out study is one cultivar\n"
+              "proof-of-phenomenon, not method ranking",
+              chance3)
+    exp = expanded[expanded["status"] == "ok"]
+    n_cls = int(exp["n_classes"].iloc[0])
+    top = comp.sum(axis=0).sort_values(ascending=False)
+    _dumbbell(ax3, expanded, order,
+              "C  Tissue cohort (larger): the same collapse",
+              f"n = {exp['n_samples'].iloc[0]} samples, {exp['n_genes'].iloc[0]:,} genes, "
+              f"{exp['n_studies'].iloc[0]} studies, {n_cls} tissue classes\n"
+              f"largest class: {top.index[0]} = {top.iloc[0]} samples; "
+              f"{int(exp['n_folds_loso'].max())} LOSO folds\n"
+              f"{single} of {exp['n_studies'].iloc[0]} held-out studies contain one tissue "
+              f"(all-or-nothing folds)\n"
+              "curated tissue labels; proof-of-phenomenon, not method ranking",
+              1.0 / n_cls)
 
-    fig.suptitle("Real tomato data: little is directly usable, and random-split accuracy does not transfer",
-                 x=0.06, y=0.965, ha="left", fontsize=14.5, fontweight="bold", color=FOREST)
-    fig.text(0.06, 0.885,
+    fig.legend(handles=[plt.Line2D([], [], linestyle="none", marker="o", markersize=8,
+                                   markerfacecolor="white", markeredgecolor=SLATE,
+                                   label="Random split (inflated)"),
+                        plt.Line2D([], [], linestyle="none", marker="o", markersize=8,
+                                   color=CORAL, label="Leave-one-study-out")],
+               loc="upper right", bbox_to_anchor=(0.965, 0.865), frameon=False, ncol=2,
+               fontsize=9.5)
+
+    fig.suptitle("Real tomato data: little is directly usable, and random-split accuracy "
+                 "does not transfer across studies",
+                 x=0.05, y=0.965, ha="left", fontsize=15, fontweight="bold", color=FOREST)
+    fig.text(0.05, 0.885,
              f"GEO audit snapshot: {n_audited} of {n_studies} series audited "
              f"(geo_suppl_audit.csv at commit {_git_head()}); counts in figure_numbers.json",
              ha="left", fontsize=9.5, color=SLATE)
@@ -243,7 +288,10 @@ def fig1_geo_reality(out_dir: Path) -> dict:
     fig.savefig(out, facecolor="white")
     plt.close(fig)
     return {"fig": out.name, "n_studies": n_studies, "audit_counts": counts,
-            "usable_units": units}
+            "usable_units": units,
+            "expanded_cohort": {"n_samples": n_exp, "single_tissue_studies": single,
+                                "composition": {k: {c: int(v) for c, v in row.items() if v}
+                                                for k, row in comp.iterrows()}}}
 
 
 # --------------------------------------------------------------------------
