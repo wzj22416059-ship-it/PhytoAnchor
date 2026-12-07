@@ -29,3 +29,4 @@ GSE139405,4,no_mappable_table,GSE139405_All_gene_fpkm_Sol_newgeneLength.txt.gz,G
 GSE167407,4,ok,,,counts,ITAG2.4/3.2(.1),34688.0,12.0,4.0,4.0,0.0,tasks/inbox/T07a_real_geo_expr/per_study/GSE167407.matched.tsv.gz,[],GSE167407_counts_normalized.csv.gz,,1131922.0
 GSE186754,4,no_mappable_table,GSE186754_Expression_Profile_SL3_gene_ReadCount.txt.gz,GSE186754_Expression_Profile_SL3_gene_ReadCount.txt.gz:peek_unmappable(0),,,,,,,,,,,,
 GSE195546,4,no_mappable_table,GSE195546_root_exprs.txt.gz;GSE195546_shoot_exprs.txt.gz,GSE195546_root_exprs.txt.gz:peek_unmappable(2);GSE195546_shoot_exprs.txt.gz:peek_unmappable(2),,,,,,,,,,,,
+GSE196887,4,no_mappable_table,GSE196887_raw_counts.txt.gz,GSE196887_raw_counts.txt.gz:peek_unmappable(0),,,,,,,,,,,,
