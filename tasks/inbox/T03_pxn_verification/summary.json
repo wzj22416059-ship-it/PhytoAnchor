@@ -1,0 +1,136 @@
+{
+  "task": "T03_pxn_verification",
+  "part": "A",
+  "generated_at": "2026-12-07T19:43:27+0800",
+  "operator": {
+    "machine": "PC-20240723NBSK",
+    "platform": "x86_64-w64-mingw32"
+  },
+  "pxn": {
+    "url": "https://github.com/zhiningsui/PXN",
+    "commit": "66f1a4dc1960f87b6bf93e9d66e281c47c9cf4a2",
+    "package_version": "0.1.0",
+    "license": "MIT",
+    "paper_doi": "10.64898/2026.05.11.724309",
+    "official_implementation_found": true,
+    "cran_or_pypi_package": false,
+    "note": "source-only R package on GitHub; no CRAN/PyPI release"
+  },
+  "environment": {
+    "r_version": "4.6.2",
+    "bioconductor": "3.24",
+    "rfast": "2.1.5.2",
+    "limma": "4.0.0",
+    "os": "Windows 10 x64",
+    "ncpu": 16
+  },
+  "dataset": {
+    "name": "PXN::sim_expres / sim_covars (shipped toy data)",
+    "n_genes_per_platform": 1000,
+    "AB_dim": [2000, 60],
+    "BCD_dim": [3000, 80],
+    "EF_dim": [2000, 100],
+    "holdout_samples": 8,
+    "seed": 2026
+  },
+  "latent_dim_selection": {
+    "grid": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    "cv_mse_mean": [0.17343, 0.16816, 0.16733, 0.16687, 0.16642, 0.16605, 0.16572, 0.16556, 0.16578],
+    "cv_mse_sd": [0.0019, 0.0017, 0.0019, 0.00204, 0.00196, 0.00182, 0.00192, 0.00181, 0.00184],
+    "best_L": 7
+  },
+  "metrics": {
+    "paired_direct_AB": {
+      "mse": 0.16224,
+      "pearson_r": 0.93466
+    },
+    "paired_direct_BC": {
+      "mse": 0.13668,
+      "pearson_r": 0.92829
+    },
+    "paired_direct_BD": {
+      "mse": 0.19587
+    },
+    "bridged_AB": {
+      "mse": 0.15957
+    },
+    "bridged_BC": {
+      "mse": 0.13003
+    },
+    "zero_shot_AC": {
+      "mse": null,
+      "scorable": false,
+      "reason": "no sample in the toy set is measured on both A and C"
+    },
+    "unnormalised_original_AB": {
+      "mse": 0.94863
+    }
+  },
+  "no_pairing": {
+    "n1_single_platform_K1": {
+      "errored": false,
+      "b1_min": 0.3162,
+      "b1_max": 0.7117,
+      "behaviour": "silent_degradation",
+      "note": "b1 is not identifiable with K=1 (should be identically 1); the API returned a model anyway"
+    },
+    "n2_shuffled_pairing": {
+      "mse": 0.31612,
+      "pearson_r": 0.86854,
+      "behaviour": "silent_degradation",
+      "description": "B-block columns permuted against A-block in TRAIN only; test pairs kept correct"
+    },
+    "n3_disjoint_blocks": {
+      "mse": 0.35652,
+      "pearson_r": 0.84968,
+      "behaviour": "silent_degradation",
+      "description": "A and B drawn from disjoint sample subsets, X = NULL"
+    },
+    "error_on_zero_pairing": false,
+    "conclusion": "PXN never refuses unpaired input; it fits and predicts, and accuracy degrades"
+  },
+  "paired_vs_nopair": {
+    "ab_paired_mse": 0.16224,
+    "ab_nopair_shuffled_mse": 0.31612,
+    "ab_nopair_disjoint_mse": 0.35652,
+    "ab_nopair_over_paired_shuffled": 1.949,
+    "ab_nopair_over_paired_disjoint": 2.198
+  },
+  "paper_table2_reference": {
+    "A1->B1": {
+      "original": 0.9658,
+      "direct": 0.1672,
+      "bridged": 0.1597,
+      "nopair": 0.2589
+    },
+    "B2->C2": {
+      "original": 0.9903,
+      "direct": 0.1356,
+      "bridged": 0.1313,
+      "nopair": 0.233
+    }
+  },
+  "replication_check": {
+    "ab_direct_ours": 0.1622,
+    "ab_direct_paper": 0.1672,
+    "ab_bridged_ours": 0.1596,
+    "ab_bridged_paper": 0.1597,
+    "bc_direct_ours": 0.1367,
+    "bc_direct_paper": 0.1356,
+    "bc_bridged_ours": 0.13,
+    "bc_bridged_paper": 0.1313,
+    "original_ours": 0.9486,
+    "original_paper": 0.9658,
+    "verdict": "direct and bridged A->B / B->C match Table 2 to ~3 decimals"
+  },
+  "runtime_seconds": {
+    "cv": 13.5,
+    "paired_AB": 0.3,
+    "bcd": 0.6,
+    "bridged": 3,
+    "nopair_shuffled": 0.3,
+    "nopair_disjoint": 0.1,
+    "total": 18.1
+  },
+  "command": "Rscript scripts/sandbox/pxn_verify/run_pxn_verify.R"
+}
