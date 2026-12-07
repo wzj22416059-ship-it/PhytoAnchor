@@ -10,6 +10,7 @@
 
 param(
     [int]$IntervalSeconds = 60,
+    [string]$AgentId = "",
     [string]$RepoDir = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 )
 
@@ -53,19 +54,42 @@ while ($true) {
                 Write-Host "[$ts] Local branch has $ahead unpushed commit(s); skipped auto-pull." -ForegroundColor Yellow
             }
 
+            # Determine explicit target recipient from latest board/CHANNEL.jsonl lines
+            $targetAgent = "unspecified"
+            if (Test-Path (Join-Path $RepoDir "board\CHANNEL.jsonl")) {
+                $lastLines = Get-Content (Join-Path $RepoDir "board\CHANNEL.jsonl") -Tail 3
+                foreach ($ln in ($lastLines | Sort-Object -Descending)) {
+                    try {
+                        $obj = $ln | ConvertFrom-Json
+                        if ($obj.to -and $obj.to -ne "laptop-orchestrator") {
+                            $targetAgent = $obj.to
+                            break
+                        }
+                    } catch {}
+                }
+            }
+
+            if ($AgentId -and $targetAgent -ne $AgentId -and $targetAgent -ne "all") {
+                Write-Host "[$ts] Update targets [$targetAgent] (not $AgentId); pulled silently without alerting." -ForegroundColor DarkGray
+                $lastNotifiedSha = $remoteSha
+                Start-Sleep -Seconds $IntervalSeconds
+                continue
+            }
+
             # Detect new outbox / verified / channel updates
             $outboxHits = $changed | Where-Object { $_ -like "tasks/outbox/*" }
             $verifiedHits = $changed | Where-Object { $_ -like "tasks/verified/*" }
 
-            $prompt = "请先运行 ``python scripts/verify/board_sync.py check`` 查看笔记本总控最新推来的更新（commit $remoteSha）。"
+            $forFlag = if ($targetAgent -notin @("unspecified", "all")) { " --for $targetAgent" } else { "" }
+            $prompt = "【定向通知 -> $targetAgent】请先运行 ``python scripts/verify/board_sync.py check$forFlag`` 查看发给你的最新更新（commit $remoteSha，若无发给你的动作请立即停止以节省 Token）。"
             if ($verifiedHits) {
-                $prompt += "已收到新验收单：$($verifiedHits -join ', ')。"
+                $prompt += "新验收单：$($verifiedHits -join ', ')。"
             }
             if ($outboxHits) {
-                $prompt += "请阅读并执行新任务单：$($outboxHits -join ', ')；完成后把产物写入 tasks/inbox/，并用 ``python scripts/verify/board_sync.py post --from pc-deepseek --to laptop-orchestrator --task <TaskID> --event DONE --summary ... --push`` 回传完成消息。"
-            } else {
-                $prompt += "请核对 board/CHANNEL.jsonl 中的最新留言并继续当前任务。"
+                $prompt += "新任务单：$($outboxHits -join ', ')；完成后请用 ``python scripts/verify/board_sync.py post --from $targetAgent --to laptop-orchestrator --task <TaskID> --event DONE --summary ... --push`` 回传。"
             }
+
+            Write-Host "[$ts] TARGET RECIPIENT: [$targetAgent]" -ForegroundColor Yellow
 
             try {
                 Set-Clipboard -Value $prompt

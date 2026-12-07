@@ -30,6 +30,7 @@ CHANNEL_PATH = ROOT / "board" / "CHANNEL.jsonl"
 PROTECTED_PATHS = ("PROJECT_STATE.md", "data/canonical/", "docs/")
 SECRET_PATTERNS = (".env", "id_ed25519", ".pem", ".key")
 VALID_EVENTS = {"INIT", "DISPATCH", "PROGRESS", "QUESTION", "BLOCKED", "UNBLOCK", "DONE", "VERIFIED"}
+KNOWN_AGENTS = ("laptop-orchestrator", "pc-deepseek", "pc-zcode", "pc-qwen", "all")
 
 
 def run_git(args: list[str], check: bool = True) -> subprocess.CompletedProcess:
@@ -63,8 +64,26 @@ def load_channel(limit: int = 8) -> list[dict]:
     return msgs[-limit:] if limit > 0 else msgs
 
 
-def scan_board_state() -> dict:
-    outbox = sorted(p.name for p in (ROOT / "tasks" / "outbox").glob("*.md"))
+def extract_outbox_target(path: Path) -> str:
+    """Read Target-Agent or Owner hint from top 15 lines of an outbox markdown file."""
+    head = "\n".join(path.read_text(encoding="utf-8", errors="replace").splitlines()[:15])
+    low = head.lower()
+    for ag in ("pc-deepseek", "pc-zcode", "pc-qwen", "laptop-orchestrator"):
+        if ag in low:
+            return ag
+    if "zcode" in low or "glm" in low or "红队" in head:
+        return "pc-zcode"
+    if "deepseek" in low:
+        return "pc-deepseek"
+    if "qwen" in low:
+        return "pc-qwen"
+    return "unspecified"
+
+
+def scan_board_state(for_agent: str = "") -> dict:
+    outbox_paths = sorted((ROOT / "tasks" / "outbox").glob("*.md"))
+    outbox = [p.name for p in outbox_paths]
+    outbox_targets = {p.name: extract_outbox_target(p) for p in outbox_paths}
     inbox = sorted(p.name for p in (ROOT / "tasks" / "inbox").iterdir() if p.is_dir())
     verified = sorted(p.name for p in (ROOT / "tasks" / "verified").glob("*.md"))
 
@@ -89,10 +108,12 @@ def scan_board_state() -> dict:
     for name in outbox:
         prefix = name.split("_")[0].lower()
         if prefix not in inbox_text:
-            pending_outbox.append(name)
+            if not for_agent or outbox_targets.get(name) in (for_agent, "unspecified"):
+                pending_outbox.append(f"{name} -> [{outbox_targets.get(name)}]")
 
     return {
         "outbox_files": outbox,
+        "outbox_targets": outbox_targets,
         "inbox_dirs": inbox,
         "verified_files": verified,
         "unverified_inbox": unverified_inbox,
@@ -155,12 +176,32 @@ def cmd_check(args) -> int:
         else:
             pull_error = pr.stderr.strip()
 
+    for_agent = (args.for_agent or "").strip()
     recent_commits = audit_commits(f"-n{args.limit}") if not new_remote_commits else new_remote_commits
-    board = scan_board_state()
-    messages = load_channel(limit=args.messages)
+    board = scan_board_state(for_agent=for_agent)
+    all_messages = load_channel(limit=0)
+    if for_agent:
+        messages = [m for m in all_messages if m.get("to") in (for_agent, "all")][-args.messages:]
+    else:
+        messages = all_messages[-args.messages:]
+
+    # Determine targeted actionability for --for <agent>
+    has_action = False
+    if for_agent == "laptop-orchestrator":
+        has_action = bool(board["unverified_inbox"]) or any(
+            m.get("to") == for_agent and m.get("event") in ("DONE", "BLOCKED", "QUESTION")
+            for m in messages[-3:]
+        )
+    elif for_agent:
+        has_action = bool(board["pending_outbox"]) or any(
+            m.get("to") == for_agent and m.get("event") in ("DISPATCH", "UNBLOCK", "QUESTION")
+            for m in messages[-3:]
+        )
 
     result = {
         "checked_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "for_agent": for_agent or "ALL",
+        "action_required": has_action if for_agent else None,
         "fetch_ok": fetch_ok,
         "head": head_sha,
         "origin_main": origin_sha,
@@ -185,8 +226,12 @@ def cmd_check(args) -> int:
         elif ahead > 0:
             status_tag = f"AHEAD_BY_{ahead}"
 
-        print(f"=== PhytoAnchor Board Sync [{status_tag}] ===")
+        scope_str = f" | FILTER={for_agent}" if for_agent else ""
+        print(f"=== PhytoAnchor Board Sync [{status_tag}{scope_str}] ===")
         print(f"Time: {result['checked_at']} | HEAD={head_sha} | origin/main={origin_sha} (ahead={ahead}, behind={behind})")
+        if for_agent:
+            verdict = "ACTION_REQUIRED" if has_action else "NONE (skip unrelated files to save tokens)"
+            print(f"ACTION_FOR_{for_agent}: {verdict}")
         if pull_error:
             print(f"[WARN] Auto-pull failed: {pull_error}")
 
@@ -233,7 +278,7 @@ def cmd_post(args) -> int:
 
     if args.push:
         run_git(["add", "board/CHANNEL.jsonl"])
-        run_git(["commit", "-m", f"chore(board): [{msg['from']}] {msg['task_id']} {msg['event']} - {msg['summary'][:60]}"])
+        run_git(["commit", "-m", f"chore(board): [to:{msg['to']}] [{msg['from']}] {msg['task_id']} {msg['event']} - {msg['summary'][:50]}"])
         pr = run_git(["push", "origin", "main"], check=False)
         if pr.returncode != 0:
             print(f"[WARN] Push rejected (remote ahead?). Run git pull --rebase && git push.\n{pr.stderr}", file=sys.stderr)
@@ -248,6 +293,7 @@ def main() -> int:
 
     p_chk = sub.add_parser("check", help="Fetch origin, audit commits, inspect board & messages")
     p_chk.add_argument("--pull", action="store_true", help="Fast-forward pull if behind and clean")
+    p_chk.add_argument("--for", dest="for_agent", default="", help="Filter tasks & messages for specific agent (e.g., pc-deepseek, pc-zcode, laptop-orchestrator)")
     p_chk.add_argument("--limit", type=int, default=5, help="Number of recent commits to display")
     p_chk.add_argument("--messages", type=int, default=6, help="Number of latest channel messages to show")
     p_chk.add_argument("--json", action="store_true", help="Output JSON")

@@ -1,6 +1,33 @@
 # PhytoAnchor 双机高效沟通与自动巡检协议（BOARD_COMM_PROTOCOL）
 
-> 适用架构：笔记本总控（Antigravity `laptop-4g54j6lm`） ↔ 台式机执行节点（形态 2 DeepSeek / Qwen / Zcode `pc-20240723nbsk`），主控制面走 GitHub，大文件走 Tailscale `ssh phyto-pc` / `scp`。
+> 适用架构：笔记本总控（Antigravity `laptop-4g54j6lm`） ↔ 台式机多智能体节点（`pc-deepseek` / `pc-zcode` / `pc-qwen`），主控制面走 GitHub，大文件走 Tailscale `ssh phyto-pc` / `scp`。
+
+---
+
+## 零、严格定向路由铁律（2026-12-07 新增：防止重复 Pull 浪费 Token！）
+
+台式机同时运行多个 AI（DeepSeek Harness、Zcode GLM、Qwen 等），**严禁无对象广播导致所有节点重复 `pull` 读无关文件烧 Token**！全仓库统一执行以下 4 条硬规则：
+
+1. **标准角色 ID（唯一标识，区分大小写）**：
+   - `laptop-orchestrator`：笔记本总控（Antigravity）
+   - `pc-deepseek`：台式机 DeepSeek Harness（主力算法 / 沙箱 / 真实数据）
+   - `pc-zcode`：台式机 Zcode (GLM)（独立红队审计 / 复核 / 可视化）
+   - `pc-qwen`：台式机 Qwen（可选并行节点）
+2. **所有派单、回应、审核回复必须显式指定对象**：
+   - `board/CHANNEL.jsonl` 必须填写精确 `--to <角色ID>`（除全员协议变更外，**禁止**使用 `--to all`）；
+   - Git commit message 头部统一带目标标签，例如 `chore(verify): [to:pc-deepseek] ...`、`feat(outbox): [to:pc-zcode] ...`、`result(T07a): [to:laptop-orchestrator] ...`；
+   - `tasks/outbox/*.md` 与 `tasks/verified/*.md` 顶部必须写明 `- **Target-Agent**: \`pc-deepseek\``（或对应 ID）。
+3. **只拉取/阅读发给自己的消息（零浪费过滤）**：
+   - 每个节点自检时**必须加 `--for <自己的角色ID>`**：
+     ```bash
+     python scripts/verify/board_sync.py check --for pc-deepseek --pull
+     python scripts/verify/board_sync.py check --for pc-zcode --pull
+     ```
+   - 若输出显示 **`ACTION_FOR_<ID>: NONE`**，该 AI **立即停止，不要去翻阅其他节点的 inbox/outbox 或 git diff**！
+4. **台式机守望脚本定向提醒**：
+   - 终端运行 `pc_watch_outbox.ps1` 时可指定 `-AgentId pc-deepseek`（或默认模式在弹窗与剪贴板首行直接标明 `【对象：pc-zcode】`，让你一眼知道该粘贴给哪个窗口，绝不贴错！）。
+5. **禁止向 `main` 高频推微粒 Checkpoint（防触发连环唤醒）**：
+   - 批量抓取/长循环任务的单条进度 checkpoint 请写本地磁盘（或推独立分支 `wip/<TaskID>`），**仅在阶段完成（`DONE`）、关键里程碑或遇阻（`BLOCKED`）时推送 `main` 并附带精确 `--to <对象>` 的 `CHANNEL.jsonl` 留言**。
 
 ---
 
