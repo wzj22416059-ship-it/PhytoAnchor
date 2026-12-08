@@ -1,0 +1,115 @@
+{
+  "task": "T12.1 real H2 isogenic proxy",
+  "studies": {
+    "GSE49289": {
+      "cultivar": "Ailsa Craig",
+      "tissue": "fruit",
+      "n_samples": 6,
+      "roles": {
+        "GSM1196873": "WT",
+        "GSM1196874": "WT",
+        "GSM1196875": "WT",
+        "GSM1196885": "MUT",
+        "GSM1196886": "MUT",
+        "GSM1196887": "MUT"
+      },
+      "sequence": {
+        "n_sites": 1231,
+        "wt_within_mean": 0.0,
+        "mut_within_mean": 0.0,
+        "wt_vs_mut_mean": 0.0,
+        "wt_vs_mut_max": 0.0,
+        "mutant_indistinguishable_from_wt": true
+      },
+      "expression": {
+        "n_transcripts": 33950,
+        "loo_centroid_rank": "6/6",
+        "loo_accuracy": 1.0,
+        "permutation_p": 0.1098
+      },
+      "top_genes": [
+        {
+          "gene": "Solyc09g089740.3.1",
+          "log2fc": 2.3299,
+          "padj_bonf": 0.9034453607076357
+        },
+        {
+          "gene": "Solyc09g090790.3.1",
+          "log2fc": -0.6593,
+          "padj_bonf": 0.9502719181480732
+        },
+        {
+          "gene": "Solyc06g074260.4.1",
+          "log2fc": -6.3728,
+          "padj_bonf": 1.0
+        },
+        {
+          "gene": "Solyc03g113130.3.1",
+          "log2fc": -1.6458,
+          "padj_bonf": 1.0
+        },
+        {
+          "gene": "Solyc10g083440.2.1",
+          "log2fc": -3.8544,
+          "padj_bonf": 1.0
+        }
+      ],
+      "top_go_pathways": []
+    },
+    "GSE65242": {
+      "cultivar": "Rutgers",
+      "tissue": "meristem",
+      "n_samples": 6,
+      "roles": {
+        "GSM1590644": "WT",
+        "GSM1590645": "WT",
+        "GSM1590646": "WT",
+        "GSM1590647": "MUT",
+        "GSM1590648": "MUT",
+        "GSM1590649": "MUT"
+      },
+      "sequence": {
+        "n_sites": 1483,
+        "wt_within_mean": 0.00118,
+        "mut_within_mean": 0.0,
+        "wt_vs_mut_mean": 0.41094,
+        "wt_vs_mut_max": 0.44179,
+        "mutant_indistinguishable_from_wt": false
+      },
+      "expression": {
+        "n_transcripts": 33950,
+        "loo_centroid_rank": "6/6",
+        "loo_accuracy": 1.0,
+        "permutation_p": 0.7046
+      },
+      "top_genes": [
+        {
+          "gene": "Solyc06g051940.4.1",
+          "log2fc": 1.6562,
+          "padj_bonf": 0.12032464794595815
+        },
+        {
+          "gene": "Solyc08g078700.2.1",
+          "log2fc": 5.3236,
+          "padj_bonf": 0.21194702362711926
+        },
+        {
+          "gene": "Solyc10g047650.3.1",
+          "log2fc": 1.175,
+          "padj_bonf": 0.4725566766182141
+        },
+        {
+          "gene": "Solyc08g029160.1.1",
+          "log2fc": 0.7122,
+          "padj_bonf": 0.9567945222441806
+        },
+        {
+          "gene": "Solyc06g011580.1.1",
+          "log2fc": -1.6451,
+          "padj_bonf": 1.0
+        }
+      ],
+      "top_go_pathways": []
+    }
+  }
+}
