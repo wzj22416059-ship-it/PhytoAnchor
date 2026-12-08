@@ -1,0 +1,60 @@
+{
+  "panel_sites": 29310,
+  "comparisons": {
+    "GSE294808_vs_GSE165807": {
+      "divergent_sites": 234,
+      "top_chromosomes": [
+        "ch06",
+        "ch11",
+        "ch03"
+      ],
+      "enriched_chromosomes": [
+        "ch03",
+        "ch06",
+        "ch11"
+      ],
+      "max_divergence_frac": 0.03132,
+      "uniform_expected_frac": 0.00798
+    },
+    "GSE294808_vs_GSE56610": {
+      "status": "skipped_low_coverage",
+      "coverage": {
+        "GSM1365825": 0.017,
+        "GSM1365826": 0.019
+      }
+    },
+    "M82_vs_AilsaCraig": {
+      "divergent_sites": 734,
+      "top_chromosomes": [
+        "ch05",
+        "ch03",
+        "ch11"
+      ],
+      "enriched_chromosomes": [
+        "ch03",
+        "ch04",
+        "ch05",
+        "ch11"
+      ],
+      "max_divergence_frac": 0.09193,
+      "uniform_expected_frac": 0.02504
+    },
+    "MicroTom_vs_AilsaCraig": {
+      "divergent_sites": 2320,
+      "top_chromosomes": [
+        "ch04",
+        "ch03",
+        "ch07"
+      ],
+      "enriched_chromosomes": [
+        "ch03",
+        "ch04",
+        "ch05",
+        "ch07",
+        "ch11"
+      ],
+      "max_divergence_frac": 0.16914,
+      "uniform_expected_frac": 0.07915
+    }
+  }
+}
