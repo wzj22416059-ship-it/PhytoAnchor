@@ -223,3 +223,79 @@ Moneymaker 的批次底噪（235）是那两家的 **17 倍**；它与 Ailsa Cra
 > **这两个失败是可解释、可复现、且互相独立的**：
 > Moneymaker 败于**信息量不足**（67 < 235），Micro-Tom 败于**缺少第二个可用研究**。
 > 都不是"RNA-SNP 原理不成立"。
+
+---
+
+## 9. 复核后的自纠（2026-12-08 23:55，回应 Minimax 审计）
+
+Minimax 的《MEMO_8227cb0_AUDIT_RESPONSE》逐条核对后，有三条我要主动补进本报告，
+因为它们影响本报告数字的适用范围。
+
+### 9.1 本报告的 1-NN 口径与主库不同（必须标注，不可混用）
+
+`t09b_forensic_ablation.py` **没有复用主库的 `cross_study_1nn`**，而是自己实现了一份，
+并且多了一条样本过滤：
+
+```python
+# t09b_forensic_ablation.py L66 / L82
+usable = [s for s in dist.index
+          if dist.loc[s, dist.index].notna().sum() >= len(dist.index) - 2]
+```
+
+主库 `vcf_fingerprint.cross_study_1nn` **没有**这个 `notna >= len-2` 过滤。
+
+- 该过滤对 **R0–R4 五档统一施加**，不偏向修复后的配置，因此**不构成选择性报告**；
+- 但它的绝对值（如 R2 的 `8/16`）**不能与主库口径的 1-NN 数字直接比较**。
+
+> 引用本报告的 1-NN 数字时，请注明"消融口径（额外剔除缺失距离 >2 的样本）"。
+
+### 9.2 面板随队列漂移，本报告数字**不可外推到 272 份全量**
+
+`build_matrices` 的 `max_het_frac` 是在**传入的那批样本**上统计每个位点的杂合比例，
+`load_site_panel` 的面板又是所有样本 variant VCF 的**并集**。因此：
+
+- 面板的**位点集合**随队列单调增；
+- 面板的**位点筛选**（het 掩码）随队列非单调漂移。
+
+**本报告所有 1-NN / IBS / AUROC 数字，都是在"16–20 样本、随队列自洽"的面板上得到的。**
+扩到 272 份时位点集合会显著变大，这些数字与全量结果**不能放在同一张图上直接比较**。
+
+> **待决策（需总控拍板）**：是否在扩量前**冻结面板**。若冻结，必须同时冻结
+> "位点并集 + het 掩码"两样，落盘为版本化文件（如 `panel_v1.tsv`），
+> 并记录 git commit、构建队列清单的哈希、以及 `max_het_frac` 取值。
+> 只冻结其一会留下更隐蔽的不一致。
+
+### 9.3 T11.2 的深度阶梯脚本已补入库
+
+审计指出 T11.2 的核心结论（"500k–1M reads 饱和"不成立）所依赖的
+`D:\tmp\t11_depth_ladder.sh` **未入库**，该结论不可复现——**属实**。
+
+已正式化为 `scripts/sandbox/wsl_minipilot/t11_depth_ladder.sh`，并把原来写死的路径参数化：
+
+| 变量 | 默认值 | 说明 |
+|---|---|---|
+| `DEPTHS` | `250000 500000 1000000 2000000 5000000` | 深度阶梯 |
+| `REF` | `/scratch/phytoanchor_ref` | 参考目录（第 3 个位置参数） |
+| `WORK_ROOT` | `/scratch/t11_work` | 临时目录（**每个深度后删除**） |
+| `SRA_DIRS` | 三个缓存目录 | 依次查找 `.sra` |
+
+`bash -n` 通过。
+
+### 9.4 低比对率门槛：我只能提建议（`scripts/cloud/` 只读）
+
+审计 §3 指出"全仓库没有 `salmon_percent_mapped` 下限门槛，废库只在最后靠人工看图剔除"——**属实**。
+Micro-Tom 那两个 0.0028% 样本就是这么一路无损通过的。
+
+我在本仓库验证：`percent_mapped` 只出现在两个 worker 脚本里，均为"写入 QC JSON"，无任何门槛。
+
+**建议**（需总控授权，我不改 `scripts/cloud/`）：在 `01_run_sample_worker.sh` L308
+生成 `salmon_percent_mapped` 处就地加
+
+```bash
+if [ "$(echo "$MAPPED < 5" | bc)" = "1" ]; then
+  echo '{"reason":"low_mapping"}' > "${SAMPLE_OUT}/${GSM}_LOW_MAPPING.json"
+  exit 3
+fi
+```
+
+这样废库在源头被拦下，而不是像现在这样"图注里说已移除"。

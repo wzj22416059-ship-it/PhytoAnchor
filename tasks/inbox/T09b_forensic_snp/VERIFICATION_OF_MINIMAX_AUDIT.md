@@ -178,3 +178,25 @@ memo 写的仓库是 `C:\Users\Administrator\.zcode\workspace\default\PhytoAncho
 
 **但 §1.4 那条误判需要撤回**——我的 91/11 是真实的、可复现的。
 如果这条进了正式 memo 或 PPT，请一并改掉，否则等于我自己背上一个不存在的"虚报"。
+
+---
+
+## 4. 自纠执行记录（2026-12-08 23:58）
+
+核对之后，凡属我职责范围内的项已全部落实。逐项对应如下：
+
+| 审计条目 | 自纠动作 | 状态 |
+|---|---|---|
+| §1.3 消融 1-NN 口径与主库不同 | `REPORT_T09b_FORENSIC_RESCUE.md` 新增 **§9.1**，明确标注差异与不可混用范围 | ✅ 已改 |
+| §2 面板随队列漂移、不可外推 | 同报告新增 **§9.2**，声明"16–20 样本自洽面板"与 272 份不可比，并写明冻结面板需同时冻结两样 | ✅ 已改 |
+| §4 `t11_depth_ladder.sh` 未入库 | 正式化为 `scripts/sandbox/wsl_minipilot/t11_depth_ladder.sh`（`DEPTHS`/`REF`/`WORK_ROOT`/`SRA_DIRS`/`THREADS` 参数化，`bash -n` 通过），并加 `KEEP_FASTQ` 默认清理（回应我自己的爆盘事故） | ✅ 已入库 |
+| §3 无低比对率门槛 | 在**我的可写范围**内新增 `scripts/sandbox/qc/flag_low_mapping.py` + `tests/test_qc_gate.py`（8 项测试）。在真实 QC 上实测：**精确命中** GSM4485164(0.0023%) 与 GSM4485162(0.0028%)，无误伤。`scripts/cloud/` 仍为只读，worker 内的硬门槛仅提出建议（报告 §9.4） | ✅ 部分落实（源头门槛待授权） |
+| §1.4 测试数 | **无需改动**——实测可复现 91/11，见 §1.4 | ⛔ 不适用 |
+| §5「须更正（1 项）」 | 不存在需更正的虚报，建议从 memo 中删除该条 | — |
+
+**核对后全库状态**：`114 passed / 11 skipped`（新增 8 项 QC 测试）。
+
+**Minimax 的审计报告与外部复核意见已一并纳入本仓库**（用于把这次审计留在项目记录里）：
+
+- `tasks/inbox/T09b_forensic_snp/MEMO_8227cb0_AUDIT_RESPONSE.md`（原文，未改动）
+- `tasks/inbox/T09b_forensic_snp/EXTERNAL_REVIEW_261208.txt`（原文，未改动）
