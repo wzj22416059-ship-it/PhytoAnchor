@@ -1,0 +1,57 @@
+{
+  "task": "T14.3 maize reference-free k-mer",
+  "study": "GSE39232",
+  "samples": [
+    {
+      "gsm": "GSM958906",
+      "cultivar": "B73",
+      "srr": "SRR520998"
+    },
+    {
+      "gsm": "GSM958914",
+      "cultivar": "B73",
+      "srr": "SRR521021"
+    },
+    {
+      "gsm": "GSM958918",
+      "cultivar": "Mo17",
+      "srr": "SRR521071"
+    },
+    {
+      "gsm": "GSM958920",
+      "cultivar": "Mo17",
+      "srr": "SRR521079"
+    }
+  ],
+  "cultivars": [
+    "B73",
+    "Mo17"
+  ],
+  "results": {
+    "300000": {
+      "available": true,
+      "n_snp_pairs": 241,
+      "same_mean": 0.8068,
+      "diff_mean": 0.8461,
+      "margin": 0.0393,
+      "auroc": 0.75,
+      "mannwhitney_p": 0.266667,
+      "n_same_pairs": 2,
+      "n_diff_pairs": 4,
+      "counting_sec_per_sample": 1.01
+    },
+    "1000000": {
+      "available": true,
+      "n_snp_pairs": 1200,
+      "same_mean": 0.6692,
+      "diff_mean": 0.702,
+      "margin": 0.0329,
+      "auroc": 0.75,
+      "mannwhitney_p": 0.266667,
+      "n_same_pairs": 2,
+      "n_diff_pairs": 4,
+      "counting_sec_per_sample": 3.55
+    }
+  },
+  "verdict": "evaluated"
+}

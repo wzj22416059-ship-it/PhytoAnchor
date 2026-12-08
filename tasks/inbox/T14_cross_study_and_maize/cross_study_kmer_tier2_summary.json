@@ -1,0 +1,88 @@
+{
+  "task": "T14.2 cross-study reference-free k-mer",
+  "samples": {
+    "GSM1564145": {
+      "cultivar": "Ailsa Craig",
+      "study": "GSE64087",
+      "tissue": "leaf"
+    },
+    "GSM1564146": {
+      "cultivar": "Ailsa Craig",
+      "study": "GSE64087",
+      "tissue": "leaf"
+    },
+    "GSM7493339": {
+      "cultivar": "Ailsa Craig",
+      "study": "GSE235023",
+      "tissue": "leaf"
+    },
+    "GSM7493331": {
+      "cultivar": "Ailsa Craig",
+      "study": "GSE235023",
+      "tissue": "fruit"
+    },
+    "GSM5903716": {
+      "cultivar": "M82",
+      "study": "GSE196887",
+      "tissue": "root"
+    },
+    "GSM5903717": {
+      "cultivar": "M82",
+      "study": "GSE196887",
+      "tissue": "root"
+    },
+    "GSM8209506": {
+      "cultivar": "M82",
+      "study": "GSE264066",
+      "tissue": "leaf"
+    },
+    "GSM8209505": {
+      "cultivar": "M82",
+      "study": "GSE264066",
+      "tissue": "leaf"
+    }
+  },
+  "tier2": {
+    "300000": {
+      "available": true,
+      "reads_per_sample": 300000,
+      "n_snp_pairs": 1200,
+      "same_cultivar_mean": 0.7869,
+      "diff_cultivar_mean": 0.8361,
+      "margin": 0.0492,
+      "margin_ratio": 1.06,
+      "auroc": 0.4948,
+      "mannwhitney_p": 0.527758,
+      "n_same_pairs": 12,
+      "n_diff_pairs": 16,
+      "counting_sec_total": 17.1,
+      "counting_sec_per_sample": 2.14
+    },
+    "1000000": {
+      "available": true,
+      "reads_per_sample": 1000000,
+      "n_snp_pairs": 1200,
+      "same_cultivar_mean": 0.6519,
+      "diff_cultivar_mean": 0.7096,
+      "margin": 0.0577,
+      "margin_ratio": 1.09,
+      "auroc": 0.526,
+      "mannwhitney_p": 0.41726,
+      "n_same_pairs": 12,
+      "n_diff_pairs": 16,
+      "counting_sec_total": 60.1,
+      "counting_sec_per_sample": 7.52
+    }
+  },
+  "tier1": {
+    "available": true,
+    "n_sites": 24351,
+    "same_cultivar_mean": 0.00297,
+    "diff_cultivar_mean": 0.07603,
+    "margin": 0.07306,
+    "margin_ratio": 25.63,
+    "cross_study_same_cultivar_mean": 0.00421,
+    "auroc": 1.0,
+    "mannwhitney_p": 5e-06
+  }
+}

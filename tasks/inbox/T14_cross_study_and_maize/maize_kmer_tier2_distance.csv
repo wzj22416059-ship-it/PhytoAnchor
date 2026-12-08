@@ -1,0 +1,3 @@
+reads,available,n_snp_pairs,same_mean,diff_mean,margin,auroc,mannwhitney_p,n_same_pairs,n_diff_pairs,counting_sec_per_sample
+300000,True,241,0.8068,0.8461,0.0393,0.75,0.266667,2,4,1.01
+1000000,True,1200,0.6692,0.702,0.0329,0.75,0.266667,2,4,3.55
