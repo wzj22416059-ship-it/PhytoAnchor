@@ -102,6 +102,12 @@ def _stars(p: float) -> str:
     return "ns"
 
 
+def _p3(p: float) -> str:
+    """Three decimals, round half up (what the source reports print)."""
+    from decimal import ROUND_HALF_UP, Decimal
+    return str(Decimal(repr(float(p))).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP))
+
+
 def _method_order_by_loso(df: pd.DataFrame) -> list[str]:
     """Keep the input order but group A before B, each sorted by LOSO."""
     order: list[str] = []
@@ -578,6 +584,225 @@ def fig3_dual_tier(out_dir: Path) -> dict:
             "within": within, "between": between, "ratio": ratio}
 
 
+# --------------------------------------------------------------------------
+# Figure 5 -- real-tomato cross-study RNA-SNP proof (T09b R2 + Task 1 QC)
+# --------------------------------------------------------------------------
+T09B = REPO_ROOT / "tasks" / "inbox" / "T09b_forensic_snp"
+T09 = REPO_ROOT / "tasks" / "inbox" / "T09_real_snp_16"
+
+# display order: cultivar groups as dispatched in T08d
+FIG5_ORDER = [
+    ("GSM1564145", "Ailsa Craig | GSE64087 (leaf, 50bp SE, 2014)"),
+    ("GSM1564146", "Ailsa Craig | GSE64087 (leaf, 50bp SE, 2014)"),
+    ("GSM7493331", "Ailsa Craig | GSE235023 (fruit, 150bp PE, 2023)"),
+    ("GSM7493339", "Ailsa Craig | GSE235023 (leaf, 150bp PE, 2023)"),
+    ("GSM5050310", "Moneymaker | GSE165807 (leaf, HiSeq 2500)"),
+    ("GSM5050311", "Moneymaker | GSE165807 (leaf, HiSeq 2500)"),
+    ("GSM8920648", "Moneymaker | GSE294808 (leaf, NovaSeq PE)"),
+    ("GSM8920650", "Moneymaker | GSE294808 (leaf, NovaSeq PE)"),
+    ("GSM5903716", "M82 | GSE196887 (root, NovaSeq PE)"),
+    ("GSM5903717", "M82 | GSE196887 (root, NovaSeq PE)"),
+    ("GSM8209505", "M82 | GSE264066 (leaf, NovaSeq PE)"),
+    ("GSM8209506", "M82 | GSE264066 (leaf, NovaSeq PE)"),
+    ("GSM5320372", "Micro-Tom | GSE174607 (leaf, NovaSeq PE)"),
+    ("GSM5320374", "Micro-Tom | GSE174607 (leaf, NovaSeq PE)"),
+]
+CULTIVAR_OF = {"Ailsa Craig": ["GSM1564145", "GSM1564146", "GSM7493331", "GSM7493339"],
+               "Moneymaker": ["GSM5050310", "GSM5050311", "GSM8920648", "GSM8920650"],
+               "M82": ["GSM5903716", "GSM5903717", "GSM8209505", "GSM8209506"],
+               "Micro-Tom": ["GSM5320372", "GSM5320374"]}
+# one-line labels for the x axis (same order as FIG5_ORDER)
+FIG5_XSHORT = [
+    "Ailsa Craig GSE64087 leaf SE",
+    "Ailsa Craig GSE64087 leaf SE",
+    "Ailsa Craig GSE235023 fruit PE",
+    "Ailsa Craig GSE235023 leaf PE",
+    "Moneymaker GSE165807 leaf",
+    "Moneymaker GSE165807 leaf",
+    "Moneymaker GSE294808 leaf",
+    "Moneymaker GSE294808 leaf",
+    "M82 GSE196887 root",
+    "M82 GSE196887 root",
+    "M82 GSE264066 leaf",
+    "M82 GSE264066 leaf",
+    "Micro-Tom GSE174607 leaf",
+    "Micro-Tom GSE174607 leaf",
+]
+STUDY_OF = {"GSM1564145": "GSE64087", "GSM1564146": "GSE64087",
+            "GSM7493331": "GSE235023", "GSM7493339": "GSE235023",
+            "GSM5050310": "GSE165807", "GSM5050311": "GSE165807",
+            "GSM8920648": "GSE294808", "GSM8920650": "GSE294808",
+            "GSM5903716": "GSE196887", "GSM5903717": "GSE196887",
+            "GSM8209505": "GSE264066", "GSM8209506": "GSE264066",
+            "GSM5320372": "GSE174607", "GSM5320374": "GSE174607"}
+
+# log-scale colour bands: deep green = same cultivar, corals = different
+FIG5_BANDS = [1e-4, 0.002, 0.015, 0.05, 0.15]
+FIG5_COLORS = ["#14452F", "#9CC9B0", "#F0A48E", "#D94E34"]
+
+
+def _ibs_pairs(mat, ids):
+    """Cross-study same-cultivar pairs and different-cultivar pairs."""
+    same, diff = [], []
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            v = float(mat.loc[a, b])
+            if STUDY_OF[a] == STUDY_OF[b]:
+                continue  # within-study pairs carry no transfer information
+            if CULTIVAR_OF_GROUP[a] == CULTIVAR_OF_GROUP[b]:
+                same.append(v)
+            else:
+                diff.append(v)
+    return np.array(same), np.array(diff)
+
+
+CULTIVAR_OF_GROUP = {g: g for g in CULTIVAR_OF}
+for _cult, _ids in CULTIVAR_OF.items():
+    for _g in _ids:
+        CULTIVAR_OF_GROUP[_g] = _cult
+
+
+def fig5_rna_snp_proof(out_dir: Path) -> dict:
+    from scipy.stats import mannwhitneyu
+
+    mat = pd.read_csv(_need(T09B / "t09b_r2_ibs_distance.csv"), index_col=0)
+    abl = pd.read_csv(_need(T09B / "t09b_ablation_summary.csv"))
+    ids = [g for g, _ in FIG5_ORDER]
+    missing = [g for g in ids if g not in mat.index]
+    if missing:
+        raise SystemExit(f"IBS matrix is missing clean samples: {missing}")
+    sub = mat.loc[ids, ids]
+    same, diff = _ibs_pairs(sub, ids)
+    u = mannwhitneyu(diff, same, alternative="two-sided")
+    auroc = u.statistic / (len(same) * len(diff))
+
+    r0 = abl[abl["tier"] == "R0_legacy"].iloc[0]
+    r2 = abl[abl["tier"] == "R2_drop_paralog"].iloc[0]
+
+    fig = plt.figure(figsize=(19.5, 9.2))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.5], left=0.05, right=0.985,
+                          top=0.71, bottom=0.22, wspace=0.22)
+    ax1 = fig.add_subplot(gs[0, 0])
+    ax2 = fig.add_subplot(gs[0, 1])
+
+    # --- panel A: rescue staircase -----------------------------------------
+    x = [0, 1, 2]
+    ax1.bar([0], [r0["same_across"]], color=SLATE, width=0.30, zorder=2)
+    ax1.bar([0.34], [r0["diff"]], color=LIGHT, width=0.30, zorder=2)
+    ax1.bar([1], [r2["same_across"]], color=SLATE, width=0.30, zorder=2)
+    ax1.bar([1.34], [r2["diff"]], color=LIGHT, width=0.30, zorder=2)
+    rng = np.random.default_rng(2026)
+    jit_s = 2.0 + rng.uniform(-0.10, 0.10, len(same))
+    jit_d = 2.34 + rng.uniform(-0.10, 0.10, len(diff))
+    ax1.scatter(jit_s, np.maximum(same, 2e-4), s=34, color=SAGE, zorder=4,
+                edgecolor="white", linewidth=0.5)
+    ax1.scatter(jit_d, np.maximum(diff, 2e-4), s=22, color=CORAL, zorder=4,
+                edgecolor="white", linewidth=0.5, alpha=0.8)
+    ax1.set_yscale("log")
+    ax1.set_ylim(2e-4, 3.0)
+    labels = [
+        f"R0 legacy\n1,453 sites, 54.3% fake het\np = {_p3(r0['p'])}",
+        f"R2, no QC\n2 dead libraries included\np = {_p3(r2['p'])}",
+        f"R2 + Task 1 QC\n14 clean samples, 0% het\nAUROC = {auroc:.3f}, "
+        f"p = {u.pvalue:.2e}".replace("e-0", "e-") + "\nsage: 12 same-cv pairs, "
+        "coral: 72 diff-cv",
+    ]
+    # x in data units (group centres), y in axes fraction (label bands)
+    from matplotlib.transforms import blended_transform_factory
+    mixed = blended_transform_factory(ax1.transData, ax1.transAxes)
+    for xi, lab in zip(x, labels):
+        ax1.text(xi + 0.17, 0.975, lab, ha="center", va="top", transform=mixed,
+                 fontsize=8.8, color=SLATE, linespacing=1.3)
+    sep = float(np.median(diff) / np.median(same))
+    ax1.text(0.17, 0.615, "gap < 0", ha="center", va="top", transform=mixed,
+             fontsize=10.5, fontweight="bold", color=CORAL)
+    ax1.text(1.17, 0.615, "gap < 0", ha="center", va="top", transform=mixed,
+             fontsize=10.5, fontweight="bold", color=CORAL)
+    ax1.text(2.17, 0.615, f"median separation {sep:.0f}x", ha="center", va="top",
+             transform=mixed, fontsize=10.5, fontweight="bold", color=FOREST)
+    ax1.text(0.0, r0["same_across"] * 1.5, "same cv.\n(mean)", ha="center", va="bottom",
+             fontsize=7.6, color=SLATE)
+    ax1.text(0.34, r0["diff"] * 1.5, "diff cv.\n(mean)", ha="center", va="bottom",
+             fontsize=7.6, color=SLATE)
+    ax1.set_xticks([])
+    ax1.set_xlim(-0.35, 2.75)
+    ax1.set_ylabel("Mean pairwise IBS distance (log scale)")
+    ax1.grid(axis="y", color=GRID, lw=0.8)
+    ax1.set_axisbelow(True)
+    ax1.set_title("A  Two bugs and two dead libraries once buried the signal",
+                  loc="left", fontsize=12.5, fontweight="bold", pad=10)
+
+    # --- panel B: 14 x 14 IBS heatmap --------------------------------------
+    from matplotlib.colors import BoundaryNorm, ListedColormap
+    cmap = ListedColormap(FIG5_COLORS)
+    norm = BoundaryNorm(FIG5_BANDS, cmap.N)
+    im = ax2.imshow(sub.values, cmap=cmap, norm=norm)
+    ax2.set_xticks(range(len(ids)))
+    ax2.set_yticks(range(len(ids)))
+    short = ["\n".join(lab.split(" | ")) for _, lab in FIG5_ORDER]
+    ax2.set_xticklabels(FIG5_XSHORT, rotation=60, ha="right", fontsize=7.6)
+    ax2.set_yticklabels(short, fontsize=7.6)
+    for i in range(len(ids)):
+        for j in range(len(ids)):
+            v = float(sub.iloc[i, j])
+            txt = f"{v:.4f}" if v < 0.01 else f"{v:.3f}"
+            band = np.searchsorted(FIG5_BANDS, v, side="right") - 1
+            dark = band in (0, 3)
+            ax2.text(j, i, txt, ha="center", va="center", fontsize=6.4,
+                     color="white" if dark else SLATE)
+    # dashed proof boxes: Ailsa Craig SE<->PE (rows 0-1, cols 2-3) and
+    # M82 root<->leaf (rows 8-9, cols 10-11), plus their symmetric twins
+    from matplotlib.patches import Rectangle
+    for (r0i, r1i, c0i, c1i) in [(0, 1, 2, 3), (2, 3, 0, 1), (8, 9, 10, 11), (10, 11, 8, 9)]:
+        ax2.add_patch(Rectangle((c0i - 0.5, r0i - 0.5), c1i - c0i + 1, r1i - r0i + 1,
+                                fill=False, edgecolor=SLATE, lw=1.8, ls="--"))
+    ax2.set_title("B  14 clean samples, 7 studies, 9 years, SE <-> PE, 3 organs",
+                  loc="left", fontsize=12.5, fontweight="bold", pad=10)
+    cbar = fig.colorbar(im, ax=ax2, shrink=0.55, ticks=FIG5_BANDS, pad=0.015)
+    cbar.ax.set_yticklabels(["0.0001", "0.002\n(same cv.)", "0.015\n(MM subline)",
+                             "0.05\n(diff cv.)", "0.15\n(Micro-Tom)"], fontsize=8)
+
+    fig.suptitle("Coding-region RNA-SNP fingerprints identify cultivars across studies, "
+                 "platforms and organs",
+                 x=0.05, y=0.955, ha="left", fontsize=15.5, fontweight="bold", color=FOREST)
+    fig.text(0.05, 0.875,
+             f"R2 panel: {int(r2['sites']):,} biallelic coding SNPs, hom-only calls, "
+             f"0% heterozygous.  Same-cultivar cross-study pairs n = {len(same)}, "
+             f"different-cultivar pairs n = {len(diff)}, "
+             f"Mann-Whitney U = {u.statistic:.0f}/{len(same) * len(diff)}, "
+             f"AUROC = {auroc:.4f}, p = {u.pvalue:.2e}.",
+             ha="left", fontsize=10, color=SLATE)
+    fig.text(0.05, 0.012,
+             "Dashed boxes: Ailsa Craig 2014 HiSeq2000 50bp SE <-> 2023 NovaSeq 150bp PE "
+             "(4/4, IBS 0.0003-0.0018) and M82 root <-> leaf (4/4, IBS 0.0004-0.0005).\n"
+             "Moneymaker GSE165807 <-> GSE294808 sits at 0.009-0.012: a subline/near-relative "
+             "clue, not a mix-up.  GSM4485162/164 (BGISEQ-500, 0.0028% mapped) were removed "
+             "by Task 1 QC before this figure.",
+             ha="left", va="bottom", fontsize=8.6, color=SLATE, linespacing=1.4,
+             bbox=dict(boxstyle="round,pad=0.45", facecolor="#F1F5F9", edgecolor=LIGHT))
+
+    out = out_dir / "fig5_real_tomato_rna_snp_proof.png"
+    fig.savefig(out, facecolor="white")
+    plt.close(fig)
+    # the 14x14 annotated heatmap compresses poorly as truecolour; an adaptive
+    # 256-colour palette keeps the flat bands and antialiased text intact
+    # while staying well under the 1 MB deliverable budget
+    from PIL import Image
+    img = Image.open(out).convert("RGB")
+    img.quantize(colors=256, method=Image.MEDIANCUT, dither=Image.NONE).save(
+        out, optimize=True, dpi=(300, 300))
+    return {"fig": out.name,
+            "n_same_cross": int(len(same)), "n_diff": int(len(diff)),
+            "u_stat": float(u.statistic), "u_denom": int(len(same) * len(diff)),
+            "auroc": float(auroc), "p": float(u.pvalue),
+            "same_median": float(np.median(same)), "same_mean": float(np.mean(same)),
+            "diff_median": float(np.median(diff)), "diff_mean": float(np.mean(diff)),
+            "median_separation": sep,
+            "ailsa_cross_max": float(max(same[0:4])),
+            "moneymaker_cross_max": float(max(same[4:8])),
+            "m82_cross_max": float(max(same[8:12]))}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -589,7 +814,8 @@ def main() -> int:
     results = {"fig1": fig1_geo_reality(out_dir),
                "fig2": fig2_multiseed_wilcoxon(out_dir),
                "fig3": fig3_dual_tier(out_dir),
-               "fig4": fig4_head_vs_seqtk(out_dir)}
+               "fig4": fig4_head_vs_seqtk(out_dir),
+               "fig5": fig5_rna_snp_proof(out_dir)}
     for name, info in results.items():
         size = (out_dir / info["fig"]).stat().st_size
         print(f"{name}: {info['fig']} ({size / 1024:.0f} KB)")
