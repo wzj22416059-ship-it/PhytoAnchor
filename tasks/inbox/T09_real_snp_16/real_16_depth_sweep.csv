@@ -1,0 +1,5 @@
+min_dp,sites_kept,hom_ref_fraction,usable_samples,cross_study_1nn_correct,cross_study_1nn_total,same_cultivar_cross_study_mean,different_cultivar_mean,separation_diff_minus_same,mannwhitney_p
+3,5583,0.8219,14,4,14,0.1232,0.0928,-0.0304,0.9578
+5,2717,0.7884,14,4,14,0.1521,0.1108,-0.0413,0.9194
+10,1453,0.6302,14,4,14,0.162,0.1145,-0.0475,0.8845
+20,507,0.1792,14,4,14,0.1058,0.0764,-0.0294,0.8401
