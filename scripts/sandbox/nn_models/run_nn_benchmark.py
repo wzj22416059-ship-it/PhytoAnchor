@@ -51,6 +51,7 @@ from scripts.sandbox.nn_models.pathway_sparse import (  # noqa: E402
 from scripts.sandbox.nn_models.rank_dann import RankDANN  # noqa: E402
 
 INBOX = REPO_ROOT / "tasks" / "inbox" / "T10_nn_domain_gen"
+GMT_PATH: Path = REPO_ROOT / "data" / "reference" / "tomato_itag4_go.gmt"
 BASELINES_A = ["raw_log2_tpm", "tsp_rank"]
 BASELINES_B = ["qn_target", "fsqn"]
 
@@ -60,6 +61,19 @@ N_GENES = 1000
 N_STUDIES = 6
 PER_STUDY = (40, 60)
 EPOCHS = 25
+DEFAULT_SEEDS = 8          # >=8 so two-sided Wilcoxon can actually reach p<0.05
+
+# Filled from --gmt when real annotations are supplied, so the pathway models
+# see genuine Solyc ids instead of positional G00000 placeholders.
+GMT_GENES: list[str] = []
+
+
+def _inject(model):
+    if GMT_GENES:
+        # gene_names must be a constructor arg (hyperparams) so evaluate.py can
+        # rebuild the model between folds without losing it
+        model = type(model)(config=model.cfg, gene_names=list(GMT_GENES))
+    return model
 
 
 def nn_models(seed: int) -> dict[str, callable]:
@@ -68,16 +82,46 @@ def nn_models(seed: int) -> dict[str, callable]:
                      lr=1e-3, weight_decay=1e-2)
     base_path = dict(latent_dim=32, epochs=EPOCHS, batch_size=32, dtype="float32",
                      seed=seed, dropout=0.25, gene_dropout=0.15, lr=1e-3,
-                     weight_decay=1e-2, n_sink_nodes=16)
+                     weight_decay=1e-2, n_sink_nodes=16,
+                     gmt_path=str(GMT_PATH) if GMT_GENES else None)
     return {
         "RankDANN": lambda: RankDANN(RankDANNConfig(**base_rank)),
         "RankDANN+GroupDRO": lambda: RankDANN(
             RankDANNConfig(**{**base_rank, "use_group_dro": True})),
-        "PathwaySparseNet": lambda: PathwaySparseNet(
-            PathwaySparseConfig(**{**base_path, "lambda_adv_max": 0.0})),
-        "PathwaySparseDANN": lambda: PathwaySparseDANN(
-            PathwaySparseConfig(**{**base_path, "lambda_adv_max": 0.20})),
+        "PathwaySparseNet": lambda: _inject(PathwaySparseNet(
+            PathwaySparseConfig(**{**base_path, "lambda_adv_max": 0.0}))),
+        "PathwaySparseDANN": lambda: _inject(PathwaySparseDANN(
+            PathwaySparseConfig(**{**base_path, "lambda_adv_max": 0.20}))),
     }
+
+
+def load_gmt_genes(path: Path, target: int | None = None) -> list[str]:
+    """Gene universe of a GMT, optionally trimmed to WHOLE pathways.
+
+    Trimming must keep pathways intact: an arbitrary gene subset pushes the
+    per-pathway count below ``min_pathway_genes`` and every pathway is discarded
+    (``load_pathway_gmt`` then raises "No pathways matched").
+    """
+    pathways: list[list[str]] = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) >= 3:
+                pathways.append(sorted(set(parts[2:])))
+    if target is None:
+        genes: set[str] = set()
+        for p in pathways:
+            genes.update(p)
+        return sorted(genes)
+
+    keep: set[str] = set()
+    for p in sorted(pathways, key=len):
+        if len(keep) + len(p) > target and len(keep) >= int(target * 0.9):
+            continue
+        keep.update(p)
+        if len(keep) >= target:
+            break
+    return sorted(keep)
 
 
 def e2e_loso(factory, cohort) -> dict:
@@ -205,8 +249,11 @@ def run_real_smoke(seed: int = 2026) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--seeds", type=int, default=5)
+    ap.add_argument("--seeds", type=int, default=DEFAULT_SEEDS)
     ap.add_argument("--real", action="store_true", help="also run the 76-sample smoke")
+    ap.add_argument("--gmt", default=None,
+                    help="real pathway GMT so Plan 2 sees genuine biology "
+                         "(defaults to data/reference/tomato_itag4_go.gmt if present)")
     ap.add_argument("--out", default=str(INBOX))
     args = ap.parse_args()
 
@@ -214,11 +261,24 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     seeds = list(range(2026, 2026 + args.seeds))
 
+    global N_GENES
+    gmt = Path(args.gmt) if args.gmt else GMT_PATH
+    if gmt.exists():
+        # Keep the cohort in the ~2k-gene regime (the full 9.8k universe makes
+        # the simulated task trivially separable -- every baseline scored LOSO
+        # 1.000), but take WHOLE pathways so the mask stays biologically real.
+        genes = load_gmt_genes(gmt, target=2000)
+        N_GENES = len(genes)
+        GMT_GENES.extend(genes)
+        print(f"real pathway GMT: {gmt.name} -> {len(genes)} genes (whole pathways)")
+    else:
+        print("no GMT found: Plan 2 will use the synthetic random mask")
+
     df = run_synthetic(seeds)
     df.to_csv(out / "nn_sim_multiseed_raw.csv", index=False)
     agg = summarise(df)
     agg.to_csv(out / "nn_sim_multiseed_summary.csv", index=False)
-    print("\n=== summary (LOSO, 5 seeds) ===")
+    print(f"\n=== summary (LOSO, {args.seeds} seeds) ===")
     print(agg.to_string(index=False))
 
     meta = {

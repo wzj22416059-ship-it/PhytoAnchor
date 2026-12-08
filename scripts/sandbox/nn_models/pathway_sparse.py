@@ -69,11 +69,17 @@ class PathwaySparseNet(NeuralDomainNormalizer):
     requires_test_batch = False
     requires_pairing = False
 
-    def __init__(self, config: PathwaySparseConfig | None = None, **overrides: Any) -> None:
+    def __init__(self, config: PathwaySparseConfig | None = None,
+                 gene_names: list[str] | None = None, **overrides: Any) -> None:
         cfg = config or PathwaySparseConfig()
         if overrides:
             cfg = PathwaySparseConfig(**{**cfg.__dict__, **overrides})
         super().__init__(**cfg.__dict__)
+        # ``gene_names`` must live in hyperparams: evaluate.py rebuilds the model
+        # with ``type(method)(**method.hyperparams)`` between folds, which would
+        # silently drop an attribute set after construction.
+        self.hyperparams["gene_names"] = gene_names
+        self.gene_names_ = gene_names
         self.cfg = cfg
         self.frontend_ = _frontend(cfg.rank_frontend)
         self.mask_spec_: PathwayMaskSpec | None = None
@@ -164,8 +170,13 @@ class PathwaySparseNet(NeuralDomainNormalizer):
         y = np.searchsorted(self.classes_, labels)
         d = np.searchsorted(self.study_names_, studies)
 
-        gene_names = [f"G{i:05d}" for i in range(X.shape[1])]
-        self.mask_spec_ = self._resolve_mask(gene_names)
+        # Real annotatable ids (e.g. Solyc...) can be injected before fit via
+        # ``model.gene_names_ = [...]``; otherwise fall back to positional ids,
+        # which is what the synthetic cohorts use.
+        gene_names = getattr(self, "gene_names_", None)
+        if not gene_names or len(gene_names) != X.shape[1]:
+            gene_names = [f"G{i:05d}" for i in range(X.shape[1])]
+        self.mask_spec_ = self._resolve_mask(list(gene_names))
 
         net = self._build(self.mask_spec_, len(self.classes_), len(self.study_names_))
         assert_no_batchnorm(net)
