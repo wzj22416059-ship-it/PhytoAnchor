@@ -1,0 +1,20 @@
+# PhytoAnchor pinned runtime dependencies.
+#
+# Verified against the environment the committed results were produced in:
+#   Python 3.12.10 on Windows 10, CPU only, venv at D:\plantbio-venv
+#
+# The audit of 8227cb0 found this file was 0 bytes, so the environment behind
+# every committed number was undeclared and unreproducible. Pinned to the exact
+# versions below rather than lower bounds, because several results depend on
+# numerical details that are not guaranteed stable across minor releases
+# (e.g. pandas 3.x dtype behaviour, numpy 2.x RNG streams).
+
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+pytest==9.2.0
+
+# Optional: only the T10 neural prototypes (scripts/sandbox/nn_models/) need
+# torch. The CPU build is sufficient and the tests skip cleanly without it.
+# torch==2.15.0+cpu   # pip install torch --index-url https://download.pytorch.org/whl/cpu

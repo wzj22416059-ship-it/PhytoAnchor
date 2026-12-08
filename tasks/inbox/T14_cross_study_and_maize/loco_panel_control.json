@@ -1,0 +1,63 @@
+{
+  "task": "T14 follow-up leave-one-cultivar-out panel control",
+  "note": "Each panel is built ONLY from the cultivars not under test, so the held-out cultivar's own variants never help define the panel that scores it.",
+  "results": {
+    "AilsaCraig": {
+      "available": true,
+      "cultivar": "AilsaCraig",
+      "n_panel_sites": 22619,
+      "n_held_out_samples": 4,
+      "same_cultivar_cross_study_mean": 0.001796,
+      "different_cultivar_mean": 0.230486,
+      "margin": 0.22869,
+      "auroc": 1.0,
+      "mannwhitney_p_one_sided": 0.0005197,
+      "loo_1nn": "4/4",
+      "n_same_pairs": 4,
+      "n_diff_pairs": 48
+    },
+    "M82": {
+      "available": true,
+      "cultivar": "M82",
+      "n_panel_sites": 32837,
+      "n_held_out_samples": 4,
+      "same_cultivar_cross_study_mean": 0.000693,
+      "different_cultivar_mean": 0.19471,
+      "margin": 0.194017,
+      "auroc": 1.0,
+      "mannwhitney_p_one_sided": 0.000519,
+      "loo_1nn": "4/4",
+      "n_same_pairs": 4,
+      "n_diff_pairs": 48
+    },
+    "Moneymaker": {
+      "available": true,
+      "cultivar": "Moneymaker",
+      "n_panel_sites": 33004,
+      "n_held_out_samples": 4,
+      "same_cultivar_cross_study_mean": 0.010486,
+      "different_cultivar_mean": 0.195054,
+      "margin": 0.184568,
+      "auroc": 0.8021,
+      "mannwhitney_p_one_sided": 0.02411,
+      "loo_1nn": "0/4",
+      "n_same_pairs": 4,
+      "n_diff_pairs": 48
+    },
+    "MicroTom": {
+      "available": true,
+      "cultivar": "MicroTom",
+      "n_panel_sites": 31090,
+      "n_held_out_samples": 4,
+      "same_cultivar_cross_study_mean": 0.0,
+      "different_cultivar_mean": 0.018274,
+      "margin": 0.018274,
+      "auroc": 0.75,
+      "mannwhitney_p_one_sided": 0.03791,
+      "loo_1nn": "2/4",
+      "n_same_pairs": 4,
+      "n_diff_pairs": 48
+    }
+  },
+  "verdict": "4/4 cultivars keep AUROC > 0.5 on a panel that never saw their own variants"
+}
