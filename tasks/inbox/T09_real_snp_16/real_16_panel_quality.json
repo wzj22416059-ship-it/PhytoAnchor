@@ -1,0 +1,39 @@
+{
+  "genotype_composition": {
+    "n_samples": 20,
+    "n_sites": 1453,
+    "n_calls": 18684,
+    "frac_hom_ref": 0.3557,
+    "frac_het": 0.5425,
+    "frac_hom_alt": 0.1019,
+    "sites_with_any_het": 1168,
+    "sites_homo_fixed": 285,
+    "frac_sites_with_any_het": 0.8039
+  },
+  "all_sites": {
+    "panel": "all",
+    "n_samples": 20,
+    "n_sites": 1453,
+    "n_calls": 18684,
+    "frac_hom_ref": 0.3557,
+    "frac_het": 0.5425,
+    "frac_hom_alt": 0.1019,
+    "sites_with_any_het": 1168,
+    "sites_homo_fixed": 285,
+    "frac_sites_with_any_het": 0.8039,
+    "cross_study_1nn": "4/14",
+    "same_cultivar_cross_study_mean": 0.16195,
+    "different_cultivar_mean": 0.11447,
+    "separation": -0.04748,
+    "mannwhitney_p": 0.8845
+  },
+  "homo_fixed_sites": {
+    "panel": "homo_fixed_only",
+    "n_sites": 285,
+    "cross_study_1nn": "6/14",
+    "same_cultivar_cross_study_mean": 0.00244,
+    "different_cultivar_mean": 0.00154,
+    "separation": -0.0009,
+    "mannwhitney_p": 0.7778
+  }
+}

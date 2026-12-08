@@ -1,0 +1,15 @@
+sample,cultivar,nearest,nearest_cultivar,ibs,correct
+GSM1564145,Ailsa Craig,GSM5050310,Moneymaker,0.0,False
+GSM1564146,Ailsa Craig,GSM5050310,Moneymaker,0.0,False
+GSM5050310,Moneymaker,GSM1564145,Ailsa Craig,0.0,False
+GSM5050311,Moneymaker,GSM1564145,Ailsa Craig,0.0,False
+GSM5320372,Micro-Tom,GSM5050311,Moneymaker,0.0722,False
+GSM5320374,Micro-Tom,GSM5050311,Moneymaker,0.07194,False
+GSM5903716,M82,GSM8209505,M82,0.0,True
+GSM5903717,M82,GSM8209505,M82,0.0,True
+GSM7493331,Ailsa Craig,GSM1564145,Ailsa Craig,0.0,True
+GSM7493339,Ailsa Craig,GSM1564145,Ailsa Craig,0.0,True
+GSM8209505,M82,GSM5903716,M82,0.0,True
+GSM8209506,M82,GSM5903716,M82,0.0,True
+GSM8920648,Moneymaker,GSM7493339,Ailsa Craig,0.00722,False
+GSM8920650,Moneymaker,GSM7493339,Ailsa Craig,0.00725,False
