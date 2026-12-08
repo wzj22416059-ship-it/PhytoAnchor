@@ -1,0 +1,41 @@
+{
+  "journal_width_mm": 180.0,
+  "note": "vector masters are drawn at native width; a journal would scale them to 180 mm, which shrinks every font by scale_to_journal_width",
+  "figures": {
+    "fig1_real_tomato_geo_reality.png": {
+      "native_width_mm": 495.3,
+      "scale_to_journal_width": 0.363,
+      "smallest_font_pt_native": 8.0,
+      "smallest_font_pt_at_journal_width": 2.91,
+      "meets_5pt_floor_at_journal_width": false
+    },
+    "fig2_t06_multiseed_wilcoxon.png": {
+      "native_width_mm": 381.0,
+      "scale_to_journal_width": 0.472,
+      "smallest_font_pt_native": 8.5,
+      "smallest_font_pt_at_journal_width": 4.02,
+      "meets_5pt_floor_at_journal_width": false
+    },
+    "fig3_rna_snp_dual_tier.png": {
+      "native_width_mm": 342.9,
+      "scale_to_journal_width": 0.525,
+      "smallest_font_pt_native": 8.5,
+      "smallest_font_pt_at_journal_width": 4.46,
+      "meets_5pt_floor_at_journal_width": false
+    },
+    "fig4_real_head_vs_seqtk_ablation.png": {
+      "native_width_mm": 457.2,
+      "scale_to_journal_width": 0.394,
+      "smallest_font_pt_native": 8.5,
+      "smallest_font_pt_at_journal_width": 3.35,
+      "meets_5pt_floor_at_journal_width": false
+    },
+    "fig5_real_tomato_rna_snp_proof.png": {
+      "native_width_mm": 495.3,
+      "scale_to_journal_width": 0.363,
+      "smallest_font_pt_native": 6.4,
+      "smallest_font_pt_at_journal_width": 2.33,
+      "meets_5pt_floor_at_journal_width": false
+    }
+  }
+}

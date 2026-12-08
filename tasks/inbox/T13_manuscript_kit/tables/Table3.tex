@@ -1,0 +1,114 @@
+% Table3: Real tomato evidence
+\begin{table}[htbp]
+\centering\small
+\caption{Real tomato evidence}
+\subsection*{Real tomato, cultivar cohort: 23 samples, 5 studies, 23,009 genes, 3 cultivars; each held-out study is a single cultivar (proof of phenomenon, not a method ranking)}
+\begin{tabular}{llllll}
+\toprule
+Method & Group & Random-split Macro-F1 & LOSO Macro-F1 & LOSO SD & LOSO folds \\
+\midrule
+raw\_log2\_tpm & A\_single\_sample & 1.000 & 0.283 & 0.439 & 5 \\
+yugene & A\_single\_sample & 0.947 & 0.092 & 0.206 & 5 \\
+tsp\_rank & A\_single\_sample & 1.000 & 0.283 & 0.439 & 5 \\
+upc\_approx & A\_single\_sample & 1.000 & 0.400 & 0.548 & 5 \\
+qn\_target & B\_cross\_study & 1.000 & 0.400 & 0.548 & 5 \\
+tdm & B\_cross\_study & 1.000 & 0.169 & 0.232 & 5 \\
+fsqn & B\_cross\_study & 1.000 & 0.112 & 0.186 & 5 \\
+combat\_addon & B\_cross\_study & 1.000 & 0.130 & 0.193 & 5 \\
+ruvg\_seg & B\_cross\_study & 0.962 & 0.400 & 0.548 & 5 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\subsection*{Real tomato, tissue cohort: 76 samples, 6 studies, 18,662 genes, 4 classes; single-class test folds are excluded by the guard (1 scorable, 5 unscorable), so each value is one fold}
+\begin{tabular}{lllll}
+\toprule
+Method & Random-split Macro-F1 & LOSO Macro-F1 (1 fold) & Scorable folds & Unscorable folds \\
+\midrule
+raw\_log2\_tpm & 1.000 & 0.200 & 1 & 5 \\
+yugene & 0.809 & 0.176 & 1 & 5 \\
+tsp\_rank & 1.000 & 0.176 & 1 & 5 \\
+upc\_approx & 1.000 & 0.188 & 1 & 5 \\
+qn\_target & 1.000 & 0.176 & 1 & 5 \\
+tdm & 1.000 & 0.200 & 1 & 5 \\
+fsqn & 1.000 & 0.105 & 1 & 5 \\
+combat\_addon & 1.000 & 0.000 & 1 & 5 \\
+ruvg\_seg & 0.765 & 0.296 & 1 & 5 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\subsection*{Subsampling ablation on one real library (SRR1706546): first 5M reads versus a random 5M sample (seqtk)}
+\begin{tabular}{ll}
+\toprule
+Metric & Value \\
+\midrule
+Transcripts quantified & 19,864 \\
+Pearson r (log1p TPM) & 0.977 \\
+Spearman r (TPM) & 0.947 \\
+Median absolute log2 fold change & 0.170 \\
+p95 absolute log2 fold change (log2 units) & 3.549 \\
+p95 fold change (2^p95) & 11.7 \\
+Transcripts differing > 2-fold (\%) & 11.3 \\
+Top-100 transcript overlap & 0.990 \\
+Top-1000 transcript overlap & 0.963 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\subsection*{Real minipilot libraries: mapping and chloroplast fractions}
+\begin{tabular}{llllllll}
+\toprule
+Sample & SRA run & Layout & Reads after fastp & Q30 rate & Mapped (\%) & Chloroplast reads (\%) & Inferred protocol \\
+\midrule
+GSM1365825 & SRR1223225 & SINGLE & 4,977,317 & 0.966 & 20.8 & 0.97 & polyA\_likely \\
+GSM1365826 & SRR1223226 & SINGLE & 4,988,367 & 0.964 & 24.9 & 2.38 & polyA\_likely \\
+GSM1564143 & SRR1706544 & SINGLE & 4,975,108 & 0.962 & 71.9 & 1.69 & polyA\_likely \\
+GSM1564144 & SRR1706545 & SINGLE & 4,975,812 & 0.963 & 74.7 & 0.72 & polyA\_likely \\
+GSM1564145 & SRR1706546 & SINGLE & 4,975,172 & 0.961 & 73.7 & 0.72 & polyA\_likely \\
+GSM1564146 & SRR1706547 & SINGLE & 4,975,144 & 0.960 & 75.4 & 0.05 & polyA\_likely \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\subsection*{Coding-region RNA-SNP panel, ablation tiers on the real minipilot gVCFs (cross-study 1-NN and same-vs-different cultivar IBS gap before Task 1 QC)}
+\begin{tabular}{llllllll}
+\toprule
+Tier & Sites & Hom-ref (\%) & Heterozygous (\%) & Hom-alt (\%) & Cross-study 1-NN & Gap (same - different) & p \\
+\midrule
+R0\_legacy & 1,453 & 35.6 & 54.3 & 10.2 & 4/14 & -0.047 & 0.8845 \\
+R1\_bugs\_fixed & 31,711 & 89.5 & 7.5 & 3.1 & 4/16 & -0.081 & 0.9143 \\
+R2\_drop\_paralog & 29,310 & 96.7 & 0.0 & 3.3 & 8/16 & -0.079 & 0.8299 \\
+R3\_strict\_biallelic & 3,320 & 78.7 & 0.0 & 21.3 & 8/16 & -0.089 & 0.9111 \\
+R4\_modern\_only & 4,149 & 76.6 & 0.0 & 23.4 & 6/14 & -0.133 & 0.9328 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\subsection*{R2 panel after Task 1 QC (14 clean samples, 7 studies): cross-study IBS distances recomputed from the distance matrix}
+\begin{tabular}{ll}
+\toprule
+Statistic & Value \\
+\midrule
+Panel sites & 29,310 \\
+Heterozygous calls (\%) & 0.0 \\
+Same-cultivar cross-study pairs & 12 \\
+Different-cultivar pairs & 72 \\
+Same-cultivar IBS, median & 0.00077 \\
+Same-cultivar IBS, mean & 0.00393 \\
+Different-cultivar IBS, median & 0.02934 \\
+Different-cultivar IBS, mean & 0.04875 \\
+Mann-Whitney U & 812 / 864 \\
+AUROC & 0.9398 \\
+Two-sided Mann-Whitney p & 1.23e-06 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\end{table}

@@ -1,0 +1,195 @@
+panel,row,column,value
+species_qc,tomato,Species,tomato
+species_qc,tomato,Samples,"3,261"
+species_qc,tomato,Studies,208
+species_qc,tomato,PASS (clean bulk),"3,156"
+species_qc,tomato,"WARN (kept, flagged)",50
+species_qc,tomato,EXCLUDE (removed),55
+species_qc,tomato,Removed (%),1.7
+species_qc,tomato,Main exclusion reasons,study_smallrna_flag (35); non_target_organism (34); scrna_or_spatial_or_single_meristem (21)
+species_qc,rice,Species,rice
+species_qc,rice,Samples,"11,730"
+species_qc,rice,Studies,536
+species_qc,rice,PASS (clean bulk),"9,626"
+species_qc,rice,"WARN (kept, flagged)",177
+species_qc,rice,EXCLUDE (removed),"1,927"
+species_qc,rice,Removed (%),16.4
+species_qc,rice,Main exclusion reasons,non_bulk_strategy (1872); study_smallrna_flag (388); smallrna_explicit (172)
+species_qc,maize,Species,maize
+species_qc,maize,Samples,"7,589"
+species_qc,maize,Studies,321
+species_qc,maize,PASS (clean bulk),"6,576"
+species_qc,maize,"WARN (kept, flagged)",213
+species_qc,maize,EXCLUDE (removed),800
+species_qc,maize,Removed (%),10.5
+species_qc,maize,Main exclusion reasons,non_bulk_strategy (593); study_smallrna_flag (325); non_target_organism (194)
+exclusion_reasons,tomato,Species,tomato
+exclusion_reasons,tomato,Reason,study_smallrna_flag
+exclusion_reasons,tomato,Samples,35
+exclusion_reasons,tomato,Species,tomato
+exclusion_reasons,tomato,Reason,non_target_organism
+exclusion_reasons,tomato,Samples,34
+exclusion_reasons,tomato,Species,tomato
+exclusion_reasons,tomato,Reason,scrna_or_spatial_or_single_meristem
+exclusion_reasons,tomato,Samples,21
+exclusion_reasons,tomato,Species,tomato
+exclusion_reasons,tomato,Reason,wild_or_subspecies
+exclusion_reasons,tomato,Samples,15
+exclusion_reasons,rice,Species,rice
+exclusion_reasons,rice,Reason,non_bulk_strategy
+exclusion_reasons,rice,Samples,"1,872"
+exclusion_reasons,rice,Species,rice
+exclusion_reasons,rice,Reason,study_smallrna_flag
+exclusion_reasons,rice,Samples,388
+exclusion_reasons,rice,Species,rice
+exclusion_reasons,rice,Reason,smallrna_explicit
+exclusion_reasons,rice,Samples,172
+exclusion_reasons,rice,Species,rice
+exclusion_reasons,rice,Reason,non_rna_assay_text
+exclusion_reasons,rice,Samples,111
+exclusion_reasons,rice,Species,rice
+exclusion_reasons,rice,Reason,scrna_or_spatial_or_single_meristem
+exclusion_reasons,rice,Samples,25
+exclusion_reasons,maize,Species,maize
+exclusion_reasons,maize,Reason,non_bulk_strategy
+exclusion_reasons,maize,Samples,593
+exclusion_reasons,maize,Species,maize
+exclusion_reasons,maize,Reason,study_smallrna_flag
+exclusion_reasons,maize,Samples,325
+exclusion_reasons,maize,Species,maize
+exclusion_reasons,maize,Reason,non_target_organism
+exclusion_reasons,maize,Samples,194
+exclusion_reasons,maize,Species,maize
+exclusion_reasons,maize,Reason,non_rna_assay_text
+exclusion_reasons,maize,Samples,77
+exclusion_reasons,maize,Species,maize
+exclusion_reasons,maize,Reason,smallrna_explicit
+exclusion_reasons,maize,Samples,76
+non_target_organisms,tomato,Species,tomato
+non_target_organisms,tomato,Organism,Meloidogyne incognita
+non_target_organisms,tomato,Samples,34
+non_target_organisms,rice,Species,rice
+non_target_organisms,rice,Organism,Xanthomonas oryzae pv. oryzae
+non_target_organisms,rice,Samples,6
+non_target_organisms,maize,Species,maize
+non_target_organisms,maize,Organism,Aspergillus flavus
+non_target_organisms,maize,Samples,134
+non_target_organisms,maize,Species,maize
+non_target_organisms,maize,Organism,Fusarium verticillioides
+non_target_organisms,maize,Samples,36
+non_target_organisms,maize,Species,maize
+non_target_organisms,maize,Organism,Cercospora zeina
+non_target_organisms,maize,Samples,12
+non_target_organisms,maize,Species,maize
+non_target_organisms,maize,Organism,Phyllachora maydis
+non_target_organisms,maize,Samples,12
+p1_manifest_qc,Manifest rows,Item,Manifest rows
+p1_manifest_qc,Manifest rows,Samples,291
+p1_manifest_qc,PASS,Item,PASS
+p1_manifest_qc,PASS,Samples,283
+p1_manifest_qc,EXCLUDE,Item,EXCLUDE
+p1_manifest_qc,EXCLUDE,Samples,8
+p1_manifest_qc,maize_audit_exclude:non_target_organism:Phyllachora maydis,Item,maize_audit_exclude:non_target_organism:Phyllachora maydis
+p1_manifest_qc,maize_audit_exclude:non_target_organism:Phyllachora maydis,Samples,4
+p1_manifest_qc,maize_audit_exclude:scrna_or_spatial_or_single_meristem,Item,maize_audit_exclude:scrna_or_spatial_or_single_meristem
+p1_manifest_qc,maize_audit_exclude:scrna_or_spatial_or_single_meristem,Samples,2
+p1_manifest_qc,maize_audit_exclude:smallrna_explicit,Item,maize_audit_exclude:smallrna_explicit
+p1_manifest_qc,maize_audit_exclude:smallrna_explicit,Samples,2
+tomato_tissue_v2,leaf,Tissue class,leaf
+tomato_tissue_v2,leaf,Before (tissue),"1,310"
+tomato_tissue_v2,leaf,After (tissue_v2),"1,398"
+tomato_tissue_v2,leaf,Change,+88
+tomato_tissue_v2,fruit,Tissue class,fruit
+tomato_tissue_v2,fruit,Before (tissue),0
+tomato_tissue_v2,fruit,After (tissue_v2),549
+tomato_tissue_v2,fruit,Change,+549
+tomato_tissue_v2,stem/shoot,Tissue class,stem/shoot
+tomato_tissue_v2,stem/shoot,Before (tissue),318
+tomato_tissue_v2,stem/shoot,After (tissue_v2),366
+tomato_tissue_v2,stem/shoot,Change,+48
+tomato_tissue_v2,root,Tissue class,root
+tomato_tissue_v2,root,Before (tissue),320
+tomato_tissue_v2,root,After (tissue_v2),350
+tomato_tissue_v2,root,Change,+30
+tomato_tissue_v2,flower/anther,Tissue class,flower/anther
+tomato_tissue_v2,flower/anther,Before (tissue),147
+tomato_tissue_v2,flower/anther,After (tissue_v2),220
+tomato_tissue_v2,flower/anther,Change,+73
+tomato_tissue_v2,seed/embryo,Tissue class,seed/embryo
+tomato_tissue_v2,seed/embryo,Before (tissue),0
+tomato_tissue_v2,seed/embryo,After (tissue_v2),114
+tomato_tissue_v2,seed/embryo,Change,+114
+tomato_tissue_v2,meristem,Tissue class,meristem
+tomato_tissue_v2,meristem,Before (tissue),52
+tomato_tissue_v2,meristem,After (tissue_v2),100
+tomato_tissue_v2,meristem,Change,+48
+tomato_tissue_v2,whole_plant/seedling,Tissue class,whole_plant/seedling
+tomato_tissue_v2,whole_plant/seedling,Before (tissue),0
+tomato_tissue_v2,whole_plant/seedling,After (tissue_v2),50
+tomato_tissue_v2,whole_plant/seedling,Change,+50
+tomato_tissue_v2,other/unknown,Tissue class,other/unknown
+tomato_tissue_v2,other/unknown,Before (tissue),677
+tomato_tissue_v2,other/unknown,After (tissue_v2),47
+tomato_tissue_v2,other/unknown,Change,-630
+tomato_tissue_v2,callus/cell,Tissue class,callus/cell
+tomato_tissue_v2,callus/cell,Before (tissue),0
+tomato_tissue_v2,callus/cell,After (tissue_v2),12
+tomato_tissue_v2,callus/cell,Change,+12
+tomato_tissue_v2,seed/kernel,Tissue class,seed/kernel
+tomato_tissue_v2,seed/kernel,Before (tissue),284
+tomato_tissue_v2,seed/kernel,After (tissue_v2),0
+tomato_tissue_v2,seed/kernel,Change,-284
+tomato_tissue_v2,seedling,Tissue class,seedling
+tomato_tissue_v2,seedling,Before (tissue),72
+tomato_tissue_v2,seedling,After (tissue_v2),0
+tomato_tissue_v2,seedling,Change,-72
+tomato_tissue_v2,callus/protoplast,Tissue class,callus/protoplast
+tomato_tissue_v2,callus/protoplast,Before (tissue),12
+tomato_tissue_v2,callus/protoplast,After (tissue_v2),0
+tomato_tissue_v2,callus/protoplast,Change,-12
+tomato_tissue_v2,inflorescence/tassel,Tissue class,inflorescence/tassel
+tomato_tissue_v2,inflorescence/tassel,Before (tissue),14
+tomato_tissue_v2,inflorescence/tassel,After (tissue_v2),0
+tomato_tissue_v2,inflorescence/tassel,Change,-14
+collinearity,Natural wild-type cultivars (Task 4 rule),Subset,Natural wild-type cultivars (Task 4 rule)
+collinearity,Natural wild-type cultivars (Task 4 rule),Samples,"1,126"
+collinearity,Natural wild-type cultivars (Task 4 rule),Cultivars,20
+collinearity,Natural wild-type cultivars (Task 4 rule),Studies,89
+collinearity,Natural wild-type cultivars (Task 4 rule),Cramer's V,0.847
+collinearity,All natural-cultivar bulk samples incl. engineered lines,Subset,All natural-cultivar bulk samples incl. engineered lines
+collinearity,All natural-cultivar bulk samples incl. engineered lines,Samples,"1,250"
+collinearity,All natural-cultivar bulk samples incl. engineered lines,Cultivars,20
+collinearity,All natural-cultivar bulk samples incl. engineered lines,Studies,89
+collinearity,All natural-cultivar bulk samples incl. engineered lines,Cramer's V,0.848
+label_classes,natural_cultivar,Label class,natural_cultivar
+label_classes,natural_cultivar,Raw labels,33
+label_classes,natural_cultivar,Samples (raw audit),"1,231"
+label_classes,natural_cultivar,Bulk wild-type samples,"1,107"
+label_classes,phenotype_group,Label class,phenotype_group
+label_classes,phenotype_group,Raw labels,3
+label_classes,phenotype_group,Samples (raw audit),36
+label_classes,phenotype_group,Bulk wild-type samples,36
+label_classes,breeding_or_subline,Label class,breeding_or_subline
+label_classes,breeding_or_subline,Raw labels,1
+label_classes,breeding_or_subline,Samples (raw audit),27
+label_classes,breeding_or_subline,Bulk wild-type samples,27
+label_classes,breeding_or_accession,Label class,breeding_or_accession
+label_classes,breeding_or_accession,Raw labels,4
+label_classes,breeding_or_accession,Samples (raw audit),19
+label_classes,breeding_or_accession,Bulk wild-type samples,19
+label_classes,mutant_or_transgenic,Label class,mutant_or_transgenic
+label_classes,mutant_or_transgenic,Raw labels,8
+label_classes,mutant_or_transgenic,Samples (raw audit),19
+label_classes,mutant_or_transgenic,Bulk wild-type samples,0
+label_classes,non_cultivar_error,Label class,non_cultivar_error
+label_classes,non_cultivar_error,Raw labels,1
+label_classes,non_cultivar_error,Samples (raw audit),12
+label_classes,non_cultivar_error,Bulk wild-type samples,6
+label_classes,f1_hybrid,Label class,f1_hybrid
+label_classes,f1_hybrid,Raw labels,2
+label_classes,f1_hybrid,Samples (raw audit),6
+label_classes,f1_hybrid,Bulk wild-type samples,6
+label_classes,ambiguous,Label class,ambiguous
+label_classes,ambiguous,Raw labels,1
+label_classes,ambiguous,Samples (raw audit),6
+label_classes,ambiguous,Bulk wild-type samples,4

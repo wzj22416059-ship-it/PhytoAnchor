@@ -1,0 +1,128 @@
+% Table1: Public-data curation and tomato audit
+\begin{table}[htbp]
+\centering\small
+\caption{Public-data curation and tomato audit}
+\subsection*{Bulk RNA-seq curation per species (deterministic rule audit)}
+\begin{tabular}{llllllll}
+\toprule
+Species & Samples & Studies & PASS (clean bulk) & WARN (kept, flagged) & EXCLUDE (removed) & Removed (\%) & Main exclusion reasons \\
+\midrule
+tomato & 3,261 & 208 & 3,156 & 50 & 55 & 1.7 & study\_smallrna\_flag (35); non\_target\_organism (34); scrna\_or\_spatial\_or\_single\_meristem (21) \\
+rice & 11,730 & 536 & 9,626 & 177 & 1,927 & 16.4 & non\_bulk\_strategy (1872); study\_smallrna\_flag (388); smallrna\_explicit (172) \\
+maize & 7,589 & 321 & 6,576 & 213 & 800 & 10.5 & non\_bulk\_strategy (593); study\_smallrna\_flag (325); non\_target\_organism (194) \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\subsection*{Hard-exclusion reasons (top 5 per species; a sample can carry several)}
+\begin{tabular}{lll}
+\toprule
+Species & Reason & Samples \\
+\midrule
+tomato & study\_smallrna\_flag & 35 \\
+tomato & non\_target\_organism & 34 \\
+tomato & scrna\_or\_spatial\_or\_single\_meristem & 21 \\
+tomato & wild\_or\_subspecies & 15 \\
+rice & non\_bulk\_strategy & 1,872 \\
+rice & study\_smallrna\_flag & 388 \\
+rice & smallrna\_explicit & 172 \\
+rice & non\_rna\_assay\_text & 111 \\
+rice & scrna\_or\_spatial\_or\_single\_meristem & 25 \\
+maize & non\_bulk\_strategy & 593 \\
+maize & study\_smallrna\_flag & 325 \\
+maize & non\_target\_organism & 194 \\
+maize & non\_rna\_assay\_text & 77 \\
+maize & smallrna\_explicit & 76 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\subsection*{Non-target organisms behind the exclusions}
+\begin{tabular}{lll}
+\toprule
+Species & Organism & Samples \\
+\midrule
+tomato & Meloidogyne incognita & 34 \\
+rice & Xanthomonas oryzae pv. oryzae & 6 \\
+maize & Aspergillus flavus & 134 \\
+maize & Fusarium verticillioides & 36 \\
+maize & Cercospora zeina & 12 \\
+maize & Phyllachora maydis & 12 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\subsection*{Maize 300-sample pilot manifest, contamination audit}
+\begin{tabular}{ll}
+\toprule
+Item & Samples \\
+\midrule
+Manifest rows & 291 \\
+PASS & 283 \\
+EXCLUDE & 8 \\
+maize\_audit\_exclude:non\_target\_organism:Phyllachora maydis & 4 \\
+maize\_audit\_exclude:scrna\_or\_spatial\_or\_single\_meristem & 2 \\
+maize\_audit\_exclude:smallrna\_explicit & 2 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\subsection*{Tomato organ labels before and after the tissue\_v2 rules (non-excluded bulk samples, n = 3,206)}
+\begin{tabular}{llll}
+\toprule
+Tissue class & Before (tissue) & After (tissue\_v2) & Change \\
+\midrule
+leaf & 1,310 & 1,398 & +88 \\
+fruit & 0 & 549 & +549 \\
+stem/shoot & 318 & 366 & +48 \\
+root & 320 & 350 & +30 \\
+flower/anther & 147 & 220 & +73 \\
+seed/embryo & 0 & 114 & +114 \\
+meristem & 52 & 100 & +48 \\
+whole\_plant/seedling & 0 & 50 & +50 \\
+other/unknown & 677 & 47 & -630 \\
+callus/cell & 0 & 12 & +12 \\
+seed/kernel & 284 & 0 & -284 \\
+seedling & 72 & 0 & -72 \\
+callus/protoplast & 12 & 0 & -12 \\
+inflorescence/tassel & 14 & 0 & -14 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\subsection*{Cultivar x study collinearity in tomato (Cramer's V, computed over the full contingency table including empty cells; the T01 report lists a lower value because its loop sums observed cells only)}
+\begin{tabular}{lllll}
+\toprule
+Subset & Samples & Cultivars & Studies & Cramer's V \\
+\midrule
+Natural wild-type cultivars (Task 4 rule) & 1,126 & 20 & 89 & 0.847 \\
+All natural-cultivar bulk samples incl. engineered lines & 1,250 & 20 & 89 & 0.848 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\subsection*{Tomato raw cultivar labels mapped to canonical classes (53 raw labels)}
+\begin{tabular}{llll}
+\toprule
+Label class & Raw labels & Samples (raw audit) & Bulk wild-type samples \\
+\midrule
+natural\_cultivar & 33 & 1,231 & 1,107 \\
+phenotype\_group & 3 & 36 & 36 \\
+breeding\_or\_subline & 1 & 27 & 27 \\
+breeding\_or\_accession & 4 & 19 & 19 \\
+mutant\_or\_transgenic & 8 & 19 & 0 \\
+non\_cultivar\_error & 1 & 12 & 6 \\
+f1\_hybrid & 2 & 6 & 6 \\
+ambiguous & 1 & 6 & 4 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\end{table}

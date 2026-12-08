@@ -94,6 +94,32 @@ def _git_head() -> str:
         return "n/a"
 
 
+# extra formats written next to each PNG (set from --vector), and the
+# journal-width check recorded per figure
+VECTOR_FORMATS: tuple = ()
+WIDTH_CHECK: dict = {}
+JOURNAL_WIDTH_MM = 180.0
+
+
+def _save(fig, out: Path) -> None:
+    """Write the PNG, the optional vector siblings, and the width check."""
+    from matplotlib.text import Text
+    fig.savefig(out, facecolor="white")
+    for ext in VECTOR_FORMATS:
+        fig.savefig(out.with_suffix("." + ext), facecolor="white")
+    width_in = float(fig.get_size_inches()[0])
+    width_mm = width_in * 25.4
+    sizes = [t.get_fontsize() for t in fig.findobj(Text) if t.get_text().strip()]
+    smallest = min(sizes) if sizes else float("nan")
+    WIDTH_CHECK[out.name] = {
+        "native_width_mm": round(width_mm, 1),
+        "scale_to_journal_width": round(JOURNAL_WIDTH_MM / width_mm, 3),
+        "smallest_font_pt_native": round(smallest, 2),
+        "smallest_font_pt_at_journal_width": round(smallest * JOURNAL_WIDTH_MM / width_mm, 2),
+        "meets_5pt_floor_at_journal_width": bool(smallest * JOURNAL_WIDTH_MM / width_mm >= 5.0),
+    }
+
+
 def _stars(p: float) -> str:
     if p < 0.01:
         return "**"
@@ -301,7 +327,7 @@ def fig1_geo_reality(out_dir: Path) -> dict:
              ha="left", fontsize=9.5, color=SLATE)
 
     out = out_dir / "fig1_real_tomato_geo_reality.png"
-    fig.savefig(out, facecolor="white")
+    _save(fig, out)
     plt.close(fig)
     return {"fig": out.name, "n_studies": n_studies, "audit_counts": counts,
             "usable_units": units,
@@ -374,7 +400,7 @@ def fig2_multiseed_wilcoxon(out_dir: Path) -> dict:
              ha="left", va="top", fontsize=9.5, color=SLATE)
 
     out = out_dir / "fig2_t06_multiseed_wilcoxon.png"
-    fig.savefig(out, facecolor="white")
+    _save(fig, out)
     plt.close(fig)
     return {"fig": out.name, "stats": stats}
 
@@ -475,7 +501,7 @@ def fig4_head_vs_seqtk(out_dir: Path) -> dict:
              ha="left", fontsize=9.5, color=SLATE)
 
     out = out_dir / "fig4_real_head_vs_seqtk_ablation.png"
-    fig.savefig(out, facecolor="white")
+    _save(fig, out)
     plt.close(fig)
     return {"fig": out.name, "pearson": float(a["pearson_log1p_tpm"]),
             "spearman": float(a["spearman_tpm"]), "median_abs_log2fc": float(med),
@@ -577,7 +603,7 @@ def fig3_dual_tier(out_dir: Path) -> dict:
              ha="left", fontsize=9.5, color=SLATE)
 
     out = out_dir / "fig3_rna_snp_dual_tier.png"
-    fig.savefig(out, facecolor="white")
+    _save(fig, out)
     plt.close(fig)
     return {"fig": out.name, "tier1_accuracy_before": before["accuracy"],
             "tier1_accuracy_after": after["accuracy"],
@@ -782,7 +808,7 @@ def fig5_rna_snp_proof(out_dir: Path) -> dict:
              bbox=dict(boxstyle="round,pad=0.45", facecolor="#F1F5F9", edgecolor=LIGHT))
 
     out = out_dir / "fig5_real_tomato_rna_snp_proof.png"
-    fig.savefig(out, facecolor="white")
+    _save(fig, out)
     plt.close(fig)
     # the 14x14 annotated heatmap compresses poorly as truecolour; an adaptive
     # 256-colour palette keeps the flat bands and antialiased text intact
@@ -807,9 +833,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out-dir", default=str(REPO_ROOT / "tasks" / "inbox" / "T08_figures"))
+    ap.add_argument("--vector", action="store_true",
+                    help="also write editable PDF and SVG next to every PNG")
     args = ap.parse_args()
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    global VECTOR_FORMATS
+    VECTOR_FORMATS = ("pdf", "svg") if args.vector else ()
 
     results = {"fig1": fig1_geo_reality(out_dir),
                "fig2": fig2_multiseed_wilcoxon(out_dir),
@@ -823,6 +853,11 @@ def main() -> int:
             print(f"  WARNING: {info['fig']} is not below 1 MB")
     (out_dir / "figure_numbers.json").write_text(
         json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (out_dir / "width_check.json").write_text(json.dumps(
+        {"journal_width_mm": JOURNAL_WIDTH_MM,
+         "note": "vector masters are drawn at native width; a journal would scale them "
+                 "to 180 mm, which shrinks every font by scale_to_journal_width",
+         "figures": WIDTH_CHECK}, indent=2) + "\n", encoding="utf-8")
     return 0
 
 

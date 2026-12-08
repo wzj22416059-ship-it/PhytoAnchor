@@ -1,0 +1,228 @@
+panel,row,column,value
+t07a_cultivar_23,raw_log2_tpm,Method,raw_log2_tpm
+t07a_cultivar_23,raw_log2_tpm,Group,A_single_sample
+t07a_cultivar_23,raw_log2_tpm,Random-split Macro-F1,1.000
+t07a_cultivar_23,raw_log2_tpm,LOSO Macro-F1,0.283
+t07a_cultivar_23,raw_log2_tpm,LOSO SD,0.439
+t07a_cultivar_23,raw_log2_tpm,LOSO folds,5
+t07a_cultivar_23,yugene,Method,yugene
+t07a_cultivar_23,yugene,Group,A_single_sample
+t07a_cultivar_23,yugene,Random-split Macro-F1,0.947
+t07a_cultivar_23,yugene,LOSO Macro-F1,0.092
+t07a_cultivar_23,yugene,LOSO SD,0.206
+t07a_cultivar_23,yugene,LOSO folds,5
+t07a_cultivar_23,tsp_rank,Method,tsp_rank
+t07a_cultivar_23,tsp_rank,Group,A_single_sample
+t07a_cultivar_23,tsp_rank,Random-split Macro-F1,1.000
+t07a_cultivar_23,tsp_rank,LOSO Macro-F1,0.283
+t07a_cultivar_23,tsp_rank,LOSO SD,0.439
+t07a_cultivar_23,tsp_rank,LOSO folds,5
+t07a_cultivar_23,upc_approx,Method,upc_approx
+t07a_cultivar_23,upc_approx,Group,A_single_sample
+t07a_cultivar_23,upc_approx,Random-split Macro-F1,1.000
+t07a_cultivar_23,upc_approx,LOSO Macro-F1,0.400
+t07a_cultivar_23,upc_approx,LOSO SD,0.548
+t07a_cultivar_23,upc_approx,LOSO folds,5
+t07a_cultivar_23,qn_target,Method,qn_target
+t07a_cultivar_23,qn_target,Group,B_cross_study
+t07a_cultivar_23,qn_target,Random-split Macro-F1,1.000
+t07a_cultivar_23,qn_target,LOSO Macro-F1,0.400
+t07a_cultivar_23,qn_target,LOSO SD,0.548
+t07a_cultivar_23,qn_target,LOSO folds,5
+t07a_cultivar_23,tdm,Method,tdm
+t07a_cultivar_23,tdm,Group,B_cross_study
+t07a_cultivar_23,tdm,Random-split Macro-F1,1.000
+t07a_cultivar_23,tdm,LOSO Macro-F1,0.169
+t07a_cultivar_23,tdm,LOSO SD,0.232
+t07a_cultivar_23,tdm,LOSO folds,5
+t07a_cultivar_23,fsqn,Method,fsqn
+t07a_cultivar_23,fsqn,Group,B_cross_study
+t07a_cultivar_23,fsqn,Random-split Macro-F1,1.000
+t07a_cultivar_23,fsqn,LOSO Macro-F1,0.112
+t07a_cultivar_23,fsqn,LOSO SD,0.186
+t07a_cultivar_23,fsqn,LOSO folds,5
+t07a_cultivar_23,combat_addon,Method,combat_addon
+t07a_cultivar_23,combat_addon,Group,B_cross_study
+t07a_cultivar_23,combat_addon,Random-split Macro-F1,1.000
+t07a_cultivar_23,combat_addon,LOSO Macro-F1,0.130
+t07a_cultivar_23,combat_addon,LOSO SD,0.193
+t07a_cultivar_23,combat_addon,LOSO folds,5
+t07a_cultivar_23,ruvg_seg,Method,ruvg_seg
+t07a_cultivar_23,ruvg_seg,Group,B_cross_study
+t07a_cultivar_23,ruvg_seg,Random-split Macro-F1,0.962
+t07a_cultivar_23,ruvg_seg,LOSO Macro-F1,0.400
+t07a_cultivar_23,ruvg_seg,LOSO SD,0.548
+t07a_cultivar_23,ruvg_seg,LOSO folds,5
+t07a_tissue_76_guarded,raw_log2_tpm,Method,raw_log2_tpm
+t07a_tissue_76_guarded,raw_log2_tpm,Random-split Macro-F1,1.000
+t07a_tissue_76_guarded,raw_log2_tpm,LOSO Macro-F1 (1 fold),0.200
+t07a_tissue_76_guarded,raw_log2_tpm,Scorable folds,1
+t07a_tissue_76_guarded,raw_log2_tpm,Unscorable folds,5
+t07a_tissue_76_guarded,yugene,Method,yugene
+t07a_tissue_76_guarded,yugene,Random-split Macro-F1,0.809
+t07a_tissue_76_guarded,yugene,LOSO Macro-F1 (1 fold),0.176
+t07a_tissue_76_guarded,yugene,Scorable folds,1
+t07a_tissue_76_guarded,yugene,Unscorable folds,5
+t07a_tissue_76_guarded,tsp_rank,Method,tsp_rank
+t07a_tissue_76_guarded,tsp_rank,Random-split Macro-F1,1.000
+t07a_tissue_76_guarded,tsp_rank,LOSO Macro-F1 (1 fold),0.176
+t07a_tissue_76_guarded,tsp_rank,Scorable folds,1
+t07a_tissue_76_guarded,tsp_rank,Unscorable folds,5
+t07a_tissue_76_guarded,upc_approx,Method,upc_approx
+t07a_tissue_76_guarded,upc_approx,Random-split Macro-F1,1.000
+t07a_tissue_76_guarded,upc_approx,LOSO Macro-F1 (1 fold),0.188
+t07a_tissue_76_guarded,upc_approx,Scorable folds,1
+t07a_tissue_76_guarded,upc_approx,Unscorable folds,5
+t07a_tissue_76_guarded,qn_target,Method,qn_target
+t07a_tissue_76_guarded,qn_target,Random-split Macro-F1,1.000
+t07a_tissue_76_guarded,qn_target,LOSO Macro-F1 (1 fold),0.176
+t07a_tissue_76_guarded,qn_target,Scorable folds,1
+t07a_tissue_76_guarded,qn_target,Unscorable folds,5
+t07a_tissue_76_guarded,tdm,Method,tdm
+t07a_tissue_76_guarded,tdm,Random-split Macro-F1,1.000
+t07a_tissue_76_guarded,tdm,LOSO Macro-F1 (1 fold),0.200
+t07a_tissue_76_guarded,tdm,Scorable folds,1
+t07a_tissue_76_guarded,tdm,Unscorable folds,5
+t07a_tissue_76_guarded,fsqn,Method,fsqn
+t07a_tissue_76_guarded,fsqn,Random-split Macro-F1,1.000
+t07a_tissue_76_guarded,fsqn,LOSO Macro-F1 (1 fold),0.105
+t07a_tissue_76_guarded,fsqn,Scorable folds,1
+t07a_tissue_76_guarded,fsqn,Unscorable folds,5
+t07a_tissue_76_guarded,combat_addon,Method,combat_addon
+t07a_tissue_76_guarded,combat_addon,Random-split Macro-F1,1.000
+t07a_tissue_76_guarded,combat_addon,LOSO Macro-F1 (1 fold),0.000
+t07a_tissue_76_guarded,combat_addon,Scorable folds,1
+t07a_tissue_76_guarded,combat_addon,Unscorable folds,5
+t07a_tissue_76_guarded,ruvg_seg,Method,ruvg_seg
+t07a_tissue_76_guarded,ruvg_seg,Random-split Macro-F1,0.765
+t07a_tissue_76_guarded,ruvg_seg,LOSO Macro-F1 (1 fold),0.296
+t07a_tissue_76_guarded,ruvg_seg,Scorable folds,1
+t07a_tissue_76_guarded,ruvg_seg,Unscorable folds,5
+t07b_subsampling,Transcripts quantified,Metric,Transcripts quantified
+t07b_subsampling,Transcripts quantified,Value,"19,864"
+t07b_subsampling,Pearson r (log1p TPM),Metric,Pearson r (log1p TPM)
+t07b_subsampling,Pearson r (log1p TPM),Value,0.977
+t07b_subsampling,Spearman r (TPM),Metric,Spearman r (TPM)
+t07b_subsampling,Spearman r (TPM),Value,0.947
+t07b_subsampling,Median absolute log2 fold change,Metric,Median absolute log2 fold change
+t07b_subsampling,Median absolute log2 fold change,Value,0.170
+t07b_subsampling,p95 absolute log2 fold change (log2 units),Metric,p95 absolute log2 fold change (log2 units)
+t07b_subsampling,p95 absolute log2 fold change (log2 units),Value,3.549
+t07b_subsampling,p95 fold change (2^p95),Metric,p95 fold change (2^p95)
+t07b_subsampling,p95 fold change (2^p95),Value,11.7
+t07b_subsampling,Transcripts differing > 2-fold (%),Metric,Transcripts differing > 2-fold (%)
+t07b_subsampling,Transcripts differing > 2-fold (%),Value,11.3
+t07b_subsampling,Top-100 transcript overlap,Metric,Top-100 transcript overlap
+t07b_subsampling,Top-100 transcript overlap,Value,0.990
+t07b_subsampling,Top-1000 transcript overlap,Metric,Top-1000 transcript overlap
+t07b_subsampling,Top-1000 transcript overlap,Value,0.963
+t07b_library_qc,GSM1365825,Sample,GSM1365825
+t07b_library_qc,GSM1365825,SRA run,SRR1223225
+t07b_library_qc,GSM1365825,Layout,SINGLE
+t07b_library_qc,GSM1365825,Reads after fastp,"4,977,317"
+t07b_library_qc,GSM1365825,Q30 rate,0.966
+t07b_library_qc,GSM1365825,Mapped (%),20.8
+t07b_library_qc,GSM1365825,Chloroplast reads (%),0.97
+t07b_library_qc,GSM1365825,Inferred protocol,polyA_likely
+t07b_library_qc,GSM1365826,Sample,GSM1365826
+t07b_library_qc,GSM1365826,SRA run,SRR1223226
+t07b_library_qc,GSM1365826,Layout,SINGLE
+t07b_library_qc,GSM1365826,Reads after fastp,"4,988,367"
+t07b_library_qc,GSM1365826,Q30 rate,0.964
+t07b_library_qc,GSM1365826,Mapped (%),24.9
+t07b_library_qc,GSM1365826,Chloroplast reads (%),2.38
+t07b_library_qc,GSM1365826,Inferred protocol,polyA_likely
+t07b_library_qc,GSM1564143,Sample,GSM1564143
+t07b_library_qc,GSM1564143,SRA run,SRR1706544
+t07b_library_qc,GSM1564143,Layout,SINGLE
+t07b_library_qc,GSM1564143,Reads after fastp,"4,975,108"
+t07b_library_qc,GSM1564143,Q30 rate,0.962
+t07b_library_qc,GSM1564143,Mapped (%),71.9
+t07b_library_qc,GSM1564143,Chloroplast reads (%),1.69
+t07b_library_qc,GSM1564143,Inferred protocol,polyA_likely
+t07b_library_qc,GSM1564144,Sample,GSM1564144
+t07b_library_qc,GSM1564144,SRA run,SRR1706545
+t07b_library_qc,GSM1564144,Layout,SINGLE
+t07b_library_qc,GSM1564144,Reads after fastp,"4,975,812"
+t07b_library_qc,GSM1564144,Q30 rate,0.963
+t07b_library_qc,GSM1564144,Mapped (%),74.7
+t07b_library_qc,GSM1564144,Chloroplast reads (%),0.72
+t07b_library_qc,GSM1564144,Inferred protocol,polyA_likely
+t07b_library_qc,GSM1564145,Sample,GSM1564145
+t07b_library_qc,GSM1564145,SRA run,SRR1706546
+t07b_library_qc,GSM1564145,Layout,SINGLE
+t07b_library_qc,GSM1564145,Reads after fastp,"4,975,172"
+t07b_library_qc,GSM1564145,Q30 rate,0.961
+t07b_library_qc,GSM1564145,Mapped (%),73.7
+t07b_library_qc,GSM1564145,Chloroplast reads (%),0.72
+t07b_library_qc,GSM1564145,Inferred protocol,polyA_likely
+t07b_library_qc,GSM1564146,Sample,GSM1564146
+t07b_library_qc,GSM1564146,SRA run,SRR1706547
+t07b_library_qc,GSM1564146,Layout,SINGLE
+t07b_library_qc,GSM1564146,Reads after fastp,"4,975,144"
+t07b_library_qc,GSM1564146,Q30 rate,0.960
+t07b_library_qc,GSM1564146,Mapped (%),75.4
+t07b_library_qc,GSM1564146,Chloroplast reads (%),0.05
+t07b_library_qc,GSM1564146,Inferred protocol,polyA_likely
+t09b_ablation,R0_legacy,Tier,R0_legacy
+t09b_ablation,R0_legacy,Sites,"1,453"
+t09b_ablation,R0_legacy,Hom-ref (%),35.6
+t09b_ablation,R0_legacy,Heterozygous (%),54.3
+t09b_ablation,R0_legacy,Hom-alt (%),10.2
+t09b_ablation,R0_legacy,Cross-study 1-NN,4/14
+t09b_ablation,R0_legacy,Gap (same - different),-0.047
+t09b_ablation,R0_legacy,p,0.8845
+t09b_ablation,R1_bugs_fixed,Tier,R1_bugs_fixed
+t09b_ablation,R1_bugs_fixed,Sites,"31,711"
+t09b_ablation,R1_bugs_fixed,Hom-ref (%),89.5
+t09b_ablation,R1_bugs_fixed,Heterozygous (%),7.5
+t09b_ablation,R1_bugs_fixed,Hom-alt (%),3.1
+t09b_ablation,R1_bugs_fixed,Cross-study 1-NN,4/16
+t09b_ablation,R1_bugs_fixed,Gap (same - different),-0.081
+t09b_ablation,R1_bugs_fixed,p,0.9143
+t09b_ablation,R2_drop_paralog,Tier,R2_drop_paralog
+t09b_ablation,R2_drop_paralog,Sites,"29,310"
+t09b_ablation,R2_drop_paralog,Hom-ref (%),96.7
+t09b_ablation,R2_drop_paralog,Heterozygous (%),0.0
+t09b_ablation,R2_drop_paralog,Hom-alt (%),3.3
+t09b_ablation,R2_drop_paralog,Cross-study 1-NN,8/16
+t09b_ablation,R2_drop_paralog,Gap (same - different),-0.079
+t09b_ablation,R2_drop_paralog,p,0.8299
+t09b_ablation,R3_strict_biallelic,Tier,R3_strict_biallelic
+t09b_ablation,R3_strict_biallelic,Sites,"3,320"
+t09b_ablation,R3_strict_biallelic,Hom-ref (%),78.7
+t09b_ablation,R3_strict_biallelic,Heterozygous (%),0.0
+t09b_ablation,R3_strict_biallelic,Hom-alt (%),21.3
+t09b_ablation,R3_strict_biallelic,Cross-study 1-NN,8/16
+t09b_ablation,R3_strict_biallelic,Gap (same - different),-0.089
+t09b_ablation,R3_strict_biallelic,p,0.9111
+t09b_ablation,R4_modern_only,Tier,R4_modern_only
+t09b_ablation,R4_modern_only,Sites,"4,149"
+t09b_ablation,R4_modern_only,Hom-ref (%),76.6
+t09b_ablation,R4_modern_only,Heterozygous (%),0.0
+t09b_ablation,R4_modern_only,Hom-alt (%),23.4
+t09b_ablation,R4_modern_only,Cross-study 1-NN,6/14
+t09b_ablation,R4_modern_only,Gap (same - different),-0.133
+t09b_ablation,R4_modern_only,p,0.9328
+t09b_r2_qc14,Panel sites,Statistic,Panel sites
+t09b_r2_qc14,Panel sites,Value,"29,310"
+t09b_r2_qc14,Heterozygous calls (%),Statistic,Heterozygous calls (%)
+t09b_r2_qc14,Heterozygous calls (%),Value,0.0
+t09b_r2_qc14,Same-cultivar cross-study pairs,Statistic,Same-cultivar cross-study pairs
+t09b_r2_qc14,Same-cultivar cross-study pairs,Value,12
+t09b_r2_qc14,Different-cultivar pairs,Statistic,Different-cultivar pairs
+t09b_r2_qc14,Different-cultivar pairs,Value,72
+t09b_r2_qc14,"Same-cultivar IBS, median",Statistic,"Same-cultivar IBS, median"
+t09b_r2_qc14,"Same-cultivar IBS, median",Value,0.00077
+t09b_r2_qc14,"Same-cultivar IBS, mean",Statistic,"Same-cultivar IBS, mean"
+t09b_r2_qc14,"Same-cultivar IBS, mean",Value,0.00393
+t09b_r2_qc14,"Different-cultivar IBS, median",Statistic,"Different-cultivar IBS, median"
+t09b_r2_qc14,"Different-cultivar IBS, median",Value,0.02934
+t09b_r2_qc14,"Different-cultivar IBS, mean",Statistic,"Different-cultivar IBS, mean"
+t09b_r2_qc14,"Different-cultivar IBS, mean",Value,0.04875
+t09b_r2_qc14,Mann-Whitney U,Statistic,Mann-Whitney U
+t09b_r2_qc14,Mann-Whitney U,Value,812 / 864
+t09b_r2_qc14,AUROC,Statistic,AUROC
+t09b_r2_qc14,AUROC,Value,0.9398
+t09b_r2_qc14,Two-sided Mann-Whitney p,Statistic,Two-sided Mann-Whitney p
+t09b_r2_qc14,Two-sided Mann-Whitney p,Value,1.23e-06

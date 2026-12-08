@@ -1,0 +1,338 @@
+panel,row,column,value
+applicability,ComBat,Method,ComBat
+applicability,ComBat,Year,2007
+applicability,ComBat,Paired samples required,no
+applicability,ComBat,Zero-overlap applicability,**否**
+applicability,ComBat,DOI,10.1093/biostatistics/kxj037
+applicability,ComBat-seq,Method,ComBat-seq
+applicability,ComBat-seq,Year,2020
+applicability,ComBat-seq,Paired samples required,no
+applicability,ComBat-seq,Zero-overlap applicability,**否**
+applicability,ComBat-seq,DOI,10.1093/nargab/lqaa078
+applicability,ComBat-ref,Method,ComBat-ref
+applicability,ComBat-ref,Year,2024
+applicability,ComBat-ref,Paired samples required,no
+applicability,ComBat-ref,Zero-overlap applicability,**否**
+applicability,ComBat-ref,DOI,10.1016/j.csbj.2024.12.010
+applicability,limma (`removeBatchEffect`),Method,limma (`removeBatchEffect`)
+applicability,limma (`removeBatchEffect`),Year,2015
+applicability,limma (`removeBatchEffect`),Paired samples required,no
+applicability,limma (`removeBatchEffect`),Zero-overlap applicability,**否**
+applicability,limma (`removeBatchEffect`),DOI,10.1093/nar/gkv007
+applicability,SVA / svaseq,Method,SVA / svaseq
+applicability,SVA / svaseq,Year,2007/2014
+applicability,SVA / svaseq,Paired samples required,no
+applicability,SVA / svaseq,Zero-overlap applicability,**否**
+applicability,SVA / svaseq,DOI,10.1371/journal.pgen.0030161 / 10.1093/nar/gku864
+applicability,fSVA (`exact`/`fast`),Method,fSVA (`exact`/`fast`)
+applicability,fSVA (`exact`/`fast`),Year,2014
+applicability,fSVA (`exact`/`fast`),Paired samples required,no
+applicability,fSVA (`exact`/`fast`),Zero-overlap applicability,**理论可但高危失效**
+applicability,fSVA (`exact`/`fast`),DOI,10.7717/peerj.561
+applicability,RUVg,Method,RUVg
+applicability,RUVg,Year,2014
+applicability,RUVg,Paired samples required,no
+applicability,RUVg,Zero-overlap applicability,**有条件**
+applicability,RUVg,DOI,10.1038/nbt.2931
+applicability,RUVr,Method,RUVr
+applicability,RUVr,Year,2014
+applicability,RUVr,Paired samples required,no
+applicability,RUVr,Zero-overlap applicability,**否**
+applicability,RUVr,DOI,10.1038/nbt.2931
+applicability,RUVs / RUV-III,Method,RUVs / RUV-III
+applicability,RUVs / RUV-III,Year,2014/2019
+applicability,RUVs / RUV-III,Paired samples required,no
+applicability,RUVs / RUV-III,Zero-overlap applicability,**否
+applicability,RUVs / RUV-III,DOI,10.1038/nbt.2931 / 10.1093/nar/gkz433
+applicability,RUV-III-PRPS,Method,RUV-III-PRPS
+applicability,RUV-III-PRPS,Year,2023
+applicability,RUV-III-PRPS,Paired samples required,no
+applicability,RUV-III-PRPS,Zero-overlap applicability,**否
+applicability,RUV-III-PRPS,DOI,10.1038/s41587-022-01440-w
+applicability,Quantile (QN / QN-Target),Method,Quantile (QN / QN-Target)
+applicability,Quantile (QN / QN-Target),Year,2003
+applicability,Quantile (QN / QN-Target),Paired samples required,no
+applicability,Quantile (QN / QN-Target),Zero-overlap applicability,**精度恶化**
+applicability,Quantile (QN / QN-Target),DOI,10.1093/bioinformatics/19.2.185
+applicability,FSQN,Method,FSQN
+applicability,FSQN,Year,2018
+applicability,FSQN,Paired samples required,no
+applicability,FSQN,Zero-overlap applicability,**严重精度恶化**
+applicability,FSQN,DOI,10.1093/bioinformatics/bty026
+applicability,TDM,Method,TDM
+applicability,TDM,Year,2016
+applicability,TDM,Paired samples required,no
+applicability,TDM,Zero-overlap applicability,**有条件且精度受限**
+applicability,TDM,DOI,10.7717/peerj.1621
+applicability,Rank-In,Method,Rank-In
+applicability,Rank-In,Year,2021
+applicability,Rank-In,Paired samples required,no
+applicability,Rank-In,Zero-overlap applicability,**否
+applicability,Rank-In,DOI,10.1093/nar/gkab554
+applicability,XPN,Method,XPN
+applicability,XPN,Year,2008
+applicability,XPN,Paired samples required,no
+applicability,XPN,Zero-overlap applicability,**精度破坏**
+applicability,XPN,DOI,10.1093/bioinformatics/btn083
+applicability,PXN,Method,PXN
+applicability,PXN,Year,2026
+applicability,PXN,Paired samples required,no
+applicability,PXN,Zero-overlap applicability,**否
+applicability,PXN,DOI,10.64898/2026.05.11.724309
+applicability,FAbatch (`bapred`),Method,FAbatch (`bapred`)
+applicability,FAbatch (`bapred`),Year,2016
+applicability,FAbatch (`bapred`),Paired samples required,no
+applicability,FAbatch (`bapred`),Zero-overlap applicability,**否
+applicability,FAbatch (`bapred`),DOI,10.1186/s12859-015-0870-z
+applicability,DWD,Method,DWD
+applicability,DWD,Year,2004
+applicability,DWD,Paired samples required,no
+applicability,DWD,Zero-overlap applicability,**精度坍塌**
+applicability,DWD,DOI,10.1093/bioinformatics/btg385
+applicability,YuGene / UPC (SCAN),Method,YuGene / UPC (SCAN)
+applicability,YuGene / UPC (SCAN),Year,2014 / 2013
+applicability,YuGene / UPC (SCAN),Paired samples required,no
+applicability,YuGene / UPC (SCAN),Zero-overlap applicability,**是
+applicability,YuGene / UPC (SCAN),DOI,10.1016/j.ygeno.2014.03.001 / 10.1073/pnas.1305823110
+applicability,RNA-SNP (`NGSCheckMate`/`MBV`),Method,RNA-SNP (`NGSCheckMate`/`MBV`)
+applicability,RNA-SNP (`NGSCheckMate`/`MBV`),Year,2017
+applicability,RNA-SNP (`NGSCheckMate`/`MBV`),Paired samples required,no
+applicability,RNA-SNP (`NGSCheckMate`/`MBV`),Zero-overlap applicability,**是
+applicability,RNA-SNP (`NGSCheckMate`/`MBV`),DOI,10.1093/nar/gkx193 / 10.1093/bioinformatics/btx074
+t03_synthetic_single_seed,raw_log2_tpm,Method,raw_log2_tpm
+t03_synthetic_single_seed,raw_log2_tpm,Group,A_single_sample
+t03_synthetic_single_seed,raw_log2_tpm,Random-split Macro-F1,0.990
+t03_synthetic_single_seed,raw_log2_tpm,LOSO Macro-F1,0.722
+t03_synthetic_single_seed,raw_log2_tpm,LOSO SD,0.313
+t03_synthetic_single_seed,raw_log2_tpm,LOSO folds,8
+t03_synthetic_single_seed,yugene,Method,yugene
+t03_synthetic_single_seed,yugene,Group,A_single_sample
+t03_synthetic_single_seed,yugene,Random-split Macro-F1,0.988
+t03_synthetic_single_seed,yugene,LOSO Macro-F1,0.752
+t03_synthetic_single_seed,yugene,LOSO SD,0.288
+t03_synthetic_single_seed,yugene,LOSO folds,8
+t03_synthetic_single_seed,tsp_rank,Method,tsp_rank
+t03_synthetic_single_seed,tsp_rank,Group,A_single_sample
+t03_synthetic_single_seed,tsp_rank,Random-split Macro-F1,0.985
+t03_synthetic_single_seed,tsp_rank,LOSO Macro-F1,0.786
+t03_synthetic_single_seed,tsp_rank,LOSO SD,0.314
+t03_synthetic_single_seed,tsp_rank,LOSO folds,8
+t03_synthetic_single_seed,upc_approx,Method,upc_approx
+t03_synthetic_single_seed,upc_approx,Group,A_single_sample
+t03_synthetic_single_seed,upc_approx,Random-split Macro-F1,0.983
+t03_synthetic_single_seed,upc_approx,LOSO Macro-F1,0.794
+t03_synthetic_single_seed,upc_approx,LOSO SD,0.300
+t03_synthetic_single_seed,upc_approx,LOSO folds,8
+t03_synthetic_single_seed,qn_target,Method,qn_target
+t03_synthetic_single_seed,qn_target,Group,B_cross_study
+t03_synthetic_single_seed,qn_target,Random-split Macro-F1,0.990
+t03_synthetic_single_seed,qn_target,LOSO Macro-F1,0.781
+t03_synthetic_single_seed,qn_target,LOSO SD,0.325
+t03_synthetic_single_seed,qn_target,LOSO folds,8
+t03_synthetic_single_seed,tdm,Method,tdm
+t03_synthetic_single_seed,tdm,Group,B_cross_study
+t03_synthetic_single_seed,tdm,Random-split Macro-F1,0.990
+t03_synthetic_single_seed,tdm,LOSO Macro-F1,0.781
+t03_synthetic_single_seed,tdm,LOSO SD,0.245
+t03_synthetic_single_seed,tdm,LOSO folds,8
+t03_synthetic_single_seed,fsqn,Method,fsqn
+t03_synthetic_single_seed,fsqn,Group,B_cross_study
+t03_synthetic_single_seed,fsqn,Random-split Macro-F1,0.988
+t03_synthetic_single_seed,fsqn,LOSO Macro-F1,0.248
+t03_synthetic_single_seed,fsqn,LOSO SD,0.050
+t03_synthetic_single_seed,fsqn,LOSO folds,8
+t03_synthetic_single_seed,combat_addon,Method,combat_addon
+t03_synthetic_single_seed,combat_addon,Group,B_cross_study
+t03_synthetic_single_seed,combat_addon,Random-split Macro-F1,0.988
+t03_synthetic_single_seed,combat_addon,LOSO Macro-F1,0.254
+t03_synthetic_single_seed,combat_addon,LOSO SD,0.056
+t03_synthetic_single_seed,combat_addon,LOSO folds,8
+t03_synthetic_single_seed,ruvg_seg,Method,ruvg_seg
+t03_synthetic_single_seed,ruvg_seg,Group,B_cross_study
+t03_synthetic_single_seed,ruvg_seg,Random-split Macro-F1,0.982
+t03_synthetic_single_seed,ruvg_seg,LOSO Macro-F1,0.538
+t03_synthetic_single_seed,ruvg_seg,LOSO SD,0.251
+t03_synthetic_single_seed,ruvg_seg,LOSO folds,8
+t06_multiseed,raw_log2_tpm,Method,raw_log2_tpm
+t06_multiseed,raw_log2_tpm,Logistic regression,0.802 ± 0.105
+t06_multiseed,raw_log2_tpm,p,n/a
+t06_multiseed,raw_log2_tpm,Linear SVM,0.828 ± 0.085
+t06_multiseed,raw_log2_tpm,p,n/a
+t06_multiseed,raw_log2_tpm,Nearest centroid,0.256 ± 0.125
+t06_multiseed,raw_log2_tpm,p,n/a
+t06_multiseed,raw_log2_tpm,Seeds,10
+t06_multiseed,yugene,Method,yugene
+t06_multiseed,yugene,Logistic regression,0.821 ± 0.059
+t06_multiseed,yugene,p,0.3750
+t06_multiseed,yugene,Linear SVM,0.840 ± 0.059
+t06_multiseed,yugene,p,0.7695
+t06_multiseed,yugene,Nearest centroid,0.277 ± 0.073
+t06_multiseed,yugene,p,0.2754
+t06_multiseed,yugene,Seeds,10
+t06_multiseed,tsp_rank,Method,tsp_rank
+t06_multiseed,tsp_rank,Logistic regression,0.859 ± 0.068
+t06_multiseed,tsp_rank,p,0.0840
+t06_multiseed,tsp_rank,Linear SVM,0.848 ± 0.064
+t06_multiseed,tsp_rank,p,0.1309
+t06_multiseed,tsp_rank,Nearest centroid,0.295 ± 0.084
+t06_multiseed,tsp_rank,p,0.2324
+t06_multiseed,tsp_rank,Seeds,10
+t06_multiseed,upc_approx,Method,upc_approx
+t06_multiseed,upc_approx,Logistic regression,0.843 ± 0.063
+t06_multiseed,upc_approx,p,0.0840
+t06_multiseed,upc_approx,Linear SVM,0.849 ± 0.064
+t06_multiseed,upc_approx,p,0.1309
+t06_multiseed,upc_approx,Nearest centroid,0.297 ± 0.083
+t06_multiseed,upc_approx,p,0.1934
+t06_multiseed,upc_approx,Seeds,10
+t06_multiseed,qn_target,Method,qn_target
+t06_multiseed,qn_target,Logistic regression,0.858 ± 0.059
+t06_multiseed,qn_target,p,0.0371
+t06_multiseed,qn_target,Linear SVM,0.859 ± 0.063
+t06_multiseed,qn_target,p,0.0391
+t06_multiseed,qn_target,Nearest centroid,0.292 ± 0.084
+t06_multiseed,qn_target,p,0.1934
+t06_multiseed,qn_target,Seeds,10
+t06_multiseed,tdm,Method,tdm
+t06_multiseed,tdm,Logistic regression,0.855 ± 0.051
+t06_multiseed,tdm,p,0.0488
+t06_multiseed,tdm,Linear SVM,0.875 ± 0.056
+t06_multiseed,tdm,p,0.0156
+t06_multiseed,tdm,Nearest centroid,0.302 ± 0.077
+t06_multiseed,tdm,p,0.0840
+t06_multiseed,tdm,Seeds,10
+t06_multiseed,fsqn,Method,fsqn
+t06_multiseed,fsqn,Logistic regression,0.261 ± 0.011
+t06_multiseed,fsqn,p,0.0020
+t06_multiseed,fsqn,Linear SVM,0.250 ± 0.007
+t06_multiseed,fsqn,p,0.0020
+t06_multiseed,fsqn,Nearest centroid,0.111 ± 0.027
+t06_multiseed,fsqn,p,0.0039
+t06_multiseed,fsqn,Seeds,10
+t06_multiseed,combat_addon,Method,combat_addon
+t06_multiseed,combat_addon,Logistic regression,0.267 ± 0.012
+t06_multiseed,combat_addon,p,0.0020
+t06_multiseed,combat_addon,Linear SVM,0.256 ± 0.007
+t06_multiseed,combat_addon,p,0.0020
+t06_multiseed,combat_addon,Nearest centroid,0.120 ± 0.028
+t06_multiseed,combat_addon,p,0.0039
+t06_multiseed,combat_addon,Seeds,10
+t06_multiseed,ruvg_seg,Method,ruvg_seg
+t06_multiseed,ruvg_seg,Logistic regression,0.617 ± 0.148
+t06_multiseed,ruvg_seg,p,0.0098
+t06_multiseed,ruvg_seg,Linear SVM,0.572 ± 0.077
+t06_multiseed,ruvg_seg,p,0.0020
+t06_multiseed,ruvg_seg,Nearest centroid,0.207 ± 0.093
+t06_multiseed,ruvg_seg,p,0.4922
+t06_multiseed,ruvg_seg,Seeds,10
+pxn_pairing,"Paired, direct A-B",Setting,"Paired, direct A-B"
+pxn_pairing,"Paired, direct A-B",MSE,0.16224
+pxn_pairing,"Paired, direct A-B",Behaviour,reference (identifiable)
+pxn_pairing,"Paired, bridged A-B",Setting,"Paired, bridged A-B"
+pxn_pairing,"Paired, bridged A-B",MSE,0.15957
+pxn_pairing,"Paired, bridged A-B",Behaviour,identifiable
+pxn_pairing,Un-normalised A-B,Setting,Un-normalised A-B
+pxn_pairing,Un-normalised A-B,MSE,0.94863
+pxn_pairing,Un-normalised A-B,Behaviour,no normalisation
+pxn_pairing,Shuffled pairing (train only),Setting,Shuffled pairing (train only)
+pxn_pairing,Shuffled pairing (train only),MSE,0.31612
+pxn_pairing,Shuffled pairing (train only),Behaviour,silent degradation
+pxn_pairing,"Disjoint blocks, no shared sample",Setting,"Disjoint blocks, no shared sample"
+pxn_pairing,"Disjoint blocks, no shared sample",MSE,0.35652
+pxn_pairing,"Disjoint blocks, no shared sample",Behaviour,silent degradation
+t10_neural,qn_target,Model,qn_target
+t10_neural,qn_target,Family,baseline
+t10_neural,qn_target,Mode,probe
+t10_neural,qn_target,LOSO Macro-F1,0.472
+t10_neural,qn_target,SD,0.119
+t10_neural,qn_target,Seeds,8
+t10_neural,qn_target,p vs tsp_rank,0.1953
+t10_neural,qn_target,Differs from tsp_rank,no
+t10_neural,tsp_rank,Model,tsp_rank
+t10_neural,tsp_rank,Family,baseline
+t10_neural,tsp_rank,Mode,probe
+t10_neural,tsp_rank,LOSO Macro-F1,0.419
+t10_neural,tsp_rank,SD,0.075
+t10_neural,tsp_rank,Seeds,8
+t10_neural,tsp_rank,p vs tsp_rank,n/a
+t10_neural,tsp_rank,Differs from tsp_rank,no
+t10_neural,raw_log2_tpm,Model,raw_log2_tpm
+t10_neural,raw_log2_tpm,Family,baseline
+t10_neural,raw_log2_tpm,Mode,probe
+t10_neural,raw_log2_tpm,LOSO Macro-F1,0.392
+t10_neural,raw_log2_tpm,SD,0.182
+t10_neural,raw_log2_tpm,Seeds,8
+t10_neural,raw_log2_tpm,p vs tsp_rank,0.6406
+t10_neural,raw_log2_tpm,Differs from tsp_rank,no
+t10_neural,PathwaySparseDANN,Model,PathwaySparseDANN
+t10_neural,PathwaySparseDANN,Family,neural
+t10_neural,PathwaySparseDANN,Mode,probe
+t10_neural,PathwaySparseDANN,LOSO Macro-F1,0.237
+t10_neural,PathwaySparseDANN,SD,0.042
+t10_neural,PathwaySparseDANN,Seeds,8
+t10_neural,PathwaySparseDANN,p vs tsp_rank,0.0078
+t10_neural,PathwaySparseDANN,Differs from tsp_rank,yes
+t10_neural,PathwaySparseNet,Model,PathwaySparseNet
+t10_neural,PathwaySparseNet,Family,neural
+t10_neural,PathwaySparseNet,Mode,probe
+t10_neural,PathwaySparseNet,LOSO Macro-F1,0.232
+t10_neural,PathwaySparseNet,SD,0.090
+t10_neural,PathwaySparseNet,Seeds,8
+t10_neural,PathwaySparseNet,p vs tsp_rank,0.0078
+t10_neural,PathwaySparseNet,Differs from tsp_rank,yes
+t10_neural,fsqn,Model,fsqn
+t10_neural,fsqn,Family,baseline
+t10_neural,fsqn,Mode,probe
+t10_neural,fsqn,LOSO Macro-F1,0.181
+t10_neural,fsqn,SD,0.014
+t10_neural,fsqn,Seeds,8
+t10_neural,fsqn,p vs tsp_rank,0.0078
+t10_neural,fsqn,Differs from tsp_rank,yes
+t10_neural,PathwaySparseDANN,Model,PathwaySparseDANN
+t10_neural,PathwaySparseDANN,Family,neural
+t10_neural,PathwaySparseDANN,Mode,e2e
+t10_neural,PathwaySparseDANN,LOSO Macro-F1,0.168
+t10_neural,PathwaySparseDANN,SD,0.045
+t10_neural,PathwaySparseDANN,Seeds,8
+t10_neural,PathwaySparseDANN,p vs tsp_rank,0.0078
+t10_neural,PathwaySparseDANN,Differs from tsp_rank,yes
+t10_neural,RankDANN,Model,RankDANN
+t10_neural,RankDANN,Family,neural
+t10_neural,RankDANN,Mode,probe
+t10_neural,RankDANN,LOSO Macro-F1,0.140
+t10_neural,RankDANN,SD,0.046
+t10_neural,RankDANN,Seeds,8
+t10_neural,RankDANN,p vs tsp_rank,0.0078
+t10_neural,RankDANN,Differs from tsp_rank,yes
+t10_neural,PathwaySparseNet,Model,PathwaySparseNet
+t10_neural,PathwaySparseNet,Family,neural
+t10_neural,PathwaySparseNet,Mode,e2e
+t10_neural,PathwaySparseNet,LOSO Macro-F1,0.140
+t10_neural,PathwaySparseNet,SD,0.072
+t10_neural,PathwaySparseNet,Seeds,8
+t10_neural,PathwaySparseNet,p vs tsp_rank,0.0078
+t10_neural,PathwaySparseNet,Differs from tsp_rank,yes
+t10_neural,RankDANN+GroupDRO,Model,RankDANN+GroupDRO
+t10_neural,RankDANN+GroupDRO,Family,neural
+t10_neural,RankDANN+GroupDRO,Mode,probe
+t10_neural,RankDANN+GroupDRO,LOSO Macro-F1,0.126
+t10_neural,RankDANN+GroupDRO,SD,0.057
+t10_neural,RankDANN+GroupDRO,Seeds,8
+t10_neural,RankDANN+GroupDRO,p vs tsp_rank,0.0078
+t10_neural,RankDANN+GroupDRO,Differs from tsp_rank,yes
+t10_neural,RankDANN+GroupDRO,Model,RankDANN+GroupDRO
+t10_neural,RankDANN+GroupDRO,Family,neural
+t10_neural,RankDANN+GroupDRO,Mode,e2e
+t10_neural,RankDANN+GroupDRO,LOSO Macro-F1,0.104
+t10_neural,RankDANN+GroupDRO,SD,0.051
+t10_neural,RankDANN+GroupDRO,Seeds,8
+t10_neural,RankDANN+GroupDRO,p vs tsp_rank,0.0078
+t10_neural,RankDANN+GroupDRO,Differs from tsp_rank,yes
+t10_neural,RankDANN,Model,RankDANN
+t10_neural,RankDANN,Family,neural
+t10_neural,RankDANN,Mode,e2e
+t10_neural,RankDANN,LOSO Macro-F1,0.104
+t10_neural,RankDANN,SD,0.037
+t10_neural,RankDANN,Seeds,8
+t10_neural,RankDANN,p vs tsp_rank,0.0078
+t10_neural,RankDANN,Differs from tsp_rank,yes

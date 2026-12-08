@@ -1,0 +1,110 @@
+% Table2: Cross-study normalisation: applicability and synthetic benchmarks
+\begin{table}[htbp]
+\centering\small
+\caption{Cross-study normalisation: applicability and synthetic benchmarks}
+\subsection*{Applicability with zero sample overlap between studies (verified literature survey)}
+\begin{tabular}{lllll}
+\toprule
+Method & Year & Paired samples required & Zero-overlap applicability & DOI \\
+\midrule
+ComBat & 2007 & no & **否** & 10.1093/biostatistics/kxj037 \\
+ComBat-seq & 2020 & no & **否** & 10.1093/nargab/lqaa078 \\
+ComBat-ref & 2024 & no & **否** & 10.1016/j.csbj.2024.12.010 \\
+limma (`removeBatchEffect`) & 2015 & no & **否** & 10.1093/nar/gkv007 \\
+SVA / svaseq & 2007/2014 & no & **否** & 10.1371/journal.pgen.0030161 / 10.1093/nar/gku864 \\
+fSVA (`exact`/`fast`) & 2014 & no & **理论可但高危失效** & 10.7717/peerj.561 \\
+RUVg & 2014 & no & **有条件** & 10.1038/nbt.2931 \\
+RUVr & 2014 & no & **否** & 10.1038/nbt.2931 \\
+RUVs / RUV-III & 2014/2019 & no & **否 & 10.1038/nbt.2931 / 10.1093/nar/gkz433 \\
+RUV-III-PRPS & 2023 & no & **否 & 10.1038/s41587-022-01440-w \\
+Quantile (QN / QN-Target) & 2003 & no & **精度恶化** & 10.1093/bioinformatics/19.2.185 \\
+FSQN & 2018 & no & **严重精度恶化** & 10.1093/bioinformatics/bty026 \\
+TDM & 2016 & no & **有条件且精度受限** & 10.7717/peerj.1621 \\
+Rank-In & 2021 & no & **否 & 10.1093/nar/gkab554 \\
+XPN & 2008 & no & **精度破坏** & 10.1093/bioinformatics/btn083 \\
+PXN & 2026 & no & **否 & 10.64898/2026.05.11.724309 \\
+FAbatch (`bapred`) & 2016 & no & **否 & 10.1186/s12859-015-0870-z \\
+DWD & 2004 & no & **精度坍塌** & 10.1093/bioinformatics/btg385 \\
+YuGene / UPC (SCAN) & 2014 / 2013 & no & **是 & 10.1016/j.ygeno.2014.03.001 / 10.1073/pnas.1305823110 \\
+RNA-SNP (`NGSCheckMate`/`MBV`) & 2017 & no & **是 & 10.1093/nar/gkx193 / 10.1093/bioinformatics/btx074 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\subsection*{Synthetic cohort, one seed: 547 samples, 2,000 genes, 8 studies, Cramer's V 0.8174}
+\begin{tabular}{llllll}
+\toprule
+Method & Group & Random-split Macro-F1 & LOSO Macro-F1 & LOSO SD & LOSO folds \\
+\midrule
+raw\_log2\_tpm & A\_single\_sample & 0.990 & 0.722 & 0.313 & 8 \\
+yugene & A\_single\_sample & 0.988 & 0.752 & 0.288 & 8 \\
+tsp\_rank & A\_single\_sample & 0.985 & 0.786 & 0.314 & 8 \\
+upc\_approx & A\_single\_sample & 0.983 & 0.794 & 0.300 & 8 \\
+qn\_target & B\_cross\_study & 0.990 & 0.781 & 0.325 & 8 \\
+tdm & B\_cross\_study & 0.990 & 0.781 & 0.245 & 8 \\
+fsqn & B\_cross\_study & 0.988 & 0.248 & 0.050 & 8 \\
+combat\_addon & B\_cross\_study & 0.988 & 0.254 & 0.056 & 8 \\
+ruvg\_seg & B\_cross\_study & 0.982 & 0.538 & 0.251 & 8 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\subsection*{Synthetic cohort, 10 seeds: LOSO Macro-F1 (mean ± SD) and paired Wilcoxon p versus the un-normalised baseline}
+\begin{tabular}{llllllll}
+\toprule
+Method & Logistic regression & p & Linear SVM & p & Nearest centroid & p & Seeds \\
+\midrule
+raw\_log2\_tpm & 0.802 ± 0.105 & n/a & 0.828 ± 0.085 & n/a & 0.256 ± 0.125 & n/a & 10 \\
+yugene & 0.821 ± 0.059 & 0.3750 & 0.840 ± 0.059 & 0.7695 & 0.277 ± 0.073 & 0.2754 & 10 \\
+tsp\_rank & 0.859 ± 0.068 & 0.0840 & 0.848 ± 0.064 & 0.1309 & 0.295 ± 0.084 & 0.2324 & 10 \\
+upc\_approx & 0.843 ± 0.063 & 0.0840 & 0.849 ± 0.064 & 0.1309 & 0.297 ± 0.083 & 0.1934 & 10 \\
+qn\_target & 0.858 ± 0.059 & 0.0371 & 0.859 ± 0.063 & 0.0391 & 0.292 ± 0.084 & 0.1934 & 10 \\
+tdm & 0.855 ± 0.051 & 0.0488 & 0.875 ± 0.056 & 0.0156 & 0.302 ± 0.077 & 0.0840 & 10 \\
+fsqn & 0.261 ± 0.011 & 0.0020 & 0.250 ± 0.007 & 0.0020 & 0.111 ± 0.027 & 0.0039 & 10 \\
+combat\_addon & 0.267 ± 0.012 & 0.0020 & 0.256 ± 0.007 & 0.0020 & 0.120 ± 0.028 & 0.0039 & 10 \\
+ruvg\_seg & 0.617 ± 0.148 & 0.0098 & 0.572 ± 0.077 & 0.0020 & 0.207 ± 0.093 & 0.4922 & 10 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\subsection*{PXN on its shipped toy data: pairing is required for identifiability (hold-out MSE)}
+\begin{tabular}{lll}
+\toprule
+Setting & MSE & Behaviour \\
+\midrule
+Paired, direct A-B & 0.16224 & reference (identifiable) \\
+Paired, bridged A-B & 0.15957 & identifiable \\
+Un-normalised A-B & 0.94863 & no normalisation \\
+Shuffled pairing (train only) & 0.31612 & silent degradation \\
+Disjoint blocks, no shared sample & 0.35652 & silent degradation \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\subsection*{Neural prototypes, 8 seeds, LOSO by study (2,000 genes, 6 studies); paired Wilcoxon versus tsp\_rank}
+\begin{tabular}{llllllll}
+\toprule
+Model & Family & Mode & LOSO Macro-F1 & SD & Seeds & p vs tsp\_rank & Differs from tsp\_rank \\
+\midrule
+qn\_target & baseline & probe & 0.472 & 0.119 & 8 & 0.1953 & no \\
+tsp\_rank & baseline & probe & 0.419 & 0.075 & 8 & n/a & no \\
+raw\_log2\_tpm & baseline & probe & 0.392 & 0.182 & 8 & 0.6406 & no \\
+PathwaySparseDANN & neural & probe & 0.237 & 0.042 & 8 & 0.0078 & yes \\
+PathwaySparseNet & neural & probe & 0.232 & 0.090 & 8 & 0.0078 & yes \\
+fsqn & baseline & probe & 0.181 & 0.014 & 8 & 0.0078 & yes \\
+PathwaySparseDANN & neural & e2e & 0.168 & 0.045 & 8 & 0.0078 & yes \\
+RankDANN & neural & probe & 0.140 & 0.046 & 8 & 0.0078 & yes \\
+PathwaySparseNet & neural & e2e & 0.140 & 0.072 & 8 & 0.0078 & yes \\
+RankDANN+GroupDRO & neural & probe & 0.126 & 0.057 & 8 & 0.0078 & yes \\
+RankDANN+GroupDRO & neural & e2e & 0.104 & 0.051 & 8 & 0.0078 & yes \\
+RankDANN & neural & e2e & 0.104 & 0.037 & 8 & 0.0078 & yes \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+
+\end{table}

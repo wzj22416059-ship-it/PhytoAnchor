@@ -1,0 +1,225 @@
+{
+  "fig1": {
+    "fig": "fig1_real_tomato_geo_reality.png",
+    "n_studies": 71,
+    "audit_counts": {
+      "ok": 8,
+      "no_mappable_table": 43,
+      "no_suppl_table": 6,
+      "unaudited": 14
+    },
+    "usable_units": {
+      "counts": 4,
+      "FPKM_like": 3,
+      "FPKM": 1
+    },
+    "expanded_cohort": {
+      "n_samples": 76,
+      "single_tissue_studies": 5,
+      "composition": {
+        "GSE102374": {
+          "other/unknown": 17
+        },
+        "GSE109672": {
+          "flower/anther": 12
+        },
+        "GSE117733": {
+          "flower/anther": 4
+        },
+        "GSE117766": {
+          "leaf": 8
+        },
+        "GSE119493": {
+          "seed/kernel": 6
+        },
+        "GSE273944": {
+          "leaf": 12,
+          "other/unknown": 17
+        }
+      }
+    }
+  },
+  "fig2": {
+    "fig": "fig2_t06_multiseed_wilcoxon.png",
+    "stats": {
+      "logreg": {
+        "tsp_rank": [
+          0.8591,
+          0.0675,
+          0.084
+        ],
+        "upc_approx": [
+          0.8428,
+          0.0627,
+          0.084
+        ],
+        "yugene": [
+          0.821,
+          0.0592,
+          0.375
+        ],
+        "raw_log2_tpm": [
+          0.8019,
+          0.105,
+          null
+        ],
+        "qn_target": [
+          0.8577,
+          0.059,
+          0.0371
+        ],
+        "tdm": [
+          0.8545,
+          0.0505,
+          0.0488
+        ],
+        "ruvg_seg": [
+          0.6166,
+          0.1483,
+          0.0098
+        ],
+        "combat_addon": [
+          0.2674,
+          0.0121,
+          0.002
+        ],
+        "fsqn": [
+          0.2614,
+          0.0114,
+          0.002
+        ]
+      },
+      "linsvc": {
+        "tsp_rank": [
+          0.8477,
+          0.0639,
+          0.1309
+        ],
+        "upc_approx": [
+          0.849,
+          0.0636,
+          0.1309
+        ],
+        "yugene": [
+          0.8399,
+          0.0595,
+          0.7695
+        ],
+        "raw_log2_tpm": [
+          0.8276,
+          0.0851,
+          null
+        ],
+        "qn_target": [
+          0.8591,
+          0.0632,
+          0.0391
+        ],
+        "tdm": [
+          0.8749,
+          0.0559,
+          0.0156
+        ],
+        "ruvg_seg": [
+          0.5718,
+          0.0772,
+          0.002
+        ],
+        "combat_addon": [
+          0.2559,
+          0.0074,
+          0.002
+        ],
+        "fsqn": [
+          0.2504,
+          0.0075,
+          0.002
+        ]
+      },
+      "centroid": {
+        "tsp_rank": [
+          0.295,
+          0.0844,
+          0.2324
+        ],
+        "upc_approx": [
+          0.2968,
+          0.0827,
+          0.1934
+        ],
+        "yugene": [
+          0.2766,
+          0.0728,
+          0.2754
+        ],
+        "raw_log2_tpm": [
+          0.2557,
+          0.1252,
+          null
+        ],
+        "qn_target": [
+          0.2918,
+          0.0837,
+          0.1934
+        ],
+        "tdm": [
+          0.3025,
+          0.0767,
+          0.084
+        ],
+        "ruvg_seg": [
+          0.2072,
+          0.0927,
+          0.4922
+        ],
+        "combat_addon": [
+          0.1202,
+          0.0276,
+          0.0039
+        ],
+        "fsqn": [
+          0.1107,
+          0.0271,
+          0.0039
+        ]
+      }
+    }
+  },
+  "fig3": {
+    "fig": "fig3_rna_snp_dual_tier.png",
+    "tier1_accuracy_before": 0.875,
+    "tier1_accuracy_after": 1.0,
+    "within": 0.0016,
+    "between": 1.4215,
+    "ratio": 888.4375
+  },
+  "fig4": {
+    "fig": "fig4_real_head_vs_seqtk_ablation.png",
+    "pearson": 0.977,
+    "spearman": 0.94747,
+    "median_abs_log2fc": 0.16976,
+    "p95_abs_log2fc": 3.54943,
+    "frac_gt_2x": 0.11307,
+    "chloro_pct_range": [
+      0.0495,
+      2.3793
+    ]
+  },
+  "fig5": {
+    "fig": "fig5_real_tomato_rna_snp_proof.png",
+    "n_same_cross": 12,
+    "n_diff": 72,
+    "u_stat": 812.0,
+    "u_denom": 864,
+    "auroc": 0.9398148148148148,
+    "p": 1.2280737778560426e-06,
+    "same_median": 0.0007741735138778183,
+    "same_mean": 0.003928692805084788,
+    "diff_median": 0.029335999243471134,
+    "diff_mean": 0.048749993095909834,
+    "median_separation": 37.893312955809805,
+    "ailsa_cross_max": 0.0017615971814445297,
+    "moneymaker_cross_max": 0.01147213381688994,
+    "m82_cross_max": 0.0004846586884390547
+  }
+}
