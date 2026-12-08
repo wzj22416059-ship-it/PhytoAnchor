@@ -103,11 +103,31 @@ for SRR in "${SRRS[@]}"; do
   fi
 
   if [ -s "${WORK_DIR}/${SRR}_1.fastq" ] && [ -s "${WORK_DIR}/${SRR}_2.fastq" ]; then
-    cat "${WORK_DIR}/${SRR}_1.fastq" >> "${WORK_DIR}/all_1.fastq"
-    cat "${WORK_DIR}/${SRR}_2.fastq" >> "${WORK_DIR}/all_2.fastq"
+    # Disk-peak guard (fixes 56 GB scratch explosion observed in T09):
+    # When ABLATION_HEAD=0, subsample each SRR right away before concatenating!
+    if [ "$ABLATION_HEAD" = "0" ]; then
+      if [ "${#SRRS[@]}" -eq 1 ]; then
+        seqtk sample -s"${SEED}" "${WORK_DIR}/${SRR}_1.fastq" "$SUBSAMPLE_READS" > "${WORK_DIR}/all_1.fastq"
+        seqtk sample -s"${SEED}" "${WORK_DIR}/${SRR}_2.fastq" "$SUBSAMPLE_READS" > "${WORK_DIR}/all_2.fastq"
+      else
+        seqtk sample -s"${SEED}" "${WORK_DIR}/${SRR}_1.fastq" "$SUBSAMPLE_READS" >> "${WORK_DIR}/all_1.fastq"
+        seqtk sample -s"${SEED}" "${WORK_DIR}/${SRR}_2.fastq" "$SUBSAMPLE_READS" >> "${WORK_DIR}/all_2.fastq"
+      fi
+    else
+      cat "${WORK_DIR}/${SRR}_1.fastq" >> "${WORK_DIR}/all_1.fastq"
+      cat "${WORK_DIR}/${SRR}_2.fastq" >> "${WORK_DIR}/all_2.fastq"
+    fi
     rm -f "${WORK_DIR}/${SRR}_1.fastq" "${WORK_DIR}/${SRR}_2.fastq" "${WORK_DIR}/${SRR}.fastq"
   elif [ -s "${WORK_DIR}/${SRR}.fastq" ]; then
-    cat "${WORK_DIR}/${SRR}.fastq" >> "${WORK_DIR}/all_se.fastq"
+    if [ "$ABLATION_HEAD" = "0" ]; then
+      if [ "${#SRRS[@]}" -eq 1 ]; then
+        seqtk sample -s"${SEED}" "${WORK_DIR}/${SRR}.fastq" "$SUBSAMPLE_READS" > "${WORK_DIR}/all_se.fastq"
+      else
+        seqtk sample -s"${SEED}" "${WORK_DIR}/${SRR}.fastq" "$SUBSAMPLE_READS" >> "${WORK_DIR}/all_se.fastq"
+      fi
+    else
+      cat "${WORK_DIR}/${SRR}.fastq" >> "${WORK_DIR}/all_se.fastq"
+    fi
     rm -f "${WORK_DIR}/${SRR}.fastq"
   fi
 done

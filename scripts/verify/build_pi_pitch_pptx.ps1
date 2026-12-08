@@ -2,8 +2,8 @@
 # Uses Windows Microsoft PowerPoint COM Automation (zero external Python deps).
 
 param(
-    [string]$OutPptx = "D:\Gemini Workspace\phytoanchor\reports\PhytoAnchor_PI_Pitch_2026-12-07.pptx",
-    [string]$PreviewDir = "C:\Users\HP\.gemini\antigravity\brain\fe46f053-82a3-4f46-9419-41c6611dc4cf\scratch\ppt_preview"
+    [string]$OutPptx = "D:\Gemini Workspace\phytoanchor\reports\PhytoAnchor_PI_Pitch_2026-12-08_v2.pptx",
+    [string]$PreviewDir = "C:\Users\HP\.gemini\antigravity\brain\02e71427-5d8e-41a5-a533-922f4307e50d\scratch\ppt_preview_v2"
 )
 
 $ErrorActionPreference = "Stop"
@@ -102,7 +102,7 @@ try {
         # Divider line
         Add-Rect $slide 36 90 888 1.5 $C_BORDER -1 $false | Out-Null
         # Footer
-        Add-Text $slide 36 512 600 20 "PhytoAnchor  |  植物公共转录组双锚定基准项目汇报 (2026-12-07)" 9.5 $C_MUTED $false | Out-Null
+        Add-Text $slide 36 512 600 20 "PhytoAnchor  |  植物公共转录组双锚定基准项目汇报 (2026-12-08 v2 · 含真实番茄实证)" 9.5 $C_MUTED $false | Out-Null
         Add-Text $slide 860 512 64 20 "$pageNum / 8" 9.5 $C_MUTED $true $ppAlignRight | Out-Null
     }
 
@@ -120,22 +120,22 @@ try {
     # Main Title
     Add-Text $s1 56 122 650 110 "PhytoAnchor`r`n植物公共转录组「暗数据」双锚定框架" 36 $C_WHITE $true | Out-Null
     # Subtitle
-    Add-Text $s1 56 246 640 62 "第一阶段数据去污、71 篇方法学文献调研与跨研究沙箱闭环总结`r`n第二阶段番茄 272 样本 AWS 云端实证预算申请（`$25 ≈ ¥180）" 16 (Rgb 205 230 218) $false | Out-Null
+    Add-Text $s1 56 246 640 62 "已完成 71 篇文献审计、91 项防泄露测试与真实番茄 FASTQ/RNA-SNP 首证`r`n现申请 `$25 (≈¥180) AWS us-east-1 预算，一键扩展至 272 样本 / 71 研究全量基准" 16 (Rgb 205 230 218) $false | Out-Null
     # Bottom metadata strip
     Add-Rect $s1 56 355 620 1.5 (Rgb 60 115 88) -1 $false | Out-Null
-    Add-Text $s1 56 376 620 96 "主战物种：番茄 (Solanum lycopersicum)  |  对照物种：玉米 (Zea mays)`r`n代码与账本仓库：github.com/wzj22416059-ship-it/PhytoAnchor`r`n汇报日期：2026 年 12 月 7 日" 13 (Rgb 190 218 205) $false | Out-Null
+    Add-Text $s1 56 376 620 96 "主战物种：番茄 (Solanum lycopersicum)  |  对照物种：玉米 (Zea mays)`r`n代码与账本仓库：github.com/wzj22416059-ship-it/PhytoAnchor`r`n汇报日期：2026 年 12 月 8 日（v2 · 纳入真实番茄实测证据）" 13 (Rgb 190 218 205) $false | Out-Null
     # Right side KPI stack
     $k1 = Add-Rect $s1 762 96 168 95 (Rgb 26 82 57) (Rgb 62 128 98) $true
-    Add-Text $s1 772 108 148 38 "71 篇" 28 $C_WHITE $true $ppAlignCenter | Out-Null
-    Add-Text $s1 772 150 148 34 "DOI 核验方法学文献`r`n(42 篇全文精读)" 10.5 (Rgb 200 228 214) $false $ppAlignCenter | Out-Null
+    Add-Text $s1 772 108 148 38 "0.940" 28 $C_WHITE $true $ppAlignCenter | Out-Null
+    Add-Text $s1 772 150 148 34 "真实番茄 RNA-SNP`r`n跨研究 AUROC (p=1.19e-6)" 10 (Rgb 200 228 214) $false $ppAlignCenter | Out-Null
 
     $k2 = Add-Rect $s1 762 214 168 95 (Rgb 26 82 57) (Rgb 62 128 98) $true
-    Add-Text $s1 772 226 148 38 "272 GSM" 26 $C_WHITE $true $ppAlignCenter | Out-Null
-    Add-Text $s1 772 268 148 34 "番茄 71 研究均衡集`r`n348 条 100% AWS SRR" 10.5 (Rgb 200 228 214) $false $ppAlignCenter | Out-Null
+    Add-Text $s1 772 226 148 38 "11.7×" 28 $C_WHITE $true $ppAlignCenter | Out-Null
+    Add-Text $s1 772 268 148 34 "真实 head vs seqtk`r`np95 偏差 (11.3% > 2×)" 10 (Rgb 200 228 214) $false $ppAlignCenter | Out-Null
 
     $k3 = Add-Rect $s1 762 332 168 95 $C_TOMATO -1 $true
     Add-Text $s1 772 344 148 38 "`$25" 30 $C_WHITE $true $ppAlignCenter | Out-Null
-    Add-Text $s1 772 386 148 34 "申请总预算 (≈¥180)`r`n替代本地 21.3 天下载" 10.5 $C_WHITE $true $ppAlignCenter | Out-Null
+    Add-Text $s1 772 386 148 34 "申请总预算 (≈¥180)`r`n272 样本替代本地 21.3 天" 10 $C_WHITE $true $ppAlignCenter | Out-Null
 
     # =========================================================================
     # SLIDE 2: PROBLEM & LITERATURE GAPS
@@ -281,8 +281,8 @@ try {
     Add-Text $s4 590 152 320 132 "• 核实官方 MIT R 包 (zhiningsui/PXN)，18.1 秒复现论文 Table 2 至 3 位小数 (0.1596 vs 0.1597)；`r`n• 关键隐患：在零配对输入下不报错、静默降级！打乱/不相交样本 MSE 劣化 1.95–2.20×；`r`n• 工程定性：列为 B 组负对照，绝不进主线。" 11 $C_NAVY | Out-Null
 
     Add-Rect $s4 574 308 350 188 $C_LIGHT_GRN $C_MID_GREEN $true | Out-Null
-    Add-Text $s4 590 320 320 26 "沙箱固化 3 条方法学铁律（44 pytest 通过）" 13.5 $C_DARK_GREEN $true | Out-Null
-    Add-Text $s4 590 352 320 136 "1. 评审只看 LOSO：同研究随机切分虚高至 0.99，严禁作为选型依据；`r`n2. 逐基因对齐（FSQN / ComBat）即使迁至公平 log2 尺度仍崩到 0.25，列为永久负对照；`r`n3. 已完成 v2 闭环修正（TSPRank 零值并列回归测试 + B 组公平 log2 尺度），可直接接真实番茄 TPM。" 11 $C_NAVY | Out-Null
+    Add-Text $s4 590 320 320 26 "真实 GEO 实证 + 神经网络诚实门禁 (91 pytest)" 13 $C_DARK_GREEN $true | Out-Null
+    Add-Text $s4 590 352 320 136 "1. 真实番茄 GEO (T07a)：23 样本品种 LOSO 从 0.95–1.00 崩至 0.09–0.40；76 样本守卫折 combat_addon 崩至 0.00；`r`n2. 神经网络实测 (T10, 8 种子 + 445 条真实番茄 GO 通路 GMT)：PathwaySparseDANN 从 0.14 回血至 0.237，但小样本仍显著输给线性基线 (0.419–0.472, p=0.0078) → 不盲目堆深度网，待全量 3,206 样本再启。" 10.5 $C_NAVY | Out-Null
 
     # =========================================================================
     # SLIDE 5: DUAL-ANCHOR ARCHITECTURE
@@ -310,10 +310,10 @@ try {
         }
     }
 
-    # Bottom banner: Minor-species generalization & Depth saturation
+    # Bottom banner: REAL EMPIRICAL PROOFS (T09b AUROC=0.940 + T07b 11.7x ablation)
     Add-Rect $s5 36 386 888 110 $C_LIGHT_GRN $C_MID_GREEN $true | Out-Null
-    Add-Text $s5 56 396 848 24 "关键工程支撑：测序深度饱和点 + 消除 head 前缀截断偏差" 13 $C_DARK_GREEN $true | Out-Null
-    Add-Text $s5 56 424 848 64 "• 深度饱和（省 80% 云端耗时）：RNA-SNP 0.5–1M reads 饱和 (NGSCheckMate / Muller 2025)，表达定量 1–5M reads 饱和 (>97% 编码基因检出, Alpern 2019 / SEQC 2014) → 云端统一采用 seqtk sample -s42 均匀随机抽稀至 5M reads！`r`n• 严禁 head 截断：Illumina 按物理 tile 顺序写 FASTQ，边缘 tile 存在系统错误与衰减 (TileQC 2008 / SysCall 2011)；我们在 12 样本冒烟中内置 head vs seqtk 实测消融，直接产出可发表方法学证据。" 10.5 $C_NAVY | Out-Null
+    Add-Text $s5 56 394 848 24 "已落盘的两项真实番茄 FASTQ 硬实证（T07b & T09b 零湿实验首证）" 13 $C_DARK_GREEN $true | Out-Null
+    Add-Text $s5 56 420 848 70 "• 真实跨研究 RNA-SNP 彻底跑通（T09b, 14 洁净番茄样本 / 7 研究 / 29,310 纯合位点）：跨 9 年 (2014-2023)、跨 HiSeq 50bp SE vs NovaSeq PE、跨根/叶/果，达成 AUROC = 0.9398, p = 1.19e-6（中位 IBS 0.0011 vs 0.0294，27.6× 分离！Ailsa Craig 4/4 与 M82 4/4 均 100%，并证实 Task 1 质控拦截 0.0028% 废库不可或缺）；`r`n• 真实 head 5M vs seqtk 5M 消融（T07b, 填补文献缺口 #3）：表面 Pearson 0.977，但 11.3% (>2,200 个) 转录本偏差 >2×，p95 = 3.55 log2（≈ 11.7×）！" 10.2 $C_NAVY | Out-Null
 
     # =========================================================================
     # SLIDE 6: TOMATO PILOT MANIFEST & AWS BUDGET QUOTE
@@ -392,12 +392,12 @@ try {
     Add-Header $s7 "06  第二阶段规划" "Phase 2 三波次推进路线图与双机多智能体协同分工" 7
 
     $waves = @(
-        @("Wave 2A · 零等待预热", "本周立即启动（¥0–5）", $C_MID_GREEN, $C_LIGHT_GRN,
-          "• T06 [台式机 DeepSeek]：`r`n  补 10 种子/多分类器/R 侧交叉核对 + 提前建成 RNA-SNP 遗传指纹与无参 k-mer 引擎。`r`n• T02 [API + 本机验真]：`r`n  批量重抽 3,206 条番茄缺失的扰动与发育期，过逐字引证防幻觉门禁。`r`n• T05 红队 [Qwen / Zcode]：`r`n  上线前边界体检，确保云端开机零浪费。"),
+        @("Wave 2A/2A+ · 实证预热 [已超额闭环]", "零 AWS 成本拿下核心首证", $C_MID_GREEN, $C_LIGHT_GRN,
+          "• 已验真闭环 (91 pytest 全绿)：`r`n  T05 红队加固 + T06/T10 沙箱与真实 GO GMT + T07b 真实 11.7× 消融 + T09b 真实 RNA-SNP (AUROC 0.940) + Fig 1–4 出版图。`r`n• 自主中期深挖进行中 (T11–T13)：`r`n  Moneymaker 染色体渐渗定位、真实 H2 突变体代理、无参 k-mer 实测与论文主表/Fig 5。"),
         @("Wave 2B · AWS 云端实跑", "批款后 1 天内闭环 (`$3–6)", $C_TOMATO, $C_LIGHT_TOM,
-          "• T07 Stage 0 冒烟 (< `$1)：`r`n  先跑 12 样本（含 GSE206365 桥接）+ head vs seqtk 5M 真实消融。`r`n• [Gate 1 硬验收门]：`r`n  ≥11/12 成功且叶绿体分离正常才放行全量！`r`n• T08 Stage 1 全量 (`$3–6)：`r`n  8 并发跑完 272 样本 → 同步 <2 GB 矩阵/VCF 回本地 → 立即销毁 EC2。"),
-        @("Wave 2C · 真实数据实证", "落盘后 2–4 天出核心主图", $C_DARK_GREEN, $C_LIGHT_GRN,
-          "• T09 Task 1：实证叶绿体协议分类器 AUC，回填 76% 缺失建库。`r`n• T10 Task 2：真实 5 器官 37 研究 LOSO 基准。`r`n• T11 Task 4 高潮决胜：`r`n  表达谱 vs RNA-SNP (5M/1M/500k) + 筛查 GEO 真实番茄混系！`r`n• T12 H2 裁决 & Gate 2：`r`n  15 配对研究定 H2 边界 → 决定湿实验与投稿架构。")
+          "• T07 Stage 0 冒烟 (< `$1)：`r`n  跑 12 样本验证新版逐 SRR 防爆盘流水线（峰值 < 6 GB）。`r`n• [Gate 1 硬验收门]：`r`n  ≥11/12 成功且叶绿体分离正常才放行全量！`r`n• T08 Stage 1 全量 (`$3–6)：`r`n  8 并发跑完 272 样本 → 同步 <2 GB 矩阵/gVCF 回本地 → 立即销毁 EC2。"),
+        @("Wave 2C · 顶刊大队列定稿", "落盘后 2–4 天出最终主图", $C_DARK_GREEN, $C_LIGHT_GRN,
+          "• T09 Task 1：272 样本叶绿体协议分类器 AUC，回填 76% 缺失建库。`r`n• T10 Task 2：真实 5 器官 37 研究 LOSO 基准。`r`n• T11 Task 4 高潮决胜：`r`n  272 样本表达谱 vs RNA-SNP + 全库 GEO 番茄混系筛查！`r`n• T12 H2 裁决 & Gate 2：`r`n  15 配对研究定 H2 边界 → 决定湿实验与投稿。")
     )
     for ($i = 0; $i -lt 3; $i++) {
         $wx = 36 + ($i * 302)
