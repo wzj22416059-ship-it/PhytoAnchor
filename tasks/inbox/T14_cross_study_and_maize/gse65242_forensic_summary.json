@@ -1,0 +1,74 @@
+{
+  "task": "T14.1 GSE65242 forensic attribution",
+  "panel_sites_own": 1483,
+  "panel_sites_cohort": 24182,
+  "wt_vs_msh1": {
+    "divergent_sites_on_own_panel": 301,
+    "wt_within": 5e-05,
+    "msh1_within": 0.0,
+    "ibs_own_panel_BIASED": 0.41094,
+    "ibs_cohort_panel_NEUTRAL": 0.02049,
+    "panel_inflation_factor": 20.1
+  },
+  "chromosomes_enriched_after_bonferroni": 2,
+  "divergent_sites_total": 301,
+  "top3_chromosome_share": 0.595,
+  "divergence_uniform_genomewide": false,
+  "chromosome_pattern": "diffuse: divergent sites present on 11 of 13 chromosomes, max fold enrichment 1.77x",
+  "guard_verdict_on_cohort_panel": "WARN_borderline",
+  "ibs_vs_t09b_cultivars": [
+    {
+      "group": "GSE65242_WT",
+      "vs_cultivar": "Ailsa Craig",
+      "mean_ibs": 0.02798,
+      "n_pairs": 6
+    },
+    {
+      "group": "GSE65242_MSH1",
+      "vs_cultivar": "Ailsa Craig",
+      "mean_ibs": 0.02547,
+      "n_pairs": 6
+    },
+    {
+      "group": "GSE65242_WT",
+      "vs_cultivar": "M82",
+      "mean_ibs": 0.03881,
+      "n_pairs": 6
+    },
+    {
+      "group": "GSE65242_MSH1",
+      "vs_cultivar": "M82",
+      "mean_ibs": 0.03541,
+      "n_pairs": 6
+    },
+    {
+      "group": "GSE65242_WT",
+      "vs_cultivar": "Moneymaker",
+      "mean_ibs": 0.00334,
+      "n_pairs": 6
+    },
+    {
+      "group": "GSE65242_MSH1",
+      "vs_cultivar": "Moneymaker",
+      "mean_ibs": 0.01171,
+      "n_pairs": 6
+    },
+    {
+      "group": "GSE65242_WT",
+      "vs_cultivar": "Micro-Tom",
+      "mean_ibs": 0.15043,
+      "n_pairs": 6
+    },
+    {
+      "group": "GSE65242_MSH1",
+      "vs_cultivar": "Micro-Tom",
+      "mean_ibs": 0.15227,
+      "n_pairs": 6
+    }
+  ],
+  "reference_contrast_t09b": {
+    "M82_vs_AilsaCraig": 0.324,
+    "MicroTom_vs_AilsaCraig": 0.324
+  },
+  "correction_of_T12": "T12.1 reported IBS 0.4109 for this pair, but that was measured on a panel built from these six samples' own variants, which is enriched for their differences. On a neutral 14-sample cohort panel the pair is 0.0205 -- borderline, not a cultivar-level swap."
+}
