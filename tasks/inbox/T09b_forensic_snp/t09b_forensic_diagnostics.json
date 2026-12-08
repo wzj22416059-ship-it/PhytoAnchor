@@ -1,0 +1,19 @@
+{
+  "study": "GSE64087",
+  "samples": [
+    {
+      "gsm": "GSM1564145",
+      "hom_ref": 0.9959,
+      "het": 0.0,
+      "hom_alt": 0.0041
+    },
+    {
+      "gsm": "GSM1564146",
+      "hom_ref": 0.996,
+      "het": 0.0,
+      "hom_alt": 0.004
+    }
+  ],
+  "ibs_GSE64087_vs_GSE235023_R2": 0.00106,
+  "n_sites_where_GSE64087_is_1of1_hom_alt": 0
+}

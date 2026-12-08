@@ -39,6 +39,7 @@ The module is importable and used by ``tests/test_rna_snp.py``.
 from __future__ import annotations
 
 import argparse
+import bisect
 import glob
 import gzip
 import json
@@ -57,6 +58,12 @@ if str(REPO_ROOT) not in sys.path:
 # VCF parsing
 # ---------------------------------------------------------------------------
 BASES = set("ACGT")
+
+# VAF bounds for "confidently homozygous". Outside (HOM_REF_VAF, HOM_ALT_VAF) a
+# call is treated as a pure homozygote and is never dropped for having 1-2
+# sequencing-error reads in the minor allele (T09b bug 2).
+HOM_REF_VAF = 0.05
+HOM_ALT_VAF = 0.95
 
 
 @dataclass
@@ -116,6 +123,18 @@ def _parse_info(info: str) -> dict[str, str]:
     return out
 
 
+def _build_panel_index(
+    panel: dict[tuple[str, int], tuple[str, str]],
+) -> dict[str, list[int]]:
+    """Sorted panel positions per chromosome, for bisect lookups in block expansion."""
+    index: dict[str, list[int]] = {}
+    for chrom, pos in panel:
+        index.setdefault(chrom, []).append(pos)
+    for positions in index.values():
+        positions.sort()
+    return index
+
+
 def read_vcf(
     path: Path,
     min_dp: int = 10,
@@ -123,17 +142,26 @@ def read_vcf(
     max_strand_bias: float = 60.0,
     require_pass: bool = True,
     panel: dict[tuple[str, int], tuple[str, str]] | None = None,
-    max_block_len: int = 200,
+    max_block_len: int | None = None,
+    panel_index: dict[str, list[int]] | None = None,
+    legacy_alt_filter: bool = False,
 ) -> tuple[dict[str, SiteCall], VCFStats]:
     """Parse one single-sample VCF(.gz) into ``{"chrom:pos:ref>alt": SiteCall}``.
 
     ``panel`` is required to read gVCF files: a ``<NON_REF>`` block knows its REF
     but not the cohort's ALT, so it can only be converted into a comparable
     hom-ref call by looking the position up in the cohort site list.
+
+    ``max_block_len`` is ``None`` by default -- gVCF blocks over conserved CDS
+    routinely reach 500-3000 bp and capping them discards real hom-ref evidence.
+    ``panel_index`` is the prebuilt ``_build_panel_index(panel)``; build it once
+    per cohort rather than once per sample.
     """
     stats = VCFStats()
     calls: dict[str, SiteCall] = {}
     opener = gzip.open if str(path).endswith(".gz") else open
+    if panel is not None and panel_index is None:
+        panel_index = _build_panel_index(panel)
 
     with opener(path, "rt", encoding="utf-8", errors="replace") as fh:
         for line in fh:
@@ -169,7 +197,7 @@ def read_vcf(
                     end = int(info.get("END", pos))
                 except (TypeError, ValueError):
                     end = int(pos)
-                if end - int(pos) > max_block_len:
+                if max_block_len is not None and end - int(pos) > max_block_len:
                     stats.rejected_not_snp += 1
                     continue
                 rec = dict(zip(fmt.split(":"), sample.split(":"), strict=False))
@@ -189,7 +217,18 @@ def read_vcf(
                     stats.rejected_low_dp += 1
                     continue
                 n_here = 0
-                for p in range(int(pos), end + 1):
+                # Bug fix (T09b): blocks on deep CDS run 500-3000 bp, so the old
+                # 200 bp cap discarded them entirely and a linear scan of
+                # [pos, end] would be too slow. Bisect the per-chromosome sorted
+                # panel positions: O(log M) to the window, then visit only hits.
+                positions = None if panel_index is None else panel_index.get(chrom)
+                if positions:
+                    lo = bisect.bisect_left(positions, int(pos))
+                    hi = bisect.bisect_right(positions, end)
+                    window = positions[lo:hi]
+                else:
+                    window = range(int(pos), end + 1)
+                for p in window:
                     hit = panel.get((chrom, p))
                     if hit is None:
                         continue
@@ -238,12 +277,27 @@ def read_vcf(
             if dp < min_dp:
                 stats.rejected_low_dp += 1
                 continue
-            # Only reject *ambiguous* low support. A true hom-ref site has
-            # alt_depth == 0 and a true hom-alt site has ref_depth == 0; those
-            # are the most informative calls for IBS and must be kept.
-            if (0 < alt_d < min_alt_depth) or (0 < ref_d < min_alt_depth):
-                stats.rejected_low_alt += 1
-                continue
+            # Bug fix (T09b): the previous test was
+            #   if (0 < alt_d < min_alt_depth) or (0 < ref_d < min_alt_depth)
+            # which requires BOTH allele supports >= 3. At depth ~100 a genuine
+            # homozygote carries a couple of sequencing-error reads, so a real
+            # 1/1 (AD=1,99) failed on ref_d=1 and a real 0/0 (AD=99,1) failed on
+            # alt_d=1. Both were silently discarded, leaving only the 0/1
+            # paralog/RNA-editing noise -- which is exactly the 54% heterozygosity
+            # that made the T09 panel look like it was not measuring genotype.
+            # Decide by VAF instead: a confident homozygote passes regardless of
+            # how many error reads sit in the minor allele.
+            vaf_here = (alt_d / dp) if dp else 0.0
+            if legacy_alt_filter:
+                # exact pre-T09b behaviour, kept only so the R0 baseline in
+                # t09b_forensic_ablation.py can reproduce the published numbers
+                if (0 < alt_d < min_alt_depth) or (0 < ref_d < min_alt_depth):
+                    stats.rejected_low_alt += 1
+                    continue
+            elif HOM_REF_VAF < vaf_here < HOM_ALT_VAF:
+                if alt_d < min_alt_depth or ref_d < min_alt_depth:
+                    stats.rejected_low_alt += 1
+                    continue
 
             sp = None
             if "SP" in rec and rec["SP"] not in (".", ""):
@@ -327,16 +381,36 @@ def build_matrices(
     min_site_coverage: float = 0.6,
     require_hom_ref: bool = True,
     panel: dict[tuple[str, int], tuple[str, str]] | None = None,
+    max_block_len: int | None = None,
+    max_het_frac: float = 1.0,
+    min_minor_hom: int = 0,
+    homozygous_only: bool = False,
+    legacy_alt_filter: bool = False,
 ) -> FingerprintMatrix:
-    """Load every VCF and align them on the common covered site set."""
+    """Load every VCF and align them on the common covered site set.
+
+    Parameters added in T09b for inbred-crop panels:
+      ``max_het_frac``   drop sites where more than this fraction of covered
+                         samples is heterozygous -- in a highly inbred cultivar
+                         such sites are paralogous multi-mapping or RNA editing,
+                         not genotype.
+      ``min_minor_hom``  require at least N samples that are 0/0 AND N that are
+                         1/1, so single-study/single-platform artefacts cannot
+                         masquerade as diagnostic sites.
+      ``homozygous_only`` set heterozygous calls to missing instead of scoring
+                         them as a genotype.
+    """
     vaf_rows, gt_rows, dp_rows, stats = {}, {}, {}, {}
     skipped: list[dict] = []
+    panel_index = _build_panel_index(panel) if panel is not None else None
     for p in paths:
         sid = sample_id_from_path(p)
         try:
             calls, st = read_vcf(p, min_dp=min_dp, min_alt_depth=min_alt_depth,
                                  max_strand_bias=max_strand_bias, require_pass=require_pass,
-                                 panel=panel)
+                                 panel=panel, max_block_len=max_block_len,
+                                 panel_index=panel_index,
+                                 legacy_alt_filter=legacy_alt_filter)
         except ValueError as exc:
             # A very low-depth sample can legitimately yield nothing; drop it
             # from the matrix instead of aborting the whole run, but say so.
@@ -391,14 +465,55 @@ def build_matrices(
             "you genuinely expect no hom-ref calls."
         )
 
+    # ------------------------------------------------------------------
+    # T09b: inbred-crop panel hygiene.
+    #
+    # M82 / Moneymaker / Ailsa Craig / Micro-Tom are highly inbred lines, so a
+    # site that is heterozygous in many samples is almost certainly a paralogue
+    # multi-mapping site or an RNA-editing site (A-to-I shows up het in RNA while
+    # the DNA is homozygous), not a genotype difference between cultivars.
+    # ------------------------------------------------------------------
+    het_stats: dict = {}
+    if max_het_frac < 1.0 or min_minor_hom > 0 or homozygous_only:
+        gt_arr = gt.to_numpy(dtype=np.float64)
+        het_fracs, n_ref, n_alt = {}, {}, {}
+        for j, site in enumerate(gt.columns):
+            col = gt_arr[:, j]
+            called = col[np.isfinite(col)]
+            if called.size == 0:
+                continue
+            het_fracs[site] = float((called == 1).sum()) / called.size
+            n_ref[site] = int((called == 0).sum())
+            n_alt[site] = int((called == 2).sum())
+
+        dropped_het = [s for s, h in het_fracs.items() if h > max_het_frac]
+        dropped_minor = [
+            s for s in het_fracs
+            if min_minor_hom and (n_ref.get(s, 0) < min_minor_hom
+                                  or n_alt.get(s, 0) < min_minor_hom)
+        ]
+        keep.loc[dropped_het] = False
+        keep.loc[dropped_minor] = False
+        het_stats = {
+            "max_het_frac": float(max_het_frac),
+            "min_minor_hom": int(min_minor_hom),
+            "homozygous_only": bool(homozygous_only),
+            "sites_dropped_high_het": len(dropped_het),
+            "sites_dropped_min_allele_hom": len(dropped_minor),
+        }
+        if homozygous_only:
+            gt = gt.mask(gt == 1.0)
+
     excluded = {
         "sites_total": int(vaf.shape[1]),
         "sites_kept": int(keep.sum()),
         "min_site_coverage": float(min_site_coverage),
+        "max_block_len": max_block_len,
         "samples_kept": int(n_samples),
         "samples_dropped": len(skipped),
         "dropped": skipped,
         **excluded_extra,
+        **het_stats,
     }
     return FingerprintMatrix(vaf=vaf.loc[:, keep], genotype=gt.loc[:, keep],
                              depth=depth.loc[:, keep], stats=stats,
