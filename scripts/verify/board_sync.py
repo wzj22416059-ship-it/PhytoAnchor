@@ -21,6 +21,7 @@ import argparse
 import datetime
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -65,8 +66,11 @@ def load_channel(limit: int = 8) -> list[dict]:
 
 
 def extract_outbox_target(path: Path) -> str:
-    """Read Target-Agent or Owner hint from top 15 lines of an outbox markdown file."""
+    """Read authoritative Target-Agent header first, falling back to heuristic scan."""
     head = "\n".join(path.read_text(encoding="utf-8", errors="replace").splitlines()[:15])
+    m = re.search(r"\*\*Target-Agent\*\*\s*[:：]\s*`?([A-Za-z0-9_-]+)`?", head)
+    if m and m.group(1) in KNOWN_AGENTS:
+        return m.group(1)
     low = head.lower()
     for ag in ("pc-deepseek", "pc-zcode", "pc-qwen", "laptop-orchestrator"):
         if ag in low:
@@ -102,12 +106,12 @@ def scan_board_state(for_agent: str = "") -> dict:
             continue
         unverified_inbox.append(name)
 
-    # Check outbox tasks that have no corresponding inbox folder yet
+    # Check outbox tasks that have neither an inbox folder nor a verified receipt yet
     inbox_text = " ".join(inbox).lower()
     pending_outbox = []
     for name in outbox:
         prefix = name.split("_")[0].lower()
-        if prefix not in inbox_text:
+        if prefix not in inbox_text and prefix not in verified_text:
             if not for_agent or outbox_targets.get(name) in (for_agent, "unspecified"):
                 pending_outbox.append(f"{name} -> [{outbox_targets.get(name)}]")
 
