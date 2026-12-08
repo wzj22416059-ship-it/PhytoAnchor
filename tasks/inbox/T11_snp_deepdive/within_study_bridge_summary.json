@@ -1,0 +1,40 @@
+{
+  "study": "GSE135232",
+  "note": "All six samples are controls from ONE study, so the batch term is constant. Any separation here is genotype.",
+  "n_samples": 6,
+  "snp": {
+    "same_cultivar_mean": 0.001735,
+    "different_cultivar_mean": 0.324282,
+    "separation": 0.322547,
+    "auroc": 1.0,
+    "mannwhitney_p": 0.002198,
+    "loo_1nn": "6/6",
+    "n_same_pairs": 3,
+    "n_diff_pairs": 12,
+    "pair_matrix": {
+      "GSM3995506|GSM3995507": 0.0,
+      "GSM3995506|GSM3995510": 0.4012,
+      "GSM3995506|GSM3995511": 0.40751,
+      "GSM3995506|GSM3995514": 0.34473,
+      "GSM3995506|GSM3995515": 0.35729,
+      "GSM3995507|GSM3995510": 0.47178,
+      "GSM3995507|GSM3995511": 0.48193,
+      "GSM3995507|GSM3995514": 0.40453,
+      "GSM3995507|GSM3995515": 0.41108,
+      "GSM3995510|GSM3995511": 0.00467,
+      "GSM3995510|GSM3995514": 0.14583,
+      "GSM3995510|GSM3995515": 0.14821,
+      "GSM3995511|GSM3995514": 0.1575,
+      "GSM3995511|GSM3995515": 0.1598,
+      "GSM3995514|GSM3995515": 0.00053
+    }
+  },
+  "expression": {
+    "n_transcripts": 33950,
+    "same_cultivar_mean": 0.034943,
+    "different_cultivar_mean": 0.046006,
+    "separation": 0.011064,
+    "auroc": 1.0,
+    "loo_1nn": "6/6"
+  }
+}
