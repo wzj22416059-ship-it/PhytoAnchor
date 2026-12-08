@@ -1,0 +1,12 @@
+method,group,requires_test_batch,requires_pairing,status,note,single_sample_invariant,single_sample_max_abs_diff,f1_inflated_mean,f1_inflated_sd,n_folds_inflated,f1_loso_mean,f1_loso_sd,n_folds_loso,n_folds_loso_unscorable,unscorable_folds,f1_drop,cohort
+raw_log2_tpm,A_single_sample,False,False,ok,,True,0.0,0.6472,0.25,3,,,0,8,"['GSE64087', 'GSE235023', 'GSE165807', 'GSE294808', 'GSE196887', 'GSE264066', 'GSE174607', 'GSE148887']",,expr
+yugene,A_single_sample,False,False,ok,,True,0.0,0.5111,0.1688,3,,,0,8,"['GSE64087', 'GSE235023', 'GSE165807', 'GSE294808', 'GSE196887', 'GSE264066', 'GSE174607', 'GSE148887']",,expr
+tsp_rank,A_single_sample,False,False,ok,,True,0.0,0.6222,0.1072,3,,,0,8,"['GSE64087', 'GSE235023', 'GSE165807', 'GSE294808', 'GSE196887', 'GSE264066', 'GSE174607', 'GSE148887']",,expr
+upc_approx,A_single_sample,False,False,ok,,True,0.0,0.6361,0.2358,3,,,0,8,"['GSE64087', 'GSE235023', 'GSE165807', 'GSE294808', 'GSE196887', 'GSE264066', 'GSE174607', 'GSE148887']",,expr
+qn_target,B_cross_study,False,False,ok,,True,0.0,0.7556,0.0962,3,,,0,8,"['GSE64087', 'GSE235023', 'GSE165807', 'GSE294808', 'GSE196887', 'GSE264066', 'GSE174607', 'GSE148887']",,expr
+tdm,B_cross_study,True,False,ok,,False,4.814,0.6361,0.2358,3,,,0,8,"['GSE64087', 'GSE235023', 'GSE165807', 'GSE294808', 'GSE196887', 'GSE264066', 'GSE174607', 'GSE148887']",,expr
+fsqn,B_cross_study,True,False,ok,,False,13.57,0.375,0.356,3,,,0,8,"['GSE64087', 'GSE235023', 'GSE165807', 'GSE294808', 'GSE196887', 'GSE264066', 'GSE174607', 'GSE148887']",,expr
+combat_addon,B_cross_study,True,False,ok,,False,11.4,0.6389,0.1735,3,,,0,8,"['GSE64087', 'GSE235023', 'GSE165807', 'GSE294808', 'GSE196887', 'GSE264066', 'GSE174607', 'GSE148887']",,expr
+ruvg_seg,B_cross_study,False,False,ok,,True,5.329e-15,0.5389,0.142,3,,,0,8,"['GSE64087', 'GSE235023', 'GSE165807', 'GSE294808', 'GSE196887', 'GSE264066', 'GSE174607', 'GSE148887']",,expr
+pxn_paired,B_cross_study,False,True,N/A,"PXN needs paired samples measured in >=2 platforms/studies (direct [AB] or a connected bridge [AB, BC]). The benchmark cohort has zero shared samples, so no pairing constraint exists and b0/b1 are not identifiable. See Part A REPORT_PXN.md section 2.",,,,,0,,,0,0,[],,expr
+pxn_nopair,B_cross_study,False,True,N/A,PXN 'No pairing' still requires a pairing structure to describe which studies bridge to which; with zero shared samples there is no graph to bridge. Part A measured the degradation instead (MSE 0.1622 paired -> 0.3161/0.3565 unpaired).,,,,,0,,,0,0,[],,expr
