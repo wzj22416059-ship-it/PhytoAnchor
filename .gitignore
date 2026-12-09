@@ -4,9 +4,12 @@
 !.env.example
 *.key
 
-# Office temp lock files
+# Office temp lock files & local presentation decks
 ~$*
 *.tmp
+*.pptx
+reports/PI_PITCH_*.md
+scripts/verify/build_pi_pitch*.ps1
 
 # Python & caches
 __pycache__/
