@@ -297,7 +297,7 @@ rm -f "${WORK_DIR}/cds.bam"
 # Values are passed as arguments and the heredoc delimiter is quoted, so the shell cannot rewrite the code.
 python3 - "${SAMPLE_OUT}" "${GSM}" "${SRR_LIST}" "${ACTUAL_LAYOUT}" "${QUANT_MODE}" "${SUBSAMPLE_READS}" \
   "$(date +%s)" "${t0}" <<'PY'
-import json, pathlib, sys
+import json, os, pathlib, sys
 
 out_dir = pathlib.Path(sys.argv[1])
 gsm, srr_list, layout, quant_mode = sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
