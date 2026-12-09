@@ -53,10 +53,54 @@ trap cleanup EXIT
 # line tens of GB in /scratch/work/<GSM>_<pid> stay behind on the volume after an interruption.
 trap 'cleanup; exit 143' TERM INT HUP
 
-echo "[START] ${GSM} | SRRs=${SRR_LIST} | Layout=${LAYOUT} | TargetReads=${SUBSAMPLE_READS} | QUANT_MODE=${QUANT_MODE}"
+PREFER_ENA="${PREFER_ENA:-0}"
+echo "[START] ${GSM} | SRRs=${SRR_LIST} | Layout=${LAYOUT} | TargetReads=${SUBSAMPLE_READS} | QUANT_MODE=${QUANT_MODE} | PREFER_ENA=${PREFER_ENA}"
 t0=$(date +%s)
 
-# 1. Pull SRR(s) from free AWS us-east-1 Open Data Program S3 bucket & dump FASTQ
+# Helper: pull FASTQ directly from ENA HTTPS mirror (free inbound to any AWS region)
+fetch_ena_fastq() {
+  local srr="$1"
+  local ena_urls
+  ena_urls=$(curl -fsSL --retry 3 --connect-timeout 30 "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=${srr}&result=read_run&fields=fastq_ftp&format=tsv" 2>>"${LOG_DIR}/fasterq_dump.log" | awk 'NR==2{print $2}')
+  if [ -z "$ena_urls" ]; then
+    return 1
+  fi
+  IFS=';' read -ra FQS <<< "$ena_urls"
+  local fq1="" fq2="" fqse=""
+  for u in "${FQS[@]}"; do
+    case "$u" in
+      *_1.fastq.gz) fq1="$u" ;;
+      *_2.fastq.gz) fq2="$u" ;;
+      *) [ -z "$fqse" ] && fqse="$u" ;;
+    esac
+  done
+  if [ -n "$fq1" ] && [ -n "$fq2" ]; then
+    curl -fL --retry 5 --retry-delay 5 --connect-timeout 30 "https://${fq1}" 2>>"${LOG_DIR}/fasterq_dump.log" | gzip -dc > "${WORK_DIR}/${srr}_1.fastq" || true
+    curl -fL --retry 5 --retry-delay 5 --connect-timeout 30 "https://${fq2}" 2>>"${LOG_DIR}/fasterq_dump.log" | gzip -dc > "${WORK_DIR}/${srr}_2.fastq" || true
+  elif [ -n "$fqse" ]; then
+    curl -fL --retry 5 --retry-delay 5 --connect-timeout 30 "https://${fqse}" 2>>"${LOG_DIR}/fasterq_dump.log" | gzip -dc > "${WORK_DIR}/${srr}.fastq" || true
+  elif [ "${#FQS[@]}" -ge 2 ]; then
+    curl -fL --retry 5 --retry-delay 5 --connect-timeout 30 "https://${FQS[0]}" 2>>"${LOG_DIR}/fasterq_dump.log" | gzip -dc > "${WORK_DIR}/${srr}_1.fastq" || true
+    curl -fL --retry 5 --retry-delay 5 --connect-timeout 30 "https://${FQS[1]}" 2>>"${LOG_DIR}/fasterq_dump.log" | gzip -dc > "${WORK_DIR}/${srr}_2.fastq" || true
+  elif [ "${#FQS[@]}" -eq 1 ]; then
+    curl -fL --retry 5 --retry-delay 5 --connect-timeout 30 "https://${FQS[0]}" 2>>"${LOG_DIR}/fasterq_dump.log" | gzip -dc > "${WORK_DIR}/${srr}.fastq" || true
+  fi
+}
+
+has_valid_fastq() {
+  local srr="$1" fq seq_len
+  for fq in "${WORK_DIR}/${srr}_1.fastq" "${WORK_DIR}/${srr}.fastq"; do
+    if [ -s "$fq" ]; then
+      seq_len=$(awk 'NR==2{print length($0); exit}' "$fq")
+      if [ "${seq_len:-0}" -ge 20 ]; then
+        return 0
+      fi
+    fi
+  done
+  return 1
+}
+
+# 1. Pull SRR(s) from ENA/NCBI (PREFER_ENA=1, free inbound anywhere) or AWS us-east-1 ODP S3
 IFS=',' read -ra SRRS <<< "$SRR_LIST"
 : > "${WORK_DIR}/all_1.fastq"
 : > "${WORK_DIR}/all_2.fastq"
@@ -64,41 +108,36 @@ IFS=',' read -ra SRRS <<< "$SRR_LIST"
 
 for SRR in "${SRRS[@]}"; do
   SRA_FILE="${WORK_DIR}/${SRR}.sra"
-  echo "  [${GSM}] Pulling s3://sra-pub-run-odp/sra/${SRR}/${SRR} ..."
-  if ! aws s3 cp --no-sign-request --only-show-errors "s3://sra-pub-run-odp/sra/${SRR}/${SRR}" "$SRA_FILE"; then
-    echo "  [${GSM}] S3 direct copy failed for ${SRR}; falling back to prefetch (3h limit)..."
-    timeout 3h prefetch --max-size 60G -O "$WORK_DIR" "$SRR"
-    SRA_FILE="${WORK_DIR}/${SRR}/${SRR}.sra"
-  fi
-
-  fasterq-dump --split-3 --threads "$THREADS" --temp "$WORK_DIR" --outdir "$WORK_DIR" "$SRA_FILE" 2>>"${LOG_DIR}/fasterq_dump.log" || true
-  rm -f "$SRA_FILE"
-
-  # Guard against NCBI alignment-only SRAs (e.g., GSE206365) that dump 0-byte or 0-length reads:
-  # Check if dumped FASTQ actually has non-empty sequence lines; if not, try ENA FASTQ mirror fallback!
-  has_real_seq=0
-  for fq in "${WORK_DIR}/${SRR}_1.fastq" "${WORK_DIR}/${SRR}.fastq"; do
-    if [ -s "$fq" ]; then
-      seq_len=$(awk 'NR==2{print length($0); exit}' "$fq")
-      if [ "${seq_len:-0}" -ge 20 ]; then
-        has_real_seq=1
-        break
+  if [ "$PREFER_ENA" = "1" ]; then
+    echo "  [${GSM}] PREFER_ENA=1: pulling ${SRR} directly via ENA HTTPS (zero S3 cross-region)..."
+    fetch_ena_fastq "$SRR" || true
+    if ! has_valid_fastq "$SRR"; then
+      echo "  [${GSM}] ENA mirror missing/empty for ${SRR}; falling back to NCBI HTTPS prefetch (3h limit)..." >&2
+      rm -f "${WORK_DIR}/${SRR}_1.fastq" "${WORK_DIR}/${SRR}_2.fastq" "${WORK_DIR}/${SRR}.fastq"
+      timeout 3h prefetch --max-size 60G -O "$WORK_DIR" "$SRR" || true
+      SRA_FILE="${WORK_DIR}/${SRR}/${SRR}.sra"
+      if [ -s "$SRA_FILE" ]; then
+        fasterq-dump --split-3 --threads "$THREADS" --temp "$WORK_DIR" --outdir "$WORK_DIR" "$SRA_FILE" 2>>"${LOG_DIR}/fasterq_dump.log" || true
+        rm -rf "${WORK_DIR}/${SRR}"
       fi
     fi
-  done
+  else
+    echo "  [${GSM}] Pulling s3://sra-pub-run-odp/sra/${SRR}/${SRR} ..."
+    if ! aws s3 cp --no-sign-request --only-show-errors "s3://sra-pub-run-odp/sra/${SRR}/${SRR}" "$SRA_FILE"; then
+      echo "  [${GSM}] S3 direct copy failed for ${SRR}; falling back to prefetch (3h limit)..."
+      timeout 3h prefetch --max-size 60G -O "$WORK_DIR" "$SRR"
+      SRA_FILE="${WORK_DIR}/${SRR}/${SRR}.sra"
+    fi
 
-  if [ "$has_real_seq" -eq 0 ]; then
-    echo "  [${GSM}] ${SRR} dumped empty/0-bp reads (likely NCBI alignment-only SRA); trying ENA FASTQ fallback..." >&2
-    rm -f "${WORK_DIR}/${SRR}_1.fastq" "${WORK_DIR}/${SRR}_2.fastq" "${WORK_DIR}/${SRR}.fastq"
-    ena_urls=$(curl -fsSL "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=${SRR}&result=read_run&fields=fastq_ftp&format=tsv" 2>>"${LOG_DIR}/fasterq_dump.log" | awk 'NR==2{print $2}')
-    if [ -n "$ena_urls" ]; then
-      IFS=';' read -ra FQS <<< "$ena_urls"
-      if [ "${#FQS[@]}" -ge 2 ]; then
-        curl -fL --retry 3 "https://${FQS[0]}" 2>>"${LOG_DIR}/fasterq_dump.log" | gzip -dc > "${WORK_DIR}/${SRR}_1.fastq" || true
-        curl -fL --retry 3 "https://${FQS[1]}" 2>>"${LOG_DIR}/fasterq_dump.log" | gzip -dc > "${WORK_DIR}/${SRR}_2.fastq" || true
-      elif [ "${#FQS[@]}" -eq 1 ]; then
-        curl -fL --retry 3 "https://${FQS[0]}" 2>>"${LOG_DIR}/fasterq_dump.log" | gzip -dc > "${WORK_DIR}/${SRR}.fastq" || true
-      fi
+    fasterq-dump --split-3 --threads "$THREADS" --temp "$WORK_DIR" --outdir "$WORK_DIR" "$SRA_FILE" 2>>"${LOG_DIR}/fasterq_dump.log" || true
+    rm -f "$SRA_FILE"
+    rm -rf "${WORK_DIR}/${SRR}"
+
+    # Guard against NCBI alignment-only SRAs (e.g., GSE206365) that dump 0-byte or 0-length reads
+    if ! has_valid_fastq "$SRR"; then
+      echo "  [${GSM}] ${SRR} dumped empty/0-bp reads (likely NCBI alignment-only SRA); trying ENA FASTQ fallback..." >&2
+      rm -f "${WORK_DIR}/${SRR}_1.fastq" "${WORK_DIR}/${SRR}_2.fastq" "${WORK_DIR}/${SRR}.fastq"
+      fetch_ena_fastq "$SRR" || true
     fi
   fi
 
