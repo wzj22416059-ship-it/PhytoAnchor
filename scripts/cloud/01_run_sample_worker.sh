@@ -296,6 +296,8 @@ rrna_frac = rrna_reads / tot_mapped
 inferred_protocol = "rRNA_depleted_likely" if (chloro_frac >= 0.05 or rrna_frac >= 0.05) else "polyA_likely"
 
 reads_after = fp["summary"]["after_filtering"]["total_reads"]
+min_map_pct = float(os.environ.get("MIN_SALMON_MAP_PCT", "10.0"))
+qc_pass = (percent_mapped is not None) and (float(percent_mapped) >= min_map_pct)
 summary = {
     "gsm": gsm,
     "srr_list": srr_list,
@@ -306,6 +308,8 @@ summary = {
     "fastp_gc_content": fp["summary"]["after_filtering"]["gc_content"],
     "fastp_dup_rate": fp.get("duplication", {}).get("rate", None),
     "salmon_percent_mapped": percent_mapped,
+    "min_salmon_map_pct_threshold": min_map_pct,
+    "qc_status": "PASS" if qc_pass else "FAIL_LOW_MAPPING",
     "salmon_lib_type": library_types,
     "nuclear_mapped_reads": round(nuclear_reads, 1),
     "chloroplast_mapped_reads": round(chloro_reads, 1),
@@ -319,6 +323,9 @@ summary = {
     "wall_seconds": t_end - t0,
 }
 (out_dir / f"{gsm}_qc_summary.json").write_text(json.dumps(summary, indent=2))
+if not qc_pass:
+    sys.stderr.write(f"[QC_FAIL] {gsm}: salmon_percent_mapped={percent_mapped} < {min_map_pct}% (exit 3)\n")
+    sys.exit(3)
 PY
 
 touch "$DONE_FLAG"
