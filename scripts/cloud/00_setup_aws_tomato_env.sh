@@ -13,9 +13,10 @@
 
 set -euo pipefail
 
-REF_DIR="${1:-/scratch/phytoanchor_ref}"
+SCRATCH_ROOT="${SCRATCH_ROOT:-/scratch}"
+REF_DIR="${1:-${SCRATCH_ROOT}/phytoanchor_ref}"
 THREADS="${THREADS:-16}"
-mkdir -p "$REF_DIR" /scratch/work /scratch/out
+mkdir -p "$REF_DIR" "${SCRATCH_ROOT}/work" "${SCRATCH_ROOT}/out"
 
 echo "[1/4] Checking / installing micromamba & bioinformatics environment..."
 if ! command -v micromamba >/dev/null 2>&1; then
@@ -27,7 +28,7 @@ if ! command -v micromamba >/dev/null 2>&1; then
   export PATH="$MM_BIN:$PATH"
 fi
 # keep environment + package cache off the small root volume
-export MAMBA_ROOT_PREFIX="${MAMBA_ROOT_PREFIX:-/scratch/micromamba}"
+export MAMBA_ROOT_PREFIX="${MAMBA_ROOT_PREFIX:-${SCRATCH_ROOT}/micromamba}"
 
 if [ ! -d "$MAMBA_ROOT_PREFIX/envs/phyto" ]; then
   micromamba create -y -n phyto -c conda-forge -c bioconda \

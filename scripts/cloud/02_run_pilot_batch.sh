@@ -25,9 +25,10 @@ STAGE="smoke"
 JOBS=8
 JOBS_BIG=3
 BIG_GB=15.0
-OUT_ROOT="/scratch/out"
-REF_DIR="/scratch/phytoanchor_ref"
-WORK_ROOT="/scratch/work"
+SCRATCH_ROOT="${SCRATCH_ROOT:-/scratch}"
+OUT_ROOT="${OUT_ROOT:-${SCRATCH_ROOT}/out}"
+REF_DIR="${REF_DIR:-${SCRATCH_ROOT}/phytoanchor_ref}"
+WORK_ROOT="${WORK_ROOT:-${SCRATCH_ROOT}/work}"
 MANIFEST="data/manifests/tomato_pilot_284_srr_resolved.csv"
 S3_DEST=""
 SYNC_EVERY=600
@@ -38,8 +39,15 @@ while [[ $# -gt 0 ]]; do
     --jobs) JOBS="$2"; shift 2 ;;
     --jobs-big) JOBS_BIG="$2"; shift 2 ;;
     --big-gb) BIG_GB="$2"; shift 2 ;;
+    --scratch)
+      SCRATCH_ROOT="$2"
+      OUT_ROOT="${SCRATCH_ROOT}/out"
+      REF_DIR="${SCRATCH_ROOT}/phytoanchor_ref"
+      WORK_ROOT="${SCRATCH_ROOT}/work"
+      shift 2 ;;
     --out) OUT_ROOT="$2"; shift 2 ;;
     --ref) REF_DIR="$2"; shift 2 ;;
+    --work) WORK_ROOT="$2"; shift 2 ;;
     --manifest) MANIFEST="$2"; shift 2 ;;
     --s3-dest) S3_DEST="$2"; shift 2 ;;
     --sync-every) SYNC_EVERY="$2"; shift 2 ;;
@@ -47,6 +55,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+export MAMBA_ROOT_PREFIX="${MAMBA_ROOT_PREFIX:-${SCRATCH_ROOT}/micromamba}"
 eval "$(micromamba shell hook --shell bash)"
 micromamba activate phyto
 
