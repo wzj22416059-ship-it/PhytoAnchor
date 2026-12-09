@@ -116,7 +116,7 @@ echo "[QUEUE] $(wc -l < "$REG_TSV") regular samples (<= $JOBS workers) + $(wc -l
 if pgrep -f "01_run_sample_worker.sh" >/dev/null 2>&1; then
   echo "[WARN] other workers are still running; stale directories under $WORK_ROOT are kept"
 else
-  rm -rf "${WORK_ROOT:?}"/GSM_* 2>/dev/null || true
+  rm -rf "${WORK_ROOT:?}"/GSM*_* 2>/dev/null || true
 fi
 
 # --resume-failed identifies jobs by their position in the input. Binding the joblog name to the
@@ -205,9 +205,13 @@ if qc_rows:
 missing = sorted(set(expected) - set(tpm_by_gsm))
 print(f"[AGGREGATE] Merged {len(qc_rows)} of {len(expected)} queued samples -> "
       f"tomato_{stage}_qc_fingerprints.csv & tomato_{stage}_tpm_matrix.tsv.gz")
+missing_file = out_root / f"tomato_{stage}_missing_samples.txt"
 if missing:
-    (out_root / f"tomato_{stage}_missing_samples.txt").write_text("\n".join(missing) + "\n")
+    missing_file.write_text("\n".join(missing) + "\n")
     print(f"[AGGREGATE] {len(missing)} samples are not complete; list written to tomato_{stage}_missing_samples.txt")
+elif missing_file.exists():
+    missing_file.unlink()
+    print(f"[AGGREGATE] All samples complete; removed stale {missing_file.name}")
 PY
 
 if [ -n "$S3_DEST" ]; then

@@ -125,11 +125,13 @@ for SRR in "${SRRS[@]}"; do
     echo "  [${GSM}] Pulling s3://sra-pub-run-odp/sra/${SRR}/${SRR} ..."
     if ! aws s3 cp --no-sign-request --only-show-errors "s3://sra-pub-run-odp/sra/${SRR}/${SRR}" "$SRA_FILE"; then
       echo "  [${GSM}] S3 direct copy failed for ${SRR}; falling back to prefetch (3h limit)..."
-      timeout 3h prefetch --max-size 60G -O "$WORK_DIR" "$SRR"
+      timeout 3h prefetch --max-size 60G -O "$WORK_DIR" "$SRR" || true
       SRA_FILE="${WORK_DIR}/${SRR}/${SRR}.sra"
     fi
 
-    fasterq-dump --split-3 --threads "$THREADS" --temp "$WORK_DIR" --outdir "$WORK_DIR" "$SRA_FILE" 2>>"${LOG_DIR}/fasterq_dump.log" || true
+    if [ -s "$SRA_FILE" ]; then
+      fasterq-dump --split-3 --threads "$THREADS" --temp "$WORK_DIR" --outdir "$WORK_DIR" "$SRA_FILE" 2>>"${LOG_DIR}/fasterq_dump.log" || true
+    fi
     rm -f "$SRA_FILE"
     rm -rf "${WORK_DIR}/${SRR}"
 
@@ -287,8 +289,8 @@ MPILEUP=(bcftools mpileup -Ou -q 20 -Q 20 -d 250
 # of the two outputs the engine consumes).
 "${MPILEUP[@]}" 2>>"${LOG_DIR}/bcftools.log" \
   | bcftools call -m -g 10 -Oz -o "${SAMPLE_OUT}/${GSM}_coding_snps.g.vcf.gz" 2>>"${LOG_DIR}/bcftools.log"
-bcftools index -t "${SAMPLE_OUT}/${GSM}_coding_snps.vcf.gz"
-bcftools index -t "${SAMPLE_OUT}/${GSM}_coding_snps.g.vcf.gz"
+bcftools index -f -t "${SAMPLE_OUT}/${GSM}_coding_snps.vcf.gz"
+bcftools index -f -t "${SAMPLE_OUT}/${GSM}_coding_snps.g.vcf.gz"
 rm -f "${WORK_DIR}/cds.bam"
 
 # 6. Extract compact per-sample QC + Task 1 Chloroplast/rRNA protocol signature JSON.
