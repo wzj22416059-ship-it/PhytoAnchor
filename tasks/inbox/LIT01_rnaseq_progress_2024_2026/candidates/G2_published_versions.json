@@ -1,0 +1,5 @@
+[
+ {"doi": "10.1186/s13326-026-00368-3", "topic": "G2_published_versions", "claimed_title": "FAIRness assessment of the metadata of omics datasets in online repositories", "claimed_year": 2026, "source_url": "https://api.crossref.org/works/10.21203/rs.3.rs-7820760/v1", "note": "published version of the Research Square preprint, linked from the Crossref record"},
+ {"doi": "10.18653/v1/2024.emnlp-main.463", "topic": "G2_published_versions", "claimed_title": "Attribute or Abstain: Large Language Models as Long Document Assistants", "claimed_year": 2024, "source_url": "https://api.crossref.org/works?query.bibliographic=Attribute+or+Abstain", "note": "EMNLP 2024 version of arXiv:2407.07799, found by Crossref title search"},
+ {"doi": "10.64898/2026.04.12.718044", "topic": "G2_published_versions", "claimed_title": "MetaMuse: A Multi-Agent AI System for Biomedical Metadata Curation and Harmonization", "claimed_year": 2026, "source_url": "https://api.crossref.org/works?query.bibliographic=Multi-agent+AI+System+for+High+Quality+Metadata+Curation", "note": "found by my own Crossref title search"}
+]

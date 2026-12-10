@@ -1,0 +1,121 @@
+[
+ {
+  "input": {
+   "doi": "10.1186/s13326-026-00368-3",
+   "topic": "G2_published_versions",
+   "claimed_title": "FAIRness assessment of the metadata of omics datasets in online repositories",
+   "claimed_year": 2026,
+   "source_url": "https://api.crossref.org/works/10.21203/rs.3.rs-7820760/v1",
+   "note": "published version of the Research Square preprint, linked from the Crossref record"
+  },
+  "doi": "10.1186/s13326-026-00368-3",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1186/s13326-026-00368-3",
+   "title": "FAIRness assessment of the metadata of omics datasets in online repositories",
+   "journal": "Journal of Biomedical Semantics",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Benis Nirupama",
+    "Mina Eleni",
+    "Cornet Ronald"
+   ],
+   "abstract": "Abstract Background Current omics repositories aim to facilitate the findability of different types of omics data in order to improve data reuse. Data reuse requires sufficient metadata about how the data was produced and processed. This is part of the “rich metadata” for which the FAIR principles advocate. Adoption of these FAIR principles will make the ever-increasing amount of omics data more Findable, Accessible, Interoperable and Reusable for machines and humans. This is especially important in the rare disease domain, which often relies on the reuse of data for analysis, given the small number of patients with a specific rare disease. We investigated the findability and reusability of omics datasets in two ways; with a generic, automated tool that evaluates the metadata of a resource for compliance with the FAIR principles and with a use-case driven assessment specific to the rare-disease domain. We chose 7 repositories to test for human and machine findability and reusability. Results The metadata of omics datasets presented in the various webpages of repositories on average passed only 2 of the 10 tests done by the generic FAIR Evaluator. The main reason for the failed tests was the lack of embedded metadata on the webpages of the datasets. The second method, where we searched for rare disease datasets, showed that the results were mostly false positives over all repositories. This reduces the precision of the search, which on average was 0.09 with a maximum of 0.3 and a minimum of 0 over the 7 repositories tested. Conclusions FAIRifying metadata on omics repositories will allow users to find and reuse the datasets in the repositories efficiently. To achieve this, based on our analyses, we recommend 5 actions repositories could take. Steps like providing machine-readable metadata using semantic web technologies like RDF, using a fully semantic model and proper use of controlled terminologies would vastly improve the Findability and Reusability of datasets.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1186/s13326-026-00368-3",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.18653/v1/2024.emnlp-main.463",
+   "topic": "G2_published_versions",
+   "claimed_title": "Attribute or Abstain: Large Language Models as Long Document Assistants",
+   "claimed_year": 2024,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=Attribute+or+Abstain",
+   "note": "EMNLP 2024 version of arXiv:2407.07799, found by Crossref title search"
+  },
+  "doi": "10.18653/v1/2024.emnlp-main.463",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.18653/v1/2024.emnlp-main.463",
+   "title": "Attribute or Abstain: Large Language Models as Long Document Assistants",
+   "journal": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing",
+   "year": 2024,
+   "year_print": 2024,
+   "year_online": null,
+   "authors": [
+    "Buchmann Jan",
+    "Liu Xiao",
+    "Gurevych Iryna"
+   ],
+   "abstract": null,
+   "type": "proceedings-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Association for Computational Linguistics",
+   "cited_by": 5,
+   "url": "https://doi.org/10.18653/v1/2024.emnlp-main.463",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.64898/2026.04.12.718044",
+   "topic": "G2_published_versions",
+   "claimed_title": "MetaMuse: A Multi-Agent AI System for Biomedical Metadata Curation and Harmonization",
+   "claimed_year": 2026,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=Multi-agent+AI+System+for+High+Quality+Metadata+Curation",
+   "note": "found by my own Crossref title search"
+  },
+  "doi": "10.64898/2026.04.12.718044",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.64898/2026.04.12.718044",
+   "title": "MetaMuse: A Multi-Agent AI System for Biomedical Metadata Curation and Harmonization",
+   "journal": "bioRxiv",
+   "year": 2026,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Mittal Ekansh",
+    "Litman Elon",
+    "Myers Tyler",
+    "Agarwal Vinayak",
+    "Gopinath Ashwin",
+    "Kassis Timothy"
+   ],
+   "abstract": "Abstract Inconsistent and unstructured metadata in public biomedical repositories, such as the Gene Expression Omnibus (GEO), severely limits data discoverability and research reproducibility. To address this, we introduce M eta M use , a modular, multi-agent artificial intelligence framework designed to autonomously extract, validate, and standardize unstructured biomedical metadata. Operating through a three-stage architecture utilizing large language model agents, specialized C urator A gents contextually extract candidate values for specific target metadata fields. A centralized A rbitrator A gent enforces cross-field logical consistency to prevent contradictory annotations. Finally, a N ormalizer A gent leveraging a domain-specific semantic search model (SapBERT) maps these free-text candidates to formal ontological terms. We evaluated M eta M use on a gold-standard dataset of manually curated GEO samples, achieving over 95% curation accuracy across key target metadata fields, and demonstrated robust scalability on a broader dataset of 400 samples. Notably, M eta M use avoids data hallucination by defaulting to conservative false negatives when evidence is ambiguous, thereby preserving strict data integrity. By providing a fully auditable and context-aware curation pipeline, M eta M use offers a scalable solution for enriching public data repositories and accelerating reproducible, data-driven scientific discovery.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 2,
+   "url": "https://doi.org/10.64898/2026.04.12.718044",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ }
+]

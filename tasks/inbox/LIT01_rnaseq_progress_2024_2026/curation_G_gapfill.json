@@ -1,0 +1,152 @@
+{
+ "entries": [
+  {
+   "doi": "10.64898/2026.10.18.759998",
+   "decision": "include",
+   "stage": "S8_evaluation_protocol",
+   "priority": "A",
+   "reading": "self",
+   "short": "无泄漏交叉验证仍被批次与标签的共线误导",
+   "finding": "从 6 个 GEO 系列收集 642 个样本（483 人）的 bulk 表达，用均值形式的 ComBat 校正批次。为避免泄漏，ComBat、基因筛选、缩放与模型拟合都在每个训练折内重新估计，同一个体的样本放在同一折，并用标签置换确认流程不泄漏。无泄漏的表达分类器交叉验证 AUC 为 0.837（L1 逻辑回归）与 0.915（XGBoost）；但一个只拿“研究标签”做特征的模型就有 0.857，因为疾病状态与研究强烈共线。研究内 AUC 为 0.743 与 0.835，留出整个研究时降到 0.46–0.74。作者的结论是：对合并的多研究数据，只做无泄漏交叉验证不足以保证估计可靠，必须直接检查批次与标签的共线。",
+   "use": "与我们结论同构的独立证据（人类疾病场景）：只要标签与研究共线，再严格的交叉验证也会虚高。可以直接加一个廉价对照：“只用研究标签训练的模型”，与全特征模型比较，量化有多少性能来自研究本身。",
+   "caveat": "预印本；只用了 13 个基因与 6 个系列，样本量小。"
+  },
+  {
+   "doi": "10.3389/fnagi.2026.1918251",
+   "decision": "include",
+   "stage": "S8_evaluation_protocol",
+   "priority": "B",
+   "reading": "self",
+   "short": "肠道微生物组分类器的跨队列泛化",
+   "finding": "用统一流程重新处理 5 个公共 16S 队列（509 个样本）。队列内交叉验证 AUC 为 0.611–0.996；留一队列（LOCO）AUC 为 0.506–0.812，平均下降 0.13–0.17。队列相关的组成变异远大于诊断相关的变异（R² 0.172 对 0.014）。不使用标签的 ComBat-seq 与 MMUPHin 批次校正对 LOCO AUC 的改变不超过 0.007，没有恢复可迁移性；跨队列的前几位预测特征重叠很低，还发现 8 个属的回归系数方向在不同队列间稳定相反。",
+   "use": "又一个同构例子（微生物组）：批内接近完美、留一队列下降、批次校正无效、特征不稳定甚至方向相反。可与上一篇并列引用，说明这不是某个数据类型的特例。",
+   "caveat": "16S 微生物组数据；期刊影响力一般；留一队列设计称为 LOCO，与我们的 LOSO 同义。"
+  },
+  {
+   "doi": "10.1186/s13765-026-01137-7",
+   "decision": "include",
+   "stage": "S13_plant_resources",
+   "priority": "B",
+   "reading": "self",
+   "short": "番茄干旱公共 RNA-seq 的异质性引导荟萃分析",
+   "finding": "对 4 个独立的公共番茄 RNA-seq 数据集（51 个叶片样本）做荟萃分析：先做异质性评估并按研究覆盖度与异质性过滤，得到 5,681 个干旱响应基因；固定效应与随机效应的合并方向在 5,647 个基因上一致（99.4%），3,294 个基因在随机效应 FDR < 0.05 下仍显著；并在 Micro-Tom 中用 RT-qPCR 验证了 10 个代表基因。",
+   "use": "番茄公共 RNA-seq 再利用的最新先例，可作下游复用的范例。它只有 4 个数据集 51 个样本，摘要中没有样本身份核验；我们的“先确认身份再合并”正是这类分析缺的一步。",
+   "caveat": "样本量小；Europe PMC 尚未收录，摘要取自 Crossref 注册记录。"
+  },
+  {
+   "doi": "10.1016/j.xplc.2025.101618",
+   "decision": "include",
+   "stage": "S13_plant_resources",
+   "priority": "B",
+   "reading": "self_fulltext",
+   "short": "Heinz 1706 的端到端参考基因组（SL-T2T）",
+   "finding": "用 95.7 Gb 超长 ONT 读段加 Illumina 读段组装 Heinz 1706 的端到端基因组 SL-T2T：831.45 Mb，重叠群 N50 68.49 Mb，BUSCO 完整度 98.6%；12 条染色体 24 个端粒全部到位，补上 29.67 Mb 额外序列（其中 84.51% 是 45S rDNA 与其他串联重复）， 2 号染色体上有 2,105 个完整的 45S rDNA 单元；修正了此前 SL5.0 的 2 处错误倒位与 3 处错误易位；注释 36,006 个基因。",
+   "use": "我们 RNA-SNP 与定量用的正是 Heinz 1706。新版把 rDNA 阵列补全，对 Salmon 索引里的 rRNA decoy 有直接意义；基因数 36,006 也不同于 ITAG4.0。建议项目内继续统一用 ITAG4.0 以保证可比，但把“存在 SL-T2T／SL5.0 新注释”写进局限，升级时必须全部样本重定量而不能混用。",
+   "caveat": "Europe PMC 没有摘要，内容取自 PMC 全文；摘要中“此前参考”指 SL5.0，而我们用的是 ITAG4.0。"
+  },
+  {
+   "doi": "10.5511/plantbiotechnology.24.0522a",
+   "decision": "include",
+   "stage": "S13_plant_resources",
+   "priority": "B",
+   "reading": "self",
+   "short": "Micro-Tom 的近完整基因组",
+   "finding": "用 72 Gb 高保真长读段组装 Micro-Tom：140 个重叠群、832.8 Mb，N50 39.6 Mb，BUSCO 完整度 98.5%，共 31,429 个基因。比较基因组结构发现 Micro-Tom 在 2 号染色体短臂有一段 15 Mb 的核糖体 DNA 基因簇，此前的栽培品种组装中都没有，可能是因为旧技术测不了这段重复 DNA。",
+   "use": "Micro-Tom 是试点的四个主力品种之一。它有自己的高质量组装，可以作为该品种样本的特异参考候选；两个品种的 rDNA 簇差异也提示 rRNA decoy 的效果取决于所用参考。",
+   "caveat": "资源类论文；未评估对 RNA-seq 比对或分型的实际影响。"
+  },
+  {
+   "doi": "10.1101/2024.01.21.576391",
+   "decision": "include",
+   "stage": "S9_identity_fingerprint",
+   "priority": "B",
+   "reading": "self",
+   "short": "STAR+WASP：降低 RNA-seq 比对的参考偏差",
+   "finding": "等位基因特异表达计算的主要障碍是参考比对偏差：读段被优先错误比对到参考等位基因。作者把 WASP 算法重新实现在 STAR 内部（STAR+WASP），比原 WASP 快一个数量级，同时显著降低参考偏差，得到的等位基因特异表达估计与原 WASP 相近。",
+   "use": "参考偏差同样影响 RNA-SNP 分型：携带非参考等位基因的读段更容易比对失败或错位。值得在 Tier-1 上做一次小实验：过滤掉比对处含错配的读段，看同品种跨研究 IBS 是否更稳。我们比对到 CDS，不需要剪接感知比对器，实现起来更简单。",
+   "caveat": "预印本；Crossref 中未登记正式版。"
+  },
+  {
+   "doi": "10.1093/pcp/pcag122",
+   "decision": "include",
+   "stage": "S13_plant_resources",
+   "priority": "C",
+   "reading": "self",
+   "short": "Grass Expression Atlas：统一流程重分析公共 RNA-seq",
+   "finding": "Grass Expression Atlas 整合 4 种小米（珍珠粟、狗尾草、黍、龙爪稷）以及大麦、高粱、水稻的公共 RNA-seq 数据，每个物种用统一流程重新分析得到每个基因的读段计数，再转成统一格式的 TPM 表达矩阵；当前版本包含 457 个 BioProject 的 4,753 个样本，并可通过网页界面检索。",
+   "use": "同行做法与我们相同：用一条统一流水线重分析公共数据。我们可以把输出定位成“身份已核验的番茄表达图谱”。",
+   "caveat": "以小米为主；不涉及跨物种或跨品种的可比性。"
+  },
+  {
+   "doi": "10.1101/2025.07.23.666324",
+   "decision": "include",
+   "stage": "S3_library_protocol",
+   "priority": "C",
+   "reading": "self",
+   "short": "三种商业化 rRNA 去除试剂盒的效果",
+   "finding": "在一种寄生线虫上比较 3 种商业化 rRNA 去除试剂盒（QIAseq FastSelect、riboPOOL、Zymo-Seq RiboFree）的 rRNA 去除效率、表达基因与转座子的回收等：Zymo-Seq 灵敏度最高、偏差最小；QIAseq 的 rRNA 去除最少，并带来显著的差异表达偏差。作者强调对 rRNA 去除方法要做经验性验证。",
+   "use": "同属“去 rRNA”文库，不同试剂盒也是批次来源，而 Task 1 无法从数据区分试剂盒。这为“协议推断只能到建库类型这一层”提供了依据。",
+   "caveat": "预印本；寄生线虫，与植物关系较远。"
+  },
+  {
+   "doi": "10.64898/2026.01.16.699571",
+   "decision": "include",
+   "stage": "S3_library_protocol",
+   "priority": "C",
+   "reading": "self",
+   "short": "Ultima UG 100 与 NovaSeq X Plus 的平台比较",
+   "finding": "对人外周血单核细胞与受刺激 T 细胞做单细胞 RNA-seq，头对头比较 Ultima Genomics UG 100 与 Illumina NovaSeq X Plus：细胞类型识别与基因表达高度一致，主要免疫谱系都能稳健捕获；少量差异主要与 UMI 计数低有关。",
+   "use": "新测序平台与 NovaSeq X 的一致性证据，提示公共数据中出现新平台数据时不必一律排除，但要在协议字段里记录平台。",
+   "caveat": "预印本；单细胞数据。"
+  },
+  {
+   "doi": "10.1101/2024.06.01.596951",
+   "decision": "include",
+   "stage": "S10_prediction_models",
+   "priority": "C",
+   "reading": "self",
+   "short": "从基因表达预测复杂性状的统计学习方法比较",
+   "finding": "用果蝇遗传参考系的数据比较多种统计学习方法从基因表达预测饥饿抗性：方法之间的预测准确率有差异，但总体不大；做变量选择的方法在雌性中更准，假设多基因架构的方法在雄性中更好；加入基因本体注释只对少数几个有生物学意义的条目有提升。",
+   "use": "用表达预测性状时，模型选择带来的差别通常不大，这与我们“线性基线足够”的经验一致。",
+   "caveat": "预印本；果蝇。"
+  },
+  {
+   "doi": "10.21203/rs.3.rs-7727500/v1",
+   "decision": "include",
+   "stage": "S9_identity_fingerprint",
+   "priority": "C",
+   "reading": "self",
+   "short": "用转录组数据开发品种鉴定 SNP 标记（狼尾草属）",
+   "finding": "用代表性样品的转录组测序数据设计 SNP 引物，对 32 份种质做 PCR 扩增与电泳检测，从 46 对引物中筛出 15 对有多态性且条带清晰的引物，共检测到 151 个多态性位点，并建立了全部 32 份种质的 DNA 指纹。",
+   "use": "说明在植物里“用转录组做品种鉴定”目前主要停留在用转录组开发标记再做实验，直接从公共 RNA-seq 读段分型鉴定品种仍是空白。",
+   "caveat": "预印本；实验标记路线，与我们的计算路线不同。"
+  },
+  {
+   "doi": "10.1101/2025.05.26.656191",
+   "decision": "include",
+   "stage": "S9_identity_fingerprint",
+   "priority": "C",
+   "reading": "self",
+   "short": "longcallR：长读段 RNA-seq 的 SNP 分型与相位",
+   "finding": "longcallR 在长读段 RNA-seq 上联合做 SNP 分型、单倍型定相与等位基因特异分析，在基准数据上准确率高；应用于 202 个人类样本，平均每个样本识别 88 个显著的等位基因特异剪接事件，其中 46% 涉及未注释的剪接位点。",
+   "use": "长读段 RNA-seq 上的分型工具。与我们的短读段流程没有直接关系，记录备查。",
+   "caveat": "预印本；长读段数据。"
+  },
+  {
+   "doi": "10.1093/gigascience/giag039",
+   "decision": "include",
+   "stage": "S1_data_acquisition",
+   "priority": "C",
+   "reading": "self",
+   "short": "GEfetch2R：从公共仓库取数并转换格式",
+   "finding": "GEfetch2R 是带 Docker 镜像的 R 包：可从 SRA 与 ENA 下载原始数据、从 GEO 下载计数矩阵，把数据读入 R，并在单细胞数据对象格式之间转换，同时从信息保留、易用性、耗时与可扩展性几方面对格式转换工具做了基准；也支持 bulk RNA-seq 的原始数据与计数矩阵。",
+   "use": "从 SRA、ENA、GEO 取数并转换格式的现成 R 工具。我们以命令行流水线为主，关系较远，可推荐给做下游分析的 R 用户。",
+   "caveat": "以单细胞数据为主。"
+  }
+ ],
+ "skipped": {
+  "10.7490/f1000research.1120283.1": "ELIXIR 会议幻灯片（F1000Research 通道），未经同行评议且没有摘要，不作为文献证据。",
+  "10.1007/s00344-025-11658-y": "未读到摘要（期刊不在 PubMed 与 Europe PMC），无法核对内容；植物公共数据荟萃分析的先例已由番茄、水稻、玉米三篇覆盖。",
+  "10.1016/j.comtox.2024.100307": "未读到摘要（期刊不在 PubMed 与 Europe PMC），无法核对内容，不补录。"
+ }
+}

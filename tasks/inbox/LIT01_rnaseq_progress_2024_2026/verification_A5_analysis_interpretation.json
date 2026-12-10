@@ -1,0 +1,717 @@
+[
+ {
+  "input": {
+   "doi": "10.1186/s13059-026-04100-3",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "DeepSAP: improved RNA-seq alignment by integrating transcriptome guidance with transformer-based splice junction scoring",
+   "claimed_year": 2026,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/42104452/"
+  },
+  "doi": "10.1186/s13059-026-04100-3",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1186/s13059-026-04100-3",
+   "title": "DeepSAP: improved RNA-seq alignment by integrating transcriptome guidance with transformer-based splice junction scoring",
+   "journal": "Genome Biology",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Berakdar Fadel",
+    "Wu Thomas D.",
+    "Zhu Tong",
+    "Samadi Mehrzad",
+    "Vats Pankaj"
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1186/s13059-026-04100-3",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1038/s41467-023-43017-4",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "EASTR: Identifying and eliminating systematic alignment errors in multi-exon genes",
+   "claimed_year": 2023,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/37940654/"
+  },
+  "doi": "10.1038/s41467-023-43017-4",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1038/s41467-023-43017-4",
+   "title": "EASTR: Identifying and eliminating systematic alignment errors in multi-exon genes",
+   "journal": "Nature Communications",
+   "year": 2023,
+   "year_print": null,
+   "year_online": 2023,
+   "authors": [
+    "Shinder Ida",
+    "Hu Richard",
+    "Ji Hyun Joo",
+    "Chao Kuan-Hao",
+    "Pertea Mihaela"
+   ],
+   "abstract": "Abstract Accurate alignment of transcribed RNA to reference genomes is a critical step in the analysis of gene expression, which in turn has broad applications in biomedical research and in the basic sciences. We reveal that widely used splice-aware aligners, such as STAR and HISAT2, can introduce erroneous spliced alignments between repeated sequences, leading to the inclusion of falsely spliced transcripts in RNA-seq experiments. In some cases, the ‘phantom’ introns resulting from these errors make their way into widely-used genome annotation databases. To address this issue, we present EASTR (Emending Alignments of Spliced Transcript Reads), a software tool that detects and removes falsely spliced alignments or transcripts from alignment and annotation files. EASTR improves the accuracy of spliced alignments across diverse species, including human, maize, and Arabidopsis thaliana , by detecting sequence similarity between intron-flanking regions. We demonstrate that applying EASTR before transcript assembly substantially reduces false positive introns, exons, and transcripts, improving the overall accuracy of assembled transcripts. Additionally, we show that EASTR’s application to reference annotation databases can detect and correct likely cases of mis-annotated transcripts.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 9,
+   "url": "https://doi.org/10.1038/s41467-023-43017-4",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1038/s41588-026-02827-0",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "Quantification method affects replicability of eQTL analysis, colocalization and TWAS",
+   "claimed_year": 2026,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/42934278/"
+  },
+  "doi": "10.1038/s41588-026-02827-0",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1038/s41588-026-02827-0",
+   "title": "Quantification method affects replicability of eQTL analysis, colocalization and TWAS",
+   "journal": "Nature Genetics",
+   "year": 2026,
+   "year_print": 2026,
+   "year_online": 2026,
+   "authors": [
+    "Head S. Taylor",
+    "Bresnahan Sean T.",
+    "Chang Yung-Han",
+    "Shah Vihan M.",
+    "Cole Nolan R.",
+    "Wu William",
+    "Bhattacharya Arjun"
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 1,
+   "url": "https://doi.org/10.1038/s41588-026-02827-0",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1038/s41596-026-01443-w",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "Differential transcript expression and differential transcript usage using Salmon and edgeR",
+   "claimed_year": 2026,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/43040032/"
+  },
+  "doi": "10.1038/s41596-026-01443-w",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1038/s41596-026-01443-w",
+   "title": "Differential transcript expression and differential transcript usage using Salmon and edgeR",
+   "journal": "Nature Protocols",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Dong Xueyi",
+    "Chen Lizhong",
+    "Nie Junli",
+    "Smyth Gordon K.",
+    "Chen Yunshun"
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1038/s41596-026-01443-w",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1101/2025.05.30.656561",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "A Systematic Benchmark of High-Accuracy PacBio Long-Read RNA Sequencing for Transcript-Level Quantification",
+   "claimed_year": 2025,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/40501805/",
+   "note": "preprint version of 10.1186/s13059-026-03988-1; kept only to record the link"
+  },
+  "doi": "10.1101/2025.05.30.656561",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1101/2025.05.30.656561",
+   "title": "A Systematic Benchmark of High-Accuracy PacBio Long-Read RNA Sequencing for Transcript-Level Quantification",
+   "journal": "bioRxiv",
+   "year": 2025,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Wissel David",
+    "Mehlferber Madison M.",
+    "Nguyen Khue M.",
+    "Pavelko Vasilii",
+    "Tseng Elizabeth",
+    "Robinson Mark D.",
+    "Sheynkman Gloria M."
+   ],
+   "abstract": "Abstract PacBio long-read RNA sequencing resolves transcripts with greater clarity than short-read technologies, yet its quantitative performance remains under-evaluated at scale. Here, we benchmark the high-throughput PacBio Kinnex platform against Illumina short-read RNA-seq using matched, deeply sequenced datasets across a time course of endothelial cell differentiation. Compared to Illumina, Kin-nex achieved comparable gene-level quantification and more accurate transcript discovery and transcript quantification. While Illumina detected more transcripts overall, many reflected potentially unstable or ambiguous estimates in complex genes. Kinnex largely avoids these issues, producing more reliable differential transcript expression (DTE) calls, despite a mild bias against short transcripts (shorter than 1.25 kb). When correcting Illumina for inferential variability, Kinnex and Illumina quantifications were highly concordant, demonstrating equivalent performance. We also benchmarked long-read tools, nominating Oarfish as the most efficient for our Kinnex data. Together, our results establish Kinnex as a reliable platform for full-length transcript quantification.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": "10.1186/s13059-026-03988-1",
+   "publisher": "openRxiv",
+   "cited_by": 8,
+   "url": "https://doi.org/10.1101/2025.05.30.656561",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint",
+   "preprint_has_published_version"
+  ],
+  "published_version": {
+   "status": "ok",
+   "meta": {
+    "agency": "crossref",
+    "doi": "10.1186/s13059-026-03988-1",
+    "title": "A systematic benchmark of high-accuracy PacBio long-read RNA sequencing for transcript-level quantification",
+    "journal": "Genome Biology",
+    "year": 2026,
+    "year_print": null,
+    "year_online": 2026,
+    "authors": [
+     "Wissel David",
+     "Mehlferber Madison M.",
+     "Nguyen Khue M.",
+     "Pavelko Vasilii",
+     "Tseng Elizabeth",
+     "Robinson Mark D.",
+     "Sheynkman Gloria M."
+    ],
+    "abstract": "Abstract Background The assembly of fragmented RNA-sequencing reads into complete transcripts is error-prone, particularly for genes with complex splicing, resulting in ambiguity in transcript discovery and quantification. PacBio long-read RNA sequencing resolves transcripts with greater clarity than short-read technologies. PacBio Kinnex employs a cDNA concatenation approach that increases read yield on average by 8-fold relative to previous protocols. However, its quantitative performance remains under-evaluated at scale. Results Here, we benchmark the high-throughput PacBio Kinnex platform against Illumina short-read RNA-seq using matched, deeply sequenced datasets across a time course of endothelial cell differentiation. Compared to Illumina, Kinnex achieves comparable gene-level quantification and more accurate transcript discovery and transcript quantification. While Illumina detects more transcripts overall, many reflect potentially unstable or ambiguous estimates in complex genes. Kinnex largely avoids these issues, producing more reliable differential transcript expression calls, despite a mild bias against short transcripts (shorter than 1.25 kb). When correcting Illumina for inferential variability, Kinnex and Illumina quantifications are highly concordant, demonstrating equivalent performance. We also benchmark long-read tools, nominating Oarfish as the most efficient for our Kinnex data. Conclusions Together, our results establish Kinnex as a reliable platform for full-length transcript quantification.",
+    "type": "journal-article",
+    "subtype": null,
+    "is_preprint": false,
+    "published_version_doi": null,
+    "publisher": "Springer Science and Business Media LLC",
+    "cited_by": 15,
+    "url": "https://doi.org/10.1186/s13059-026-03988-1",
+    "updates": null
+   }
+  }
+ },
+ {
+  "input": {
+   "doi": "10.3390/cells13171502",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "Importance of Transcript Variants in Transcriptome Analyses",
+   "claimed_year": 2024,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/39273072/"
+  },
+  "doi": "10.3390/cells13171502",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.3390/cells13171502",
+   "title": "Importance of Transcript Variants in Transcriptome Analyses",
+   "journal": "Cells",
+   "year": 2024,
+   "year_print": null,
+   "year_online": 2024,
+   "authors": [
+    "Vo Kevin",
+    "Sharma Yashica",
+    "Paul Anohita",
+    "Mohamadi Ryan",
+    "Mohamadi Amelia",
+    "Fields Patrick E.",
+    "Rumi M. A. Karim"
+   ],
+   "abstract": "RNA sequencing (RNA-Seq) has become a widely adopted technique for studying gene expression. However, conventional RNA-Seq analyses rely on gene expression (GE) values that aggregate all the transcripts produced under a single gene identifier, overlooking the complexity of transcript variants arising from different transcription start sites or alternative splicing. Transcript variants may encode proteins with diverse functional domains, or noncoding RNAs. This study explored the implications of neglecting transcript variants in RNA-Seq analyses. Among the 1334 transcription factor (TF) genes expressed in mouse embryonic stem (ES) or trophoblast stem (TS) cells, 652 were differentially expressed in TS cells based on GE values (365 upregulated and 287 downregulated, ≥absolute 2-fold changes, false discovery rate (FDR) p-value ≤ 0.05). The 365 upregulated genes expressed 883 transcript variants. Further transcript expression (TE) based analyses identified only 174 (&lt;20%) of the 883 transcripts to be upregulated. The remaining 709 transcripts were either downregulated or showed no significant changes. Meanwhile, the 287 downregulated genes expressed 856 transcript variants and only 153 (&lt;20%) of the 856 transcripts were downregulated. The other 703 transcripts were either upregulated or showed no significant change. Additionally, the 682 insignificant TF genes (GE values &lt; absolute 2-fold changes and/or FDR p-values &gt; 0.05) between ES and TS cells expressed 2215 transcript variants. These included 477 (&gt;21%) differentially expressed transcripts (276 upregulated and 201 downregulated, ≥absolute 2-fold changes, FDR p-value ≤ 0.05). Hence, GE based RNA-Seq analyses do not represent accurate expression levels due to divergent transcripts expression from the same gene. Our findings show that by including transcript variants in RNA-Seq analyses, we can generate a precise understanding of a gene’s functional and regulatory landscape; ignoring the variants may result in an erroneous interpretation.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "MDPI AG",
+   "cited_by": 5,
+   "url": "https://doi.org/10.3390/cells13171502",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1093/nar/gkaf018",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "edgeR v4: powerful differential analysis of sequencing data with expanded functionality and improved support for small counts and larger datasets",
+   "claimed_year": 2025,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/39844453/"
+  },
+  "doi": "10.1093/nar/gkaf018",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1093/nar/gkaf018",
+   "title": "edgeR v4: powerful differential analysis of sequencing data with expanded functionality and improved support for small counts and larger datasets",
+   "journal": "Nucleic Acids Research",
+   "year": 2025,
+   "year_print": 2025,
+   "year_online": 2025,
+   "authors": [
+    "Chen Yunshun",
+    "Chen Lizhong",
+    "Lun Aaron T L",
+    "Baldoni Pedro L",
+    "Smyth Gordon K"
+   ],
+   "abstract": "Abstract edgeR is an R/Bioconductor software package for differential analyses of sequencing data in the form of read counts for genes or genomic features. Over the past 15 years, edgeR has been a popular choice for statistical analysis of data from sequencing technologies such as RNA-seq or ChIP-seq. edgeR pioneered the use of the negative binomial distribution to model read count data with replicates and the use of generalized linear models to analyze complex experimental designs. edgeR implements empirical Bayes moderation methods to allow reliable inference when the number of replicates is small. This article announces edgeR version 4, which includes new developments across a range of application areas. Infrastructure improvements include support for fractional counts, implementation of model fitting in C and a new statistical treatment of the quasi-likelihood pipeline that improves accuracy for small counts. The revised package has new functionality for differential methylation analysis, differential transcript expression, differential transcript and exon usage, testing relative to a fold-change threshold and pathway analysis. This article reviews the statistical framework and computational implementation of edgeR, briefly summarizing all the existing features and functionalities but with special attention to new features and those that have not been described previously.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Oxford University Press (OUP)",
+   "cited_by": 1052,
+   "url": "https://doi.org/10.1093/nar/gkaf018",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1371/journal.pone.0353788",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "Tool choice matters: Evaluating edgeR vs. DESeq2 for sensitivity, robustness, and cross-study performance",
+   "claimed_year": 2026,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/42441585/"
+  },
+  "doi": "10.1371/journal.pone.0353788",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1371/journal.pone.0353788",
+   "title": "Tool choice matters: Evaluating edgeR vs. DESeq2 for sensitivity, robustness, and cross-study performance",
+   "journal": "PLOS One",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Rezapour Mostafa"
+   ],
+   "abstract": "Differential gene expression (DGE) analysis is foundational to transcriptomic research, yet tool selection can substantially influence results. This study compares two widely used DGE tools, edgeR and DESeq2 , using real and semi-simulated bulk RNA-Seq data sets, mostly from human patients, spanning viral infection, bacterial infection, and fibrotic conditions. We evaluated tool performance across four dimensions: (1) sensitivity to sample size and robustness to outliers; (2) classification performance of uniquely identified gene sets within the discovery dataset; (3) pathway-level concordance of significant DEG sets; and (4) generalizability of tool-specific gene sets across independent studies. First, using Bonferroni-adjusted p -value &lt; 0.05 and absolute log 2 fold change greater than 1 (i.e., | log 2 FC | &gt; 1 ) as significance criteria, repeated subsampling showed that DESeq2 generally identified more Differentially Expressed Genes (DEGs) than edgeR at smaller sample sizes, while the tools became more concordant as sample size increased. Both tools showed similar responses to simulated outliers, with Jaccard similarity decreasing as more swapped samples were introduced. Second, classification models trained on tool-specific genes showed that edgeR achieved higher F1 scores in 9 of 13 contrasts and more frequently reached perfect or near-perfect precision. Third, Hallmark and KEGG pathway enrichment analyses showed that many contrasts retained substantial pathway-level agreement between tools, although selected contrasts still showed tool-specific enriched pathways. Finally, in cross-study validation using four independent SARS-CoV-2 datasets, edgeR -specific genes yielded higher AUC, precision, and recall in held-out datasets, with some test cases achieving perfect separation. Overall, our findings show that DESeq2 may identify more DEGs under stringent thresholds, whereas edgeR often yields more conservative, predictive, and generalizable gene sets. These findings emphasize that DGE tool choice should be guided not only by DEG yield, but also by the downstream reproducibility, predictive value, and biological interpretability of the resulting gene sets.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Public Library of Science (PLoS)",
+   "cited_by": 4,
+   "url": "https://doi.org/10.1371/journal.pone.0353788",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1186/s12864-024-10443-7",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "Functional annotation and meta-analysis of maize transcriptomes reveal genes involved in biotic and abiotic stress",
+   "claimed_year": 2024,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/38816789/"
+  },
+  "doi": "10.1186/s12864-024-10443-7",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1186/s12864-024-10443-7",
+   "title": "Functional annotation and meta-analysis of maize transcriptomes reveal genes involved in biotic and abiotic stress",
+   "journal": "BMC Genomics",
+   "year": 2024,
+   "year_print": null,
+   "year_online": 2024,
+   "authors": [
+    "Hayford Rita K",
+    "Haley Olivia C",
+    "Cannon Ethalinda K",
+    "Portwood John L",
+    "Gardiner Jack M",
+    "Andorf Carson M",
+    "Woodhouse Margaret R"
+   ],
+   "abstract": "Abstract Background Environmental stress factors, such as biotic and abiotic stress, are becoming more common due to climate variability, significantly affecting global maize yield. Transcriptome profiling studies provide insights into the molecular mechanisms underlying stress response in maize, though the functions of many genes are still unknown. To enhance the functional annotation of maize-specific genes, MaizeGDB has outlined a data-driven approach with an emphasis on identifying genes and traits related to biotic and abiotic stress. Results We mapped high-quality RNA-Seq expression reads from 24 different publicly available datasets (17 abiotic and seven biotic studies) generated from the B73 cultivar to the recent version of the reference genome B73 (B73v5) and deduced stress-related functional annotation of maize gene models. We conducted a robust meta-analysis of the transcriptome profiles from the datasets to identify maize loci responsive to stress, identifying 3,230 differentially expressed genes (DEGs): 2,555 DEGs regulated in response to abiotic stress, 408 DEGs regulated during biotic stress, and 267 common DEGs (co-DEGs) that overlap between abiotic and biotic stress. We discovered hub genes from network analyses, and among the hub genes of the co-DEGs we identified a putative NAC domain transcription factor superfamily protein ( Zm00001eb369060 ) IDP275, which previously responded to herbivory and drought stress. IDP275 was up-regulated in our analysis in response to eight different abiotic and four different biotic stresses. A gene set enrichment and pathway analysis of hub genes of the co-DEGs revealed hormone-mediated signaling processes and phenylpropanoid biosynthesis pathways, respectively. Using phylostratigraphic analysis, we also demonstrated how abiotic and biotic stress genes differentially evolve to adapt to changing environments. Conclusions These results will help facilitate the functional annotation of multiple stress response gene models and annotation in maize. Data can be accessed and downloaded at the Maize Genetics and Genomics Database (MaizeGDB).",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 31,
+   "url": "https://doi.org/10.1186/s12864-024-10443-7",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1186/s12859-026-06632-8",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "PathwayBench: a multi-criterion benchmark of pseudobulk pathway activity scoring methods reveals rank-window truncation as a two-sided mechanism of biological signal loss in single-cell RNA-seq",
+   "claimed_year": 2026,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/43107914/"
+  },
+  "doi": "10.1186/s12859-026-06632-8",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1186/s12859-026-06632-8",
+   "title": "PathwayBench: a multi-criterion benchmark of pseudobulk pathway activity scoring methods reveals rank-window truncation as a two-sided mechanism of biological signal loss in single-cell RNA-seq",
+   "journal": "BMC Bioinformatics",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Alakwaa Fadhl M.",
+    "Elbaz Ahmed",
+    "Azzam Sara Al",
+    "Alshebani Tasnim"
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 1,
+   "url": "https://doi.org/10.1186/s12859-026-06632-8",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1186/s12879-024-09457-z",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "Comparison of gene set scoring methods for reproducible evaluation of tuberculosis gene signatures",
+   "claimed_year": 2024,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/38902649/"
+  },
+  "doi": "10.1186/s12879-024-09457-z",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1186/s12879-024-09457-z",
+   "title": "Comparison of gene set scoring methods for reproducible evaluation of tuberculosis gene signatures",
+   "journal": "BMC Infectious Diseases",
+   "year": 2024,
+   "year_print": null,
+   "year_online": 2024,
+   "authors": [
+    "Wang Xutao",
+    "VanValkenberg Arthur",
+    "Odom Aubrey R.",
+    "Ellner Jerrold J.",
+    "Hochberg Natasha S.",
+    "Salgame Padmini",
+    "Patil Prasad",
+    "Johnson W. Evan"
+   ],
+   "abstract": "Abstract Background Blood-based transcriptional gene signatures for tuberculosis (TB) have been developed with potential use to diagnose disease. However, an unresolved issue is whether gene set enrichment analysis of the signature transcripts alone is sufficient for prediction and differentiation or whether it is necessary to use the original model created when the signature was derived. Intra-method comparison is complicated by the unavailability of original training data and missing details about the original trained model. To facilitate the utilization of these signatures in TB research, comparisons between gene set scoring methods cross-data validation of original model implementations are needed. Methods We compared the performance of 19 TB gene signatures across 24 transcriptomic datasets using both rrebuilt original models and gene set scoring methods. Existing gene set scoring methods, including ssGSEA, GSVA, PLAGE, Singscore, and Zscore, were used as alternative approaches to obtain the profile scores. The area under the ROC curve (AUC) value was computed to measure performance. Correlation analysis and Wilcoxon paired tests were used to compare the performance of enrichment methods with the original models. Results For many signatures, the predictions from gene set scoring methods were highly correlated and statistically equivalent to the results given by the original models. In some cases, PLAGE outperformed the original models when considering signatures’ weighted mean AUC values and the AUC results within individual studies. Conclusion Gene set enrichment scoring of existing gene sets can distinguish patients with active TB disease from other clinical conditions with equivalent or improved accuracy compared to the original methods and models. These data justify using gene set scoring methods of published TB gene signatures for predicting TB risk and treatment outcomes, especially when original models are difficult to apply or implement.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 3,
+   "url": "https://doi.org/10.1186/s12879-024-09457-z",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1186/s13059-025-03552-3",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "Benchmark of cellular deconvolution methods using a multi-assay dataset from postmortem human prefrontal cortex",
+   "claimed_year": 2025,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/40197307/"
+  },
+  "doi": "10.1186/s13059-025-03552-3",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1186/s13059-025-03552-3",
+   "title": "Benchmark of cellular deconvolution methods using a multi-assay dataset from postmortem human prefrontal cortex",
+   "journal": "Genome Biology",
+   "year": 2025,
+   "year_print": null,
+   "year_online": 2025,
+   "authors": [
+    "Huuki-Myers Louise A.",
+    "Montgomery Kelsey D.",
+    "Kwon Sang Ho",
+    "Cinquemani Sophia",
+    "Eagles Nicholas J.",
+    "Gonzalez-Padilla Daianna",
+    "Maden Sean K.",
+    "Kleinman Joel E.",
+    "Hyde Thomas M.",
+    "Hicks Stephanie C.",
+    "Maynard Kristen R.",
+    "Collado-Torres Leonardo"
+   ],
+   "abstract": "Abstract Cellular deconvolution of bulk RNA-sequencing data using single cell/nuclei RNA-seq reference data is an important strategy for estimating cell type composition in heterogeneous tissues, such as the human brain. Here, we generate a multi-assay dataset in postmortem human dorsolateral prefrontal cortex from 22 tissue blocks, including bulk RNA-seq, reference snRNA-seq, and orthogonal measurement of cell type proportions with RNAScope/ImmunoFluorescence. We use this dataset to evaluate six deconvolution algorithms. Bisque and hspe were the most accurate methods. The dataset, as well as the Mean Ratio gene marker finding method, is made available in the DeconvoBuddies R/Bioconductor package.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 36,
+   "url": "https://doi.org/10.1186/s13059-025-03552-3",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.3390/genes17070773",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "Cell-Type Deconvolution of Equine BALF RNA-Seq: A Critical Comparison with Matched Single-Cell Data",
+   "claimed_year": 2026,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/42510813/"
+  },
+  "doi": "10.3390/genes17070773",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.3390/genes17070773",
+   "title": "Cell-Type Deconvolution of Equine BALF RNA-Seq: A Critical Comparison with Matched Single-Cell Data",
+   "journal": "Genes",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Jagannathan Vidhya",
+    "Leeb Tosso",
+    "Gerber Vinzenz",
+    "Sage Sophie E."
+   ],
+   "abstract": "Background/Objectives: Bulk RNA sequencing (RNA-seq) averages signals across heterogeneous cell populations. Computational deconvolution methods aim to infer cell type composition and cell type-specific gene expression from bulk data, but their performance in equine samples has not been evaluated. In this study, we assessed the ability of computational deconvolution to recover cellular composition and differential expression signals in bronchoalveolar lavage fluid (BALF) from horses with severe equine asthma (SEA) and controls (CTL). Methods: Cryopreserved BALF samples from six SEA and five CTL horses previously analyzed by scRNA-seq were used to generate bulk RNA-seq data. The matched scRNA-seq dataset served as the reference for deconvolution. Performance was evaluated by comparing deconvolution raw and mRNA-corrected estimates with scRNA-seq cell proportions. Differential expression between SEA and CTL was analyzed on bulk RNA-seq, deconvoluted expression profiles, and scRNA-seq pseudobulk data. Results: Deconvolution primarily captured mRNA-derived cell type proportions rather than true cell counts: agreement with scRNA-seq cell counts was moderate (r = 0.62; 95% CI 0.45–0.75) but improved after mRNA content correction (r = 0.83; 95% CI 0.74–0.89). Comparison with mRNA-weighted scRNA-seq proportions showed near-perfect concordance (r = 0.98; 95% CI 0.97–0.99). Cell type-specific performance varied, with stronger correlations for B cells and dendritic cells and weaker performance for neutrophils, T cells and monocytes/macrophages. Recovery of cell type-specific differential expression was inconsistent, frequently showing cross-lineage signal spillover. Although both approaches detected a Th17 signature in SEA, most deconvolution-derived differentially expressed genes overlapped with conventional bulk RNA-seq results. Conclusions: Deconvolution of bulk RNA-seq did not reliably estimate cell counts or provide substantial biological insight beyond conventional bulk analysis, highlighting the value of scRNA-seq for resolving cell type-specific disease mechanisms in equine asthma.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "MDPI AG",
+   "cited_by": 0,
+   "url": "https://doi.org/10.3390/genes17070773",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1111/jipb.70231",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "PanGraphRNA: An efficient and flexible bioinformatics platform for graph pangenome-based RNA-seq data analysis",
+   "claimed_year": 2026,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/41858069/"
+  },
+  "doi": "10.1111/jipb.70231",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1111/jipb.70231",
+   "title": "PanGraphRNA: An efficient and flexible bioinformatics platform for graph pangenome‐based RNA‐seq data analysis",
+   "journal": "Journal of Integrative Plant Biology",
+   "year": 2026,
+   "year_print": 2026,
+   "year_online": 2026,
+   "authors": [
+    "Bu Yifan",
+    "Qiu Zhixu",
+    "Sun Wen",
+    "Han Yishui",
+    "Liu Yifan",
+    "Yang Jing",
+    "Song Minggui",
+    "Li Zenglin",
+    "Liu Songyu",
+    "Zhang Yuzhou",
+    "Ma Chuang"
+   ],
+   "abstract": "ABSTRACT Transcriptome deep sequencing (RNA‐seq) data analysis is often affected by reference bias introduced by the use of a single linear reference (SLR) genome. Graph‐based pangenomes can mitigate this bias by integrating the SLR genome with complex genetic variations within a species; however, their application remains limited owing to a lack of dedicated analytical tools. Here, we present PanGraphRNA, an integrated bioinformatics platform for RNA‐seq data analysis using a graph pangenome as reference. Built on the Galaxy web‐based framework, PanGraphRNA provides functional modules for constructing, evaluating, and applying graph pangenomes across different population scales, thus enabling accessibility, traceability, and reproducibility throughout the analysis. Applied to both real and simulated RNA‐seq data sets from Arabidopsis ( Arabidopsis thaliana ), PanGraphRNA outperformed the SLR approach, achieving higher read alignment accuracy and more precise gene expression quantification. PanGraphRNA enabled the identification of drought stress‐induced genes and flowering time‐related quantitative trait loci that were previously missed with the conventional SLR approach. Furthermore, we successfully applied PanGraphRNA to process RNA‐seq data sets from rice ( Oryza sativa ) and maize ( Zea mays ). By providing standardized, containerized workflows, PanGraphRNA will facilitate transcriptomic research in key plant species, including Arabidopsis, rice, and maize.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Wiley",
+   "cited_by": 1,
+   "url": "https://doi.org/10.1111/jipb.70231",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1111/1755-0998.70137",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "BINge: Multispecies Ortholog Clustering for Differential Gene Expression Analyses",
+   "claimed_year": 2026,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/42037260/"
+  },
+  "doi": "10.1111/1755-0998.70137",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1111/1755-0998.70137",
+   "title": "BINge: Multispecies Ortholog Clustering for Differential Gene Expression Analyses",
+   "journal": "Molecular Ecology Resources",
+   "year": 2026,
+   "year_print": 2026,
+   "year_online": 2026,
+   "authors": [
+    "Stewart Zachary",
+    "Perrin Dimitri",
+    "Papanicolaou Alexie",
+    "Prentis Peter"
+   ],
+   "abstract": "ABSTRACT Differential gene expression (DGE) analysis enables researchers to investigate the link between gene expression and the phenotypic responses observed in organisms across time, experimental, or field conditions. Accurate quantification of gene expression is essential when performing DGE experiments, with a range of methods having been developed to enable the study of gene expression within a species. Quantifying differences in expression not just within but across multiple species can also be used to reveal the genetic mechanisms underlying phenotypic differences observed between species. Accurate quantification of gene expression across multiple species requires a suitable reference; it should include each species' own expressed transcripts to mitigate reference bias, with the orthology relationships of transcripts being used to facilitate comparison of expression at the gene level. Production of such a reference remains a challenge, despite its necessity for minimising bias during multispecies DGE analysis. Our software BINge specifically aims to address this need through use of a novel approach to modelling orthology which results in multispecies transcript clusters that accurately reflect their locus orthology. Evaluation experiments demonstrate the effectiveness of this approach over existing clustering methods which have not been designed for producing a reference suitable for multispecies DGE analysis. Source code and documentation for BINge are available from the GitHub repository at https://github.com/zkstewart/BINge .",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Wiley",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1111/1755-0998.70137",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.3390/ijms27219398",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "A Proof-of-Concept Study: Reference Transcriptome Choice as a Hidden Analytical Variable in Breast Cancer RNA-Seq Analysis",
+   "claimed_year": 2026,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/43027651/"
+  },
+  "doi": "10.3390/ijms27219398",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.3390/ijms27219398",
+   "title": "A Proof-of-Concept Study: Reference Transcriptome Choice as a Hidden Analytical Variable in Breast Cancer RNA-Seq Analysis",
+   "journal": "International Journal of Molecular Sciences",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Zieliński Paweł",
+    "Frąszczak Magdalena",
+    "Czech Bartosz",
+    "Dobosz Paula",
+    "Adamiak Kinga",
+    "Mierzejewski Patryk",
+    "Stępień Rafał",
+    "Mielczarek Magda"
+   ],
+   "abstract": "Reference genome and transcriptome are fundamental components of RNA-seq analysis and can influence transcript quantification and downstream differential expression results. Although GRCh38 is the current human reference build, GRCh37 remains in use in research and clinical bioinformatics workflows. The extent to which reference transcriptome choice affects transcriptomic inference in breast cancer remains insufficiently characterized. We performed a comparative analysis of publicly available RNA-seq data comprising two MCF7 breast cancer cell-line samples and two healthy breast tissue samples from the European Nucleotide Archive (PRJEB4829). Identical preprocessing, transcript quantification, and differential expression workflows were applied using GRCh37- and GRCh38-based reference transcriptomes. Reference transcriptome-dependent variability was further examined by comparing the same samples quantified under the two reference transcriptomes. Concordance of differentially expressed genes and pathway enrichment was assessed, and sensitivity to reference transcriptome choice was evaluated for genes included in the MammaPrint and Naderi expression signatures and selected hereditary cancer gene panels. The MCF7-versus-normal-tissue comparison identified 15,950 differentially expressed genes using GRCh37 and 16,348 using GRCh38, with 13,899 genes shared between the two analyses. The most significantly enriched Hallmark and KEGG pathways were also concordant between annotations. Principal component analysis showed that the dominant pattern of variation in the MCF7-versus-normal-tissue comparison was associated with biological status. In contrast, when the same MCF7 samples were quantified using different reference transcriptomes, reference transcriptome choice represented a major source of variation. Expression of genes comprising the evaluated prognostic signatures and hereditary cancer panels showed no significant differences in median expression between reference transcriptomes. However, individual cancer-relevant genes, including PTEN, RAD51D, NANOG, and SOX11, demonstrated reference transcriptome-dependent expression differences. In this proof-of-concept analysis, reference transcriptome choice produced measurable differences in RNA-seq quantification and differential expression, while broad biological patterns and the aggregate expression of established gene signatures were relatively stable. Reference transcriptome-dependent variability became particularly apparent when biological heterogeneity was limited, suggesting that reference transcriptome choice can act as a hidden analytical variable in transcriptomic studies. These findings support explicit reporting and version control of reference annotations and highlight the need for validation in larger, independently replicated breast cancer cohorts before drawing clinical conclusions.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "MDPI AG",
+   "cited_by": 0,
+   "url": "https://doi.org/10.3390/ijms27219398",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1038/s41540-024-00386-w",
+   "topic": "A5_analysis_interpretation",
+   "claimed_title": "",
+   "claimed_year": 2024,
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/",
+   "note": "TIGER regulator activity method; named by the search agent in its gap section"
+  },
+  "doi": "10.1038/s41540-024-00386-w",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1038/s41540-024-00386-w",
+   "title": "Flexible modeling of regulatory networks improves transcription factor activity estimation",
+   "journal": "npj Systems Biology and Applications",
+   "year": 2024,
+   "year_print": null,
+   "year_online": 2024,
+   "authors": [
+    "Chen Chen",
+    "Padi Megha"
+   ],
+   "abstract": "Abstract Transcriptional regulation plays a crucial role in determining cell fate and disease, yet inferring the key regulators from gene expression data remains a significant challenge. Existing methods for estimating transcription factor (TF) activity often rely on static TF-gene interaction databases and cannot adapt to changes in regulatory mechanisms across different cell types and disease conditions. Here, we present a new algorithm - Transcriptional Inference using Gene Expression and Regulatory data (TIGER) - that overcomes these limitations by flexibly modeling activation and inhibition events, up-weighting essential edges, shrinking irrelevant edges towards zero through a sparse Bayesian prior, and simultaneously estimating both TF activity levels and changes in the underlying regulatory network. When applied to yeast and cancer TF knock-out datasets, TIGER outperforms comparable methods in terms of prediction accuracy. Moreover, our application of TIGER to tissue- and cell-type-specific RNA-seq data demonstrates its ability to uncover differences in regulatory mechanisms. Collectively, our findings highlight the utility of modeling context-specific regulation when inferring transcription factor activities.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 20,
+   "url": "https://doi.org/10.1038/s41540-024-00386-w",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": null,
+  "flags": []
+ }
+]

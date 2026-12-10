@@ -1,0 +1,646 @@
+[
+ {
+  "input": {
+   "doi": "10.1186/s13059-025-03574-x",
+   "topic": "A3_models",
+   "claimed_title": "Zero-shot evaluation reveals limitations of single-cell foundation models",
+   "claimed_year": 2025,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12007350"
+  },
+  "doi": "10.1186/s13059-025-03574-x",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1186/s13059-025-03574-x",
+   "title": "Zero-shot evaluation reveals limitations of single-cell foundation models",
+   "journal": "Genome Biology",
+   "year": 2025,
+   "year_print": null,
+   "year_online": 2025,
+   "authors": [
+    "Kedzierska Kasia Z.",
+    "Crawford Lorin",
+    "Amini Ava P.",
+    "Lu Alex X."
+   ],
+   "abstract": "Abstract Foundation models such as scGPT and Geneformer have not been rigorously evaluated in a setting where they are used without any further training (i.e., zero-shot). Understanding the performance of models in zero-shot settings is critical to applications that exclude the ability to fine-tune, such as discovery settings where labels are unknown. Our evaluation of the zero-shot performance of Geneformer and scGPT suggests that, in some cases, these models may face reliability challenges and could be outperformed by simpler methods. Our findings underscore the importance of zero-shot evaluations in development and deployment of foundation models in single-cell research.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 193,
+   "url": "https://doi.org/10.1186/s13059-025-03574-x",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1038/s41592-025-02772-6",
+   "topic": "A3_models",
+   "claimed_title": "Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines",
+   "claimed_year": 2025,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12328236"
+  },
+  "doi": "10.1038/s41592-025-02772-6",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1038/s41592-025-02772-6",
+   "title": "Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines",
+   "journal": "Nature Methods",
+   "year": 2025,
+   "year_print": 2025,
+   "year_online": 2025,
+   "authors": [
+    "Ahlmann-Eltze Constantin",
+    "Huber Wolfgang",
+    "Anders Simon"
+   ],
+   "abstract": "Abstract Recent research in deep-learning-based foundation models promises to learn representations of single-cell data that enable prediction of the effects of genetic perturbations. Here we compared five foundation models and two other deep learning models against deliberately simple baselines for predicting transcriptome changes after single or double perturbations. None outperformed the baselines, which highlights the importance of critical benchmarking in directing and evaluating method development.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 315,
+   "url": "https://doi.org/10.1038/s41592-025-02772-6",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1093/bioinformatics/btaf317",
+   "topic": "A3_models",
+   "claimed_title": "Simple controls exceed best deep learning algorithms and reveal foundation model effectiveness for predicting genetic perturbations",
+   "claimed_year": 2025,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Simple%20controls%20exceed%20best%20deep%20learning%20algorithms%22&format=json&resultType=core"
+  },
+  "doi": "10.1093/bioinformatics/btaf317",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1093/bioinformatics/btaf317",
+   "title": "Simple controls exceed best deep learning algorithms and reveal foundation model effectiveness for predicting genetic perturbations",
+   "journal": "Bioinformatics",
+   "year": 2025,
+   "year_print": 2025,
+   "year_online": 2025,
+   "authors": [
+    "Wong Daniel R",
+    "Hill Abby S",
+    "Moccia Rob"
+   ],
+   "abstract": "Abstract Motivation Modeling genetic perturbations and their effect on the transcriptome is a key area of pharmaceutical research. Due to the complexity of the transcriptome, there has been much excitement and development in deep learning (DL) because of its ability to model complex relationships. In particular, the transformer-based foundation model paradigm emerged as the gold-standard of predicting post-perturbation responses. However, understanding these increasingly complex models and evaluating their practical utility is lacking, along with simple but appropriate benchmarks to compare predictive methods. Results Here, we present a simple baseline method that outperforms both state of the art (SOTA) in DL and other proposed simpler neural architectures, setting a necessary benchmark to evaluate in the field of post-perturbation prediction. We also elucidate the utility of foundation models for the task of post-perturbation prediction via generalizable fine-tuning experiments that can be translated to different applications of transformer-based foundation models to tasks of interest. Furthermore, we provide a corrected version of a popular dataset used for benchmarking perturbation prediction models. Our hope is that this work will properly contextualize further development of DL models in the perturbation space with necessary control procedures. Availability and implementation All source code is available at: https://github.com/pfizer-opensource/perturb_seq. The DOI is 10.5281/zenodo.15352937.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Oxford University Press (OUP)",
+   "cited_by": 35,
+   "url": "https://doi.org/10.1093/bioinformatics/btaf317",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1038/s41587-026-03307-w",
+   "topic": "A3_models",
+   "claimed_title": "Deep learning perturbation models can outperform baselines on calibrated metrics",
+   "claimed_year": 2026,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1038/s41587-026-03307-w%22&format=json&resultType=core"
+  },
+  "doi": "10.1038/s41587-026-03307-w",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1038/s41587-026-03307-w",
+   "title": "Deep learning perturbation models can outperform baselines on calibrated metrics",
+   "journal": "Nature Biotechnology",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Miller Henry E.",
+    "Mejia Gabriel M.",
+    "Leblanc Francis J. A.",
+    "Swain Brendan",
+    "Wang Bo",
+    "de Lima Camillo Lucas Paulo"
+   ],
+   "abstract": "Abstract Recent benchmarks report that deep-learning-based genetic perturbation models fail to outperform uninformative baselines. Here we introduce a positive control baseline and metric calibration framework, showing—across 14 datasets and 18 metrics—that common benchmarking metrics (for example, mean squared error and Pearson Δ ) are frequently miscalibrated, with reduced sensitivity to measure positive model performance. Under well-calibrated metrics, we find that deep-learning-based genetic perturbation models can outperform uninformative baselines.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 19,
+   "url": "https://doi.org/10.1038/s41587-026-03307-w",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.64898/2026.10.12.758421",
+   "topic": "A3_models",
+   "claimed_title": "Benchmarking single-cell foundation models reveals an advantage in the low-data regime for cell-type and disease-state prediction",
+   "claimed_year": 2026,
+   "source_url": "https://www.biorxiv.org/content/10.64898/2026.10.12.758421v1"
+  },
+  "doi": "10.64898/2026.10.12.758421",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.64898/2026.10.12.758421",
+   "title": "Benchmarking single-cell foundation models reveals an advantage in the low-data regime for cell-type and disease-state prediction",
+   "journal": "bioRxiv",
+   "year": 2026,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Benhayon Haya",
+    "Danziger Michael M.",
+    "Ben-Zvi Danny",
+    "Rosen-Zvi Michal"
+   ],
+   "abstract": "Abstract Single-cell foundation models perform well on cell-type classification, but their value for disease-state prediction and their advantage over classical representations remains unclear. We benchmarked cell-representations from four foundation models using logistic regression, on 868 disease-prediction tasks (82 datasets) and 65 cell-type datasets from CELLxGENE. With full data, the baseline (lognormalized counts) outperformed the best model (TranscriptFormer-Sapiens) for cell type and matched it for disease. However, with few labeled cells, TranscriptFormer-Sapiens significantly outperformed the baseline in both tasks up to ∼ 10 2 samples per class. Our comprehensive zero-shot benchmark identifies the data-scarce regime as a domain where Single-cell foundation models truly show advantage.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 0,
+   "url": "https://doi.org/10.64898/2026.10.12.758421",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.64898/2026.02.11.705358",
+   "topic": "A3_models",
+   "claimed_title": "Parameter-free representations outperform single-cell foundation models on downstream benchmarks",
+   "claimed_year": 2026,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12918925"
+  },
+  "doi": "10.64898/2026.02.11.705358",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.64898/2026.02.11.705358",
+   "title": "Simple models outperform single-cell foundation models on downstream benchmarks",
+   "journal": "bioRxiv",
+   "year": 2026,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Souza Huan",
+    "Mehta Pankaj"
+   ],
+   "abstract": "Abstract Single-cell RNA sequencing (scRNA-seq) data exhibit strong and reproducible statistical structure. This has motivated the development of large-scale foundation models, such as TranscriptFormer, that use transformer-based architectures to learn a generative model for gene expression by embedding genes into a latent vector space. These embeddings have been used to obtain state-of-the-art (SOTA) performance on downstream tasks such as cell-type classification, disease-state prediction, and cross-species learning. Here, we ask whether similar performance can be achieved without utilizing computationally intensive deep learning-based representations. Using simple, interpretable pipelines that rely on careful normalization and linear methods, we obtain SOTA or near SOTA performance across multiple benchmarks commonly used to evaluate single-cell foundation models, including outperforming foundation models on out-of-distribution tasks involving novel cell types and organisms absent from the training data. Our findings highlight the need for rigorous benchmarking and suggest that the biology of cell identity can be captured by simple linear representations of single cell gene expression data.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 3,
+   "url": "https://doi.org/10.64898/2026.02.11.705358",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 0.811,
+  "flags": [
+   "title_mismatch",
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.1038/s41467-026-72570-x",
+   "topic": "A3_models",
+   "claimed_title": "SCMBench: benchmarking domain-specific and foundation models for single-cell multi-omics data integration",
+   "claimed_year": 2026,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22SCMBench%22&format=json&resultType=core"
+  },
+  "doi": "10.1038/s41467-026-72570-x",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1038/s41467-026-72570-x",
+   "title": "SCMBench: benchmarking domain-specific and foundation models for single-cell multi-omics data integration",
+   "journal": "Nature Communications",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Wang Yixuan",
+    "Fan Yimin",
+    "Wang Xuesong",
+    "Yu Tingyang",
+    "Zong Yongshuo",
+    "Liu Xinyuan",
+    "Zhong Gaoyang",
+    "Liu Meitong",
+    "Li Qing",
+    "Lee Kin Hei",
+    "Dallakyan Khachatur",
+    "Hu Zhichao",
+    "Qi Yaqian",
+    "Huang Junjie",
+    "Jia Gengjie",
+    "Yuan Jiao",
+    "Chan Ting-Fung",
+    "Gao Xin",
+    "King Irwin",
+    "Li Yu"
+   ],
+   "abstract": "Abstract Recent advancements in single-cell sequencing technologies have led to the generation of vast amounts of multi-omics data, spurring the development of numerous integration tools. While multi-omics integration has significantly advanced cell research, there is still a lack of comprehensive evaluations and guidelines for these tools. This study benchmarks Domain-specific Models (DMs) and Foundation Models (FMs) for multi-omics data integration, assessing 23 methods with optimized hyperparameters on integration accuracy, biomarker detection, trajectory inference, and quantitative batch effect correction. We address current gaps in assessing the efficacy and limitations of FMs compared to DMs in the multi-omics integration task. Importantly, our comprehensive analysis goes beyond basic integration accuracy, focusing on the preservation of cellular characteristics, transcriptomic biomarkers, epigenomic regulatory elements, and development trajectories. This holistic approach enables researchers to extract meaningful insights from integration results, facilitating a deeper understanding of individual cells. Generally, we find FMs fall short of state-of-the-art DMs in this field. To bridge this performance gap, we propose a lightweight adaptation strategy that enhances their effectiveness in this task. Our findings serve as a guide for researchers in selecting suitable integration methods for specific single-cell analysis objectives and provide insights for future model design.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 10,
+   "url": "https://doi.org/10.1038/s41467-026-72570-x",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1101/2024.06.18.599483",
+   "topic": "A3_models",
+   "claimed_title": "BulkRNABert: Cancer prognosis from bulk RNA-seq based language models",
+   "claimed_year": 2024,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22BulkRNABert%22&format=json&resultType=core"
+  },
+  "doi": "10.1101/2024.06.18.599483",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1101/2024.06.18.599483",
+   "title": "BulkRNABert: Cancer prognosis from bulk RNA-seq based language models",
+   "journal": "bioRxiv",
+   "year": 2024,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Gélard Maxence",
+    "Richard Guillaume",
+    "Pierrot Thomas",
+    "Cournède Paul-Henry"
+   ],
+   "abstract": "Abstract RNA sequencing (RNA-seq) has become a key technology in precision medicine, especially for cancer prognosis. However, the high dimensionality of such data may restrict classic statistical methods, thus raising the need to learn dense representations from them. Transformers models have exhibited capacities in providing representations for long sequences and thus are well suited for transcriptomics data. In this paper, we develop a pre-trained transformer-based language model through self-supervised learning using bulk RNA-seq from both non-cancer and cancer tissues, following BERT’s masking method. By probing learned embeddings from the model or using parameter-efficient fine-tuning, we then build downstream models for cancer type classification and survival time prediction. Leveraging the TCGA dataset, we demonstrate the performance of our method, BulkRNABert , on both tasks, with significant improvement compared to state-of-the-art methods in the pan-cancer setting for classification and survival analysis. We also show the transfer-learning capabilities of the model in the survival analysis setting on unseen cohorts. Code available at https://github.com/instadeepai/multiomics-open-research",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 9,
+   "url": "https://doi.org/10.1101/2024.06.18.599483",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.48550/arXiv.2610.08694",
+   "topic": "A3_models",
+   "claimed_title": "GeneICL: A Tabular Foundation Model for Bulk Transcriptomics",
+   "claimed_year": 2026,
+   "source_url": "https://arxiv.org/abs/2610.08694",
+   "note": "search agent reported the arXiv ID only; DOI resolved through DataCite"
+  },
+  "doi": "10.48550/arxiv.2610.08694",
+  "status": "ok",
+  "meta": {
+   "agency": "datacite",
+   "doi": "10.48550/arXiv.2610.08694",
+   "title": "GeneICL: A Tabular Foundation Model for Bulk Transcriptomics",
+   "journal": "arXiv",
+   "year": 2026,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Bohl, Michael",
+    "Theus, Alexander",
+    "Wissel, David",
+    "Boeva, Valentina"
+   ],
+   "abstract": "Gene expression is widely measured in biomedicine, yet clinical outcome prediction remains challenging due to high dimensionality, strong feature correlations, and limited labeled data. Large self-supervised transcriptomic foundation models often fail to outperform simple supervised baselines. Tabular foundation models offer an alternative through in-context learning, but are typically pretrained on generic synthetic data rather than transcriptomic structure. We ask whether transcriptomics-aware pretraining, rather than scale, is the missing ingredient. Towards this end, we introduce GeneICL, a 4.2M-parameter tabular foundation model combining a semi-synthetic pretraining prior built from measured bulk expression profiles with a parameter-efficient recurrent architecture. We further enable right-censored survival prediction via a training-free reduction to regression using Cox partial-likelihood residuals. We evaluate GeneICL on 80 clinical outcome-prediction tasks spanning classification, regression, and survival. Tabular foundation models consistently outperform self-supervised transcriptomic models, while GeneICL achieves the best overall rank among evaluated foundation models and tuned baselines. GeneICL does so with up to 387$\\times$ fewer parameters, no gradient updates at inference, and predictions within seconds on a laptop CPU.",
+   "type": "Preprint",
+   "subtype": "article",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "arXiv",
+   "cited_by": null,
+   "url": "https://arxiv.org/abs/2610.08694",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.1093/gpbjnl/qzaf024",
+   "topic": "A3_models",
+   "claimed_title": "scPlantLLM: A Foundation Model for Exploring Single-cell Expression Atlases in Plants",
+   "claimed_year": 2025,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22scPlantLLM%22&format=json&resultType=core"
+  },
+  "doi": "10.1093/gpbjnl/qzaf024",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1093/gpbjnl/qzaf024",
+   "title": "scPlantLLM: A Foundation Model for Exploring Single-cell Expression Atlases in Plants",
+   "journal": "Genomics, Proteomics &amp; Bioinformatics",
+   "year": 2025,
+   "year_print": 2025,
+   "year_online": 2025,
+   "authors": [
+    "Cao Guangshuo",
+    "Chao Haoyu",
+    "Zheng Wenqi",
+    "Lan Yangming",
+    "Lu Kaiyan",
+    "Wang Yueyi",
+    "Chen Ming",
+    "Zhang He",
+    "Chen Dijun"
+   ],
+   "abstract": "Abstract Single-cell RNA sequencing (scRNA-seq) provides unprecedented insights into plant cellular diversity by enabling high-resolution analyses of gene expression at the single-cell level. However, the complexity of scRNA-seq data, including challenges in batch integration, cell type annotation, and gene regulatory network (GRN) inference, demands advanced computational approaches. To address these challenges, we developed scPlantLLM, a Transformer model trained on millions of plant single-cell data points. Using a sequential pretraining strategy incorporating masked language modeling and cell type annotation tasks, scPlantLLM generates robust and interpretable single-cell data embeddings. When applied to Arabidopsis thaliana datasets, scPlantLLM excels in clustering, cell type annotation, and batch integration, achieving an accuracy of up to 0.91 in zero-shot learning scenarios. Furthermore, the model demonstrates an ability to identify biologically meaningful GRNs and subtle cellular subtypes, showcasing its potential to advance plant biology research. Compared to traditional methods, scPlantLLM outperforms in key metrics such as adjusted rand index (ARI), normalized mutual information (NMI), and silhouette score (SIL), highlighting its superior clustering accuracy and biological relevance. scPlantLLM represents a foundation model for exploring plant single-cell expression atlases, offering unprecedented capabilities to resolve cellular heterogeneity and regulatory dynamics across diverse plant systems. The code used in this study is available at https://github.com/compbioNJU/scPlantLLM.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Oxford University Press (OUP)",
+   "cited_by": 24,
+   "url": "https://doi.org/10.1093/gpbjnl/qzaf024",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1038/s41467-024-55755-0",
+   "topic": "A3_models",
+   "claimed_title": "Orthologous marker groups reveal broad cell identity conservation across plant single-cell transcriptomes",
+   "claimed_year": 2025,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1038/s41467-024-55755-0%22&format=json&resultType=core"
+  },
+  "doi": "10.1038/s41467-024-55755-0",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1038/s41467-024-55755-0",
+   "title": "Orthologous marker groups reveal broad cell identity conservation across plant single-cell transcriptomes",
+   "journal": "Nature Communications",
+   "year": 2025,
+   "year_print": null,
+   "year_online": 2025,
+   "authors": [
+    "Chau Tran N.",
+    "Timilsena Prakash Raj",
+    "Bathala Sai Pavan",
+    "Kundu Sanchari",
+    "Bargmann Bastiaan O. R.",
+    "Li Song"
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 39,
+   "url": "https://doi.org/10.1038/s41467-024-55755-0",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1186/s12864-024-10803-3",
+   "topic": "A3_models",
+   "claimed_title": "Transcriptome-based prediction for polygenic traits in rice using different gene subsets",
+   "claimed_year": 2024,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11443665"
+  },
+  "doi": "10.1186/s12864-024-10803-3",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1186/s12864-024-10803-3",
+   "title": "Transcriptome-based prediction for polygenic traits in rice using different gene subsets",
+   "journal": "BMC Genomics",
+   "year": 2024,
+   "year_print": null,
+   "year_online": 2024,
+   "authors": [
+    "Tanaka Ryokei",
+    "Kawai Tsubasa",
+    "Kawakatsu Taiji",
+    "Tanaka Nobuhiro",
+    "Shenton Matthew",
+    "Yabe Shiori",
+    "Uga Yusaku"
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 4,
+   "url": "https://doi.org/10.1186/s12864-024-10803-3",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1017/qpb.2025.10020",
+   "topic": "A3_models",
+   "claimed_title": "Meta-analysis of public RNA-sequencing data of drought and salt stresses in different phenotypes of resistant and susceptible Oryza sativa cultivars",
+   "claimed_year": 2025,
+   "source_url": "https://www.cambridge.org/core/journals/quantitative-plant-biology/article/metaanalysis-of-public-rnasequencing-data-of-drought-and-salt-stresses-in-different-phenotypes-of-resistant-and-susceptible-oryza-sativa-cultivars/F8D501C68B4967FC7151B9CD2DBCC2D8"
+  },
+  "doi": "10.1017/qpb.2025.10020",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1017/qpb.2025.10020",
+   "title": "Meta-analysis of public RNA-sequencing data of drought and salt stresses in different phenotypes of resistant and susceptible Oryza sativa cultivars",
+   "journal": "Quantitative Plant Biology",
+   "year": 2025,
+   "year_print": 2025,
+   "year_online": 2025,
+   "authors": [
+    "Shintani Mitsuo",
+    "Bono Hidemasa"
+   ],
+   "abstract": "Abstract Environmental stresses, such as drought and salt, adversely affect plant growth and crop productivity. While many studies have focused on established components of stress signaling pathways, research on unknown elements remains limited. In this study, we collected RNA sequencing (RNA-Seq) data from Oryza sativa registered in public databases and conducted a meta-analysis integrating multiple studies. We analyzed 105 paired RNA-Seq datasets from resistant or susceptible O. sativa cultivars under salt and drought conditions to identify novel stress-responsive genes with common expression changes across these datasets. A meta-analysis identified 10 genes specifically upregulated in resistant cultivars and 12 specifically upregulated in susceptible cultivars under both drought and salt conditions. Furthermore, by comparing previously identified stress-responsive genes in Arabidopsis thaliana , we explored genes potentially involved in stress response mechanisms that are conserved across plant species. The genes identified in this data-driven study may serve as targets for future research and genome editing.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Cambridge University Press (CUP)",
+   "cited_by": 8,
+   "url": "https://doi.org/10.1017/qpb.2025.10020",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.64898/2026.06.24.734352",
+   "topic": "A3_models",
+   "claimed_title": "Impacts of batch effects on the performance of machine learning classifiers across multiple studies",
+   "claimed_year": 2026,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Impacts%20of%20batch%20effects%20on%20the%20performance%20of%20machine%20learning%22&format=json&resultType=core"
+  },
+  "doi": "10.64898/2026.06.24.734352",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.64898/2026.06.24.734352",
+   "title": "Impacts of batch effects on the performance of machine learning classifiers across multiple studies",
+   "journal": "bioRxiv",
+   "year": 2026,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Raab Preston",
+    "Johnson W. Evan",
+    "Piccolo Stephen R."
+   ],
+   "abstract": "Abstract Precision medicine relies on accurate and generalizable predictions for patients across the spectrum of human diversity. Because capturing biological heterogeneity requires large sample sizes, researchers must often aggregate data from several experimental batches or independent studies. This integration allows for greater statistical power and diversity than a single study could provide, while avoiding the costs of generating massive new -omics datasets. Predictive models trained on these aggregated data are theoretically better equipped to detect subtle patterns that generalize to new data. However, this potential is frequently undermined by \"batch effects\"—systematic technical artifacts that can bias model training to predict experimental batches and shadow meaningful biological conditions. Models trained on data with batch effects can exhibit substantially degraded performance when applied to data from new batches. Statistical adjustment methods can mitigate these artifacts while preserving biological signals. To ensure these adjustments actually facilitate generalization, we emphasize the use of external, independent cohorts for rigorous validation. This chapter examines how batch effects impact predictions and compares various adjustment methods.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 0,
+   "url": "https://doi.org/10.64898/2026.06.24.734352",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.1093/nargab/lqag006",
+   "topic": "A3_models",
+   "claimed_title": "NGSTroubleFinder: a tool for detection and quantification of contamination and kinship across human NGS data",
+   "claimed_year": 2026,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12838523"
+  },
+  "doi": "10.1093/nargab/lqag006",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1093/nargab/lqag006",
+   "title": "NGSTroubleFinder: a tool for detection and quantification of contamination and kinship across human NGS data",
+   "journal": "NAR Genomics and Bioinformatics",
+   "year": 2026,
+   "year_print": 2026,
+   "year_online": 2026,
+   "authors": [
+    "Valentini Samuel",
+    "Venturelli Tecla",
+    "Gallego Xavier",
+    "Durham Lynn",
+    "Perez-Cano Laura",
+    "Guney Emre"
+   ],
+   "abstract": "Abstract Quality control constitutes a critical component of any next-generation sequencing (NGS) pipeline; however, most existing pipelines emphasize technical quality assessment (e.g. read quality, alignment metrics, duplication rates) while overlooking other equally important dimensions, such as sample identity verification, contamination detection, kinship analysis, and metadata concordance. Detecting issues like cross-sample contamination and sample swaps is essential to control data integrity. Here, we present NGSTroubleFinder, a novel tool to detect cross-sample contamination in human whole-genome and whole-transcriptome sequencing data, sample swaps, and mismatches between the reported and the inferred genetic and transcriptomic sexes. It can be run directly on BAM/CRAM files without requiring additional variant-calling steps and offers an integrated pipeline for ensuring quality control on NGS data, generated particularly within the context of clinical studies or research projects involving family members. It produces a detailed report that combines the results of its multiple analyses, including kinship, sex prediction, and contamination metrics. The tool reports extensive information on the samples, both in textual and HTML formats, including key plots for easy interpretation of the results. NGSTroubleFinder is written in Python and incorporates a custom-built parallelized pileup engine written in C, and it can be easily installed with pip. The tool source code and the models are freely available on GitHub (https://github.com/STALICLA-RnD/NGSTroubleFinder), and a containerized version is available on Docker Hub (https://hub.docker.com/r/staliclarnd/ngstroublefinder).",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Oxford University Press (OUP)",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1093/nargab/lqag006",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.34133/csbj.0039",
+   "topic": "A3_models",
+   "claimed_title": "Artificial Intelligence in Bulk RNA-Seq: Challenges and Potential Solutions",
+   "claimed_year": 2026,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Artificial%20intelligence%20in%20bulk%20RNA-seq%3A%20challenges%20and%20potential%20solutions%22&format=json&resultType=core",
+   "note": "search agent flagged the DOI prefix as unusual for this journal"
+  },
+  "doi": "10.34133/csbj.0039",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.34133/csbj.0039",
+   "title": "Artificial Intelligence in Bulk RNA-Seq: Challenges and Potential Solutions",
+   "journal": "Computational and Structural Biotechnology Journal",
+   "year": 2026,
+   "year_print": 2026,
+   "year_online": 2026,
+   "authors": [
+    "Rezapour Mostafa",
+    "Trefry Stephanie V.",
+    "Opoku Lorreta A.",
+    "Narayanan Aarthi"
+   ],
+   "abstract": "Bulk RNA sequencing (RNA-seq) produces high-dimensional gene expression data where the number of measured features greatly exceeds the number of available samples, which challenges artificial intelligence (AI)-based modeling. In this setting, models are highly susceptible to overfitting and may fail to generalize across independent datasets when feature dimensionality is not adequately controlled. Feature (gene) selection is therefore essential for reliable inference, particularly when it is performed strictly within training data to prevent information leakage. This review examines how high dimensionality and limited sample size constrain AI-based analysis of bulk RNA-seq data and surveys feature selection strategies used to address these challenges. Emphasis is placed on statistically guided, training-only frameworks, with a focus on generalized linear models with quasi-likelihood F tests and magnitude–altitude scoring (GLMQL-MAS). Across published viral infection studies, GLMQL-MAS yields compact, interpretable gene sets that support robustness, reproducibility, and cross-dataset generalization in bulk transcriptomic modeling.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "American Association for the Advancement of Science (AAAS)",
+   "cited_by": 3,
+   "url": "https://doi.org/10.34133/csbj.0039",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ }
+]

@@ -1,0 +1,163 @@
+{
+ "entries": [
+  {
+   "doi": "10.1038/s41588-026-02827-0",
+   "decision": "include",
+   "stage": "S5_alignment_quantification",
+   "priority": "A",
+   "reading": "self",
+   "short": "定量方法影响 eQTL、共定位与 TWAS 的可重复性",
+   "finding": "在 GTEx 的 48 个组织与 7 个被广泛研究的表型上，系统评估上游 RNA-seq 处理中的两个决定：定量所用的转录组参考注释，以及定量方法本身。这两个选择显著影响 eQTL 检出与基因表达预测，并显著影响下游的共定位与 TWAS 结果；不同流程结果一致的基因富集于较长的基因、异构体较多的基因和表达遗传度较高的基因。",
+   "use": "“统一重定量加注释协调会改变下游结论”的最有力证据（Nature Genetics）。直接支撑我们不混用 GEO 提供的已处理矩阵、坚持用同一条流水线重定量的做法。",
+   "caveat": "人类 GTEx；结论针对遗传关联分析，对样本身份分类的影响需要我们自己验证。"
+  },
+  {
+   "doi": "10.1186/s12864-024-10443-7",
+   "decision": "include",
+   "stage": "S13_plant_resources",
+   "priority": "B",
+   "reading": "self",
+   "short": "玉米公共转录组重比对与荟萃分析（MaizeGDB）",
+   "finding": "把 24 个公开数据集（17 个非生物胁迫、7 个生物胁迫研究）中 B73 玉米的高质量 RNA-seq 读段重新比对到新版参考基因组 B73v5，再做稳健的荟萃分析：鉴定 3,230 个胁迫响应差异基因（2,555 个响应非生物胁迫、408 个响应生物胁迫、267 个二者共有），并从网络分析中找到枢纽基因。",
+   "use": "与我们同构的玉米先例：统一重比对到同一注释再做荟萃分析。它只纳入 B73 一个背景，等于用“固定基因型”换来了可比性，从反面说明我们做品种识别的必要。",
+   "caveat": "只含 B73；荟萃分析前的样本质控细节需读全文。"
+  },
+  {
+   "doi": "10.1371/journal.pone.0353788",
+   "decision": "include",
+   "stage": "S12_downstream_interpretation",
+   "priority": "B",
+   "reading": "self",
+   "short": "edgeR 与 DESeq2 的跨研究表现",
+   "finding": "用真实与半模拟的 bulk RNA-seq 数据比较 edgeR 与 DESeq2。严格阈值下小样本时 DESeq2 找到更多差异基因，样本量增大后两者趋于一致；用各自基因集训练的分类模型中 edgeR 在 13 个对比的 9 个里 F1 更高；在 4 个独立的新冠数据集上做跨研究验证，edgeR 特异的基因给出更高的 AUC、精确率与召回率。",
+   "use": "下游生物学家在公共数据上做需要跨研究迁移的差异分析时，倾向 edgeR。可以写进我们对数据复用者的建议里。",
+   "caveat": "人类感染与纤维化数据；结论是“更保守、更可泛化”，不是普遍更优。"
+  },
+  {
+   "doi": "10.1093/nar/gkaf018",
+   "decision": "include",
+   "stage": "S12_downstream_interpretation",
+   "priority": "B",
+   "reading": "self",
+   "short": "edgeR v4",
+   "finding": "edgeR 第 4 版：支持分数计数，模型拟合改用 C 实现，拟似然流程对小计数的统计处理更准确；新增差异甲基化、差异转录本表达、差异转录本与外显子使用、相对倍数变化阈值的检验以及通路分析。",
+   "use": "我们用 Salmon 得到的是分数计数，edgeR v4 是对这类计数做差异分析的当前标准工具，可直接推荐给数据复用者。",
+   "caveat": "软件论文。"
+  },
+  {
+   "doi": "10.1186/s12879-024-09457-z",
+   "decision": "include",
+   "stage": "S12_downstream_interpretation",
+   "priority": "B",
+   "reading": "self",
+   "short": "基因集打分在 24 个队列上可复现",
+   "finding": "在 24 个转录组数据集上比较 19 个已发表的结核基因特征：用单样本基因集打分方法（ssGSEA、GSVA、PLAGE、Singscore、Zscore）得到的分数，对许多特征而言与重建的原模型预测高度相关、统计上等效，有时 PLAGE 更好。",
+   "use": "实证说明“特征／通路层面的分数，而不是逐基因列表，才是可跨队列迁移的解读层”。建议我们对外输出组织、品种相关的签名分数，而不只是基因列表。",
+   "caveat": "结核病二分类；签名本身是为外周血设计的。"
+  },
+  {
+   "doi": "10.1038/s41467-023-43017-4",
+   "decision": "include",
+   "stage": "S5_alignment_quantification",
+   "priority": "B",
+   "reading": "self",
+   "short": "EASTR：多外显子基因中的系统性比对错误",
+   "finding": "STAR、HISAT2 等常用剪接感知比对软件会在重复序列之间产生错误的剪接比对，导致 RNA-seq 分析中出现假剪接转录本；由此产生的“幽灵内含子”有的已进入广泛使用的基因组注释库。EASTR 通过检测内含子两侧序列的相似性来发现并去除假剪接比对，在人、玉米、拟南芥上提高了剪接比对精度。",
+   "use": "如果下游用户对公共读段做基因组引导的重比对，应加 EASTR 过滤。我们当前比对到 CDS、不涉及剪接，因此不受影响，这反而是 CDS 流程的一个优点。",
+   "caveat": "2023 年发表，略早于本次时间窗；作为里程碑收录。"
+  },
+  {
+   "doi": "10.1186/s13059-026-04100-3",
+   "decision": "include",
+   "stage": "S5_alignment_quantification",
+   "priority": "C",
+   "reading": "self",
+   "short": "DeepSAP：剪接接头打分改进比对",
+   "finding": "DeepSAP 把 GSNAP 的转录本引导基因组比对与基于 Transformer 的剪接接头打分结合，提高剪接接头检测、插入缺失识别与复杂剪接模式的分辨；在 Baruzzo 人类模拟基准上，剪接接头检测的平均 F1 最高，超过 DRAGEN、novoSplice、STAR、HISAT2 与 Subjunc。",
+   "use": "基因组引导比对器的最新进展。我们当前比对到 CDS，不直接适用；记录在此，以备将来需要基因组比对时参考。",
+   "caveat": "人类模拟基准。"
+  },
+  {
+   "doi": "10.1038/s41596-026-01443-w",
+   "decision": "include",
+   "stage": "S12_downstream_interpretation",
+   "priority": "C",
+   "reading": "self",
+   "short": "Salmon 加 edgeR 的差异转录本表达协议",
+   "finding": "给出用 Salmon 定量、edgeR 做差异转录本表达与差异转录本使用的完整协议；edgeR 的框架校正定量不确定性，在统计功效、错误发现率控制与计算效率上优于替代工具。定量不到 2 小时、统计不到 10 分钟。",
+   "use": "下游用户从 Salmon 输出做转录本层面分析的现成配方。",
+   "caveat": "以人类 T2T 参考为例。"
+  },
+  {
+   "doi": "10.3390/cells13171502",
+   "decision": "include",
+   "stage": "S12_downstream_interpretation",
+   "priority": "C",
+   "reading": "self",
+   "short": "基因层面聚合掩盖转录本差异",
+   "finding": "在小鼠胚胎干细胞与滋养层干细胞中，1,334 个表达的转录因子基因里有 365 个在基因层面被判定为上调，它们共表达 883 个转录本变体，其中只有 174 个（不到 20%）在转录本层面也上调；287 个下调基因的 856 个转录本里只有 153 个下调。基因层面判定为无差异的 682 个基因，其 2,215 个转录本中有 477 个（超过 21%）存在差异表达。",
+   "use": "基因层面聚合会掩盖异构体切换。对外的解读要加一句“异构体层面未分析”的说明。",
+   "caveat": "小鼠细胞，只看了转录因子基因。"
+  },
+  {
+   "doi": "10.1186/s12859-026-06632-8",
+   "decision": "include",
+   "stage": "S12_downstream_interpretation",
+   "priority": "C",
+   "reading": "self",
+   "short": "PathwayBench：伪 bulk 通路打分基准",
+   "finding": "在 8 个伪 bulk 化的单细胞病例对照数据集（5 种组织、682 个供体）上比较 ssGSEA、GSVA、z-score、AUCell、UCell 五种通路打分方法。作者发现“秩窗口截断”是丢失生物信号的双向机制：通路基因落在固定的高秩窗口之外时方法会“失明”，非通路基因挤进窗口时信号被削弱或反转；49 种模拟条件中，AUCell 在 33 种条件下返回空分数。",
+   "use": "通路打分不要一刀切：固定秩窗口的方法在稠密的 bulk 表达谱上可能返回空分数或反转。",
+   "caveat": "伪 bulk 化的单细胞数据。"
+  },
+  {
+   "doi": "10.1111/1755-0998.70137",
+   "decision": "include",
+   "stage": "S5_alignment_quantification",
+   "priority": "C",
+   "reading": "self",
+   "short": "BINge：多物种直系同源聚类",
+   "finding": "BINge 用新的直系同源建模方法构建多物种转录本簇，使参考同时包含各物种自身的表达转录本以减轻参考偏差，便于在基因层面比较跨物种的表达；评测显示其聚类效果优于并非为此设计的聚类方法。",
+   "use": "跨物种（番茄、水稻、玉米）比较时协调基因 ID 的候选方式。",
+   "caveat": "面向非模式物种的分化表达分析；是否覆盖番茄未确认。"
+  },
+  {
+   "doi": "10.3390/ijms27219398",
+   "decision": "include",
+   "stage": "S5_alignment_quantification",
+   "priority": "C",
+   "reading": "self",
+   "short": "参考转录组是被忽视的隐藏变量",
+   "finding": "用完全相同的流程，分别基于 GRCh37 与 GRCh38 的参考转录组定量公共 RNA-seq 数据：MCF7 与正常组织的比较中分别得到 15,950 与 16,348 个差异基因，其中 13,899 个共享，富集通路一致；但同一样本在两种参考下定量时，参考选择成为主要的变异来源；个别癌症相关基因（PTEN、RAD51D 等）出现依赖参考的表达差异。",
+   "use": "与 ITAG 版本混用问题同构的医学案例：参考版本必须记录并受控，生物学差异小时它的影响更明显。",
+   "caveat": "只有 4 个样本的概念验证研究。"
+  },
+  {
+   "doi": "10.1186/s13059-025-03552-3",
+   "decision": "include",
+   "stage": "S11_biological_context",
+   "priority": "C",
+   "reading": "self",
+   "short": "有真实比例参照的去卷积基准",
+   "finding": "生成包含 22 个脑组织块的多测定数据集（bulk RNA-seq、单核 RNA-seq 参考，以及用 RNAScope／免疫荧光直接测得的细胞类型比例），据此评测 6 种去卷积算法：Bisque 与 hspe 最准确。",
+   "use": "说明验证 bulk 组成估计需要匹配的真值。我们没有番茄的匹配参考，不应轻信去卷积得到的组成。",
+   "caveat": "人脑组织。"
+  },
+  {
+   "doi": "10.3390/genes17070773",
+   "decision": "include",
+   "stage": "S11_biological_context",
+   "priority": "C",
+   "reading": "self",
+   "short": "非模式生物中去卷积反映的是 mRNA 含量",
+   "finding": "用马支气管肺泡灌洗液的匹配 bulk 与单细胞数据评估去卷积：估计结果反映的是各类细胞的 mRNA 含量而不是真实细胞数，与单细胞计数的相关为中等（r = 0.62），与按 mRNA 加权的比例近乎完全一致（r = 0.98）；去卷积得到的差异基因大多与常规 bulk 分析重叠，没有提供明显的额外信息。",
+   "use": "对发育梯度上的植物组织是个提醒：所谓“组成”反映的是每类细胞的 RNA 含量，不宜直接解读为细胞数目。",
+   "caveat": "马，11 个样本。"
+  }
+ ],
+ "skipped": {
+  "10.1101/2025.05.30.656561": "预印本版本；已由正式版 10.1186/s13059-026-03988-1（Genome Biology 2026）收录并评注。",
+  "10.1111/jipb.70231": "同一 DOI 已在“比对与定量”一节评注，不重复。",
+  "10.1038/s41540-024-00386-w": "TIGER：转录因子活性推断方法，与当前模块关系较远，不补录。"
+ }
+}

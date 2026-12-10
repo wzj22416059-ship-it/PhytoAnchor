@@ -1,0 +1,33 @@
+{
+ "verified_dois": 117,
+ "included": 104,
+ "skipped": 13,
+ "preprints_included": 24,
+ "by_priority": {
+  "A": 15,
+  "B": 54,
+  "C": 35
+ },
+ "by_stage": {
+  "S1_data_acquisition": 6,
+  "S2_metadata": 18,
+  "S3_library_protocol": 6,
+  "S4_qc": 6,
+  "S5_alignment_quantification": 10,
+  "S6_depth_sampling": 2,
+  "S7_integration_normalization": 7,
+  "S8_evaluation_protocol": 11,
+  "S9_identity_fingerprint": 7,
+  "S10_prediction_models": 11,
+  "S11_biological_context": 4,
+  "S12_downstream_interpretation": 6,
+  "S13_plant_resources": 10
+ },
+ "by_year": {
+  "2023": 3,
+  "2024": 18,
+  "2025": 27,
+  "2026": 56
+ },
+ "with_abstract": 102
+}

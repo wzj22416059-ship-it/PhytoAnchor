@@ -1,0 +1,771 @@
+[
+ {
+  "input": {
+   "doi": "10.64898/2026.10.08.757652",
+   "topic": "A1_integration_eval",
+   "claimed_title": "2,234 attempts to harmonize a multi-platform B-cell lymphoma bulk transcriptomic dataset: ComBat is superior by cross-batch prediction quality",
+   "claimed_year": 2026,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.64898/2026.10.08.757652%22&resultType=core&format=json"
+  },
+  "doi": "10.64898/2026.10.08.757652",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.64898/2026.10.08.757652",
+   "title": "2,234 attempts to harmonize a multi-platform B-cell lymphoma bulk transcriptomic dataset: ComBat is superior by cross-batch prediction quality",
+   "journal": "bioRxiv",
+   "year": 2026,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Nikitin Daniil",
+    "Arakelyan Arsen"
+   ],
+   "abstract": "Abstract Background Cross-platform transcriptomic harmonization benchmarks rely on individual success metric each: correlation with a reference profile, classifier accuracy, or a composite imported from single-cell integration. We found no published study that computes multiple orthogonal metric classes over one set of harmonization approaches and measures overlapping between the best approaches by these metrics. Methods We used the 2,234 approaches of the recent real-world benchmark on 7,174 B-cell lymphoma transcriptomes. They combine 31 harmonization methods, 14 batch-removal strategies, three imputations and two post-removal settings. We assigned its 87 polarity-adjusted scoring metrics, out of 344 registered, to five classes (global, local, distributional, structural and composite) and added three biology-facing classes: within-cohort marker correlation (L), cross-batch rank agreement of a marker panel (M), and leave-one-batch-out (LOBO) prediction of lymphoma subtypes and normal B cells (N). Each class resulted in top 112 approaches (5%), and we measured overlap by the Jaccard index. Results Harmonization methods of high harshness such as quantile normalization matched different batches to the same shape of distribution but were inferior by local and global metrics. Local and composite metrics resulted in the largest overlap of best approaches (71 shared). Classes L and M, M and N shared no approach, whereas L and N shared one approach without harmonization under the rare-batches-removed strategy, and all three overlaps were significantly below the random expectation. Class N resulted in the ComBat family in 84 of its 112 places. Class M elected only 10_mnn and 12_scanorama, methods that completely corrupted biology by correlation. Conclusions Best transcriptomic harmonization approach is highly contingent on the quality metrics used, with metric classes trade-offing between each other. We provide a six-step recipe for metric classes, their thresholds and the cross-batch tests for selecting the best approaches.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 0,
+   "url": "https://doi.org/10.64898/2026.10.08.757652",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.64898/2026.09.15.751825",
+   "topic": "A1_integration_eval",
+   "claimed_title": "Benchmarking of bulk transcriptomic harmonization tools in a multi-platform B-cell lymphoma cohort identifies feature-specific quantile normalization and surrogate variable analysis as top-performing methods",
+   "claimed_year": 2026,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.64898/2026.09.15.751825%22&resultType=core&format=json"
+  },
+  "doi": "10.64898/2026.09.15.751825",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.64898/2026.09.15.751825",
+   "title": "Benchmarking of bulk transcriptomic harmonization tools in a multi-platform B-cell lymphoma cohort identifies feature-specific quantile normalization and surrogate variable analysis as top-performing methods",
+   "journal": "bioRxiv",
+   "year": 2026,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Nikitin Daniil",
+    "Borisov Nikolay",
+    "Savchenko Maria",
+    "Bobe Anatoly",
+    "Meerson Mark",
+    "Nesmelov Alexander",
+    "Harutyunyan Nazar",
+    "Paponova Svetlana",
+    "Kravets Andrey",
+    "Zaitsev Alexandr",
+    "Bagaev Alexandr",
+    "Arakelyan Arsen"
+   ],
+   "abstract": "ABSTRACT Cross-platform harmonization of bulk transcriptomic datasets remains a fundamental challenge for developing cancer biomarkers because of persistent unresolved batch effects. Most harmonization tools are benchmarked on datasets with large inter-group biological differences (for example TCGA tumor types), whereas actionable biomarker mining requires preserving subtle transcriptional distinctions between closely related diagnoses. Here we present ComboBatch, a benchmarking pipeline that evaluates the full cross-product of 14 batch-removal strategies, 3 imputation methods, 33 harmonization algorithms and 2 post-removal conditions across 7,174 samples from 88 germinal-center B-cell lymphoma cohorts spanning four transcriptomic platforms. Scoring 87 quality metrics across 2,234 harmonization approaches, we show that method choice (R 2 0.36) and batch-removal strategy (0.26) are the principal determinants of harmonization quality, whereas imputation (0.016) and post-removal (&lt;0.01) are secondary. Feature Specific Quantile Normalization and Surrogate Variable Analysis were the top methods, jointly resolving follicular lymphoma, diffuse large B-cell lymphoma and normal germinal-center B-cell differences in multi-platform and RNA-seq-only compositions, respectively. We provide a data-driven five-scenario decision tree for harmonization method selection, applicable to any retrospective multi-platform transcriptomic study. The ComboBatch pipeline is available on GitHub and can be used for harmonization, allowing bioinformaticians to utilize 33 harmonization and 3 imputation methods according to their needs. GRAPHICAL ABSTRACT",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 1,
+   "url": "https://doi.org/10.64898/2026.09.15.751825",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.1016/j.csbj.2024.12.010",
+   "topic": "A1_integration_eval",
+   "claimed_title": "Highly effective batch effect correction method for RNA-seq count data",
+   "claimed_year": 2024,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11718288"
+  },
+  "doi": "10.1016/j.csbj.2024.12.010",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1016/j.csbj.2024.12.010",
+   "title": "Highly effective batch effect correction method for RNA-seq count data",
+   "journal": "Computational and Structural Biotechnology Journal",
+   "year": 2024,
+   "year_print": 2025,
+   "year_online": 2024,
+   "authors": [
+    "Zhang Xiaoyu"
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "American Association for the Advancement of Science (AAAS)",
+   "cited_by": 25,
+   "url": "https://doi.org/10.1016/j.csbj.2024.12.010",
+   "updates": null
+  },
+  "in_library": true,
+  "title_similarity": 1.0,
+  "flags": [
+   "already_in_library"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.1371/journal.pone.0307997",
+   "topic": "A1_integration_eval",
+   "claimed_title": "Comparison and development of cross-study normalization methods for inter-species transcriptional analysis",
+   "claimed_year": 2024,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1371/journal.pone.0307997%22&resultType=core&format=json"
+  },
+  "doi": "10.1371/journal.pone.0307997",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1371/journal.pone.0307997",
+   "title": "Comparison and development of cross-study normalization methods for inter-species transcriptional analysis",
+   "journal": "PLOS ONE",
+   "year": 2024,
+   "year_print": null,
+   "year_online": 2024,
+   "authors": [
+    "Feldman Sofya",
+    "Ner-Gaon Hadas",
+    "Treister Eran",
+    "Shay Tal"
+   ],
+   "abstract": "Performing joint analysis of gene expression datasets from different experiments can present challenges brought on by multiple factors—differences in equipment, protocols, climate etc. “Cross-study normalization” is a general term for transformations aimed at eliminating such effects, thus making datasets more comparable. However, joint analysis of datasets from different species is rarely done, and there are no dedicated normalization methods for such inter-species analysis. In order to test the usefulness of cross-studies normalization methods for inter-species analysis, we first applied three cross-study normalization methods, EB, DWD and XPN, to RNA sequencing datasets from different species. We then developed a new approach to evaluate the performance of cross-study normalization in eliminating experimental effects, while also maintaining the biologically significant differences between species and conditions. Our results indicate that all normalization methods performed relatively well in the cross-species setting. We found XPN to be better at reducing experimental differences, and found EB to be better at preserving biological differences. Still, according to our in-silico experiments, in all methods it is not possible to enforce the preservation of the biological differences in the normalization process. In addition to the study above, in this work we propose a new dedicated cross-studies and cross-species normalization method. Our aim is to address the shortcoming mentioned above: in the normalization process, we wish to reduce the experimental differences while preserving the biological differences. We term our method as CSN, and base it on the performance evaluation criteria mentioned above. Repeating the same experiments, the CSN method obtained a better and more balanced conservation of biological differences within the datasets compared to existing methods. To summarize, we demonstrate the usefulness of cross-study normalization methods in the inter-species settings, and suggest a dedicated cross-study cross-species normalization method that will hopefully open the way to the development of improved normalization methods for the inter-species settings.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Public Library of Science (PLoS)",
+   "cited_by": 2,
+   "url": "https://doi.org/10.1371/journal.pone.0307997",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1186/s12859-024-05759-w",
+   "topic": "A1_integration_eval",
+   "claimed_title": "Feature-specific quantile normalization and feature-specific mean-variance normalization deliver robust bi-directional classification and feature selection performance between microarray and RNAseq data",
+   "claimed_year": 2024,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1186/s12859-024-05759-w%22&resultType=core&format=json"
+  },
+  "doi": "10.1186/s12859-024-05759-w",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1186/s12859-024-05759-w",
+   "title": "Feature-specific quantile normalization and feature-specific mean–variance normalization deliver robust bi-directional classification and feature selection performance between microarray and RNAseq data",
+   "journal": "BMC Bioinformatics",
+   "year": 2024,
+   "year_print": null,
+   "year_online": 2024,
+   "authors": [
+    "Skubleny Daniel",
+    "Ghosh Sunita",
+    "Spratlin Jennifer",
+    "Schiller Daniel E.",
+    "Rayat Gina R."
+   ],
+   "abstract": "Abstract Background Cross-platform normalization seeks to minimize technological bias between microarray and RNAseq whole-transcriptome data. Incorporating multiple gene expression platforms permits external validation of experimental findings, and augments training sets for machine learning models. Here, we compare the performance of Feature Specific Quantile Normalization (FSQN) to a previously used but unvalidated and uncharacterized method we label as Feature Specific Mean Variance Normalization (FSMVN). We evaluate the performance of these methods for bidirectional normalization in the context of nested feature selection. Results FSQN and FSMVN provided clinically equivalent bidirectional model performance with and without feature selection for colon CMS and breast PAM50 classification. Using principal component analysis, we determine that these methods eliminate batch effects related to technological platforms. Without feature selection, no statistical difference was identified between the performance of FSQN and FSMVN of cross-platform data compared to within-platform distributions. Under optimal feature selection conditions, balanced accuracy was FSQN and FSMVN were statistically equivalent to the within-platform distribution performance in multivariable linear regression analysis. FSQN and FSMVN also provided similar performance to within-platform distributions as the number of selected genes used to create models decreases. Conclusions In the context of generating supervised machine learning classifiers for molecular subtypes, FSQN and FSMVN are equally effective. Under optimal modeling conditions, FSQN and FSMVN provide equivalent model accuracy performance on cross-platform normalization data compared to within-platform data. Using cross-platform data should still be approached with caution as subtle performance differences may exist depending on the classification problem, training, and testing distributions.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 10,
+   "url": "https://doi.org/10.1186/s12859-024-05759-w",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1371/journal.pone.0357585",
+   "topic": "A1_integration_eval",
+   "claimed_title": "High AUROC can mask decision failure in sepsis transcriptomic classifiers: Preprocessing stability outweighs post hoc calibration across cohorts",
+   "claimed_year": 2026,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1371/journal.pone.0357585%22&resultType=core&format=json"
+  },
+  "doi": "10.1371/journal.pone.0357585",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1371/journal.pone.0357585",
+   "title": "High AUROC can mask decision failure in sepsis transcriptomic classifiers: Preprocessing stability outweighs post hoc calibration across cohorts",
+   "journal": "PLOS One",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Zheng Hongwei",
+    "Chen Wenbiao"
+   ],
+   "abstract": "Background High AUROC is often taken as evidence that a transcriptomic classifier is promising, but rank discrimination can conceal fixed-threshold failure after cohort or platform transfer. Methods We benchmarked four GEO whole-blood cohorts: GSE65682 for discovery, GSE95233 for external microarray validation, GSE154918 for cross-platform RNA-seq validation, and GSE28750 for non-infectious inflammation stress testing. We compared logistic-regression workflows using training-derived standard scaling, training-derived robust scaling, sample-wise rank normalization with training-derived scaling, and robust scaling using unsupervised external-cohort reference statistics. Internal performance used five-fold cross-validation with fold-contained imputation and scaling. External uncertainty used 2,000 stratified bootstrap replicates. Results Internal discrimination was very high for all strategies, but external validation revealed threshold collapse for training-derived standard and robust scaling. In GSE154918, both had balanced accuracy 0.50 at the 0.5 threshold despite very high AUROC, equivalent to random classification at that fixed threshold. The strict-inductive sample-rank strategy preserved fixed-threshold performance across external cohorts (balanced accuracy 0.95–1.00). Robust external-cohort adaptation also performed well (0.95–1.00) but uses unlabeled external-cohort distribution statistics and is therefore reported as adaptation rather than fixed single-sample transfer. Calibration and regularization sensitivity did not rescue the failing training-derived scaling strategies. In the sepsis-versus-non-infectious-inflammation stress test, robust external-cohort adaptation had the highest observed balanced accuracy (0.80, 95% CI 0.61–0.95), but its difference from sample-rank normalization was uncertain in paired bootstrap analysis. Conclusions High AUROC can mask fixed-threshold failure in sepsis transcriptomic classifiers. In this benchmark, strict-inductive sample-rank normalization was the most stable fixed external strategy, while robust external-cohort scaling was best interpreted as unsupervised cohort adaptation whose reliability depends on external reference-sample availability.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Public Library of Science (PLoS)",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1371/journal.pone.0357585",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.3390/ijms27209273",
+   "topic": "A1_integration_eval",
+   "claimed_title": "What a Near-Perfect AUROC Does Not Show: Random-Panel and Label-Permutation Controls for a Sepsis Blood-Transcriptome Signature",
+   "claimed_year": 2026,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.3390/ijms27209273%22&resultType=core&format=json"
+  },
+  "doi": "10.3390/ijms27209273",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.3390/ijms27209273",
+   "title": "What a Near-Perfect AUROC Does Not Show: Random-Panel and Label-Permutation Controls for a Sepsis Blood-Transcriptome Signature",
+   "journal": "International Journal of Molecular Sciences",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Kolev Mikhail",
+    "Naskinova Irina",
+    "Lazarova Meglena",
+    "Klisurov Velin",
+    "Kalinov Hristo"
+   ],
+   "abstract": "Sepsis blood-transcriptome signatures are usually judged against healthy controls. Two questions are rarely separated: whether the classifier exceeds chance, and whether its genes outperform an arbitrary list of equal size. We tested both on public microarray data (discovery GSE65682, n = 359; validation GSE57065, n = 53), using the 9983 of 11,222 genes measurable on both platforms. A 10-gene signature was selected by nested cross-validation and applied to validation without refitting. It separated sepsis from health perfectly (area under the receiver operating characteristic curve, AUROC, 1.000). The pipeline exceeded chance: no label permutation in 1000 matched it (p = 0.001). The genes did not outperform random lists: 12.5% of 2000 random 10-gene panels matched or exceeded the signature, as did 67.6% of panels drawn from the same 300 preselected candidates. Against non-infected intensive care patients, cross-fitted AUROC fell to 0.730 (95% confidence interval 0.642–0.818), unchanged after age and sex matching. At a threshold of 0.5, the cross-fitted model called 70 of these 75 patients septic. Selection was unstable: 200 bootstrap resamples gave a median of 6 genes, from 109 distinct genes. A near-perfect AUROC against healthy controls reflects an easy benchmark, not a specific gene list.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "MDPI AG",
+   "cited_by": 0,
+   "url": "https://doi.org/10.3390/ijms27209273",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1038/s41467-026-72903-w",
+   "topic": "A1_integration_eval",
+   "claimed_title": "Critical evaluation of drug response prediction models with DrEval",
+   "claimed_year": 2026,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1038/s41467-026-72903-w%22&resultType=core&format=json"
+  },
+  "doi": "10.1038/s41467-026-72903-w",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1038/s41467-026-72903-w",
+   "title": "Critical evaluation of drug response prediction models with DrEval",
+   "journal": "Nature Communications",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Bernett Judith",
+    "Iversen Pascal",
+    "Picciani Mario",
+    "Wilhelm Mathias",
+    "Baum Katharina",
+    "List Markus"
+   ],
+   "abstract": "Abstract Large-scale drug sensitivity screens have enabled training drug response prediction models based on cancer cell line omics profiles to advance personalized medicine. While model performances reported in the literature appear promising, successful translation to the clinic remains limited. In this work, we discuss key obstacles that lead to overly optimistic performance estimates of state-of-the-art models, making it challenging to track progress in the field. To address them, we present DrEval, a pipeline for unbiased, biologically meaningful evaluation of cancer drug response models. DrEval is designed as a living open-source benchmark that integrates baseline and literature models with standardized hyperparameter tuning, statistically rigorous evaluation, cross-study benchmarks, and supports ablation studies and publication-ready visualizations. Using DrEval, we show that deep learning models barely outperform a naive model that predicts only the mean drug and cell line effects, while no complex model outperforms properly tuned tree-based ensemble baselines in relevant settings.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 16,
+   "url": "https://doi.org/10.1038/s41467-026-72903-w",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1101/2025.05.12.653389",
+   "topic": "A1_integration_eval",
+   "claimed_title": "On the illusion of scRNA-seq batch effect correction",
+   "claimed_year": 2025,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1101/2025.05.12.653389%22&resultType=core&format=json"
+  },
+  "doi": "10.1101/2025.05.12.653389",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1101/2025.05.12.653389",
+   "title": "On the illusion of scRNA-seq batch effect correction",
+   "journal": "bioRxiv",
+   "year": 2025,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Codicè Francesco",
+    "Fariselli Piero",
+    "Raimondi Daniele"
+   ],
+   "abstract": "Abstract Batch correction methods in single-cell RNA sequencing are essential for removing technical variation that can otherwise lead to misleading downstream analyses. The reliability of these methods is typically evaluated using unsupervised metrics. Here, we apply a Machine Learning (ML) technique called probing, formalized as the Batch Probing Score (BPS), to empirically demonstrate across six datasets that the most popular batch correctors fail to fully remove batch signal. In most cases, the batch of origin remains clearly identifiable after correction, even though standard evaluation metrics cannot detect it. We show that existing unsupervised metrics lack the sensitivity and specificity required to capture residual batch signal, whereas ML-based approaches can still detect it. This residual signal can similarly be picked up by downstream analysis tools, potentially leading to biased results. Because BPS is supervised, it directly quantifies batch signal strength by measuring how accurately the batch of origin can be predicted for each sample. It therefore provides an upper bound on the residual ML-actionable batch signal that could otherwise remain unnoticed. Our findings suggest that probing-based metrics should become a standard for assessing batch correction methods in single-cell RNA-seq and other areas of genomics. Significance statement Batch correction is used in virtually every single-cell RNA-sequencing study, yet its effectiveness is often assumed rather than rigorously tested. Removing unwanted technical signal is fundamentally ill-posed, and our results show that widely used correction methods frequently leave substantial batch information behind. Critically, standard evaluation approaches, including visual inspection with UMAP and commonly used quantitative metrics, often fail to detect this residual signal. This means downstream analyses may still exploit technical artifacts and produce biased biological conclusions while appearing properly corrected. By introducing the Batch Probing Score, we provide a more sensitive way to expose this hidden signal. Our study raises an urgent methodological concern for the entire single-cell community and challenges a foundational assumption underlying current analysis pipelines.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 2,
+   "url": "https://doi.org/10.1101/2025.05.12.653389",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.1038/s42003-025-07947-7",
+   "topic": "A1_integration_eval",
+   "claimed_title": "Reference-informed evaluation of batch correction for single-cell omics data with overcorrection awareness",
+   "claimed_year": 2025,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1038/s42003-025-07947-7%22&resultType=core&format=json"
+  },
+  "doi": "10.1038/s42003-025-07947-7",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1038/s42003-025-07947-7",
+   "title": "Reference-informed evaluation of batch correction for single-cell omics data with overcorrection awareness",
+   "journal": "Communications Biology",
+   "year": 2025,
+   "year_print": null,
+   "year_online": 2025,
+   "authors": [
+    "Hu Xiaoyue",
+    "Li He",
+    "Chen Ming",
+    "Qian Junbin",
+    "Jiang Hangjin"
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 16,
+   "url": "https://doi.org/10.1038/s42003-025-07947-7",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1093/bioadv/vbag142",
+   "topic": "A1_integration_eval",
+   "claimed_title": "Development and comparison of evaluation metrics for batch correction reveals performance differences",
+   "claimed_year": 2026,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1093/bioadv/vbag142%22&resultType=core&format=json"
+  },
+  "doi": "10.1093/bioadv/vbag142",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1093/bioadv/vbag142",
+   "title": "Development and comparison of evaluation metrics for batch correction reveals performance differences",
+   "journal": "Bioinformatics Advances",
+   "year": 2026,
+   "year_print": 2026,
+   "year_online": 2026,
+   "authors": [
+    "Laiho Aleksi",
+    "Laitinen Marjaana",
+    "Holm Liisa",
+    "Törönen Petri"
+   ],
+   "abstract": "Abstract Motivation Batch effects are a common challenge in the analysis of biological datasets, particularly RNA-seq data. Although numerous methods exist to correct batch effects, their comparative evaluation has received limited attention. Several metrics have been proposed to assess the effectiveness of batch correction, but it is unclear how consistently these metrics reflect performance. Here, we systematically investigate differences in the behavior and sensitivity of commonly used evaluation metrics for batch effect removal. Results We compiled a set of established evaluation metrics and introduced several new metrics. These were systematically compared across multiple datasets generated using our Artificial Dilution Series approach: each dataset contained controlled levels of noise simulating batch effects, enabling quantitative assessment of each metric’s ability to discriminate between noise levels. We observed consistent differences among metrics, with those based on the F-statistic and the Davies–Bouldin index showing the strongest discriminative performance. Availability and implementation The data and codes used in this article are available in https://github.com/Aleksi95/BatchMetrics.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Oxford University Press (OUP)",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1093/bioadv/vbag142",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1038/s41564-025-01954-4",
+   "topic": "A1_integration_eval",
+   "claimed_title": "Processing-bias correction with DEBIAS-M improves cross-study generalization of microbiome-based prediction models",
+   "claimed_year": 2025,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1038/s41564-025-01954-4%22&resultType=core&format=json"
+  },
+  "doi": "10.1038/s41564-025-01954-4",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1038/s41564-025-01954-4",
+   "title": "Processing-bias correction with DEBIAS-M improves cross-study generalization of microbiome-based prediction models",
+   "journal": "Nature Microbiology",
+   "year": 2025,
+   "year_print": null,
+   "year_online": 2025,
+   "authors": [
+    "Austin George I.",
+    "Brown Kav Aya",
+    "ElNaggar Shahd",
+    "Park Heekuk",
+    "Biermann Jana",
+    "Uhlemann Anne-Catrin",
+    "Pe’er Itsik",
+    "Korem Tal"
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 23,
+   "url": "https://doi.org/10.1038/s41564-025-01954-4",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.64898/2026.08.05.742891",
+   "topic": "A1_integration_eval",
+   "claimed_title": "Most published human disease RNA-seq cannot be uniformly reanalyzed: a population-scale audit of reprocessability in the Gene Expression Omnibus",
+   "claimed_year": 2026,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.64898/2026.08.05.742891%22&resultType=core&format=json"
+  },
+  "doi": "10.64898/2026.08.05.742891",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.64898/2026.08.05.742891",
+   "title": "Most published human disease RNA-seq cannot be uniformly reanalyzed: a population-scale audit of reprocessability in the Gene Expression Omnibus",
+   "journal": "bioRxiv",
+   "year": 2026,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Murad Abdullah Bin"
+   ],
+   "abstract": "Abstract Background Reuse of archived transcriptomic data underpins a large and growing share of published genomics. Because differences in upstream processing confound cross-study comparison, uniform reprocessing compendia — recount3, ARCHS4, DEE2, refine.bio, Expression Atlas — are widely treated as the remedy, and their availability is routinely assumed at the point of study design. Whether that remedy is actually obtainable for the population of published disease RNA-seq has not been measured. Prior audits have characterised metadata completeness and deposition rates, but none has quantified, across the published population, what fraction of studies can be uniformly reprocessed or where in the path from publication to comparable counts that capability is lost. Results We enumerated 1,124 MeSH disease descriptors exhaustively, retrieved 16,820 human RNA-seq series from the Gene Expression Omnibus, and audited the 3,631 bulk, Illumina-platform series of at least 25 samples under three independently pre-registered, tool-enforced analysis plans. Raw reads were publicly available for 94.1% of series under a dual-route evidence standard, but only 46.7% appeared in any uniform reprocessing compendium (bounds 46.7–57.2%) and only 27.3% were usably covered at a 90% run threshold (bounds 27.3–38.8%). Of the 3,418 series whose reads are public, 991 were usably covered, leaving 71.0% of read-public series reprocessed by nothing usable . Presence overstated usability: DEE2 was present for 30.2% of series but usable for 3.4%. Design attrition was independent and severe — 24.7% met bulk primary-tissue case–control criteria, 7.4% additionally reached a minimum replication threshold counted on sample accessions, and 4.1% did so counted on distinct donors. Among the 199 series where donor identity resolves, 4.1% pass the replication criterion on donors against 15.1% on accessions, a 3.73-fold difference; across the census frame, accessions exceeded distinct donors by 2.65-fold (Manski bounds 1.09–10.77, Imbens–Manski 95% CI 1.07–11.88). Independently, 36.4% of series-to-disease attributions produced by a conventional keyword query were refuted by the curated MeSH headings of the series’ own linked publication. Conclusions Uniform reanalysis of published human disease RNA-seq is unavailable for most studies in the population audited, and the binding constraint is usable coverage rather than deposition of raw reads. The loss occurs at several independent layers with different remedies, and the coverage layer — unlike the others — is one that resource maintainers can act on. Automated retrieval further over-counts eligible studies, both by admitting designs outside scope and by assigning studies to diseases their publications do not support.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 0,
+   "url": "https://doi.org/10.64898/2026.08.05.742891",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.1093/bib/bbaf560",
+   "topic": "A1_integration_eval",
+   "claimed_title": "How far are we from the era of big data in transcriptomics? Lessons from the bacterial data in GEO",
+   "claimed_year": 2025,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1093/bib/bbaf560%22&resultType=core&format=json"
+  },
+  "doi": "10.1093/bib/bbaf560",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1093/bib/bbaf560",
+   "title": "How far are we from the era of big data in transcriptomics? Lessons from the bacterial data in GEO",
+   "journal": "Briefings in Bioinformatics",
+   "year": 2025,
+   "year_print": 2025,
+   "year_online": 2025,
+   "authors": [
+    "Escobedo-Muñoz A S",
+    "Carmona-Campos Diego",
+    "Trapaga Armando G G",
+    "Freyre-González Julio A"
+   ],
+   "abstract": "Abstract The Gene Expression Omnibus (GEO) is the largest functional genomics repository, including ~5 million entries related to the main transcriptomic technologies: microarrays and RNA-seq. This amount of data has the potential to be reused in large-scale meta-analysis, such as those in bacterial systems biology, where the landscape of biological conditions is wider and more diverse than any individual experiment alone. Notwithstanding the accelerated growth in RNA-seq experiments, microarray still accounts for ~48% of bacterial transcriptomic entries in GEO, highlighting the need to revalue this data. Therefore, in this work, we assess the current state of bacterial microarray and RNA-seq data and metadata. We report diverse inconsistencies in both the GEO metadata documentation and community usage, limiting the automated access to biological context essential for high-throughput analysis interpretation. Additionally, while access to and analysis of RNA-seq data are topics widely discussed by the community, microarray data processing and normalization present challenges that need to be addressed for the proper data integration into large-scale reanalysis. Thus, we delve into the availability and processability of bacterial microarray data in GEO, showing a complex panorama where the lack of standard formats limits our reusability potential to at least 44% of the ~45 000 microarray entries. We conclude that GEO transcriptomic data and metadata should be viewed as valuable resources that require ongoing revision and maintenance. Finally, we propose a series of guidelines to enhance the Findability, Accessibility, Interoperability, and Reusability of GEO, thereby taking a step forward into the era of big data.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Oxford University Press (OUP)",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1093/bib/bbaf560",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1186/s13059-026-04213-9",
+   "topic": "A1_integration_eval",
+   "claimed_title": "Updates to the reference genome alter the detection and direction of genes differentially expressed in Alzheimer's disease",
+   "claimed_year": 2026,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1186/s13059-026-04213-9%22&resultType=core&format=json"
+  },
+  "doi": "10.1186/s13059-026-04213-9",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1186/s13059-026-04213-9",
+   "title": "Updates to the reference genome alter the detection and direction of genes differentially expressed in Alzheimer’s disease",
+   "journal": "Genome Biology",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Lund Anina N.",
+    "Thompson Ryan C.",
+    "Wang Ying-Chich",
+    "Shah Hardik",
+    "Roussos Panos",
+    "Sebra Robert",
+    "Nadkarni Girish N.",
+    "Nestler Eric J.",
+    "Charney Alexander W.",
+    "Beckmann Noam D."
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1186/s13059-026-04213-9",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1038/s41467-026-73663-3",
+   "topic": "A1_integration_eval",
+   "claimed_title": "Benchmarking genome choice in functional genomics analyses",
+   "claimed_year": 2026,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1038/s41467-026-73663-3%22&resultType=core&format=json"
+  },
+  "doi": "10.1038/s41467-026-73663-3",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1038/s41467-026-73663-3",
+   "title": "Benchmarking genome choice in functional genomics analyses",
+   "journal": "Nature Communications",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Macias-Velasco Juan F.",
+    "Zhuo Xiaoyu",
+    "Tomlinson Chad",
+    "Belter Eddie A.",
+    "Kremitzki Milinn",
+    "Albracht Derek",
+    "Lindsay Tina",
+    "Xing Xiaoyun",
+    "Tekkey Nina",
+    "Zhang Wenjin",
+    "Garza John E.",
+    "Xu Zheng",
+    "Xin Zilan",
+    "Fu Qichen",
+    "Lawson Heather A.",
+    "Stitziel Nathan O.",
+    "Fulton Robert S.",
+    "Li Daofeng",
+    "Human Pangenome Reference Consortium",
+    "Wang Ting"
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 5,
+   "url": "https://doi.org/10.1038/s41467-026-73663-3",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1038/s41525-026-00585-w",
+   "topic": "A1_integration_eval",
+   "claimed_title": "",
+   "claimed_year": 2026,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+   "note": "GANomics; excluded by the search agent (needs paired bridging profiles); abstract not read"
+  },
+  "doi": "10.1038/s41525-026-00585-w",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1038/s41525-026-00585-w",
+   "title": "GANomics: bridging legacy and modern transcriptomic platforms for clinical applications",
+   "journal": "npj Genomic Medicine",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Wu Leihong",
+    "Salman Hadi",
+    "Tong Weida"
+   ],
+   "abstract": "Abstract The evolution of transcriptomic technologies requires effective translation between legacy and modern platforms to fully leverage historical data. We present GANomics, a generative adversarial network (GAN) framework that enables bidirectional translation between microarray and RNA-seq data using a small number of samples profiled by both technologies. By integrating paired and unpaired samples through a pair-aware feedback loss, GANomics enforces one-to-one transcript mappings while preserving global gene expression distributions. Applied to a neuroblastoma cohort ( n = 498; 10,042 genes) and benchmarked against six alternative methods, GANomics achieved high per-sample correlations ( &gt; 0.96) between real and synthetic data with as few as ten paired profiles. With fifty paired profiles, it accurately recapitulated differential expression, maintained pathway-level rankings, and enabled a cross-platform classifier to transfer comparable to real data. Consistent performance across five additional benchmark datasets confirmed its robustness. By bridging legacy and contemporary transcriptomic data while retaining biological consistency, GANomics facilitates scalable data integration for biomarker reuse and the expansion of transcriptomic resources in clinical applications.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1038/s41525-026-00585-w",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": null,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1016/j.xgen.2026.101326",
+   "topic": "A1_integration_eval",
+   "claimed_title": "",
+   "claimed_year": 2026,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+   "note": "population-descriptor metadata gaps in SRA; abstract not read"
+  },
+  "doi": "10.1016/j.xgen.2026.101326",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1016/j.xgen.2026.101326",
+   "title": "Reporting and representation of population descriptors in public RNA-seq databases",
+   "journal": "Cell Genomics",
+   "year": 2026,
+   "year_print": 2026,
+   "year_online": null,
+   "authors": [
+    "Gallego Romero Irene",
+    "Rodenberg Grace",
+    "Arner Audrey M.",
+    "Li Lani",
+    "Beasley Isobel J.",
+    "Rossow Ryan",
+    "Ryan Nicholas",
+    "Wang Selina",
+    "Lea Amanda J."
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Elsevier BV",
+   "cited_by": 1,
+   "url": "https://doi.org/10.1016/j.xgen.2026.101326",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": null,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.64898/2026.03.19.712873",
+   "topic": "A1_integration_eval",
+   "claimed_title": "",
+   "claimed_year": 2026,
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+   "note": "PanXpress pan-transcriptome quantification; abstract not read"
+  },
+  "doi": "10.64898/2026.03.19.712873",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.64898/2026.03.19.712873",
+   "title": "PanXpress: Gene expression quantification with a pan-transcriptomic gapped k-mer index",
+   "journal": "bioRxiv",
+   "year": 2026,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Alves Ferreira Inês",
+    "Zentgraf Jens",
+    "Schmitz Johanna Elena",
+    "Rahmann Sven"
+   ],
+   "abstract": "Abstract Motivation Most existing workflows for quantifying bacterial gene expression from RNA-seq data rely on mapping reads to a (single) reference transcriptome, typically ignoring strain-level variation. When samples contain unknown or mixed strains, these workflows may introduce reference bias and fail to accurately capture strain-specific gene expression. Pan-transcriptomic approaches address this issue by using pan-transcriptomes as references, but existing solutions require multiple steps for pan-transcriptome construction, indexing, and expression quantification. Results We introduce PanXpress, a unified framework for bacterial pantranscriptomics that performs pantranscriptome construction and indexing directly from genomic FASTA and GFF annotation files, alignment-free mapping of reads to genes from FASTQ samples, and gene expression quantification. The index, a multi-way Cuckoo hash table storing gapped k -mers with associated genes, preserves diversity on the k -mer level. Using simulated RNA-seq data from a mixture of Pseudomonas aeruginosa strains, PanXpress achieves mapping recall comparable to alignment-based methods such as Bowtie2 with higher precision and obtains accurate gene expression and log fold change estimates. On real P. aeruginosa RNA-seq data, using PanXpress’ pantranscriptomic reference increases the proportion of mapped reads and discovered expressed genes. The index of PanXpress is smaller than that of other tools and it provides faster analysis with consistent results, compared to other tools (Salmon, Kallisto, Bowtie2). PanXpress is thus an accurate and efficient method for bacterial gene expression analysis in complex samples. Availability PanXpress is available at https://gitlab.com/rahmannlab/panxpress . Contact sven.rahmann@uni-saarland.de",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 0,
+   "url": "https://doi.org/10.64898/2026.03.19.712873",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": null,
+  "flags": [
+   "preprint"
+  ]
+ }
+]

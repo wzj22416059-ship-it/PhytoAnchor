@@ -1,0 +1,703 @@
+[
+ {
+  "input": {
+   "doi": "10.1093/bib/bbad535",
+   "topic": "A6_metadata",
+   "claimed_title": "ChIP-GPT: a managed large language model for robust data extraction from biomedical database records",
+   "claimed_year": 2024,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10840379"
+  },
+  "doi": "10.1093/bib/bbad535",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1093/bib/bbad535",
+   "title": "ChIP-GPT: a managed large language model for robust data extraction from biomedical database records",
+   "journal": "Briefings in Bioinformatics",
+   "year": 2024,
+   "year_print": 2024,
+   "year_online": 2024,
+   "authors": [
+    "Cinquin Olivier"
+   ],
+   "abstract": "Abstract Increasing volumes of biomedical data are amassing in databases. Large-scale analyses of these data have wide-ranging applications in biology and medicine. Such analyses require tools to characterize and process entries at scale. However, existing tools, mainly centered on extracting predefined fields, often fail to comprehensively process database entries or correct evident errors—a task humans can easily perform. These tools also lack the ability to reason like domain experts, hindering their robustness and analytical depth. Recent advances with large language models (LLMs) provide a fundamentally new way to query databases. But while a tool such as ChatGPT is adept at answering questions about manually input records, challenges arise when scaling up this process. First, interactions with the LLM need to be automated. Second, limitations on input length may require a record pruning or summarization pre-processing step. Third, to behave reliably as desired, the LLM needs either well-designed, short, ‘few-shot’ examples, or fine-tuning based on a larger set of well-curated examples. Here, we report ChIP-GPT, based on fine-tuning of the generative pre-trained transformer (GPT) model Llama and on a program prompting the model iteratively and handling its generation of answer text. This model is designed to extract metadata from the Sequence Read Archive, emphasizing the identification of chromatin immunoprecipitation (ChIP) targets and cell lines. When trained with 100 examples, ChIP-GPT demonstrates 90–94% accuracy. Notably, it can seamlessly extract data from records with typos or absent field labels. Our proposed method is easily adaptable to customized questions and different databases.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Oxford University Press (OUP)",
+   "cited_by": 21,
+   "url": "https://doi.org/10.1093/bib/bbad535",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1093/bioinformatics/btag380",
+   "topic": "A6_metadata",
+   "claimed_title": "CistromeMeta: a large language model powered tool for automated ChIP-seq metadata extraction",
+   "claimed_year": 2026,
+   "source_url": "https://academic.oup.com/bioinformatics/article/42/6/btag380/8707631"
+  },
+  "doi": "10.1093/bioinformatics/btag380",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1093/bioinformatics/btag380",
+   "title": "CistromeMeta: a large language model powered tool for automated ChIP-seq metadata extraction",
+   "journal": "Bioinformatics",
+   "year": 2026,
+   "year_print": 2026,
+   "year_online": 2026,
+   "authors": [
+    "Piccaro Nicholas",
+    "Brown Myles",
+    "Meyer Clifford"
+   ],
+   "abstract": "Abstract Summary Public repositories such as NCBI’s Gene Expression Omnibus (GEO) contain large numbers of ChIP-seq experiments, but their reuse is limited by heterogeneous free-text metadata describing target proteins, histone marks, cell lines, tissues, and disease states. We introduce CistromeMeta, a Python-based command-line tool that leverages large language models (LLMs) in a few-shot setting to automatically extract and standardize ChIP-seq metadata from GEO XML records without custom model training. The tool validates extracted terms against authoritative biological databases, including NCBI Gene, Harmonizome 3.0, AnimalTFDB 4.0, Cellosaurus, Experimental Factor Ontology, and Uberon, producing standardized outputs with official gene symbols and ontology identifiers for scalable metadata curation. Availability and implementation The Python source code is freely available at https://github.com/nickpiccaro/CistromeMetaX. An archived version of the software is available through Zenodo at DOI: 10.5281/zenodo.20244834. The tool requires Python 3.6+ and an OpenAI API key.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Oxford University Press (OUP)",
+   "cited_by": 2,
+   "url": "https://doi.org/10.1093/bioinformatics/btag380",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1093/gigascience/giaf070",
+   "topic": "A6_metadata",
+   "claimed_title": "Extraction of biological terms using large language models enhances the usability of metadata in the BioSample database",
+   "claimed_year": 2025,
+   "source_url": "https://ebi.ac.uk/europepmc/webservices/rest/search?query=%22giaf070%22&format=json"
+  },
+  "doi": "10.1093/gigascience/giaf070",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1093/gigascience/giaf070",
+   "title": "Extraction of biological terms using large language models enhances the usability of metadata in the BioSample database",
+   "journal": "GigaScience",
+   "year": 2025,
+   "year_print": 2025,
+   "year_online": 2025,
+   "authors": [
+    "Ikeda Shuya",
+    "Zou Zhaonan",
+    "Bono Hidemasa",
+    "Moriya Yuki",
+    "Kawashima Shuichi",
+    "Katayama Toshiaki",
+    "Oki Shinya",
+    "Ohta Tazro"
+   ],
+   "abstract": "Abstract BioSample is a repository of experimental sample metadata. It is a comprehensive archive that enables searches of experiments, regardless of type. However, there is substantial variability in the submitted metadata due to the difficulty in defining comprehensive rules for describing them and the limited user awareness of best practices in creating them. This inconsistency poses considerable challenges to the findability and reusability of archived data. Given the scale of BioSample, which hosts over 40 million records, manual curation is impractical. Automatic rule-based ontology mapping methods have been proposed to address this issue, but their effectiveness is limited by the heterogeneity of the metadata. Recently, large language models (LLMs) have gained attention in natural language processing and are promising tools for automating metadata curation. In this study, we evaluated the performance of LLMs in extracting cell line names from BioSample descriptions using a gold-standard dataset derived from ChIP-Atlas, a secondary database of epigenomics experiment data in which samples were manually curated. The LLM-assisted methods outperformed traditional approaches, achieving higher accuracy and coverage. We further extended them to extract information about experimentally manipulated genes from metadata when manual curation had not yet been applied in ChIP-Atlas. This also yielded successful results, including the facilitation of more precise filtering of the data and the prevention of possible misinterpretations caused by the inclusion of unintended data. These findings underscore the potential of LLMs in improving the findability and reusability of experimental data in general, which would considerably reduce the user workload and enable more effective scientific data management.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Oxford University Press (OUP)",
+   "cited_by": 25,
+   "url": "https://doi.org/10.1093/gigascience/giaf070",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1093/bioinformatics/btag166",
+   "topic": "A6_metadata",
+   "claimed_title": "Metappuccino: large language model-driven reconstruction of sequence read archive metadata for cancer research",
+   "claimed_year": 2026,
+   "source_url": "https://europepmc.org/articles/PMC13148957"
+  },
+  "doi": "10.1093/bioinformatics/btag166",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1093/bioinformatics/btag166",
+   "title": "Metappuccino: large language model-driven reconstruction of sequence read archive metadata for cancer research",
+   "journal": "Bioinformatics",
+   "year": 2026,
+   "year_print": 2026,
+   "year_online": 2026,
+   "authors": [
+    "Hak Fiona",
+    "Marchet Camille",
+    "Gautheret Daniel",
+    "Gallopin Mélina"
+   ],
+   "abstract": "Abstract Motivation High-throughput RNA sequencing has significantly advanced transcriptomic profiling in oncology. Millions of RNA-seq datasets have accumulated in public databases such as the Sequence Read Archive (SRA). However, fragmented, ambiguous, or missing metadata can severely limit accurate cohort selection, introduce bias, and delay discoveries. Results To address these issues, we introduce ‘Metappuccino’, a hybrid metadata enrichment tool built on Mistral-7B-Instruct and specialized via low-rank adaptation (LoRA). Metappuccino reconstructs 19 metadata classes (e.g. organ, disease, cell type) by combining deterministic extraction/normalization with model-based completion: 4 submission-mandatory fields are read directly from SRA/API records, while the remaining 15 classes are obtained through validated rule-based extraction when explicitly supported by the context and otherwise predicted by the LoRA-specialized model when information is missing or ambiguous. To promote robust, context-aware inference rather than memorization, we designed training and data partitioning to minimize leakage and preserve generalization. When applicable, predicted values are mapped to standardized ontologies to ensure consistent, interoperable annotations. Across our benchmarks, Metappuccino substantially improves accuracy over the base model, matches or exceeds recent larger open-source LLMs, and reduces inference time by up to two-fold relative to these baselines. By enriching under-annotated public RNA-seq records, Metappuccino increases the usability of SRA datasets for large-scale reuse, with applications that extend beyond oncology transcriptomics. Availability and implementation Metappuccino source code is available on: github.com/chumphati/Metappuccino. The fine-tuned LLM, MetappuccinoLLModel, is available on: huggingface.co/chumphati/MetappuccinoLLModel. Both repositories are released under Apache-2.0 license.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Oxford University Press (OUP)",
+   "cited_by": 1,
+   "url": "https://doi.org/10.1093/bioinformatics/btag166",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.21203/rs.3.rs-10844781/v1",
+   "topic": "A6_metadata",
+   "claimed_title": "Context-aware LLM extraction and controlled-vocabulary normalization of GEO transcriptomic sample metadata",
+   "claimed_year": 2026,
+   "source_url": "https://www.researchsquare.com/article/rs-10844781/latest"
+  },
+  "doi": "10.21203/rs.3.rs-10844781/v1",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.21203/rs.3.rs-10844781/v1",
+   "title": "Context-aware LLM extraction and controlled-vocabulary normalization of GEO transcriptomic sample metadata",
+   "journal": "Research Square",
+   "year": 2026,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Szczepaniak Mateusz",
+    "Wren Jonathan"
+   ],
+   "abstract": "Abstract Motivation Public transcriptomic repositories contain millions of samples, but reuse is limited by inconsistent depositor-provided metadata. In the Gene Expression Omnibus (GEO), biologically critical fields such as tissue, disease state and treatment are frequently encoded within heterogeneous free text descriptions, undefined abbreviations/acronyms, or implicit experimental context. Results We developed a locally deployable large language model (LLM) pipeline converting GEO sample metadata into structured Tissue, Condition and Treatment labels. It performs sample-level extraction (Phase 1), study-level contextual inference of missing labels from GSE context and sibling-sample label distributions (Phase 1b), and controlled-vocabulary entity-linking, also called concept normalization, to Medical Subject Headings (MeSH) and Cellosaurus cell-line identifiers (Phase 2), with out-of-vocabulary clustering for concepts not within these vocabularies. We evaluated 804,427 human GEO samples against other automated annotations and manually curated benchmarks for Tissue, Condition and Treatment. On the manual benchmark, the extractor labelled Tissue and Condition at 99.67% and 95.0% accuracy. Entity linking reached accuracies of 0.985, 0.993 and 0.982 (F1 = 0.993, 0.996 and 0.991) on the labels for which a controlled-vocabulary answer exists, and separately assigned an identifier at all to 80.69%, 62.91% and 23.13% of extracted labels against 31.68%, 35.01% and 7.46% for deterministic exact MeSH matching. Availability All code, evaluation and results are provided as Supplementary Data. An interactive program built from the pipeline is available at https://github.com/SciSpectator/LLM-GEO-Label-Extractor. Contact Jonathan-Wren@OMRF.org",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 0,
+   "url": "https://doi.org/10.21203/rs.3.rs-10844781/v1",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.1101/2025.06.10.658658",
+   "topic": "A6_metadata",
+   "claimed_title": "Multi-agent AI System for High Quality Metadata Curation at Scale",
+   "claimed_year": 2025,
+   "source_url": "https://www.biorxiv.org/content/10.1101/2025.06.10.658658v1"
+  },
+  "doi": "10.1101/2025.06.10.658658",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1101/2025.06.10.658658",
+   "title": "Multi-agent AI System for High Quality Metadata Curation at Scale",
+   "journal": "bioRxiv",
+   "year": 2025,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Mondal Rajdeep",
+    "Sen Manimala",
+    "Sengupta Sahana",
+    "Maity Writtik",
+    "Palapetta Shyam",
+    "Dhruw Nobal Kishor",
+    "Jha Abhishek"
+   ],
+   "abstract": "Abstract High-quality metadata is essential for downstream AI applications, yet metadata curation remains a persistent bottleneck in biomedical research. The core challenge lies in balancing quality and scalability. Manual curation delivers high quality, reliable annotations but is time-intensive and non-scalable; automated approaches, including those based on natural language processing, can scale but often fall short in accuracy and completeness. This tradeoff is particularly severe in public datasets, where metadata is frequently distributed across multiple sources for a single dataset. A notable example includes multi-omics datasets available on GEO and similar public repositories, which are often accompanied by associated publications. These supplementary sources can be leveraged to substantially enhance metadata quality, thereby supporting downstream applications such as classifier model development or the identification of biologically relevant cohorts, etc. We present a first-in-class multi-agent AI system that bridges the gap, achieving both high quality and scalability in metadata curation. Built on large-language models (LLMs), our system orchestrates a set of specialized agents that collaboratively extract, normalize, and infer critical metadata fields such as tissue, disease, cell line, sampling site, demographics, and experimental context from GEO entries, associated publications. A central orchestrator agent delegates tasks such as data retrieval, document parsing, ontology mapping, and context inference to expert sub-agents, enabling scalable, end-to-end automation. Applied to GEO data sets, a notoriously difficult metadata domain, our system achieves a 93% recall on average across 23 key fields (all original terms, normalized terms, and corresponding ontology ids) that include information about disease, tissue, treatment, donor-related information, outperforming existing automated baselines and approaches expert level quality. We also present a system that can easily scale to curate hundreds of metadata fields of interest with similar precision. This work demonstrates that an LLM-based multi-agent architecture can overcome traditional trade-offs in metadata curation, enabling both precision and scale, and offers a promising path forward for curating large public biomedical repositories for downstream AI applications.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 5,
+   "url": "https://doi.org/10.1101/2025.06.10.658658",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.1186/s13059-025-03725-0",
+   "topic": "A6_metadata",
+   "claimed_title": "The systematic assessment of completeness of public metadata accompanying omics studies in the Gene Expression Omnibus data repository",
+   "claimed_year": 2025,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12421755/"
+  },
+  "doi": "10.1186/s13059-025-03725-0",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1186/s13059-025-03725-0",
+   "title": "The systematic assessment of completeness of public metadata accompanying omics studies in the Gene Expression Omnibus data repository",
+   "journal": "Genome Biology",
+   "year": 2025,
+   "year_print": null,
+   "year_online": 2025,
+   "authors": [
+    "Huang Yu-Ning",
+    "Jaiswal Pooja Vinod",
+    "Rajes Anushka",
+    "Yadav Anushka",
+    "Yu Dottie",
+    "Liu Fangyun",
+    "Scheg Grace",
+    "Shih Emma",
+    "Boldirev Grigore",
+    "Nakashidze Irina",
+    "Sarkar Aditya",
+    "Mehta Jay Himanshu",
+    "Wang Ke",
+    "Patel Khooshbu Kantibhai",
+    "Mirza Mustafa Ali Baig",
+    "Hapani Kunali Chetan",
+    "Peng Qiushi",
+    "Ayyala Ram",
+    "Guo Ruiwei",
+    "Kapur Shaunak",
+    "Ramesh Tejasvene",
+    "Ciorbă Dumitru",
+    "Munteanu Viorel",
+    "Bostan Viorel",
+    "Dimian Mihai",
+    "Abedalthagafi Malak S.",
+    "Mangul Serghei"
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 26,
+   "url": "https://doi.org/10.1186/s13059-025-03725-0",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.21203/rs.3.rs-7820760/v1",
+   "topic": "A6_metadata",
+   "claimed_title": "FAIRness assessment of the metadata of omics datasets in online repositories",
+   "claimed_year": 2025,
+   "source_url": "https://www.researchsquare.com/article/rs-7820760/latest"
+  },
+  "doi": "10.21203/rs.3.rs-7820760/v1",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.21203/rs.3.rs-7820760/v1",
+   "title": "FAIRness assessment of the metadata of omics datasets in online repositories",
+   "journal": "Research Square",
+   "year": 2025,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Benis Nirupama",
+    "Mina Eleni",
+    "Cornet Ronald"
+   ],
+   "abstract": "Abstract Background Current omics repositories aim to make different types of omics data findable to improve data reuse. Data reuse requires sufficient metadata about the way the data was produced and processed. This is part of the \"rich metadata\" that the FAIR principles require. Adoption of these FAIR principles will make the ever-increasing amount of omics data more Findable, Accessible, Interoperable and Reusable for machines and humans. This is especially important in the rare disease domain, which often relies on the reuse of data for analysis, given the small number of patients with a specific rare disease. We used 2 methods to investigate the findability and reusability of omics datasets; a generic, automated tool that evaluates any resource for compliance with the FAIR principles and a use-case driven assessment specific to the rare-disease domain. We chose 7 repositories to test for human and machine findability and reusability. Results The metadata of omics datasets presented in the various webpages of repositories on average passed only 2 of the 10 tests done by the generic FAIR Evaluator. The main reason for the failed tests was the lack of embedded metadata for the tool we used to scrape from the webpages. The second method, where we searched for rare disease datasets, showed that there were many false positives among the search results over all repositories. This reduces the precision of the search, which on average was 0.09 with a maximum of 0.56 and a minimum of 0 over the 7 repositories tested. Conclusions Making metadata on omics repositories FAIR will allow users to find and reuse the datasets on the repositories efficiently. To achieve this, based on our analyses we recommend 5 actions the repositories could take. Providing machine-readable metadata using semantic web technologies like RDF, tagging datasets with metadata items and proper use of controlled terminologies are three actions that would vastly improve the Findability and Reusability of their datasets.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": "10.1186/s13326-026-00368-3",
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 0,
+   "url": "https://doi.org/10.21203/rs.3.rs-7820760/v1",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint",
+   "preprint_has_published_version"
+  ],
+  "published_version": {
+   "status": "ok",
+   "meta": {
+    "agency": "crossref",
+    "doi": "10.1186/s13326-026-00368-3",
+    "title": "FAIRness assessment of the metadata of omics datasets in online repositories",
+    "journal": "Journal of Biomedical Semantics",
+    "year": 2026,
+    "year_print": null,
+    "year_online": 2026,
+    "authors": [
+     "Benis Nirupama",
+     "Mina Eleni",
+     "Cornet Ronald"
+    ],
+    "abstract": "Abstract Background Current omics repositories aim to facilitate the findability of different types of omics data in order to improve data reuse. Data reuse requires sufficient metadata about how the data was produced and processed. This is part of the “rich metadata” for which the FAIR principles advocate. Adoption of these FAIR principles will make the ever-increasing amount of omics data more Findable, Accessible, Interoperable and Reusable for machines and humans. This is especially important in the rare disease domain, which often relies on the reuse of data for analysis, given the small number of patients with a specific rare disease. We investigated the findability and reusability of omics datasets in two ways; with a generic, automated tool that evaluates the metadata of a resource for compliance with the FAIR principles and with a use-case driven assessment specific to the rare-disease domain. We chose 7 repositories to test for human and machine findability and reusability. Results The metadata of omics datasets presented in the various webpages of repositories on average passed only 2 of the 10 tests done by the generic FAIR Evaluator. The main reason for the failed tests was the lack of embedded metadata on the webpages of the datasets. The second method, where we searched for rare disease datasets, showed that the results were mostly false positives over all repositories. This reduces the precision of the search, which on average was 0.09 with a maximum of 0.3 and a minimum of 0 over the 7 repositories tested. Conclusions FAIRifying metadata on omics repositories will allow users to find and reuse the datasets in the repositories efficiently. To achieve this, based on our analyses, we recommend 5 actions repositories could take. Steps like providing machine-readable metadata using semantic web technologies like RDF, using a fully semantic model and proper use of controlled terminologies would vastly improve the Findability and Reusability of datasets.",
+    "type": "journal-article",
+    "subtype": null,
+    "is_preprint": false,
+    "published_version_doi": null,
+    "publisher": "Springer Science and Business Media LLC",
+    "cited_by": 0,
+    "url": "https://doi.org/10.1186/s13326-026-00368-3",
+    "updates": null
+   }
+  }
+ },
+ {
+  "input": {
+   "doi": "10.1016/j.csbj.2025.05.020",
+   "topic": "A6_metadata",
+   "claimed_title": "Annotation of biological samples data to standard ontologies with support from large language models",
+   "claimed_year": 2025,
+   "source_url": "https://spj.science.org/doi/10.1016/j.csbj.2025.05.020"
+  },
+  "doi": "10.1016/j.csbj.2025.05.020",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1016/j.csbj.2025.05.020",
+   "title": "Annotation of biological samples data to standard ontologies with support from large language models",
+   "journal": "Computational and Structural Biotechnology Journal",
+   "year": 2025,
+   "year_print": 2025,
+   "year_online": 2025,
+   "authors": [
+    "Riquelme-García Andrea",
+    "Mulero-Hernández Juan",
+    "Fernández-Breis Jesualdo Tomás"
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "American Association for the Advancement of Science (AAAS)",
+   "cited_by": 14,
+   "url": "https://doi.org/10.1016/j.csbj.2025.05.020",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1093/bib/bbae652",
+   "topic": "A6_metadata",
+   "claimed_title": "Annotating publicly-available samples and studies using interpretable modeling of unstructured metadata (txt2onto 2.0)",
+   "claimed_year": 2024,
+   "source_url": "https://europepmc.org/"
+  },
+  "doi": "10.1093/bib/bbae652",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1093/bib/bbae652",
+   "title": "Annotating publicly-available samples and studies using interpretable modeling of unstructured metadata",
+   "journal": "Briefings in Bioinformatics",
+   "year": 2024,
+   "year_print": 2024,
+   "year_online": 2024,
+   "authors": [
+    "Yuan Hao",
+    "Hicks Parker",
+    "Ahmadian Mansooreh",
+    "Johnson Kayla A",
+    "Valtadoros Lydia",
+    "Krishnan Arjun"
+   ],
+   "abstract": "Abstract Reusing massive collections of publicly available biomedical data can significantly impact knowledge discovery. However, these public samples and studies are typically described using unstructured plain text, hindering the findability and further reuse of the data. To combat this problem, we propose txt2onto 2.0, a general-purpose method based on natural language processing and machine learning for annotating biomedical unstructured metadata to controlled vocabularies of diseases and tissues. Compared to the previous version (txt2onto 1.0), which uses numerical embeddings as features, this new version uses words as features, resulting in improved interpretability and performance, especially when few positive training instances are available. Txt2onto 2.0 uses embeddings from a large language model during prediction to deal with unseen-yet-relevant words related to each disease and tissue term being predicted from the input text, thereby explaining the basis of every annotation. We demonstrate the generalizability of txt2onto 2.0 by accurately predicting disease annotations for studies from independent datasets, using proteomics and clinical trials as examples. Overall, our approach can annotate biomedical text regardless of experimental types or sources. Code, data, and trained models are available at https://github.com/krishnanlab/txt2onto2.0.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Oxford University Press (OUP)",
+   "cited_by": 3,
+   "url": "https://doi.org/10.1093/bib/bbae652",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 0.941,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.3389/fgene.2024.1460351",
+   "topic": "A6_metadata",
+   "claimed_title": "Building a FAIR data ecosystem for incorporating single-cell transcriptomics data into agricultural genome to phenome research",
+   "claimed_year": 2024,
+   "source_url": "https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2024.1460351/full"
+  },
+  "doi": "10.3389/fgene.2024.1460351",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.3389/fgene.2024.1460351",
+   "title": "Building a FAIR data ecosystem for incorporating single-cell transcriptomics data into agricultural genome to phenome research",
+   "journal": "Frontiers in Genetics",
+   "year": 2024,
+   "year_print": null,
+   "year_online": 2024,
+   "authors": [
+    "Kapoor Muskan",
+    "Ventura Enrique Sapena",
+    "Walsh Amy",
+    "Sokolov Alexey",
+    "George Nancy",
+    "Kumari Sunita",
+    "Provart Nicholas J.",
+    "Cole Benjamin",
+    "Libault Marc",
+    "Tickle Timothy",
+    "Warren Wesley C.",
+    "Koltes James E.",
+    "Papatheodorou Irene",
+    "Ware Doreen",
+    "Harrison Peter W.",
+    "Elsik Christine",
+    "Yordanova Galabina",
+    "Burdett Tony",
+    "Tuggle Christopher K."
+   ],
+   "abstract": "Introduction The agriculture genomics community has numerous data submission standards available, but the standards for describing and storing single-cell (SC, e.g., scRNA- seq) data are comparatively underdeveloped. Methods To bridge this gap, we leveraged recent advancements in human genomics infrastructure, such as the integration of the Human Cell Atlas Data Portal with Terra, a secure, scalable, open-source platform for biomedical researchers to access data, run analysis tools, and collaborate. In parallel, the Single Cell Expression Atlas at EMBL-EBI offers a comprehensive data ingestion portal for high-throughput sequencing datasets, including plants, protists, and animals (including humans). Developing data tools connecting these resources would offer significant advantages to the agricultural genomics community. The FAANG data portal at EMBL-EBI emphasizes delivering rich metadata and highly accurate and reliable annotation of farmed animals but is not computationally linked to either of these resources. Results Herein, we describe a pilot-scale project that determines whether the current FAANG metadata standards for livestock can be used to ingest scRNA-seq datasets into Terra in a manner consistent with HCA Data Portal standards. Importantly, rich scRNA-seq metadata can now be brokered through the FAANG data portal using a semi-automated process, thereby avoiding the need for substantial expert curation. We have further extended the functionality of this tool so that validated and ingested SC files within the HCA Data Portal are transferred to Terra for further analysis. In addition, we verified data ingestion into Terra, hosted on Azure, and demonstrated the use of a workflow to analyze the first ingested porcine scRNA-seq dataset. Additionally, we have also developed prototype tools to visualize the output of scRNA-seq analyses on genome browsers to compare gene expression patterns across tissues and cell populations. This JBrowse tool now features distinct tracks, showcasing PBMC scRNA-seq alongside two bulk RNA-seq experiments. Discussion We intend to further build upon these existing tools to construct a scientist-friendly data resource and analytical ecosystem based on Findable, Accessible, Interoperable, and Reusable (FAIR) SC principles to facilitate SC-level genomic analysis through data ingestion, storage, retrieval, re-use, visualization, and comparative annotation across agricultural species.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Frontiers Media SA",
+   "cited_by": 2,
+   "url": "https://doi.org/10.3389/fgene.2024.1460351",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.48550/arXiv.2602.07805",
+   "topic": "A6_metadata",
+   "claimed_title": "MetaHQ: Harmonized, high-quality metadata annotations of public omics samples and studies",
+   "claimed_year": 2026,
+   "source_url": "https://arxiv.org/abs/2602.07805",
+   "note": "arXiv version of 10.1093/bioinformatics/btag814; kept only to record the preprint-to-publication link"
+  },
+  "doi": "10.48550/arxiv.2602.07805",
+  "status": "ok",
+  "meta": {
+   "agency": "datacite",
+   "doi": "10.48550/arXiv.2602.07805",
+   "title": "MetaHQ: Harmonized, high-quality metadata annotations of public omics samples and studies",
+   "journal": "arXiv",
+   "year": 2026,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Hicks, Parker",
+    "Valtadoros, Lydia E",
+    "Mancuso, Christopher A",
+    "Alquadoomi, Faisal",
+    "Johnson, Kayla A",
+    "Sundar, Sneha",
+    "Krishnan, Arjun"
+   ],
+   "abstract": "Public omics databases like the Gene Expression Omnibus and the Sequence Read Archive offer substantial opportunities for data reuse to address novel biomedical questions. However, it is still difficult to find samples and studies of interest since they are described by free-text metadata and lack standardized annotations. To address this issue, multiple research groups have undertaken curation efforts to add standardized annotations to large collections of these data, but these annotations are fragmented across online resources and are stored in different formats subject to varying standardization criteria, hindering the integration of annotations across sources. We developed MetaHQ to harmonize and distribute standardized metadata for public omics samples. MetaHQ comprises a database with nearly 200,000 annotations from 13 sources and a user-friendly command-line interface (CLI) to query the database and retrieve annotations. The MetaHQ CLI is deployed as a Python Package on PyPI at https://pypi.org/project/metahq-cli that accesses the MetaHQ database available at https://doi.org/10.5281/zenodo.18462463. Project source code and documentation are available at https://github.com/krishnanlab/meta-hq.",
+   "type": "Preprint",
+   "subtype": "article",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "arXiv",
+   "cited_by": null,
+   "url": "https://arxiv.org/abs/2602.07805",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.1016/j.cell.2026.08.025",
+   "topic": "A6_metadata",
+   "claimed_title": "scBaseCount: An AI agent-curated, standardized, auto-updated single-cell data repository",
+   "claimed_year": 2026,
+   "source_url": "https://www.biorxiv.org/content/10.1101/2025.02.27.640494v2"
+  },
+  "doi": "10.1016/j.cell.2026.08.025",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1016/j.cell.2026.08.025",
+   "title": "scBaseCount: An AI agent-curated, standardized, auto-updated single-cell data repository",
+   "journal": "Cell",
+   "year": 2026,
+   "year_print": 2026,
+   "year_online": null,
+   "authors": [
+    "Youngblut Nicholas D.",
+    "Carpenter Christopher",
+    "Nayebnazar Arshia",
+    "Adduri Abhinav",
+    "Shah Rohan",
+    "Ricci-Tam Chiara",
+    "Prashar Jaanak",
+    "Ilango Rajesh",
+    "Teyssier Noam",
+    "Konermann Silvana",
+    "Hsu Patrick D.",
+    "Dobin Alexander",
+    "Burke Dave P.",
+    "Goodarzi Hani",
+    "Roohani Yusuf H."
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Elsevier BV",
+   "cited_by": 15,
+   "url": "https://doi.org/10.1016/j.cell.2026.08.025",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1038/s41746-025-01670-7",
+   "topic": "A6_metadata",
+   "claimed_title": "A framework to assess clinical safety and hallucination rates of LLMs for medical text summarisation",
+   "claimed_year": 2025,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12075489"
+  },
+  "doi": "10.1038/s41746-025-01670-7",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1038/s41746-025-01670-7",
+   "title": "A framework to assess clinical safety and hallucination rates of LLMs for medical text summarisation",
+   "journal": "npj Digital Medicine",
+   "year": 2025,
+   "year_print": null,
+   "year_online": 2025,
+   "authors": [
+    "Asgari Elham",
+    "Montaña-Brown Nina",
+    "Dubois Magda",
+    "Khalil Saleh",
+    "Balloch Jasmine",
+    "Yeung Joshua Au",
+    "Pimenta Dominic"
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 563,
+   "url": "https://doi.org/10.1038/s41746-025-01670-7",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.48550/arXiv.2407.07799",
+   "topic": "A6_metadata",
+   "claimed_title": "Attribute or Abstain: Large Language Models as Long Document Assistants",
+   "claimed_year": 2024,
+   "source_url": "https://arxiv.org/abs/2407.07799",
+   "note": "arXiv DOI resolved through DataCite; EMNLP 2024 version not yet resolved"
+  },
+  "doi": "10.48550/arxiv.2407.07799",
+  "status": "ok",
+  "meta": {
+   "agency": "datacite",
+   "doi": "10.48550/arXiv.2407.07799",
+   "title": "Attribute or Abstain: Large Language Models as Long Document Assistants",
+   "journal": "arXiv",
+   "year": 2024,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Buchmann, Jan",
+    "Liu, Xiao",
+    "Gurevych, Iryna"
+   ],
+   "abstract": "LLMs can help humans working with long documents, but are known to hallucinate. Attribution can increase trust in LLM responses: The LLM provides evidence that supports its response, which enhances verifiability. Existing approaches to attribution have only been evaluated in RAG settings, where the initial retrieval confounds LLM performance. This is crucially different from the long document setting, where retrieval is not needed, but could help. Thus, a long document specific evaluation of attribution is missing. To fill this gap, we present LAB, a benchmark of 6 diverse long document tasks with attribution, and experiments with different approaches to attribution on 5 LLMs of different sizes. We find that citation, i.e. response generation and evidence extraction in one step, performs best for large and fine-tuned models, while additional retrieval can help for small, prompted models. We investigate whether the \"Lost in the Middle'' phenomenon exists for attribution, but do not find this. We also find that evidence quality can predict response quality on datasets with simple responses, but not so for complex responses, as models struggle with providing evidence for complex claims.",
+   "type": "Preprint",
+   "subtype": "article",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "arXiv",
+   "cited_by": null,
+   "url": "https://arxiv.org/abs/2407.07799",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.18653/v1/2025.bionlp-1.34",
+   "topic": "A6_metadata",
+   "claimed_title": "Overview of the ArchEHR-QA 2025 Shared Task on Grounded Question Answering from Electronic Health Records",
+   "claimed_year": 2025,
+   "source_url": "https://aclanthology.org/2025.bionlp-1.34/"
+  },
+  "doi": "10.18653/v1/2025.bionlp-1.34",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.18653/v1/2025.bionlp-1.34",
+   "title": "Overview of the ArchEHR-QA 2025 Shared Task on Grounded Question Answering from Electronic Health Records",
+   "journal": "Proceedings of the 24th Workshop on Biomedical Language Processing",
+   "year": 2025,
+   "year_print": 2025,
+   "year_online": null,
+   "authors": [
+    "Soni Sarvesh",
+    "Gayen Soumya",
+    "Demner-Fushman Dina"
+   ],
+   "abstract": null,
+   "type": "proceedings-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Association for Computational Linguistics",
+   "cited_by": 6,
+   "url": "https://doi.org/10.18653/v1/2025.bionlp-1.34",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ }
+]

@@ -1,0 +1,633 @@
+[
+ {
+  "input": {
+   "doi": "10.1016/j.xplc.2025.101618",
+   "topic": "G_gapfill",
+   "claimed_title": "A telomere-to-telomere reference genome assembly of tomato cultivar ‘Heinz 1706’",
+   "claimed_year": 2026,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=tomato+cultivar+genome+assembly+haplotype&filter=from-pub-date:2024-01-01",
+   "note": "found by my own Crossref title search"
+  },
+  "doi": "10.1016/j.xplc.2025.101618",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1016/j.xplc.2025.101618",
+   "title": "A telomere-to-telomere reference genome assembly of tomato cultivar ‘Heinz 1706’",
+   "journal": "Plant Communications",
+   "year": 2026,
+   "year_print": 2026,
+   "year_online": null,
+   "authors": [
+    "Chen Yongshun",
+    "Tian Jiaoyang",
+    "Zhao Yuhui",
+    "Zhang Jinzhe",
+    "Liang Chengzhi"
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Elsevier BV",
+   "cited_by": 5,
+   "url": "https://doi.org/10.1016/j.xplc.2025.101618",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.5511/plantbiotechnology.24.0522a",
+   "topic": "G_gapfill",
+   "claimed_title": "Near-complete genome assembly of tomato (Solanum lycopersicum) cultivar Micro-Tom",
+   "claimed_year": 2024,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=Moneymaker+tomato+genome+assembly&filter=from-pub-date:2024-01-01",
+   "note": "found by my own Crossref title search"
+  },
+  "doi": "10.5511/plantbiotechnology.24.0522a",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.5511/plantbiotechnology.24.0522a",
+   "title": "Near-complete genome assembly of tomato (&lt;i&gt;Solanum lycopersicum&lt;/i&gt;) cultivar Micro-Tom",
+   "journal": "Plant Biotechnology",
+   "year": 2024,
+   "year_print": 2024,
+   "year_online": null,
+   "authors": [
+    "Shirasawa Kenta",
+    "Ariizumi Tohru"
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Japanese Society for Plant Cell and Molecular Biology",
+   "cited_by": 25,
+   "url": "https://doi.org/10.5511/plantbiotechnology.24.0522a",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 0.908,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1093/pcp/pcag122",
+   "topic": "G_gapfill",
+   "claimed_title": "Grass Expression Atlas: an RNA-seq-based expression resource for grass species",
+   "claimed_year": 2026,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=tomato+expression+atlas+curated+public+RNA-seq&filter=from-pub-date:2024-01-01",
+   "note": "found by my own Crossref title search"
+  },
+  "doi": "10.1093/pcp/pcag122",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1093/pcp/pcag122",
+   "title": "Grass Expression Atlas: an RNA-seq-based expression resource for grass species",
+   "journal": "Plant and Cell Physiology",
+   "year": 2026,
+   "year_print": 2026,
+   "year_online": 2026,
+   "authors": [
+    "Kambara Kota",
+    "Chen Qi",
+    "Tsugama Daisuke"
+   ],
+   "abstract": "Abstract Grass Expression Atlas (GExA) is an interactive web-based resource for the rapid exploration of gene expression across diverse tissues, developmental stages, and conditions in grass species. GExA integrates publicly available RNA sequencing (RNA-seq) datasets for four millets: pearl millet (Cenchrus americanus), foxtail millet (Setaria italica), proso millet (Panicum miliaceum), and finger millet (Eleusine coracana), and includes barley (Hordeum vulgare), sorghum (Sorghum bicolor), and rice (Oryza sativa) as reference species. Public RNA-seq datasets were reanalyzed using a unified workflow for each species to obtain read counts for each gene, which were then converted into consistently formatted expression matrices in transcripts per million. The current release comprises 4753 samples from 457 BioProjects, including 987 pearl millet samples and 2216 foxtail millet samples, and is provided through a user-friendly web interface. GExA is designed for scalable expansion to additional species via the pipeline used in this study. GExA is freely available at https://www.gexa.anesc.u-tokyo.ac.jp/.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Oxford University Press (OUP)",
+   "cited_by": 2,
+   "url": "https://doi.org/10.1093/pcp/pcag122",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.7490/f1000research.1120283.1",
+   "topic": "G_gapfill",
+   "claimed_title": "Rooting for standards: Examples of capturing metadata in plants using MIAPPE based tools from the ELIXIR Plant Community",
+   "claimed_year": 2025,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=MIAPPE+minimum+information+plant+phenotyping+experiment&filter=from-pub-date:2024-01-01",
+   "note": "found by my own Crossref title search"
+  },
+  "doi": "10.7490/f1000research.1120283.1",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.7490/f1000research.1120283.1",
+   "title": "Rooting for standards: Examples of capturing metadata in plants using MIAPPE based tools from the ELIXIR Plant Community",
+   "journal": "F1000 Research Ltd",
+   "year": 2025,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Feser Manuel"
+   ],
+   "abstract": null,
+   "type": "posted-content",
+   "subtype": "other",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "F1000 Research Ltd",
+   "cited_by": 0,
+   "url": "https://doi.org/10.7490/f1000research.1120283.1",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.21203/rs.3.rs-7727500/v1",
+   "topic": "G_gapfill",
+   "claimed_title": "SNP Marker Development and DNA Fingerprinting for Pennisetum giganteum (JUJUNCAO) Based on RNA-seq",
+   "claimed_year": 2025,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=RNA-seq+sample+identity+verification+mislabeled+samples+SNP+fingerprint&filter=from-pub-date:2024-01-01",
+   "note": "found by my own Crossref title search"
+  },
+  "doi": "10.21203/rs.3.rs-7727500/v1",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.21203/rs.3.rs-7727500/v1",
+   "title": "SNP Marker Development and DNA Fingerprinting for Pennisetum giganteum (JUJUNCAO) Based on RNA-seq",
+   "journal": "Research Square",
+   "year": 2025,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Yang Dongsheng",
+    "Li Jiaqi",
+    "Liu Yulei",
+    "Wang Haiwei",
+    "Wang Minghao",
+    "Hao Shuiyuan"
+   ],
+   "abstract": "Abstract Pennisetum giganteum (JUJUNCAO) exhibits strong adaptability, substantial biomass accumulation, and a rich nutritional profile. As a high-yielding and premium-quality multipurpose grass, it can be utilized for cultivating edible and medicinal fungi, enhancing ecological conditions, and serving as livestock and poultry feed. In this study, we used 32 P. giganteum germplasm accessions to develop species-specific SNP molecular markers, investigate genetic diversity, and construct a DNA fingerprinting database. SNP primers were designed using transcriptome sequencing data from representative P. giganteum samples and applied for polymerase chain reaction (PCR) amplification across all germplasm accessions. Subsequent detection via polyacrylamide gel electrophoresis (PAGE) enabled genetic diversity analysis and DNA fingerprinting. Fifteen pairs of primers with polymorphism and clear bands were screened out from the 46 pairs of primers designed. A total of 151 polymorphic loci were detected, with an average of 10.06 polymorphic loci generated per pair of primers. The Nei’s gene diversity index of the P. giganteum germplasm accessions ranged from 0.3418 to 0.4980, with an average of 0.4732. Shannon’s diversity index ranged from 0.5253 to 0.6912, with an average of 0.6650, showing a high degree of polymorphism. Cluster analysis classified the germplasm accessions of P. giganteum into four major groups: Group I (8 accessions), Group II (12 accessions), Group III (5 accessions), and Group IV (7 accessions). A comprehensive DNA fingerprint profile for all 32 accessions was successfully established using two core primer pairs. These findings significantly enrich the molecular marker repository for P. giganteum , providing a valuable reference framework for marker development in the Pennisetum genus. This is anticipated to accelerate research progress in germplasm identification, cultivar protection, and marker-assisted breeding.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 0,
+   "url": "https://doi.org/10.21203/rs.3.rs-7727500/v1",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.1101/2025.05.26.656191",
+   "topic": "G_gapfill",
+   "claimed_title": "SNP calling, haplotype phasing and allele-specific analysis with long RNA-seq reads",
+   "claimed_year": 2025,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=genotyping+cultivar+identification+from+RNA-seq+reads+transcriptome+SNP+plants&filter=from-pub-date:2024-01-01",
+   "note": "found by my own Crossref title search"
+  },
+  "doi": "10.1101/2025.05.26.656191",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1101/2025.05.26.656191",
+   "title": "SNP calling, haplotype phasing and allele-specific analysis with long RNA-seq reads",
+   "journal": "bioRxiv",
+   "year": 2025,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Huang Neng",
+    "Human Pangenome Reference Consortium",
+    "Li Heng"
+   ],
+   "abstract": "Long-read RNA sequencing (lrRNA-seq) is a powerful technology to link transcript structures to genetic variants but such analysis is not often performed due to the lack of end-user tools. Here, we introduce longcallR for joint SNP calling, haplotype phasing, and allele-specific analysis, which achieves high accuracy on benchmark datasets. Applied to 202 human samples, longcallR identified 88 significant allele-specific splicing events per sample on average. 46% of them involved unannotated junctions.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 10,
+   "url": "https://doi.org/10.1101/2025.05.26.656191",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.1101/2025.07.23.666324",
+   "topic": "G_gapfill",
+   "claimed_title": "The efficacy and accuracy of ribosomal RNA depletion methods",
+   "claimed_year": 2025,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=poly(A)+selection+versus+ribosomal+RNA+depletion+plants+transcriptome+comparison&filter=from-pub-date:2024-01-01",
+   "note": "found by my own Crossref title search"
+  },
+  "doi": "10.1101/2025.07.23.666324",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1101/2025.07.23.666324",
+   "title": "The efficacy and accuracy of ribosomal RNA depletion methods",
+   "journal": "bioRxiv",
+   "year": 2025,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Ahmed Mohammed",
+    "Bishop Charmaine",
+    "Betancourt Andrea",
+    "Hunt Vicky",
+    "Viney Mark"
+   ],
+   "abstract": "Abstract The depletion of ribosomal RNA (rRNA) is a critical step in RNA-sequence analyses, used to enhance the detection of non-rRNA molecules, such as messenger RNAs and non-coding RNAs. However, the efficiency and potential biases introduced by different rRNA depletion methods remain poorly characterized. Here, we evaluated three commercially available rRNA depletion kits – QIAseq FastSelect, riboPOOL, Zymo-Seq RiboFree – for their performance with the parasitic nematode Strongyloides ratti . We assessed the kits’ efficiency in rRNA removal, the recovery of expressed genes and transposable elements, and the detection of spliced leader sequences and genes’ operonic organization. Zymo-Seq demonstrated the highest sensitivity and minimal bias in a measure of gene expression, while QIAseq showed the least rRNA depletion and significant differential expression biases. Our findings underscore the importance of empirical validation of rRNA depletion methods, particularly for parasites and non-model organisms, and we suggest that Zymo-Seq as the optimal choice for S. ratti and related nematodes.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1101/2025.07.23.666324",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.1093/gigascience/giag039",
+   "topic": "G_gapfill",
+   "claimed_title": "GEfetch2R : fetching single-cell/bulk RNA-seq data from public repositories to R and benchmarking the subsequent format conversion tools",
+   "claimed_year": 2026,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=benchmarking+quantification+tools+bulk+RNA-seq&filter=from-pub-date:2024-01-01",
+   "note": "found by my own Crossref title search"
+  },
+  "doi": "10.1093/gigascience/giag039",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1093/gigascience/giag039",
+   "title": "GEfetch2R : fetching single-cell/bulk RNA-seq data from public repositories to R and benchmarking the subsequent format conversion tools",
+   "journal": "GigaScience",
+   "year": 2026,
+   "year_print": 2026,
+   "year_online": 2026,
+   "authors": [
+    "Song Yabing",
+    "Wang Jianbin",
+    "Gao Jiaxin"
+   ],
+   "abstract": "Abstract Background Downloading and reanalyzing the existing single-cell RNA sequencing (scRNA-seq) data provides an efficient choice to gain clues and new insights. However, no tool can fetch the diverse scRNA-seq data types (raw data, count matrix, and processed object) distributed in various repositories, process and load the downloaded data to R, convert formats between scRNA-seq objects, and benchmark the format conversion tools. Findings Here, we present GEfetch2R, an R package with Docker image to (i) download diverse scRNA-seq data types, including raw data (SRA and ENA), count matrix (GEO, UCSC Cell Browser, and PanglaoDB), and processed objects (GEO, Zenodo, CELLxGENE, and HCA); (ii) process the downloaded data, load the count matrices/annotations/rds files to R (SeuratObject/DESeqDataSet), filter the SeuratObject based on cell metadata and genes, and dissect and extract the RData files; and (iii) convert formats between the widely used scRNA-seq objects, including SeuratObject, AnnData, SingleCellExperiment, CellDataSet/cell_data_set, and loom, and benchmark format conversion tools in terms of information kept, usability, running time, and scalability to guide the tool selection. Furthermore, GEfetch2R can also download, process, and load bulk RNA-seq raw data (SRA and ENA) and count matrices (GEO) to R (DESeqDataSet). Conclusions GEfetch2R is an R package that facilitates researchers in accessing and exploring existing gene expression data from various public repositories. It can function as a data downloader (supports all 3 scRNA-seq and 2 bulk RNA-seq data types), a data processor (processes and loads the output/downloaded count matrices and annotations to R), and an object format converter (between the widely used scRNA-seq objects).",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Oxford University Press (OUP)",
+   "cited_by": 1,
+   "url": "https://doi.org/10.1093/gigascience/giag039",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1186/s13765-026-01137-7",
+   "topic": "G_gapfill",
+   "claimed_title": "Heterogeneity-guided RNA-seq meta-analysis reveals reproducible drought-responsive genes in tomato",
+   "claimed_year": 2026,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=meta-analysis+public+tomato+RNA-seq+drought+stress+studies&filter=from-pub-date:2024-01-01",
+   "note": "found by my own Crossref title search"
+  },
+  "doi": "10.1186/s13765-026-01137-7",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1186/s13765-026-01137-7",
+   "title": "Heterogeneity-guided RNA-seq meta-analysis reveals reproducible drought-responsive genes in tomato",
+   "journal": "Applied Biological Chemistry",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Moon Hongman",
+    "Cho Hyejin",
+    "Shin Chanseok"
+   ],
+   "abstract": "Abstract Drought stress severely affects tomato ( Solanum lycopersicum L.) growth, yield, and fruit quality. Although RNA-seq has identified drought-responsive genes in tomato, differences in experimental design and stress conditions can limit the reproducibility of DEG-based results. This study performed a meta-analysis of four independent public RNA-seq datasets comprising 51 tomato leaf samples to identify drought-responsive candidate genes supported across datasets. Differential gene expression data from individual datasets were integrated with heterogeneity assessment, identifying 5,681 heterogeneity-filtered drought-responsive meta-DEGs after study-coverage and heterogeneity-based filtering. Fixed- and random-effects pooled directions agreed for 5,647 genes (99.4%), and 3,294 genes remained significant at a random-effects FDR &lt; 0.05. The prioritized candidate genes included those associated with MAPK signaling, auxin-responsive and redox regulation, phenylpropanoid, lipid, and cuticle metabolism, and proteolysis. GO enrichment of effect-size-significant meta-DEGs represented in at least three datasets identified nominally enriched terms related to protein processing, proteolysis, transport-related processes, photosynthesis, auxin response, and redox homeostasis. In ‘Micro-Tom’ plants subjected to soil-drying-induced drought stress, RT-qPCR analysis of ten representative genes revealed distinct temporal expression patterns. The drought-responsive marker genes SlPP2C3 , SlAREB1 , and SlNCED1 were also induced during progressive soil drying, providing molecular evidence of a response to irrigation withdrawal. These results demonstrate that RNA-seq-based meta-analysis combined with heterogeneity assessment can prioritize drought-responsive candidates in tomato and provide a candidate set for future functional studies.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1186/s13765-026-01137-7",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1007/s00344-025-11658-y",
+   "topic": "G_gapfill",
+   "claimed_title": "RNA-Seq Meta-Analysis Unveils Key Genes and Pathways in Rapeseed (Brassica napus L.) Responses to Drought and Heat Stress",
+   "claimed_year": 2025,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=meta-analysis+public+tomato+RNA-seq+drought+stress+studies&filter=from-pub-date:2024-01-01",
+   "note": "found by my own Crossref title search"
+  },
+  "doi": "10.1007/s00344-025-11658-y",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1007/s00344-025-11658-y",
+   "title": "RNA-Seq Meta-Analysis Unveils Key Genes and Pathways in Rapeseed (Brassica napus L.) Responses to Drought and Heat Stress",
+   "journal": "Journal of Plant Growth Regulation",
+   "year": 2025,
+   "year_print": 2025,
+   "year_online": 2025,
+   "authors": [
+    "Shahsavari Masoud",
+    "Mohammadi Valiollah",
+    "Alizadeh Bahram",
+    "Daryani Pouya"
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "cited_by": 9,
+   "url": "https://doi.org/10.1007/s00344-025-11658-y",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.1101/2024.01.21.576391",
+   "topic": "G_gapfill",
+   "claimed_title": "STAR+WASP reduces reference bias in the allele-specific mapping of RNA-seq reads",
+   "claimed_year": 2024,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=reference+bias+allele-specific+expression+SNP-aware+alignment+plants&filter=from-pub-date:2024-01-01",
+   "note": "found by my own Crossref title search"
+  },
+  "doi": "10.1101/2024.01.21.576391",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1101/2024.01.21.576391",
+   "title": "STAR+WASP reduces reference bias in the allele-specific mapping of RNA-seq reads",
+   "journal": "bioRxiv",
+   "year": 2024,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Asiimwe Rebecca",
+    "Alexander Dobin"
+   ],
+   "abstract": "Abstract Summary Allele-specific expression (ASE) is an important genetic phenomenon that impacts an individual’s phenotype and is relevant in various biological and medical contexts. Next-generation RNA sequencing technologies provide an unprecedented opportunity to measure ASE genome-wide across all heterozygous alleles expressed in a given sample. One of the major obstacles to the accurate calculation of ASE from RNA-seq data is the reference mapping bias, i.e., the preferential misalignment of the reads to the reference allele. Here, we present STAR+WASP, our reimplementation of WASP, a highly accurate algorithm for reducing the reference bias (Van De Geijn et al . 2015). We show that STAR+WASP is an order of magnitude faster than WASP while significantly reducing reference bias and providing ASE estimations similar to the original WASP algorithm. Availability and Implementation STAR+WASP is implemented within STAR as an integrated C++ module. STAR+WASP is open-source software, freely accessible at: http://code.google.com/p/rna-star/ . Contact dobin@cshl.edu Supplementary information Supplementary data are available at Bioinformatics online.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 21,
+   "url": "https://doi.org/10.1101/2024.01.21.576391",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.64898/2026.10.18.759998",
+   "topic": "G_gapfill",
+   "claimed_title": "Prediction of Systemic Lupus Erythematosus from Genotype and Gene-Expression Data: Batch Correction and Leakage-Free Evaluation",
+   "claimed_year": 2026,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=genotype+prediction+from+transcriptome+gene+expression+machine+learning+accession&filter=from-pub-date:2024-01-01",
+   "note": "found by my own Crossref title search"
+  },
+  "doi": "10.64898/2026.10.18.759998",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.64898/2026.10.18.759998",
+   "title": "Prediction of Systemic Lupus Erythematosus from Genotype and Gene-Expression Data: Batch Correction and Leakage-Free Evaluation",
+   "journal": "bioRxiv",
+   "year": 2026,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Kannan Vasudha",
+    "Karthik R",
+    "Daniel Aldis",
+    "Kandarpa Hitesh"
+   ],
+   "abstract": "Abstract Systemic Lupus Erythematosus (SLE) is a complex autoimmune disease with a strong genetic component and highly variable clinical features. Because of this heterogeneity, predicting disease status remains challenging using any single marker alone. In this study we explore two com-plementary data sources, (1) genotypes at 30 candidate SNPs in a South Indian case–control cohort ( n = 425) and (2) bulk expression of 13 genes from the same pathways, curated from six GEO series ( n = 642 SLE or control samples from 483 individuals), to investigate whether they can be used to distinguish SLE cases from healthy controls. The expression data were placed on a common log 2 scale and corrected for batch effects with mean-only ComBat. To avoid data leakage, ComBat, gene filtering, scaling and model fitting were re-estimated inside every train-ing fold, and all samples from the same individual were kept in the same fold. Performance was summarised with ROC-AUC, precision–recall AUC (PR-AUC) and the Matthews correlation coefficient (MCC) over 10 × 5-fold cross-validation, the models were interpreted with out-of-fold SHAP values, and the whole pipeline was checked with label permutations. For the SNP data, a dominant encoding with age and sex gave ROC-AUC 0.699 ± 0.052, PR-AUC 0.668 ± 0.063 and MCC 0.309 ± 0.101, but this depended on four SNPs that deviate from Hardy–Weinberg equilibrium in controls; without them the SNPs added little to age and sex (ROC-AUC 0.656). The strongest single association, at MTRR A66G, came from an excess of heterozygotes among controls, a pattern typical of genotyping error, whereas homozygous CYP1A1 M2 and COMT genotypes and CYP1A1 M4 carriers were enriched in cases, pointing to xenobiotic metabolism. The leakage-free expression classifiers reached ROC-AUC 0.837 ± 0.033 (L1-penalised logistic regression) and 0.915 ± 0.021 (XGBoost), and shuffled labels gave chance-level results, confirming that the pipeline does not leak. However, a model given only the study label reached ROC-AUC 0.857, because disease status is strongly confounded with study. Within individual studies the ROC-AUC was 0.743 (L1-LR) and 0.835 (XGBoost), and it fell to 0.46–0.74 when whole studies were held out. Lower MTR expression was the most important and most consistent expression feature, whereas two other highly ranked genes, CYP1A1 and GSTT1 , carried little signal within studies. For pooled multi-study data, leakage-free cross-validation alone does not guarantee a reliable estimate; batch–label confounding and genotype quality have to be checked directly.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 0,
+   "url": "https://doi.org/10.64898/2026.10.18.759998",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.1101/2024.06.01.596951",
+   "topic": "G_gapfill",
+   "claimed_title": "Comparing statistical learning methods for complex trait prediction from gene expression",
+   "claimed_year": 2024,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=genotype+prediction+from+transcriptome+gene+expression+machine+learning+accession&filter=from-pub-date:2024-01-01",
+   "note": "found by my own Crossref title search"
+  },
+  "doi": "10.1101/2024.06.01.596951",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1101/2024.06.01.596951",
+   "title": "Comparing statistical learning methods for complex trait prediction from gene expression",
+   "journal": "bioRxiv",
+   "year": 2024,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Arango Noah Klimkowski",
+    "Morgante Fabio"
+   ],
+   "abstract": "Abstract Accurate prediction of complex traits is an important task in quantitative genetics that has become increasingly relevant for personalized medicine. Genotypes have traditionally been used for trait prediction using a variety of methods such as mixed models, Bayesian methods, penalized regressions, dimension reductions, and machine learning methods. Recent studies have shown that gene expression levels can produce higher prediction accuracy than genotypes. However, only a few prediction methods were used in these studies. Thus, a comprehensive assessment of methods is needed to fully evaluate the potential of gene expression as a predictor of complex trait phenotypes. Here, we used data from the Drosophila Genetic Reference Panel (DGRP) to compare the ability of several existing statistical learning methods to predict starvation resistance from gene expression in the two sexes separately. The methods considered differ in assumptions about the distribution of gene effect sizes – ranging from models that assume that every gene affects the trait to more sparse models – and their ability to capture gene-gene interactions. We also used functional annotation ( i . e ., Gene Ontology (GO)) as an external source of biological information to inform prediction models. The results show that differences in prediction accuracy between methods exist, although they are generally not large. Methods performing variable selection gave higher accuracy in females while methods assuming a more polygenic architecture performed better in males. Incorporating GO annotations further improved prediction accuracy for a few GO terms of biological significance. Biological significance extended to the genes underlying highly predictive GO terms with different genes emerging between sexes. Notably, the Insulin-like Receptor ( InR ) was prevalent across methods and sexes. Our results confirmed the potential of transcriptomic prediction and highlighted the importance of selecting appropriate methods and strategies in order to achieve accurate predictions.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1101/2024.06.01.596951",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.64898/2026.01.16.699571",
+   "topic": "G_gapfill",
+   "claimed_title": "Benchmarking Next-Generation Sequencing Platforms: A Comprehensive Comparison Of Single-Cell RNA-Seq from Ultima UG 100 vs. Illumina NovaSeq X",
+   "claimed_year": 2026,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=NovaSeq+X+RNA-seq+comparison+sequencing+platform+bias&filter=from-pub-date:2024-01-01",
+   "note": "found by my own Crossref title search; claimed title abbreviated from the search hit, checked against the registry"
+  },
+  "doi": "10.64898/2026.01.16.699571",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.64898/2026.01.16.699571",
+   "title": "Benchmarking Next-Generation Sequencing Platforms: A Comprehensive Comparison Of Single-Cell RNA-Seq from Ultima UG 100 vs. Illumina NovaSeq X Plus",
+   "journal": "bioRxiv",
+   "year": 2026,
+   "year_print": null,
+   "year_online": null,
+   "authors": [
+    "Xiong Ruoyun",
+    "Patel Jaymala",
+    "Sztanka-Toth Tamas",
+    "Senel Enes",
+    "Calara-Nielsen Karl",
+    "Rajpurohit Yashoda",
+    "Altenburg Tom",
+    "Greshock Joel",
+    "Smirnov Denis",
+    "Javidi Alex"
+   ],
+   "abstract": "Abstract Single-cell RNA sequencing (scRNA-seq) has become an essential technology for dissecting cellular heterogeneity in complex biological systems, with Illumina platforms serving as the dominant NGS provider 1–3 . The recent emergence of the Ultima Genomics UG 100 platform offers a high-throughput and potentially more cost-effective alternative, warranting a rigorous comparative analysis. Here, we conducted a comprehensive head-to-head comparison of the Ultima Genomics UG 100 and Illumina NovaSeq X Plus platforms, generating deep-coverage scRNA-seq data from human PBMCs and stimulated T-cell samples. Our multi-level analysis revealed highly concordant performance in both cell type identification and gene expression. We found that both platforms robustly captured all major immune lineages and demonstrated good transcriptional agreement. Minor observed discrepancies were primarily correlated with low UMI counts, suggesting stochastic biological effects rather than technical variance. Overall, our study establishes that the Ultima UG 100 delivers performance highly comparable to the Illumina NovaSeq X Plus for single-cell transcriptomics.",
+   "type": "posted-content",
+   "subtype": "preprint",
+   "is_preprint": true,
+   "published_version_doi": null,
+   "publisher": "openRxiv",
+   "cited_by": 1,
+   "url": "https://doi.org/10.64898/2026.01.16.699571",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 0.982,
+  "flags": [
+   "preprint"
+  ]
+ },
+ {
+  "input": {
+   "doi": "10.1016/j.comtox.2024.100307",
+   "topic": "G_gapfill",
+   "claimed_title": "Evaluation of Replicate Number and Sequencing Depth in Toxicology Dose-Response RNA-seq",
+   "claimed_year": 2024,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=sequencing+depth+downsampling+bias+RNA-seq+quantification+subsampling&filter=from-pub-date:2024-01-01",
+   "note": "found by my own Crossref title search"
+  },
+  "doi": "10.1016/j.comtox.2024.100307",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.1016/j.comtox.2024.100307",
+   "title": "Evaluation of Replicate Number and Sequencing Depth in Toxicology Dose-Response RNA-seq",
+   "journal": "Computational Toxicology",
+   "year": 2024,
+   "year_print": 2024,
+   "year_online": null,
+   "authors": [
+    "Rasim Barutcu A."
+   ],
+   "abstract": null,
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Elsevier BV",
+   "cited_by": 2,
+   "url": "https://doi.org/10.1016/j.comtox.2024.100307",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 1.0,
+  "flags": []
+ },
+ {
+  "input": {
+   "doi": "10.3389/fnagi.2026.1918251",
+   "topic": "G_gapfill",
+   "claimed_title": "Cross-cohort generalization limitations in gut microbiome-based Alzheimer’s disease classifiers: evidence from four supervised cohorts with batch",
+   "claimed_year": 2026,
+   "source_url": "https://api.crossref.org/works?query.bibliographic=cross-cohort+generalization+transcriptomics+classifier+confounded+batch+label&filter=from-pub-date:2024-01-01",
+   "note": "found by my own Crossref title search; claimed title abbreviated from the search hit, checked against the registry"
+  },
+  "doi": "10.3389/fnagi.2026.1918251",
+  "status": "ok",
+  "meta": {
+   "agency": "crossref",
+   "doi": "10.3389/fnagi.2026.1918251",
+   "title": "Cross-cohort generalization limitations in gut microbiome-based Alzheimer’s disease classifiers: evidence from four supervised cohorts with batch-correction analysis",
+   "journal": "Frontiers in Aging Neuroscience",
+   "year": 2026,
+   "year_print": null,
+   "year_online": 2026,
+   "authors": [
+    "Chakravarthy Arhan"
+   ],
+   "abstract": "Gut microbiome dysbiosis has been proposed as an Alzheimer’s disease (AD) biomarker, but the transportability of microbiome classifiers across independent cohorts remains uncertain. We reprocessed five public 16S rRNA cohorts (509 samples, China, Kazakhstan, South Korea) with a common DADA2/genus-level pipeline and evaluated logistic regression and LightGBM classifiers using nested within-cohort cross-validation, leave-one-cohort-out (LOCO) transfer, pairwise transfer, permutational multivariate analysis of variance (PERMANOVA), batch adjustment, and out-of-fold SHapley Additive exPlanations (SHAP) analyses. Within four labeled cohorts, using strict training-only genus selection as the primary classifier-performance pipeline (Section 2.5.1), within-cohort area under the receiver operating characteristic curve (AUC-ROC) ranged from 0.611 to 0.996. The near-perfect Li 2019 result was stable across 50 repeated nested-cross-validation (CV) partitions and exceeded a 1,000-permutation label null ( p = 0.000999), though a technical metadata confound cannot be excluded (Section 4.3). In LOCO evaluation, AUC ranged from 0.506 to 0.812 (mean decreases of 0.170 for logistic regression and 0.133 for LightGBM); paired bootstrap intervals excluded zero for four of eight cohort–model differences. LOCO estimates agreed closely with a fixed common-universe reference retained for secondary analyses (max |Δ| = 0.066), though one pairwise-transfer cell changed materially (Kazakhstan→Ling 2020, LightGBM: 0.58 → 0.44), reported without smoothing. In the four-cohort marginal PERMANOVA model, cohort-associated compositional variation exceeded diagnosis-associated variation (R 2 = 0.172 vs. 0.014), decreasing to 0.059 vs. 0.023 when restricted to three more technically comparable Chinese paired-end MiSeq cohorts; dispersion differed significantly among cohorts. Label-blind transductive ComBat-seq and MMUPHin adjustment changed mean LOCO AUC by at most 0.007 and did not recover transferability. Cross-cohort overlap of top predictive taxa was low: logistic regression overlap remained above a prevalence-restricted null, while LightGBM did not. A descriptive coefficient-stability screen identified eight logistic-regression genera with opposite, stable fitted-coefficient directions across cohorts. These findings demonstrate substantial, heterogeneous cross-cohort generalization limitations among the evaluated public 16S datasets and show that, under the tested label-blind transductive design, the two batch-adjustment methods did not restore transferability. Prospective validation in larger, geographically and technically diverse cohorts is needed before microbiome-based AD classifiers can be considered clinically actionable.",
+   "type": "journal-article",
+   "subtype": null,
+   "is_preprint": false,
+   "published_version_doi": null,
+   "publisher": "Frontiers Media SA",
+   "cited_by": 0,
+   "url": "https://doi.org/10.3389/fnagi.2026.1918251",
+   "updates": null
+  },
+  "in_library": false,
+  "title_similarity": 0.935,
+  "flags": []
+ }
+]
