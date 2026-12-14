@@ -1,0 +1,8 @@
+﻿group,method,n_folds_total,n_folds_scorable,n_samples_scorable,macro_f1_mean,macro_f1_sd,macro_f1_min,macro_f1_max,majority_baseline_mean,folds_predicting_one_class,delta_vs_majority,seconds
+A,raw_log2,58,11,43,0.6364,0.3482,0.3333,1.0,0.353,0,0.2834,1.2
+A,yugene,58,11,43,0.6045,0.337,0.25,1.0,0.353,0,0.2515,1.2
+A,upc_approx,58,11,43,0.6364,0.3482,0.3333,1.0,0.353,0,0.2834,1.2
+A,tsp_rank,58,11,43,0.6364,0.3482,0.3333,1.0,0.353,0,0.2834,1.3
+B,combat_addon,58,11,43,0.703,0.3417,0.3333,1.0,0.353,1,0.35,1.2
+B,fsqn,58,11,43,0.4,0.2177,0.2222,1.0,0.353,5,0.047,2.0
+B,qn_target,58,11,43,0.6364,0.3482,0.3333,1.0,0.353,0,0.2834,1.4

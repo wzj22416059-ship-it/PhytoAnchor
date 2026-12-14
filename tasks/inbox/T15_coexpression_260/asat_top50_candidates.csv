@@ -1,0 +1,51 @@
+﻿rank_M3,gene_id,mean_rank_M3,mean_rank_M0,rank_gain_M3_vs_M0,go_terms,is_known_asat
+1,Solyc10g080870,31.0,220.7,189.7,"GO:0005506|iron ion binding;GO:0016705|oxidoreductase activity, acting on paired donors, with incorporation or reduction of molecular oxygen",False
+2,Solyc06g064820,33.0,2665.0,2632.0,"GO:0016788|hydrolase activity, acting on ester bonds",False
+3,Solyc06g051320,45.7,1987.3,1941.7,"GO:0016747|acyltransferase activity, transferring groups other than amino-acyl groups",False
+4,Solyc01g104200,71.0,181.3,110.3,NA,False
+5,Solyc01g007740,91.0,1369.7,1278.7,NA,False
+6,Solyc02g070790,94.0,675.7,581.7,NA,False
+7,Solyc07g049430,97.7,491.3,393.7,"GO:0016788|hydrolase activity, acting on ester bonds",False
+8,Solyc07g055750,114.0,193.7,79.7,GO:0009058|biosynthetic process;GO:0016844|strictosidine synthase activity,False
+9,Solyc12g009260,127.0,156.0,29.0,NA,False
+10,Solyc06g069790,127.3,2563.7,2436.3,NA,False
+11,Solyc10g005410,157.0,124.7,-32.3,NA,False
+12,Solyc12g100190,160.3,95.0,-65.3,NA,False
+13,Solyc11g067170,168.0,159.7,-8.3,NA,False
+14,Solyc02g062560,173.3,1455.3,1282.0,NA,False
+15,Solyc10g085190,183.0,4160.0,3977.0,GO:0016491|oxidoreductase activity,False
+16,Solyc08g075240,186.3,1664.3,1478.0,"GO:0016614|oxidoreductase activity, acting on CH-OH group of donors",False
+17,Solyc05g041990,189.3,895.3,706.0,NA,False
+18,Solyc01g102820,189.7,692.3,502.7,NA,False
+19,Solyc03g121600,197.3,2601.3,2404.0,"GO:0016614|oxidoreductase activity, acting on CH-OH group of donors",False
+20,Solyc07g052340,226.0,3755.3,3529.3,GO:0003676|nucleic acid binding;GO:0006139|nucleobase-containing compound metabolic process;GO:0008408|3'-5' exonuclease activity,False
+21,Solyc01g095280,230.3,537.3,307.0,NA,False
+22,Solyc03g120790,232.0,395.3,163.3,NA,False
+23,Solyc04g080620,234.0,313.7,79.7,"GO:0005975|carbohydrate metabolic process;GO:0004553|hydrolase activity, hydrolyzing O-glycosyl compounds",False
+24,Solyc01g007080,239.7,193.3,-46.3,GO:0015743|malate transport,False
+25,Solyc02g071710,244.7,107.7,-137.0,"GO:0016788|hydrolase activity, acting on ester bonds",False
+26,Solyc02g093500,253.0,3259.0,3006.0,"GO:0016788|hydrolase activity, acting on ester bonds",False
+27,Solyc08g068665,260.3,117.7,-142.7,GO:0030170|pyridoxal phosphate binding;GO:0019752|carboxylic acid metabolic process;GO:0016831|carboxy-lyase activity,False
+28,Solyc09g092720,261.7,951.0,689.3,NA,False
+29,Solyc02g090960,266.3,1918.7,1652.3,NA,False
+30,Solyc08g005677,274.3,210.7,-63.7,NA,False
+31,Solyc09g062970,295.3,11686.7,11391.3,NA,False
+32,Solyc03g115630,297.3,7196.0,6898.7,NA,False
+33,Solyc07g016050,299.0,150.0,-149.0,GO:0003824|catalytic activity,False
+34,Solyc07g055060,310.0,10372.3,10062.3,GO:0006099|tricarboxylic acid cycle;GO:0015977|carbon fixation;GO:0008964|phosphoenolpyruvate carboxylase activity,False
+35,Solyc10g005330,314.7,332.0,17.3,GO:0008289|lipid binding,False
+36,Solyc06g034390,321.3,8875.3,8554.0,NA,False
+37,Solyc09g010510,326.3,1377.3,1051.0,NA,False
+38,Solyc02g067930,330.0,1866.0,1536.0,"GO:0051287|NAD binding;GO:0016616|oxidoreductase activity, acting on the CH-OH group of donors, NAD or NADP as acceptor",False
+39,Solyc04g077790,345.7,3828.0,3482.3,NA,False
+40,Solyc04g078470,353.3,478.7,125.3,GO:0005634|nucleus,False
+41,Solyc07g049370,360.3,1951.0,1590.7,"GO:0005975|carbohydrate metabolic process;GO:0004553|hydrolase activity, hydrolyzing O-glycosyl compounds",False
+42,Solyc09g098010,362.0,122.3,-239.7,"GO:0005506|iron ion binding;GO:0016705|oxidoreductase activity, acting on paired donors, with incorporation or reduction of molecular oxygen",False
+43,Solyc06g084310,378.0,5650.0,5272.0,NA,False
+44,Solyc12g088640,395.7,3944.7,3549.0,NA,False
+45,Solyc06g005980,397.7,256.7,-141.0,NA,False
+46,Solyc09g065730,400.3,264.7,-135.7,GO:0008168|methyltransferase activity,False
+47,Solyc11g010350,404.7,9364.0,8959.3,"GO:0005975|carbohydrate metabolic process;GO:0004553|hydrolase activity, hydrolyzing O-glycosyl compounds",False
+48,Solyc01g079240,428.3,1496.0,1067.7,GO:0003824|catalytic activity,False
+49,Solyc10g008830,430.7,2140.3,1709.7,"GO:0016788|hydrolase activity, acting on ester bonds",False
+50,Solyc01g011510,431.3,356.0,-75.3,GO:0016491|oxidoreductase activity,False

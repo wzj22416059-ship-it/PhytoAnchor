@@ -1,0 +1,6 @@
+﻿method,n_pairs_scored,n_strong_edges,frac_pairs_strong,median_abs_r_strong,median_attenuation_strong,frac_technical_strong,frac_vanished_strong,n_studies_used
+M0_naive_tpm_pearson,499977,28658,0.05732,0.589,0.2599,0.1492,0.1674,0
+M1_log2_pearson,499977,64902,0.12981,0.618,0.4148,0.3646,0.3457,0
+M2_global_spearman,499977,54296,0.1086,0.5985,0.3711,0.2968,0.3056,0
+M3_phytoanchor_within_study_meta,499977,23878,0.04776,0.5753,0.183,0.0849,0.1091,44
+M3b_protocol_clean,499977,29398,0.0588,0.5844,0.3181,0.2667,0.2821,30

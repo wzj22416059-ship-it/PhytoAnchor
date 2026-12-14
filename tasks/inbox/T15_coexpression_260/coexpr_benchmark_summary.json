@@ -1,0 +1,233 @@
+{
+  "task": "T15 co-expression engine on 260 real AWS tomato samples",
+  "matrix": {
+    "genes_expressed": 25922,
+    "samples": 260,
+    "genes_total": 33950,
+    "filter": "TPM>=1 in >=10 samples"
+  },
+  "metadata": {
+    "n_studies": 64,
+    "n_tissues": 7,
+    "studies_with_ge4": 44
+  },
+  "asat": {
+    "evaluable": true,
+    "module_present": [
+      "Solyc04g012020",
+      "Solyc11g067270",
+      "Solyc01g105580"
+    ],
+    "module_absent": [
+      "Solyc12g006330"
+    ],
+    "baits_evaluated": 3,
+    "top50_rescued_from_batch_noise": 24
+  },
+  "go": {
+    "n_pathways": 421,
+    "n_pairs": 151696,
+    "global": [
+      {
+        "method": "M0_naive_tpm_pearson",
+        "global_auroc": 0.60302,
+        "n_pairs": 151696,
+        "n_studies_used": 0,
+        "seconds": 1.1
+      },
+      {
+        "method": "M1_log2_pearson",
+        "global_auroc": 0.60841,
+        "n_pairs": 151696,
+        "n_studies_used": 0,
+        "seconds": 1.1
+      },
+      {
+        "method": "M2_global_spearman",
+        "global_auroc": 0.61033,
+        "n_pairs": 151696,
+        "n_studies_used": 0,
+        "seconds": 1.4
+      },
+      {
+        "method": "M3_phytoanchor_within_study_meta",
+        "global_auroc": 0.6017,
+        "n_pairs": 151696,
+        "n_studies_used": 44,
+        "seconds": 1.3
+      },
+      {
+        "method": "M3b_protocol_clean",
+        "global_auroc": 0.59396,
+        "n_pairs": 151696,
+        "n_studies_used": 30,
+        "seconds": 1.1
+      }
+    ],
+    "per_pathway_median": {
+      "M0_naive_tpm_pearson": 0.62216,
+      "M1_log2_pearson": 0.63774,
+      "M2_global_spearman": 0.64,
+      "M3_phytoanchor_within_study_meta": 0.62893,
+      "M3b_protocol_clean": 0.61086
+    },
+    "per_pathway_mean": {
+      "M0_naive_tpm_pearson": 0.64733,
+      "M1_log2_pearson": 0.65625,
+      "M2_global_spearman": 0.65957,
+      "M3_phytoanchor_within_study_meta": 0.64579,
+      "M3b_protocol_clean": 0.63155
+    },
+    "paired_wilcoxon": [
+      {
+        "comparison": "M3_phytoanchor_within_study_meta vs M0_naive_tpm_pearson",
+        "n_pathways": 421,
+        "median_M3": 0.62893,
+        "median_other": 0.62216,
+        "median_delta": -0.00187,
+        "wilcoxon_p_two_sided": 0.302243,
+        "M3_better_pathways": 197,
+        "M3_worse_pathways": 220
+      },
+      {
+        "comparison": "M3_phytoanchor_within_study_meta vs M1_log2_pearson",
+        "n_pathways": 421,
+        "median_M3": 0.62893,
+        "median_other": 0.63774,
+        "median_delta": -0.00889,
+        "wilcoxon_p_two_sided": 0.00172321,
+        "M3_better_pathways": 178,
+        "M3_worse_pathways": 233
+      },
+      {
+        "comparison": "M3_phytoanchor_within_study_meta vs M2_global_spearman",
+        "n_pathways": 421,
+        "median_M3": 0.62893,
+        "median_other": 0.64,
+        "median_delta": -0.01361,
+        "wilcoxon_p_two_sided": 7.71296e-07,
+        "M3_better_pathways": 153,
+        "M3_worse_pathways": 262
+      },
+      {
+        "comparison": "M3_phytoanchor_within_study_meta vs M3b_protocol_clean",
+        "n_pathways": 421,
+        "median_M3": 0.62893,
+        "median_other": 0.61086,
+        "median_delta": 0.01223,
+        "wilcoxon_p_two_sided": 4.70802e-10,
+        "M3_better_pathways": 263,
+        "M3_worse_pathways": 155
+      }
+    ]
+  },
+  "artifact": {
+    "n_genes_used_top_edges": 4000,
+    "top_edges": 1000,
+    "n_random_pairs": 499977,
+    "definition_technical": "a called edge (|r|>=0.5) is 'technical' when partialling out protocol + chloroplast + rRNA + study removes more than half its |r|",
+    "top_edge_profile": [
+      {
+        "method": "M0_naive_tpm_pearson",
+        "n_edges": 1000,
+        "median_abs_r": 0.9983,
+        "frac_abs_r_gt_0.95": 1.0,
+        "mean_study_r2_of_endpoints": 0.6118,
+        "frac_both_endpoints_study_r2_gt_0.5": 0.938
+      },
+      {
+        "method": "M1_log2_pearson",
+        "n_edges": 1000,
+        "median_abs_r": 0.9845,
+        "frac_abs_r_gt_0.95": 1.0,
+        "mean_study_r2_of_endpoints": 0.6061,
+        "frac_both_endpoints_study_r2_gt_0.5": 0.968
+      },
+      {
+        "method": "M2_global_spearman",
+        "n_edges": 1000,
+        "median_abs_r": 0.9483,
+        "frac_abs_r_gt_0.95": 0.433,
+        "mean_study_r2_of_endpoints": 0.7239,
+        "frac_both_endpoints_study_r2_gt_0.5": 1.0
+      },
+      {
+        "method": "M3_phytoanchor_within_study_meta",
+        "n_edges": 1000,
+        "median_abs_r": 0.9454,
+        "frac_abs_r_gt_0.95": 0.335,
+        "mean_study_r2_of_endpoints": 0.7486,
+        "frac_both_endpoints_study_r2_gt_0.5": 1.0
+      },
+      {
+        "method": "M3b_protocol_clean",
+        "n_edges": 1000,
+        "median_abs_r": 0.9636,
+        "frac_abs_r_gt_0.95": 1.0,
+        "mean_study_r2_of_endpoints": 0.7459,
+        "frac_both_endpoints_study_r2_gt_0.5": 1.0
+      }
+    ],
+    "attenuation": [
+      {
+        "method": "M0_naive_tpm_pearson",
+        "n_pairs_scored": 499977,
+        "n_strong_edges": 28658,
+        "frac_pairs_strong": 0.05732,
+        "median_abs_r_strong": 0.589,
+        "median_attenuation_strong": 0.2599,
+        "frac_technical_strong": 0.1492,
+        "frac_vanished_strong": 0.1674,
+        "n_studies_used": 0
+      },
+      {
+        "method": "M1_log2_pearson",
+        "n_pairs_scored": 499977,
+        "n_strong_edges": 64902,
+        "frac_pairs_strong": 0.12981,
+        "median_abs_r_strong": 0.618,
+        "median_attenuation_strong": 0.4148,
+        "frac_technical_strong": 0.3646,
+        "frac_vanished_strong": 0.3457,
+        "n_studies_used": 0
+      },
+      {
+        "method": "M2_global_spearman",
+        "n_pairs_scored": 499977,
+        "n_strong_edges": 54296,
+        "frac_pairs_strong": 0.1086,
+        "median_abs_r_strong": 0.5985,
+        "median_attenuation_strong": 0.3711,
+        "frac_technical_strong": 0.2968,
+        "frac_vanished_strong": 0.3056,
+        "n_studies_used": 0
+      },
+      {
+        "method": "M3_phytoanchor_within_study_meta",
+        "n_pairs_scored": 499977,
+        "n_strong_edges": 23878,
+        "frac_pairs_strong": 0.04776,
+        "median_abs_r_strong": 0.5753,
+        "median_attenuation_strong": 0.183,
+        "frac_technical_strong": 0.0849,
+        "frac_vanished_strong": 0.1091,
+        "n_studies_used": 44
+      },
+      {
+        "method": "M3b_protocol_clean",
+        "n_pairs_scored": 499977,
+        "n_strong_edges": 29398,
+        "frac_pairs_strong": 0.0588,
+        "median_abs_r_strong": 0.5844,
+        "median_attenuation_strong": 0.3181,
+        "frac_technical_strong": 0.2667,
+        "frac_vanished_strong": 0.2821,
+        "n_studies_used": 30
+      }
+    ],
+    "lowest_technical_fraction": "M3_phytoanchor_within_study_meta",
+    "caveat": "the strongest edges are near-duplicate gene annotations (median |r| ~0.99), so top-edge composition says little about batch leakage; use the random-pair attenuation table for that"
+  },
+  "seed": 2026,
+  "runtime_seconds": 40.4
+}

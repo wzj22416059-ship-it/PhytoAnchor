@@ -1,0 +1,6 @@
+﻿method,n_edges,median_abs_r,frac_abs_r_gt_0.95,mean_study_r2_of_endpoints,frac_both_endpoints_study_r2_gt_0.5
+M0_naive_tpm_pearson,1000,0.9983,1.0,0.6118,0.938
+M1_log2_pearson,1000,0.9845,1.0,0.6061,0.968
+M2_global_spearman,1000,0.9483,0.433,0.7239,1.0
+M3_phytoanchor_within_study_meta,1000,0.9454,0.335,0.7486,1.0
+M3b_protocol_clean,1000,0.9636,1.0,0.7459,1.0

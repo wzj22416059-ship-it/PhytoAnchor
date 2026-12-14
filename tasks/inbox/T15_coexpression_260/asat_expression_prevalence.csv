@@ -1,0 +1,5 @@
+﻿bait,gene_id,in_matrix,n_tpm_gt0,n_tpm_ge1,median_tpm,max_tpm,mean_tpm,survived_expression_filter
+SlASAT1,Solyc12g006330,False,0,0,,,,False
+SlASAT2,Solyc04g012020,True,124,12,0.0,5.49,0.25,True
+SlASAT3,Solyc11g067270,True,135,42,0.098,52.03,1.04,True
+SlASAT4,Solyc01g105580,True,36,5,0.0,3.54,0.06,True

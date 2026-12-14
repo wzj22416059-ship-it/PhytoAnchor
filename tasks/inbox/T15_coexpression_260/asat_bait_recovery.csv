@@ -1,0 +1,16 @@
+﻿method,bait,n_partners,mutual_rank,mean_percentile,auroc_recovery,partner_ranks,n_genes_ranked,n_studies_used
+M0_naive_tpm_pearson,Solyc04g012020,2,316.0,0.98785,0.98787,1;631,25923,0
+M0_naive_tpm_pearson,Solyc11g067270,2,397.0,0.98472,0.98474,206;588,25923,0
+M0_naive_tpm_pearson,Solyc01g105580,2,331.5,0.98725,0.98727,430;233,25923,0
+M1_log2_pearson,Solyc04g012020,2,56.0,0.99788,0.9979,1;111,25923,0
+M1_log2_pearson,Solyc11g067270,2,74.5,0.99716,0.99718,1;148,25923,0
+M1_log2_pearson,Solyc01g105580,2,29.5,0.9989,0.99892,47;12,25923,0
+M2_global_spearman,Solyc04g012020,2,495.5,0.98092,0.98094,90;901,25923,0
+M2_global_spearman,Solyc11g067270,2,367.5,0.98586,0.98588,524;211,25923,0
+M2_global_spearman,Solyc01g105580,2,82.0,0.99688,0.99689,153;11,25923,0
+M3_phytoanchor_within_study_meta,Solyc04g012020,2,2164.5,0.91654,0.91655,714;3615,25923,44
+M3_phytoanchor_within_study_meta,Solyc11g067270,2,880.5,0.96607,0.96609,1082;679,25923,44
+M3_phytoanchor_within_study_meta,Solyc01g105580,2,256.5,0.99014,0.99016,490;23,25923,44
+M3b_protocol_clean,Solyc04g012020,2,13823.5,0.46677,0.46676,16440;11207,25923,30
+M3b_protocol_clean,Solyc11g067270,2,10831.0,0.58221,0.58221,16085;5577,25923,30
+M3b_protocol_clean,Solyc01g105580,2,1939.0,0.92524,0.92525,3469;409,25923,30
