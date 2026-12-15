@@ -1,19 +1,19 @@
 #!/usr/bin/env python
-"""T15 Subtask 3 -- real 260-sample tissue LOSO on the AWS matrix.
+"""T18 v2 zero-leakage tissue_v2 leave-one-study-out (LOSO) on the 260-sample AWS matrix.
 
-Group A (strictly single-sample: ``raw_log2``, ``yugene``, ``upc_approx``,
-``tsp_rank``) versus Group B (batch-alignment: ``combat_addon``, ``fsqn``,
-``qn_target``), evaluated by leave-one-study-out tissue classification.
+Fixes two T15 issues called out by the red-team audit:
 
-The guard from ``preflight_selfaudit.py`` is enforced in the fold loop: a
-held-out study that contains only one tissue class scores a degenerate 1.000 and
-says nothing about generalisation, so it is recorded as unscorable and excluded
-from the mean. The same applies when holding a study out leaves one class in
-training. Fold counts are reported explicitly so no mean rests on one fold.
+1. Feature selection (expression filter TPM>=1 in >=10 training samples, then
+   top-variance genes for n_features in {200, 2000}) is now performed **strictly
+   inside each training fold**.  The held-out study never enters expression
+   filtering, variance ranking, method fitting or classifier scaling.
+2. Tissue labels use the curated ``tissue_v2`` column (17 multi-tissue studies,
+   76 samples in those studies; 42 fruit samples overall), not the old coarse
+   ``tissue`` column.
 
-CLI
----
-    python scripts/sandbox/coexpr/run_real260_loso.py
+Reports per-fold sample size, uncovered tissue classes, per-class recall,
+balanced accuracy and macro-F1 for Group A (single-sample normalisers) and
+Group B (batch-alignment methods).
 """
 
 from __future__ import annotations
@@ -22,22 +22,21 @@ import argparse
 import json
 import sys
 import time
-from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from sklearn.metrics import balanced_accuracy_score
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from scripts.sandbox.coexpr.coexpr_engine import (  # noqa: E402
-    filter_expressed,
     load_expression,
     load_metadata,
 )
-from scripts.sandbox.norm_bench.evaluate import _macro_f1, _classifier  # noqa: E402
+from scripts.sandbox.norm_bench.evaluate import _classifier, _macro_f1  # noqa: E402
 from scripts.sandbox.norm_bench.methods_a import (  # noqa: E402
     RawLog2TPM, TSPRank, UPCApprox, YuGene,
 )
@@ -48,7 +47,7 @@ from scripts.sandbox.norm_bench.methods_b import (  # noqa: E402
 TPM = REPO_ROOT / "data" / "pilot_260" / "tomato_full_tpm_matrix.tsv.gz"
 QC = REPO_ROOT / "data" / "pilot_260" / "tomato_full_qc_fingerprints.csv"
 CANON = REPO_ROOT / "data" / "canonical" / "tomato_samples_clean.csv"
-OUT = REPO_ROOT / "tasks" / "inbox" / "T15_coexpression_260"
+OUT = REPO_ROOT / "tasks" / "inbox" / "T18_joint_767_coexpr"
 
 METHODS = {
     "A": {"raw_log2": RawLog2TPM, "yugene": YuGene, "upc_approx": UPCApprox,
@@ -57,150 +56,234 @@ METHODS = {
 }
 
 
-@dataclass
-class Cohort:
-    X: np.ndarray
-    meta: pd.DataFrame
-    n_genes: int
-    source: str
-    dropped: dict
+def select_fold_features(X_train_genes_by_samples: np.ndarray, n_features: int,
+                         min_tpm: float = 1.0, min_samples: int = 10) -> np.ndarray:
+    """Select feature gene indices using ONLY the training samples.
+
+    ``X_train_genes_by_samples`` is the raw TPM matrix restricted to training
+    samples (genes x samples).  Returns row indices into that gene axis: genes
+    with TPM >= min_tpm in >= min_samples training samples, then the n_features
+    with the largest variance (raw TPM, stable sort for deterministic ties).
+    """
+    X = np.asarray(X_train_genes_by_samples, dtype=np.float64)
+    expressed = (X >= float(min_tpm)).sum(axis=1) >= int(min_samples)
+    idx = np.flatnonzero(expressed)
+    if len(idx) == 0:
+        return idx
+    var = X[idx].var(axis=1)
+    order = np.argsort(-var, kind="stable")
+    return idx[order[: min(int(n_features), len(order))]]
+
+
+def per_class_recall(y_true: np.ndarray, y_pred: np.ndarray,
+                     classes: list[str]) -> dict[str, float | None]:
+    out = {}
+    for c in classes:
+        support = int((y_true == c).sum())
+        out[str(c)] = (round(float(((y_pred == c) & (y_true == c)).sum() / support), 4)
+                       if support else None)
+    return out
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--n-genes", type=int, default=2000,
-                    help="most-variable genes used as classifier features")
     ap.add_argument("--classifier", default="logreg")
-    ap.add_argument("--min-tissue-samples", type=int, default=5)
-    ap.add_argument("--suffix", default="",
-                    help="appended to output filenames (for sensitivity runs)")
+    ap.add_argument("--feature-sizes", default="200,2000")
+    ap.add_argument("--min-tpm", type=float, default=1.0)
+    ap.add_argument("--min-samples", type=int, default=10)
     args = ap.parse_args()
+    feature_sizes = [int(x) for x in args.feature_sizes.split(",") if x.strip()]
     OUT.mkdir(parents=True, exist_ok=True)
-
     t0 = time.time()
+
+    print("[T18-v2 LOSO] loading 260-sample AWS matrix")
     raw = load_expression(TPM)
-    mat = filter_expressed(raw, min_tpm=1.0, min_samples=10)
-    meta = load_metadata(QC, CANON, list(mat.columns))
+    meta = load_metadata(QC, CANON, list(raw.columns))
+    X_all = raw.to_numpy(dtype=np.float64)               # genes x samples
+    studies = meta["study"].astype(str).to_numpy()
+    y = meta["tissue_v2"].astype(str).to_numpy()
+    unique_studies = list(pd.unique(studies))
+    multi = sorted({s for s in unique_studies
+                    if len(set(y[studies == s])) >= 2})
+    print(f"  genes={X_all.shape[0]} samples={X_all.shape[1]} "
+          f"studies={len(unique_studies)} multi-tissue studies={len(multi)} "
+          f"samples in multi={int(np.isin(studies, multi).sum())}")
+    print("  tissue_v2 counts:", pd.Series(y).value_counts().to_dict())
 
-    # ---- tissue labels: drop the catch-all bucket, keep organs with enough samples
-    counts = meta["tissue"].value_counts()
-    keep_tissues = [t for t in counts.index
-                    if t != "other/unknown" and counts[t] >= args.min_tissue_samples]
-    mask = meta["tissue"].isin(keep_tissues).to_numpy()
-    meta2 = meta.loc[mask].reset_index()
-    sub = mat.loc[:, meta2["gsm"].to_numpy()]
-    print(f"tissue classes kept: {keep_tissues}")
-    print(f"samples: {len(meta2)} (dropped {int((~mask).sum())} other/unknown or rare)")
-    print("per tissue:", meta2["tissue"].value_counts().to_dict())
+    fold_rows = []
+    # Outer loop over held-out studies so feature selection is recomputed once
+    # per fold and reused across all methods / feature sizes.
+    for s in unique_studies:
+        te = np.where(studies == s)[0]
+        tr = np.where(studies != s)[0]
+        classes_test = sorted(set(y[te]))
+        classes_train = set(y[tr])
+        uncovered = [c for c in classes_test if c not in classes_train]
+        n_test_cls = len(classes_test)
+        n_train_cls = len(classes_train)
+        scorable = int(n_test_cls >= 2 and n_train_cls >= 2)
+        reason = ""
+        if not scorable:
+            if n_test_cls < 2:
+                reason = "test study has <2 tissue classes"
+            if n_train_cls < 2:
+                reason = (reason + "; " if reason else "") + "training set has <2 classes"
 
-    # ---- features: most variable genes, samples x genes
-    var = sub.var(axis=1).sort_values(ascending=False)
-    feat = sub.loc[var.index[:args.n_genes]]
-    X = feat.to_numpy(dtype=np.float64).T          # samples x genes
-    print(f"features: {X.shape[1]} genes x {X.shape[0]} samples")
+        X_train_genes = X_all[:, tr]
+        X_test_genes = X_all[:, te]
+        meta_tr = meta.iloc[tr].reset_index(drop=True)
+        meta_te = meta.iloc[te].reset_index(drop=True)
 
-    cohort = Cohort(X=X, meta=pd.DataFrame({
-        "study": meta2["study"].to_numpy(),
-        "label": meta2["tissue"].to_numpy(),
-    }), n_genes=X.shape[1], source="aws260", dropped={})
+        for n_features in feature_sizes:
+            if not scorable:
+                for group, methods in METHODS.items():
+                    for name in methods:
+                        fold_rows.append({
+                            "n_features": n_features, "group": group,
+                            "method": name, "study": s, "scorable": False,
+                            "n_test": int(len(te)),
+                            "n_test_classes": n_test_cls,
+                            "n_train_classes": n_train_cls,
+                            "classes_test": ";".join(classes_test),
+                            "classes_uncovered": ";".join(uncovered),
+                            "n_features_selected": 0,
+                            "n_expressed_training": 0,
+                            "balanced_accuracy": np.nan,
+                            "macro_f1": np.nan,
+                            "per_class_recall": "",
+                            "n_pred_classes": 0,
+                            "reason": reason,
+                        })
+                continue
 
-    # ---- which studies can be scored at all?
-    per_study = cohort.meta.groupby("study")["label"].nunique()
-    scorable_studies = sorted(per_study[per_study >= 2].index)
-    print(f"studies: {len(per_study)} total | with >=2 tissue classes: "
-          f"{len(scorable_studies)}")
+            sel = select_fold_features(X_train_genes, n_features,
+                                       min_tpm=args.min_tpm,
+                                       min_samples=args.min_samples)
+            Xtr_raw = X_train_genes[sel].T           # train samples x selected genes
+            Xte_raw = X_test_genes[sel].T            # test samples x selected genes
+            # number of genes passing the training-fold expression filter
+            n_expressed = int(((X_train_genes >= args.min_tpm).sum(axis=1)
+                               >= args.min_samples).sum())
 
-    rows = []
-    for group, methods in METHODS.items():
-        for name, cls in methods.items():
-            t1 = time.time()
-            fold_rows = []
-            for s in pd.unique(cohort.meta["study"]):
-                te = np.where(cohort.meta["study"].to_numpy() == s)[0]
-                tr = np.where(cohort.meta["study"].to_numpy() != s)[0]
-                y = cohort.meta["label"].to_numpy()
-                n_test_cls = int(len(np.unique(y[te])))
-                n_train_cls = int(len(np.unique(y[tr])))
-                if n_test_cls < 2 or n_train_cls < 2:
-                    fold_rows.append({"study": s, "scorable": False,
-                                      "n_test": int(len(te)), "n_classes": n_test_cls,
-                                      "macro_f1": np.nan})
-                    continue
-                m = cls()
-                m.fit(X[tr], cohort.meta.iloc[tr].reset_index(drop=True))
-                Xtr = m.transform(X[tr], cohort.meta.iloc[tr].reset_index(drop=True))
-                Xte = m.transform(X[te], cohort.meta.iloc[te].reset_index(drop=True))
-                clf = _classifier(args.classifier).fit(Xtr, y[tr])
-                pred = clf.predict(Xte)
-                # A degenerate classifier that predicts one class in every fold
-                # makes macro-F1 a function of the test-fold class mix alone, so
-                # different methods land on identical means. Record the diversity
-                # and the majority-class baseline so the table cannot be misread.
-                n_pred_cls = int(len(np.unique(pred)))
-                majority = pd.Series(y[te]).value_counts().idxmax()
-                base_f1 = _macro_f1(y[te], np.full(len(te), majority))
-                fold_rows.append({"study": s, "scorable": True, "n_test": int(len(te)),
-                                  "n_classes": n_test_cls,
-                                  "n_pred_classes": n_pred_cls,
-                                  "majority_class_f1": round(float(base_f1), 4),
-                                  "macro_f1": _macro_f1(y[te], pred)})
-            fd = pd.DataFrame(fold_rows)
-            fd["method"] = name
-            fd["group"] = group
-            fd.to_csv(OUT / f"real260_loso_folds_{name}{args.suffix}.csv", index=False,
-                      encoding="utf-8-sig")
-            sc = fd[fd["scorable"]]
-            rows.append({
-                "group": group,
-                "method": name,
-                "n_folds_total": int(len(fd)),
-                "n_folds_scorable": int(len(sc)),
-                "n_samples_scorable": int(sc["n_test"].sum()) if len(sc) else 0,
-                "macro_f1_mean": (round(float(sc["macro_f1"].mean()), 4)
-                                  if len(sc) else None),
-                "macro_f1_sd": (round(float(sc["macro_f1"].std(ddof=1)), 4)
-                                if len(sc) > 1 else None),
-                "macro_f1_min": round(float(sc["macro_f1"].min()), 4) if len(sc) else None,
-                "macro_f1_max": round(float(sc["macro_f1"].max()), 4) if len(sc) else None,
-                "majority_baseline_mean": (round(float(sc["majority_class_f1"].mean()), 4)
-                                           if len(sc) else None),
-                "folds_predicting_one_class": (int((sc["n_pred_classes"] == 1).sum())
-                                               if len(sc) else None),
-                "delta_vs_majority": (round(float((sc["macro_f1"]
-                                                   - sc["majority_class_f1"]).mean()), 4)
-                                      if len(sc) else None),
-                "seconds": round(time.time() - t1, 1),
-            })
-            print(f"  {group} {name:14s} scorable folds {len(sc):2d}/{len(fd)}  "
-                  f"mean macro-F1 {rows[-1]['macro_f1_mean']}  ({rows[-1]['seconds']}s)")
+            for group, methods in METHODS.items():
+                for name, cls in methods.items():
+                    m = cls()
+                    m.fit(Xtr_raw, meta_tr)
+                    Xtr = m.transform(Xtr_raw, meta_tr)
+                    Xte = m.transform(Xte_raw, meta_te)
+                    clf = _classifier(args.classifier).fit(Xtr, y[tr])
+                    pred = clf.predict(Xte)
+                    rec = per_class_recall(y[te], pred, classes_test)
+                    fold_rows.append({
+                        "n_features": n_features, "group": group,
+                        "method": name, "study": s, "scorable": True,
+                        "n_test": int(len(te)),
+                        "n_test_classes": n_test_cls,
+                        "n_train_classes": n_train_cls,
+                        "classes_test": ";".join(classes_test),
+                        "classes_uncovered": ";".join(uncovered),
+                        "n_features_selected": int(len(sel)),
+                        "n_expressed_training": n_expressed,
+                        "balanced_accuracy": round(
+                            float(balanced_accuracy_score(y[te], pred)), 4),
+                        "macro_f1": round(float(_macro_f1(y[te], pred)), 4),
+                        "per_class_recall": json.dumps(rec, ensure_ascii=False),
+                        "n_pred_classes": int(len(np.unique(pred))),
+                        "reason": "",
+                    })
 
-    res = pd.DataFrame(rows)
-    res.to_csv(OUT / f"real260_tissue_loso{args.suffix}.csv", index=False,
-               encoding="utf-8-sig")
+    folds = pd.DataFrame(fold_rows)
+    # sort method order deterministically
+    order = {name: i for i, name in enumerate(
+        ["raw_log2", "yugene", "upc_approx", "tsp_rank",
+         "combat_addon", "fsqn", "qn_target"])}
+    folds["_ord"] = folds["method"].map(order)
+    folds = folds.sort_values(["n_features", "_ord", "study"], kind="stable").drop(columns="_ord")
+    cols = ["n_features", "group", "method", "study", "scorable", "n_test",
+            "n_test_classes", "n_train_classes", "classes_test",
+            "classes_uncovered", "n_features_selected", "n_expressed_training",
+            "balanced_accuracy", "macro_f1", "per_class_recall",
+            "n_pred_classes", "reason"]
+    folds = folds[cols]
+    folds.to_csv(OUT / "real260_tissue_v2_loso_folds.csv", index=False,
+                 encoding="utf-8-sig")
 
-    summary = {
-        "task": "T15.3 real 260-sample AWS tissue LOSO",
-        "n_genes_used": int(X.shape[1]),
-        "matrix": {"samples_used": int(X.shape[0]), "genes_used": int(X.shape[1]),
-                   "samples_total": int(mat.shape[1])},
-        "tissues": keep_tissues,
-        "n_studies_total": int(len(per_study)),
-        "n_studies_with_ge2_tissue_classes": int(len(scorable_studies)),
-        "scorable_studies": [str(s) for s in scorable_studies],
-        "guard": ("a held-out study with <2 tissue classes, or a training set left "
-                  "with <2 classes, is recorded unscorable and excluded from the mean "
-                  "(preflight_selfaudit.py rule)"),
-        "results": rows,
-        "group_means": {
-            g: (round(float(res[res.group == g]["macro_f1_mean"].mean()), 4)
-                if (res.group == g).any() else None) for g in ("A", "B")
+    # ---- method-level summary ----
+    summary_rows = []
+    for n_features in feature_sizes:
+        for group, methods in METHODS.items():
+            for name in methods:
+                sub = folds[(folds["n_features"] == n_features)
+                            & (folds["method"] == name)]
+                sc = sub[sub["scorable"]]
+                # mean per-class recall across scorable folds where class occurred
+                rec_all: dict[str, list[float]] = {}
+                for s in sc["per_class_recall"]:
+                    if not s:
+                        continue
+                    for k, v in json.loads(s).items():
+                        if v is not None:
+                            rec_all.setdefault(k, []).append(float(v))
+                mean_rec = {k: round(float(np.mean(v)), 4) for k, v in sorted(rec_all.items())}
+                summary_rows.append({
+                    "n_features": n_features, "group": group, "method": name,
+                    "n_folds_total": int(len(sub)),
+                    "n_folds_scorable": int(len(sc)),
+                    "n_samples_scorable": int(sc["n_test"].sum()) if len(sc) else 0,
+                    "balanced_accuracy_mean": (
+                        round(float(sc["balanced_accuracy"].mean()), 4)
+                        if len(sc) else None),
+                    "balanced_accuracy_sd": (
+                        round(float(sc["balanced_accuracy"].std(ddof=1)), 4)
+                        if len(sc) > 1 else None),
+                    "macro_f1_mean": (
+                        round(float(sc["macro_f1"].mean()), 4)
+                        if len(sc) else None),
+                    "macro_f1_sd": (
+                        round(float(sc["macro_f1"].std(ddof=1)), 4)
+                        if len(sc) > 1 else None),
+                    "folds_predicting_one_class": (
+                        int((sc["n_pred_classes"] == 1).sum()) if len(sc) else None),
+                    "mean_per_class_recall": json.dumps(mean_rec, ensure_ascii=False),
+                })
+    summary = pd.DataFrame(summary_rows)
+    summary.to_csv(OUT / "real260_tissue_v2_loso_noleak.csv", index=False,
+                   encoding="utf-8-sig")
+
+    # ---- extra JSON summary + group stats ----
+    out_json = {
+        "task": "T18 v2 zero-leakage tissue_v2 LOSO",
+        "n_genes_total": int(X_all.shape[0]),
+        "n_samples_total": int(X_all.shape[1]),
+        "n_studies_total": int(len(unique_studies)),
+        "n_multi_tissue_studies": int(len(multi)),
+        "multi_tissue_studies": multi,
+        "n_samples_in_multi_tissue_studies": int(np.isin(studies, multi).sum()),
+        "tissue_v2_counts": pd.Series(y).value_counts().to_dict(),
+        "feature_selection": ("in-fold: training samples only; expression "
+                              "TPM>=1 in >=10 training samples, then top "
+                              "variance (raw TPM)"),
+        "feature_sizes": feature_sizes,
+        "group_means_by_n_features": {
+            str(nf): {
+                g: {
+                    "balanced_accuracy_mean": round(float(
+                        summary[(summary.n_features == nf)
+                                & (summary.group == g)]["balanced_accuracy_mean"].mean()), 4),
+                    "macro_f1_mean": round(float(
+                        summary[(summary.n_features == nf)
+                                & (summary.group == g)]["macro_f1_mean"].mean()), 4),
+                } for g in ("A", "B")
+            } for nf in feature_sizes
         },
         "runtime_seconds": round(time.time() - t0, 1),
     }
-    (OUT / f"real260_tissue_loso_summary{args.suffix}.json").write_text(
-        json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"\nwrote {OUT}")
+    (OUT / "real260_tissue_v2_loso_noleak_summary.json").write_text(
+        json.dumps(out_json, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    print(summary.to_string(index=False, max_colwidth=40))
+    print(f"\nwrote {OUT}  ({out_json['runtime_seconds']}s)")
     return 0
 
 

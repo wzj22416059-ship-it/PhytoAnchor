@@ -50,6 +50,29 @@ TECH_NUMERIC = (
 PROTOCOL_COL = "inferred_protocol_task1"
 ORGAN_COL = "tissue_v2"
 
+# ---------------------------------------------------------------------------
+# Candidate-default API (T18; v2 audit-revised wording)
+# ---------------------------------------------------------------------------
+#: T18: ``M4b w50`` is the candidate default primary co-expression mode.  It is
+#: NOT proven optimal: T18 v2 evaluates it at matched K and against the
+#: independent GSE151451 replicate, where external transfer is weak.
+DEFAULT_COEXPR_MODE = "m4b_w50"
+#: Kept for when strict low-artifact behaviour is preferred over sensitivity.
+STRICT_LOW_ARTIFACT_MODE = "m4b_w25"
+#: Weight on the global-Spearman (M2) component of the M4b consensus.
+MODE_WEIGHTS = {"m4b_w25": 0.25, "m4b_w50": 0.50, "m4b_w75": 0.75}
+#: Candidate study weighting from the v1 weighting experiment.  The T18 v2
+#: audit reports all comparisons with ``linear_df`` (the T15/T17 default).
+DEFAULT_STUDY_WEIGHTING = "sqrt_df"
+
+
+def m4b_from_parts(r_m2, r_m3, mode: str = DEFAULT_COEXPR_MODE):
+    """Combine M2 and M3 pair correlations under a named consensus mode."""
+    if mode not in MODE_WEIGHTS:
+        raise ValueError(f"unknown co-expression mode {mode!r}; "
+                         f"expected one of {sorted(MODE_WEIGHTS)}")
+    return combine_fisher(r_m2, r_m3, MODE_WEIGHTS[mode])
+
 
 def _num(meta: pd.DataFrame, col: str) -> np.ndarray:
     """Numeric covariate with median fill and standardisation."""

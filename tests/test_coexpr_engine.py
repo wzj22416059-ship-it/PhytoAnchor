@@ -525,3 +525,374 @@ class TestM4cWithinOrgan:
         meta = pd.DataFrame({"study": ["A"] * 6})
         with pytest.raises(ValueError):
             WithinOrganM3(mat, meta, "leaf")
+
+
+# ===========================================================================
+# T18: locked default mode, study weighting, joint-767 harmonisation
+# ===========================================================================
+from scripts.sandbox.coexpr.coexpr_engine import (  # noqa: E402
+    WEIGHTING_SCHEMES,
+    study_weight,
+)
+from scripts.sandbox.coexpr.m4_engine import (  # noqa: E402
+    DEFAULT_COEXPR_MODE,
+    DEFAULT_STUDY_WEIGHTING,
+    MODE_WEIGHTS,
+    STRICT_LOW_ARTIFACT_MODE,
+    m4b_from_parts,
+)
+from scripts.sandbox.coexpr.joint_engine import (  # noqa: E402
+    WithinStudyModel,
+    base_gene_id,
+    counts_to_cpm,
+    harmonize_aws_gse,
+    load_joint_metadata,
+    weight_share_summary,
+)
+
+
+class TestLockedDefaultMode:
+    def test_default_is_m4b_w50(self):
+        assert DEFAULT_COEXPR_MODE == "m4b_w50"
+        assert STRICT_LOW_ARTIFACT_MODE == "m4b_w25"
+        assert MODE_WEIGHTS[DEFAULT_COEXPR_MODE] == 0.5
+        assert MODE_WEIGHTS[STRICT_LOW_ARTIFACT_MODE] == 0.25
+        assert DEFAULT_STUDY_WEIGHTING in WEIGHTING_SCHEMES
+
+    def test_m4b_from_parts_uses_mode_weight(self):
+        r2 = np.array([0.2, -0.4, 0.7])
+        r3 = np.array([0.5, 0.1, -0.2])
+        assert np.allclose(m4b_from_parts(r2, r3),
+                           combine_fisher(r2, r3, 0.5), atol=1e-12)
+        assert np.allclose(m4b_from_parts(r2, r3, "m4b_w25"),
+                           combine_fisher(r2, r3, 0.25), atol=1e-12)
+
+    def test_unknown_mode_raises(self):
+        with pytest.raises(ValueError):
+            m4b_from_parts(np.array([0.1]), np.array([0.2]), "m9")
+
+
+class TestStudyWeight:
+    def test_linear_sqrt_capped(self):
+        assert study_weight(10, "linear_df") == 7.0
+        assert abs(study_weight(10, "sqrt_df") - np.sqrt(7.0)) < 1e-12
+        assert study_weight(10, "capped_df") == 7.0
+        assert study_weight(100, "linear_df") == 97.0
+        assert abs(study_weight(100, "sqrt_df") - np.sqrt(97.0)) < 1e-12
+        assert study_weight(100, "capped_df") == 25.0
+
+    def test_n_le_three_gets_zero(self):
+        for n in (0, 2, 3):
+            for scheme in WEIGHTING_SCHEMES:
+                assert study_weight(n, scheme) == 0.0
+
+    def test_unknown_scheme_raises(self):
+        with pytest.raises(ValueError):
+            study_weight(10, "bogus")
+
+    def test_capped_never_exceeds_linear(self):
+        for n in (5, 20, 100, 507):
+            assert study_weight(n, "capped_df") <= study_weight(n, "linear_df")
+            assert study_weight(n, "sqrt_df") <= study_weight(n, "linear_df")
+
+
+class TestWeightingInvariance:
+    def test_study_scale_offset_invariance_all_schemes(self):
+        """A study-wide positive scale/offset must not change M3 for any scheme."""
+        rng = np.random.default_rng(31)
+        meta = pd.DataFrame({"study": ["A"] * 6 + ["B"] * 25})
+        X = rng.random((5, 31)) * 100
+        Y = X.copy()
+        Y[:, 6:] = Y[:, 6:] * 37.0 + 500.0
+        i = np.array([0, 1, 2])
+        j = np.array([3, 4, 0])
+        for scheme in WEIGHTING_SCHEMES:
+            a, used_a = corr_within_study(pd.DataFrame(X), meta, i, j,
+                                          min_n=4, weighting=scheme)
+            b, used_b = corr_within_study(pd.DataFrame(Y), meta, i, j,
+                                          min_n=4, weighting=scheme)
+            assert used_a == used_b == 2
+            assert np.allclose(a, b, atol=1e-9)
+
+    def test_weights_matter_when_studies_disagree(self):
+        rng = np.random.default_rng(32)
+        n_a, n_b = 5, 40
+        t_a = np.linspace(0, 1, n_a)
+        t_b = np.linspace(0, 1, n_b)
+        x_a0 = t_a + rng.normal(0, 0.01, n_a)
+        x_a1 = t_a + rng.normal(0, 0.01, n_a)
+        x_b0 = t_b + rng.normal(0, 0.01, n_b)
+        x_b1 = (1 - t_b) + rng.normal(0, 0.01, n_b)
+        X = np.vstack([np.concatenate([x_a0, x_b0]),
+                       np.concatenate([x_a1, x_b1])])
+        meta = pd.DataFrame({"study": ["A"] * n_a + ["B"] * n_b})
+        i, j = np.array([0]), np.array([1])
+        vals = {}
+        for scheme in WEIGHTING_SCHEMES:
+            r, _ = corr_within_study(pd.DataFrame(X), meta, i, j,
+                                     min_n=4, weighting=scheme)
+            vals[scheme] = float(r[0])
+        # linear lets the large study (r ~ -1) dominate; sqrt and capped are
+        # pulled back toward the small positive study.
+        assert vals["sqrt_df"] > vals["linear_df"]
+        assert vals["capped_df"] > vals["linear_df"]
+        assert not np.isclose(vals["sqrt_df"], vals["linear_df"])
+
+    def test_within_study_model_matches_corr_within_study(self):
+        rng = np.random.default_rng(33)
+        meta = pd.DataFrame({"study": ["A"] * 6 + ["B"] * 10})
+        X = pd.DataFrame(rng.random((8, 16)) * 50)
+        model = WithinStudyModel(X, meta)
+        i, j = np.array([0, 1]), np.array([2, 3])
+        for scheme in WEIGHTING_SCHEMES:
+            got = model.pair_r(i, j, scheme)
+            want, _ = corr_within_study(X, meta, i, j, min_n=4,
+                                        weighting=scheme)
+            assert np.allclose(got, want, atol=1e-12)
+
+    def test_mega_study_weight_share_is_compressed(self):
+        rng = np.random.default_rng(34)
+        meta = pd.DataFrame({"study": ["MEGA"] * 30 + ["s1"] * 4 + ["s2"] * 4
+                             + ["s3"] * 4 + ["s4"] * 4 + ["s5"] * 4})
+        model = WithinStudyModel(pd.DataFrame(rng.random((3, len(meta))) * 10),
+                                 meta)
+        shares = weight_share_summary(model, mega_study="MEGA")
+        assert np.isclose(shares["linear_df"]["mega_study_share"], 27 / 32,
+                          atol=1e-3)
+        assert np.isclose(shares["capped_df"]["mega_study_share"], 25 / 30,
+                          atol=1e-3)
+        assert shares["sqrt_df"]["mega_study_share"] < shares["linear_df"]["mega_study_share"]
+
+
+class TestScaleInvarianceGuard:
+    def test_m2_invariant_to_common_monotone_transform(self):
+        rng = np.random.default_rng(35)
+        X = pd.DataFrame(rng.random((5, 20)) * 10)
+        i, j = np.array([0, 1, 2]), np.array([3, 4, 0])
+        a = corr_global(X, i, j, "rank")
+        b = corr_global(X ** 2, i, j, "rank")
+        assert np.allclose(a, b, atol=1e-12)
+
+
+class TestJointHarmonisation:
+    def _write_fixtures(self, tmp_path):
+        aws = pd.DataFrame({
+            "GSM1": [10.0, 2.0, 5.0],
+            "GSM2": [8.0, 1.0, 4.0],
+        }, index=["Solyc01g000010.1.1", "Solyc02g000020.2.1",
+                  "Solyc03g000030.3.1"])
+        aws.index.name = "transcript_id"
+        aws.to_csv(tmp_path / "aws.tsv.gz", sep="\t", compression="gzip")
+
+        gse = pd.DataFrame({
+            "s1": [100, 200, 300],
+            "s2": [50, 60, 70],
+            "s3": [10, 20, 30],       # total 60 < 100 -> must be filtered out
+        }, index=["Solyc01g000010.4", "Solyc02g000020.1", "Solyc09g000090.1"])
+        gse.index.name = "gene"
+        gse.to_csv(tmp_path / "gse.tsv.gz", sep="\t", compression="gzip")
+        return tmp_path / "aws.tsv.gz", tmp_path / "gse.tsv.gz"
+
+    def test_base_gene_id(self):
+        assert base_gene_id("Solyc04g012020.4.1") == "Solyc04g012020"
+        assert base_gene_id("Solyc04g012020.3") == "Solyc04g012020"
+        assert base_gene_id("Solyc04g012020") == "Solyc04g012020"
+
+    def test_cpm_columns_sum_to_1e6(self):
+        counts = pd.DataFrame({"a": [10.0, 30.0], "b": [5.0, 5.0]},
+                              index=["g1", "g2"])
+        cpm = counts_to_cpm(counts)
+        assert np.allclose(cpm.sum(axis=0).to_numpy(), 1e6)
+        with pytest.raises(ValueError):
+            counts_to_cpm(pd.DataFrame({"a": [0.0, 0.0]}))
+
+    def test_harmonise_intersection_cpm_and_zero_nan(self, tmp_path):
+        aws_path, gse_path = self._write_fixtures(tmp_path)
+        harm = harmonize_aws_gse(aws_path, gse_path, min_total_reads=100)
+        s = harm["summary"]
+        assert s["genes_intersection"] == 2
+        assert s["aws_samples"] == 2 and s["gse_samples"] == 2
+        assert s["joint_samples"] == 4
+        assert s["joint_nan_cells"] == 0
+        assert s["gse_depth"]["n_samples_kept"] == 2
+        assert s["gse_depth"]["n_dropped_below_min"] == 1
+        # CPM was computed on the full GSE151451 matrix, then subset to the
+        # gene intersection, so the subset column sums are proportional to the
+        # intersection's share of each sample's total counts.
+        assert np.allclose(harm["gse"].sum(axis=0).to_numpy(),
+                           [300 / 600 * 1e6, 110 / 180 * 1e6], atol=1e-3)
+        assert harm["joint"].shape == (2, 4)
+        assert harm["depth"]["n_samples_kept"] == 2
+
+    def test_joint_metadata_labels(self, tmp_path):
+        canon = pd.DataFrame({
+            "gsm": ["GSM1", "GSM2"], "gse": ["GSE1", "GSE2"],
+            "tissue_v2": ["leaf", "root"],
+        })
+        cpath = tmp_path / "canon.csv"
+        canon.to_csv(cpath, index=False)
+        meta = load_joint_metadata(["GSM1", "GSM2"], ["s1", "s2"], cpath)
+        assert list(meta["sample_id"]) == ["GSM1", "GSM2", "s1", "s2"]
+        assert list(meta["cohort"]) == ["aws", "aws", "gse151451", "gse151451"]
+        assert list(meta["study"]) == ["GSE1", "GSE2", "GSE151451", "GSE151451"]
+        assert list(meta["tissue_v2"]) == ["leaf", "root", "fruit", "fruit"]
+
+
+# ===========================================================================
+# T18 v2 (audit-revised): M3 zero-variance nan_mask, matched-K, in-fold LOSO
+# ===========================================================================
+from scripts.sandbox.coexpr.run_t18_audit import (  # noqa: E402
+    matched_k_metrics,
+    replication_metrics,
+    top_k_indices,
+)
+from scripts.sandbox.coexpr.run_real260_loso import (  # noqa: E402
+    select_fold_features,
+)
+
+
+class TestM3ZeroVarianceNaNMask:
+    @staticmethod
+    def _fixture():
+        rng = np.random.default_rng(42)
+        n_per = 5
+        X = rng.normal(size=(4, 3 * n_per))
+        X[0, 0:n_per] = 7.0            # gene 0 zero-variance in study A
+        X[2, 0:2 * n_per] = 3.0        # gene 2 zero-variance in studies A and B
+        mat = pd.DataFrame(X, index=["g0", "g1", "g2", "g3"])
+        meta = pd.DataFrame({"study": ["A"] * n_per + ["B"] * n_per + ["C"] * n_per})
+        return mat, meta
+
+    @staticmethod
+    def _study_r(mat, meta, study, i, j):
+        idx = np.where(meta["study"].to_numpy() == study)[0]
+        Z = standardize_rows(rank_rows(mat.to_numpy(float)[:, idx]))
+        return float(pair_corr(Z, np.array([i]), np.array([j]))[0])
+
+    def test_pair_supported_by_2_valid_studies_is_renormalised(self):
+        mat, meta = self._fixture()
+        i, j = np.array([0]), np.array([1])
+        r_legacy, used_l = corr_within_study(
+            mat, meta, i, j, min_n=4, zero_var_mode="legacy_zero_fill")
+        r_fix, used_f = corr_within_study(
+            mat, meta, i, j, min_n=4, zero_var_mode="nan_mask")
+        assert used_l == used_f == 3
+        r_b = self._study_r(mat, meta, "B", 0, 1)
+        r_c = self._study_r(mat, meta, "C", 0, 1)
+        w2 = np.array([float(study_weight(5, "linear_df")),
+                       float(study_weight(5, "linear_df"))])
+        want_fix = fisher_aggregate(np.array([[r_b], [r_c]]), w2,
+                                    min_studies=2)[0]
+        want_legacy = fisher_aggregate(
+            np.array([[0.0], [r_b], [r_c]]),
+            np.array([2.0, 2.0, 2.0]))[0]
+        assert np.allclose(r_fix[0], want_fix, atol=1e-12)
+        assert np.allclose(r_legacy[0], want_legacy, atol=1e-12)
+        assert not np.isclose(r_fix[0], r_legacy[0])
+
+    def test_pair_with_one_valid_study_is_nan(self):
+        mat, meta = self._fixture()
+        i, j = np.array([0]), np.array([2])
+        r_fix, _ = corr_within_study(mat, meta, i, j, min_n=4,
+                                     zero_var_mode="nan_mask")
+        r_legacy, _ = corr_within_study(mat, meta, i, j, min_n=4,
+                                        zero_var_mode="legacy_zero_fill")
+        assert np.isnan(r_fix[0])
+        assert np.isfinite(r_legacy[0])
+
+    def test_invalid_zero_var_mode_raises(self):
+        mat, meta = self._fixture()
+        with pytest.raises(ValueError):
+            corr_within_study(mat, meta, np.array([0]), np.array([1]),
+                              zero_var_mode="bogus")
+
+    def test_full_pair_matrix_matches_pair_api(self):
+        mat, meta = self._fixture()
+        full_fix = full_pair_matrix(
+            mat, "M3_phytoanchor_within_study_meta", meta,
+            zero_var_mode="nan_mask")
+        full_leg = full_pair_matrix(
+            mat, "M3_phytoanchor_within_study_meta", meta,
+            zero_var_mode="legacy_zero_fill")
+        pair_fix, _ = corr_within_study(
+            mat, meta, np.array([0]), np.array([1]), min_n=4,
+            zero_var_mode="nan_mask")
+        pair_leg, _ = corr_within_study(
+            mat, meta, np.array([0]), np.array([1]), min_n=4,
+            zero_var_mode="legacy_zero_fill")
+        assert np.allclose(full_fix[0, 1], pair_fix[0], atol=1e-12)
+        assert np.allclose(full_leg[0, 1], pair_leg[0], atol=1e-12)
+        assert np.isnan(full_fix[0, 2])
+
+    def test_fisher_aggregate_min_studies(self):
+        rs = np.array([[0.5], [np.nan], [0.2]])
+        w = np.array([1.0, 1.0, 1.0])
+        two = fisher_aggregate(rs, w, min_studies=2)
+        three = fisher_aggregate(rs, w, min_studies=3)
+        assert np.isfinite(two[0])
+        assert np.isnan(three[0])
+
+
+class TestMatchedKEvaluation:
+    def test_top_k_ignores_nan_and_takes_abs(self):
+        r = np.array([0.99, -0.95, 0.1, np.nan, 0.5, -0.2])
+        assert list(top_k_indices(r, 3)) == [0, 1, 4]
+        assert len(top_k_indices(r, 100)) == 5
+        assert len(top_k_indices(np.array([np.nan, np.nan]), 1)) == 0
+
+    def test_matched_k_metrics_axes(self):
+        r = np.linspace(1.0, 0.1, 10)
+        r[7] = np.nan
+        r_part_a = 0.2 * r       # attenuation 0.8 (technical-only axis)
+        r_part_b = 0.6 * r       # attenuation 0.4 (inter-study axis)
+        m = matched_k_metrics(r, r_part_a, r_part_b, k=5)
+        assert m["n_edges"] == 5
+        assert m["axisA_frac_technical_only_gt0.5"] == 1.0
+        assert m["axisB_frac_interstudy_gt0.5"] == 0.0
+        assert abs(m["axisA_median_attenuation"] - 0.8) < 1e-9
+        assert abs(m["axisB_median_attenuation"] - 0.4) < 1e-9
+
+    def test_same_k_gives_equal_edge_count(self):
+        rng = np.random.default_rng(1)
+        ra, rb = rng.normal(size=100), rng.normal(size=100)
+        ma = matched_k_metrics(ra, 0.5 * ra, 0.7 * ra, k=20)
+        mb = matched_k_metrics(rb, 0.5 * rb, 0.7 * rb, k=20)
+        assert ma["n_edges"] == mb["n_edges"] == 20
+
+    def test_replication_metrics(self):
+        r_aws = np.array([0.8, 0.6, -0.5, 0.4])
+        r_ext = np.array([0.5, -0.4, 0.2, -0.35])
+        m = replication_metrics(r_aws, r_ext)
+        assert m["n_tested"] == 4
+        assert m["sign_concordance_rate"] == 0.25
+        assert m["replication_rate"] == 0.25
+        assert abs(m["median_external_abs_r_replicated"] - 0.5) < 1e-9
+
+
+class TestInFoldLOSOZeroLeakage:
+    def test_feature_selection_ignores_held_out_study(self):
+        # 10 genes x 20 samples; samples 0..11 are training, 12..19 held-out.
+        X = np.ones((10, 20))
+        X[0, :12] = np.linspace(1.0, 100.0, 12)     # top variance in training
+        X[1, :12] = np.linspace(1.0, 2.0, 12)       # low variance in training
+        X[1, 12:] = np.linspace(500.0, 1000.0, 8)   # huge variance only in test
+        sel_train = select_fold_features(X[:, :12], 1, min_tpm=1.0,
+                                         min_samples=10)
+        assert sel_train[0] == 0
+        # Mutating held-out samples must not change the training-only selection.
+        X2 = X.copy()
+        X2[:, 12:] = 0.0
+        sel_train2 = select_fold_features(X2[:, :12], 1, min_tpm=1.0,
+                                          min_samples=10)
+        assert np.array_equal(sel_train, sel_train2)
+        # Deliberately leaking held-out samples would pick gene 1 instead.
+        sel_leaky = select_fold_features(X, 1, min_tpm=1.0, min_samples=10)
+        assert sel_leaky[0] == 1
+
+    def test_expression_filter_uses_training_samples(self):
+        X = np.ones((5, 20))
+        X[2, :12] = 0.5        # below TPM 1 in all training samples
+        X[2, 12:] = 1000.0     # high in held-out samples only
+        sel = select_fold_features(X[:, :12], 5, min_tpm=1.0,
+                                   min_samples=10)
+        assert 2 not in sel

@@ -142,27 +142,51 @@ def rank_rows(A: np.ndarray) -> np.ndarray:
     return df.rank(axis=1, method="average").to_numpy(dtype=np.float64)
 
 
-def pair_corr(Z: np.ndarray, i_idx: np.ndarray, j_idx: np.ndarray) -> np.ndarray:
-    """Correlation for each (i, j) pair, given row-standardised ``Z``."""
+def pair_corr(Z: np.ndarray, i_idx: np.ndarray, j_idx: np.ndarray,
+              chunk: int | None = None) -> np.ndarray:
+    """Correlation for each (i, j) pair, given row-standardised ``Z``.
+
+    ``chunk`` caps the number of pairs materialised at once. With 500k pairs
+    and a 507-sample study a single ``Z[i] * Z[j]`` would allocate ~2 GB, so the
+    default switches to chunking above ~20M elements. Per-pair arithmetic is
+    unchanged, so results are bit-identical.
+    """
     if len(i_idx) == 0:
         return np.zeros(0, dtype=np.float64)
-    return (Z[i_idx] * Z[j_idx]).sum(axis=1)
+    n = len(i_idx)
+    if chunk is None:
+        chunk = max(1, int(20_000_000 // max(1, Z.shape[1])))
+        chunk = max(1, min(chunk, 200_000))
+    if n <= chunk:
+        return (Z[i_idx] * Z[j_idx]).sum(axis=1)
+    out = np.empty(n, dtype=np.float64)
+    for start in range(0, n, chunk):
+        stop = min(n, start + chunk)
+        ii = i_idx[start:stop]
+        jj = j_idx[start:stop]
+        out[start:stop] = (Z[ii] * Z[jj]).sum(axis=1)
+    return out
 
 
-def fisher_aggregate(rs: np.ndarray, weights: np.ndarray) -> np.ndarray:
+def fisher_aggregate(rs: np.ndarray, weights: np.ndarray,
+                     min_studies: int = 1) -> np.ndarray:
     """Weighted mean of ``atanh(r)`` back-transformed to r.
 
-    ``rs`` is (n_studies, n_pairs); studies whose weight is 0 contribute
-    nothing. Pairs with no contributing study come back as NaN.
+    ``rs`` is (n_studies, n_pairs); studies whose weight is 0 or whose r is NaN
+    contribute nothing. Pairs supported by fewer than ``min_studies`` valid
+    studies come back as NaN. ``min_studies=1`` reproduces the legacy T15/T17
+    behaviour; the fixed M3 uses ``min_studies=2`` (see ``corr_within_study``).
     """
     if rs.size == 0:
         return np.full(rs.shape[1] if rs.ndim == 2 else 0, np.nan)
     w = weights[:, None]
     ok = np.isfinite(rs) & (w > 0)
+    n_studies_ok = ok.sum(axis=0)
     wsum = np.where(ok, w, 0.0).sum(axis=0)
     z = np.where(ok, np.arctanh(np.clip(rs, -R_CLIP, R_CLIP)) * w, 0.0).sum(axis=0)
     with np.errstate(invalid="ignore", divide="ignore"):
-        out = np.where(wsum > 0, np.tanh(z / wsum), np.nan)
+        out = np.where((wsum > 0) & (n_studies_ok >= int(min_studies)),
+                       np.tanh(z / wsum), np.nan)
     return out
 
 
@@ -192,15 +216,61 @@ def corr_global(mat: pd.DataFrame, i_idx: np.ndarray, j_idx: np.ndarray,
     return pair_corr(standardize_rows(X), i_idx, j_idx)
 
 
+#: How much a study's within-study r contributes to the Fisher-z aggregate.
+#: ``linear_df`` is the classic inverse-variance weight ``n - 3``; it lets one
+#: 507-sample study outvote dozens of small studies.  ``sqrt_df`` compresses
+#: that dominance and ``capped_df`` caps any single study at ``CAP_DF``.
+#: How to treat a gene with zero variance inside one study. ``nan_mask`` marks
+#: its within-study correlation as undefined (NaN) and renormalises Fisher-z
+#: weights strictly over studies where both genes vary; ``legacy_zero_fill``
+#: reproduces the pre-T18 behaviour (zero-filled rows -> fake r = 0).
+ZERO_VAR_MODES = ("nan_mask", "legacy_zero_fill")
+WEIGHTING_SCHEMES = ("linear_df", "sqrt_df", "capped_df")
+CAP_DF = 25.0
+
+
+def study_weight(n: int, scheme: str = "linear_df", cap: float = CAP_DF) -> float:
+    """Return the Fisher-z weight for a study with ``n`` samples.
+
+    ``n <= 3`` has no usable within-study degrees of freedom and returns 0.0.
+    """
+    df = max(0.0, float(n) - 3.0)
+    if scheme == "linear_df":
+        return df
+    if scheme == "sqrt_df":
+        return float(np.sqrt(df))
+    if scheme == "capped_df":
+        return float(min(df, float(cap)))
+    raise ValueError(f"unknown weighting scheme {scheme!r}; "
+                     f"expected one of {WEIGHTING_SCHEMES}")
+
+
 def corr_within_study(mat: pd.DataFrame, meta: pd.DataFrame,
                       i_idx: np.ndarray, j_idx: np.ndarray,
                       min_n: int = 4, protocol: str | None = None,
-                      rank_within: bool = True) -> tuple[np.ndarray, int]:
+                      rank_within: bool = True,
+                      weighting: str = "linear_df",
+                      zero_var_mode: str = "nan_mask",
+                      min_valid_studies: int = 2) -> tuple[np.ndarray, int]:
     """Per-study correlation, aggregated by sample-size-weighted Fisher-z.
 
     ``protocol`` restricts every study to samples of that library protocol.
-    Returns ``(r, n_studies_used)``.
+    ``weighting`` selects how each study's Fisher-z is weighted (see
+    :func:`study_weight`); the default reproduces the T15/T17 estimator.
+
+    ``zero_var_mode`` controls the treatment of a gene that has zero variance
+    inside a study (median ~13% of genes per study in the 260-sample matrix):
+    in ``nan_mask`` (default, T18 fix) its pairs are marked NaN for that study
+    and the Fisher-z denominator is renormalised strictly over studies where
+    both genes vary; a pair supported by fewer than ``min_valid_studies`` valid
+    studies is NaN. ``legacy_zero_fill`` preserves the old behaviour, which
+    zero-filled such rows (fake r = 0) and diluted tissue-specific genes.
+    Returns ``(r, n_studies_used)`` where ``n_studies_used`` counts studies
+    with ``n >= min_n`` (before zero-variance masking).
     """
+    if zero_var_mode not in ZERO_VAR_MODES:
+        raise ValueError(f"unknown zero_var_mode {zero_var_mode!r}; "
+                         f"expected one of {ZERO_VAR_MODES}")
     X_all = mat.to_numpy(dtype=np.float64)
     studies = meta["study"].to_numpy()
     keep_mask = np.ones(len(studies), dtype=bool)
@@ -213,22 +283,32 @@ def corr_within_study(mat: pd.DataFrame, meta: pd.DataFrame,
         n = len(idx)
         if n < min_n:
             continue
-        Xs = X_all[:, idx]
-        if rank_within:
-            Xs = rank_rows(Xs)
+        Xs_raw = X_all[:, idx]
+        valid = None
+        if zero_var_mode == "nan_mask":
+            # non-zero variance inside this study; exact ptp==0 check
+            valid = np.ptp(Xs_raw, axis=1) > 0
+        Xs = rank_rows(Xs_raw) if rank_within else Xs_raw
         r = pair_corr(standardize_rows(Xs), i_idx, j_idx)
+        if valid is not None:
+            pair_valid = valid[i_idx] & valid[j_idx]
+            r = np.where(pair_valid, r, np.nan)
         rs.append(r)
-        ws.append(float(n - 3))          # Fisher-z variance weight
+        ws.append(study_weight(n, weighting))
         used += 1
     if not rs:
         return np.full(len(i_idx), np.nan), 0
-    return fisher_aggregate(np.vstack(rs), np.asarray(ws)), used
+    min_stds = int(min_valid_studies) if zero_var_mode == "nan_mask" else 1
+    return fisher_aggregate(np.vstack(rs), np.asarray(ws),
+                            min_studies=min_stds), used
 
 
 def compute_method(method: str, mat: pd.DataFrame, meta: pd.DataFrame,
                    i_idx: np.ndarray, j_idx: np.ndarray,
                    min_study_n: int = 4,
-                   protocol: str = "polyA_likely") -> CoexprResult:
+                   protocol: str = "polyA_likely",
+                   zero_var_mode: str = "nan_mask",
+                   weighting: str = "linear_df") -> CoexprResult:
     """Dispatch one of :data:`METHOD_NAMES`."""
     if method == "M0_naive_tpm_pearson":
         return CoexprResult(method, corr_global(mat, i_idx, j_idx, "raw"))
@@ -237,11 +317,15 @@ def compute_method(method: str, mat: pd.DataFrame, meta: pd.DataFrame,
     if method == "M2_global_spearman":
         return CoexprResult(method, corr_global(mat, i_idx, j_idx, "rank"))
     if method == "M3_phytoanchor_within_study_meta":
-        r, used = corr_within_study(mat, meta, i_idx, j_idx, min_study_n)
+        r, used = corr_within_study(mat, meta, i_idx, j_idx, min_study_n,
+                                    zero_var_mode=zero_var_mode,
+                                    weighting=weighting)
         return CoexprResult(method, r, n_studies_used=used)
     if method == "M3b_protocol_clean":
         r, used = corr_within_study(mat, meta, i_idx, j_idx, min_study_n,
-                                    protocol=protocol)
+                                    protocol=protocol,
+                                    zero_var_mode=zero_var_mode,
+                                    weighting=weighting)
         return CoexprResult(method, r, n_studies_used=used,
                             extra={"protocol": protocol})
     raise ValueError(f"unknown method {method!r}")
@@ -353,12 +437,16 @@ def top_edge_pairs(r_matrix: np.ndarray, top_k: int = 1000) -> tuple[np.ndarray,
 
 def full_pair_matrix(mat: pd.DataFrame, method: str, meta: pd.DataFrame,
                      min_study_n: int = 4,
-                     protocol: str = "polyA_likely") -> np.ndarray:
+                     protocol: str = "polyA_likely",
+                     zero_var_mode: str = "nan_mask",
+                     weighting: str = "linear_df") -> np.ndarray:
     """Complete genes x genes correlation matrix for a method (small subsets only).
 
     Used solely for the top-edge artefact analysis on a few thousand genes;
     the pair-list API above is what the benchmarks use.
     """
+    if zero_var_mode not in ZERO_VAR_MODES:
+        raise ValueError(f"unknown zero_var_mode {zero_var_mode!r}")
     X = mat.to_numpy(dtype=np.float64)
     if method == "M0_naive_tpm_pearson":
         Z = standardize_rows(X)
@@ -374,17 +462,31 @@ def full_pair_matrix(mat: pd.DataFrame, method: str, meta: pd.DataFrame,
         mask = np.ones(len(studies), dtype=bool)
         if method == "M3b_protocol_clean":
             mask = (meta["inferred_protocol_task1"].astype(str) == protocol).to_numpy()
-        acc = np.zeros((X.shape[0], X.shape[0]), dtype=np.float64)
-        wsum = np.zeros((X.shape[0], X.shape[0]), dtype=np.float64)
+        G = X.shape[0]
+        acc = np.zeros((G, G), dtype=np.float64)
+        wsum = np.zeros((G, G), dtype=np.float64)
+        nvalid = np.zeros((G, G), dtype=np.int16)
         for s in pd.unique(studies):
             idx = np.where((studies == s) & mask)[0]
             if len(idx) < min_study_n:
                 continue
-            Z = standardize_rows(rank_rows(X[:, idx]))
+            Xs_raw = X[:, idx]
+            w = float(study_weight(len(idx), weighting))
+            Z = standardize_rows(rank_rows(Xs_raw))
             r = Z @ Z.T
-            w = float(len(idx) - 3)
-            acc += np.arctanh(np.clip(r, -R_CLIP, R_CLIP)) * w
-            wsum += w
+            zval = np.arctanh(np.clip(r, -R_CLIP, R_CLIP))
+            if zero_var_mode == "nan_mask":
+                valid = np.ptp(Xs_raw, axis=1) > 0
+                ok = np.outer(valid, valid)
+                acc += np.where(ok, zval * w, 0.0)
+                wsum += np.where(ok, w, 0.0)
+                nvalid += ok.astype(np.int16)
+            else:
+                acc += zval * w
+                wsum += w
+                nvalid += 1
+        min_std = 2 if zero_var_mode == "nan_mask" else 1
         with np.errstate(invalid="ignore", divide="ignore"):
-            return np.where(wsum > 0, np.tanh(acc / wsum), np.nan)
+            return np.where((wsum > 0) & (nvalid >= min_std),
+                            np.tanh(acc / wsum), np.nan)
     raise ValueError(f"unknown method {method!r}")

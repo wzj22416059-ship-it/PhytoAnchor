@@ -1,0 +1,897 @@
+﻿n_features,group,method,study,scorable,n_test,n_test_classes,n_train_classes,classes_test,classes_uncovered,n_features_selected,n_expressed_training,balanced_accuracy,macro_f1,per_class_recall,n_pred_classes,reason
+200,A,raw_log2,GSE102374,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE106337,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE109672,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE109772,False,2,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE117185,True,4,2,7,flower/anther;leaf,,200,25833,0.75,0.7333,"{""flower/anther"": 0.5, ""leaf"": 1.0}",2,
+200,A,raw_log2,GSE117733,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE117766,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE119565,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE125558,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE126372,True,7,2,7,leaf;root,,200,25870,0.5,0.3333,"{""leaf"": 0.0, ""root"": 1.0}",2,
+200,A,raw_log2,GSE128739,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE132280,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE137303,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE140537,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE142713,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE143999,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE148353,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE148527,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE148530,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE151277,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE153345,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE160971,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE161505,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE163914,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE164382,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE165807,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE167407,True,4,2,7,root;stem/shoot,,200,25882,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,A,raw_log2,GSE174607,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE185583,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE185629,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE186754,True,4,2,7,root;stem/shoot,,200,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,A,raw_log2,GSE195546,True,4,2,7,root;stem/shoot,,200,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,A,raw_log2,GSE196887,True,4,2,7,root;stem/shoot,,200,25848,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,A,raw_log2,GSE196951,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE200978,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE201432,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE206365,False,15,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE210590,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE215074,False,6,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE217631,True,4,2,7,leaf;root,,200,25853,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,A,raw_log2,GSE220056,True,4,2,7,leaf;root,,200,25885,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,A,raw_log2,GSE232676,True,8,2,7,flower/anther;leaf,,200,25762,0.75,0.5556,"{""flower/anther"": 1.0, ""leaf"": 0.5}",3,
+200,A,raw_log2,GSE235023,True,4,2,7,fruit;leaf,,200,25898,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,A,raw_log2,GSE245512,True,4,2,7,fruit;leaf,,200,25867,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,A,raw_log2,GSE245759,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE246016,False,6,1,6,seed/embryo,seed/embryo,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE255611,False,12,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE261229,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE264066,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE267088,True,4,2,7,leaf;stem/shoot,,200,25910,1.0,1.0,"{""leaf"": 1.0, ""stem/shoot"": 1.0}",2,
+200,A,raw_log2,GSE273944,True,8,2,7,fruit;leaf,,200,25875,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,A,raw_log2,GSE294808,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE303938,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE320482,True,4,2,7,fruit;leaf,,200,25863,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,A,raw_log2,GSE341900,True,4,2,7,leaf;root,,200,25871,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,A,raw_log2,GSE49289,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE56610,True,2,2,7,flower/anther;leaf,,200,25876,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+200,A,raw_log2,GSE64087,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE65242,False,6,1,6,meristem,meristem,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE68500,True,3,2,7,flower/anther;leaf,,200,25874,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+200,A,raw_log2,GSE73300,False,4,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE85859,False,4,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE90747,False,1,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,raw_log2,GSE97697,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE102374,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE106337,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE109672,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE109772,False,2,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE117185,True,4,2,7,flower/anther;leaf,,200,25833,0.75,0.7333,"{""flower/anther"": 0.5, ""leaf"": 1.0}",2,
+200,A,yugene,GSE117733,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE117766,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE119565,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE125558,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE126372,True,7,2,7,leaf;root,,200,25870,0.5,0.3333,"{""leaf"": 0.0, ""root"": 1.0}",2,
+200,A,yugene,GSE128739,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE132280,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE137303,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE140537,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE142713,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE143999,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE148353,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE148527,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE148530,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE151277,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE153345,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE160971,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE161505,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE163914,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE164382,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE165807,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE167407,True,4,2,7,root;stem/shoot,,200,25882,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,A,yugene,GSE174607,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE185583,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE185629,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE186754,True,4,2,7,root;stem/shoot,,200,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,A,yugene,GSE195546,True,4,2,7,root;stem/shoot,,200,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,A,yugene,GSE196887,True,4,2,7,root;stem/shoot,,200,25848,0.5,0.25,"{""root"": 1.0, ""stem/shoot"": 0.0}",3,
+200,A,yugene,GSE196951,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE200978,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE201432,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE206365,False,15,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE210590,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE215074,False,6,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE217631,True,4,2,7,leaf;root,,200,25853,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,A,yugene,GSE220056,True,4,2,7,leaf;root,,200,25885,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,A,yugene,GSE232676,True,8,2,7,flower/anther;leaf,,200,25762,0.8333,0.6,"{""flower/anther"": 1.0, ""leaf"": 0.6667}",3,
+200,A,yugene,GSE235023,True,4,2,7,fruit;leaf,,200,25898,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,A,yugene,GSE245512,True,4,2,7,fruit;leaf,,200,25867,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,A,yugene,GSE245759,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE246016,False,6,1,6,seed/embryo,seed/embryo,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE255611,False,12,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE261229,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE264066,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE267088,True,4,2,7,leaf;stem/shoot,,200,25910,0.75,0.7333,"{""leaf"": 0.5, ""stem/shoot"": 1.0}",2,
+200,A,yugene,GSE273944,True,8,2,7,fruit;leaf,,200,25875,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,A,yugene,GSE294808,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE303938,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE320482,True,4,2,7,fruit;leaf,,200,25863,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,A,yugene,GSE341900,True,4,2,7,leaf;root,,200,25871,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,A,yugene,GSE49289,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE56610,True,2,2,7,flower/anther;leaf,,200,25876,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+200,A,yugene,GSE64087,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE65242,False,6,1,6,meristem,meristem,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE68500,True,3,2,7,flower/anther;leaf,,200,25874,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+200,A,yugene,GSE73300,False,4,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE85859,False,4,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE90747,False,1,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,yugene,GSE97697,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE102374,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE106337,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE109672,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE109772,False,2,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE117185,True,4,2,7,flower/anther;leaf,,200,25833,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+200,A,upc_approx,GSE117733,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE117766,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE119565,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE125558,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE126372,True,7,2,7,leaf;root,,200,25870,0.5,0.3333,"{""leaf"": 0.0, ""root"": 1.0}",2,
+200,A,upc_approx,GSE128739,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE132280,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE137303,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE140537,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE142713,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE143999,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE148353,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE148527,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE148530,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE151277,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE153345,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE160971,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE161505,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE163914,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE164382,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE165807,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE167407,True,4,2,7,root;stem/shoot,,200,25882,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,A,upc_approx,GSE174607,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE185583,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE185629,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE186754,True,4,2,7,root;stem/shoot,,200,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,A,upc_approx,GSE195546,True,4,2,7,root;stem/shoot,,200,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,A,upc_approx,GSE196887,True,4,2,7,root;stem/shoot,,200,25848,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,A,upc_approx,GSE196951,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE200978,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE201432,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE206365,False,15,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE210590,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE215074,False,6,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE217631,True,4,2,7,leaf;root,,200,25853,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,A,upc_approx,GSE220056,True,4,2,7,leaf;root,,200,25885,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,A,upc_approx,GSE232676,True,8,2,7,flower/anther;leaf,,200,25762,0.5,0.4222,"{""flower/anther"": 0.5, ""leaf"": 0.5}",3,
+200,A,upc_approx,GSE235023,True,4,2,7,fruit;leaf,,200,25898,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,A,upc_approx,GSE245512,True,4,2,7,fruit;leaf,,200,25867,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,A,upc_approx,GSE245759,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE246016,False,6,1,6,seed/embryo,seed/embryo,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE255611,False,12,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE261229,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE264066,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE267088,True,4,2,7,leaf;stem/shoot,,200,25910,1.0,1.0,"{""leaf"": 1.0, ""stem/shoot"": 1.0}",2,
+200,A,upc_approx,GSE273944,True,8,2,7,fruit;leaf,,200,25875,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,A,upc_approx,GSE294808,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE303938,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE320482,True,4,2,7,fruit;leaf,,200,25863,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,A,upc_approx,GSE341900,True,4,2,7,leaf;root,,200,25871,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,A,upc_approx,GSE49289,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE56610,True,2,2,7,flower/anther;leaf,,200,25876,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+200,A,upc_approx,GSE64087,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE65242,False,6,1,6,meristem,meristem,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE68500,True,3,2,7,flower/anther;leaf,,200,25874,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+200,A,upc_approx,GSE73300,False,4,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE85859,False,4,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE90747,False,1,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,upc_approx,GSE97697,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE102374,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE106337,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE109672,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE109772,False,2,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE117185,True,4,2,7,flower/anther;leaf,,200,25833,0.75,0.7333,"{""flower/anther"": 0.5, ""leaf"": 1.0}",2,
+200,A,tsp_rank,GSE117733,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE117766,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE119565,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE125558,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE126372,True,7,2,7,leaf;root,,200,25870,0.5,0.3333,"{""leaf"": 0.0, ""root"": 1.0}",2,
+200,A,tsp_rank,GSE128739,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE132280,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE137303,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE140537,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE142713,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE143999,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE148353,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE148527,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE148530,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE151277,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE153345,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE160971,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE161505,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE163914,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE164382,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE165807,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE167407,True,4,2,7,root;stem/shoot,,200,25882,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,A,tsp_rank,GSE174607,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE185583,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE185629,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE186754,True,4,2,7,root;stem/shoot,,200,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,A,tsp_rank,GSE195546,True,4,2,7,root;stem/shoot,,200,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,A,tsp_rank,GSE196887,True,4,2,7,root;stem/shoot,,200,25848,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,A,tsp_rank,GSE196951,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE200978,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE201432,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE206365,False,15,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE210590,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE215074,False,6,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE217631,True,4,2,7,leaf;root,,200,25853,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,A,tsp_rank,GSE220056,True,4,2,7,leaf;root,,200,25885,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,A,tsp_rank,GSE232676,True,8,2,7,flower/anther;leaf,,200,25762,0.9167,0.6364,"{""flower/anther"": 1.0, ""leaf"": 0.8333}",3,
+200,A,tsp_rank,GSE235023,True,4,2,7,fruit;leaf,,200,25898,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,A,tsp_rank,GSE245512,True,4,2,7,fruit;leaf,,200,25867,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,A,tsp_rank,GSE245759,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE246016,False,6,1,6,seed/embryo,seed/embryo,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE255611,False,12,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE261229,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE264066,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE267088,True,4,2,7,leaf;stem/shoot,,200,25910,1.0,1.0,"{""leaf"": 1.0, ""stem/shoot"": 1.0}",2,
+200,A,tsp_rank,GSE273944,True,8,2,7,fruit;leaf,,200,25875,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,A,tsp_rank,GSE294808,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE303938,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE320482,True,4,2,7,fruit;leaf,,200,25863,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,A,tsp_rank,GSE341900,True,4,2,7,leaf;root,,200,25871,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,A,tsp_rank,GSE49289,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE56610,True,2,2,7,flower/anther;leaf,,200,25876,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+200,A,tsp_rank,GSE64087,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE65242,False,6,1,6,meristem,meristem,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE68500,True,3,2,7,flower/anther;leaf,,200,25874,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+200,A,tsp_rank,GSE73300,False,4,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE85859,False,4,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE90747,False,1,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,A,tsp_rank,GSE97697,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE102374,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE106337,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE109672,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE109772,False,2,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE117185,True,4,2,7,flower/anther;leaf,,200,25833,0.5,0.2667,"{""flower/anther"": 0.0, ""leaf"": 1.0}",2,
+200,B,combat_addon,GSE117733,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE117766,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE119565,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE125558,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE126372,True,7,2,7,leaf;root,,200,25870,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,B,combat_addon,GSE128739,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE132280,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE137303,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE140537,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE142713,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE143999,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE148353,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE148527,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE148530,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE151277,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE153345,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE160971,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE161505,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE163914,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE164382,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE165807,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE167407,True,4,2,7,root;stem/shoot,,200,25882,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,B,combat_addon,GSE174607,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE185583,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE185629,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE186754,True,4,2,7,root;stem/shoot,,200,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,B,combat_addon,GSE195546,True,4,2,7,root;stem/shoot,,200,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,B,combat_addon,GSE196887,True,4,2,7,root;stem/shoot,,200,25848,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,B,combat_addon,GSE196951,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE200978,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE201432,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE206365,False,15,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE210590,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE215074,False,6,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE217631,True,4,2,7,leaf;root,,200,25853,0.75,0.7333,"{""leaf"": 1.0, ""root"": 0.5}",2,
+200,B,combat_addon,GSE220056,True,4,2,7,leaf;root,,200,25885,0.75,0.5556,"{""leaf"": 1.0, ""root"": 0.5}",3,
+200,B,combat_addon,GSE232676,True,8,2,7,flower/anther;leaf,,200,25762,0.8333,0.5333,"{""flower/anther"": 1.0, ""leaf"": 0.6667}",3,
+200,B,combat_addon,GSE235023,True,4,2,7,fruit;leaf,,200,25898,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,B,combat_addon,GSE245512,True,4,2,7,fruit;leaf,,200,25867,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,B,combat_addon,GSE245759,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE246016,False,6,1,6,seed/embryo,seed/embryo,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE255611,False,12,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE261229,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE264066,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE267088,True,4,2,7,leaf;stem/shoot,,200,25910,0.75,0.5556,"{""leaf"": 1.0, ""stem/shoot"": 0.5}",3,
+200,B,combat_addon,GSE273944,True,8,2,7,fruit;leaf,,200,25875,0.9167,0.6364,"{""fruit"": 1.0, ""leaf"": 0.8333}",3,
+200,B,combat_addon,GSE294808,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE303938,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE320482,True,4,2,7,fruit;leaf,,200,25863,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,B,combat_addon,GSE341900,True,4,2,7,leaf;root,,200,25871,0.75,0.7333,"{""leaf"": 1.0, ""root"": 0.5}",2,
+200,B,combat_addon,GSE49289,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE56610,True,2,2,7,flower/anther;leaf,,200,25876,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+200,B,combat_addon,GSE64087,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE65242,False,6,1,6,meristem,meristem,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE68500,True,3,2,7,flower/anther;leaf,,200,25874,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+200,B,combat_addon,GSE73300,False,4,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE85859,False,4,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE90747,False,1,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,combat_addon,GSE97697,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE102374,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE106337,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE109672,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE109772,False,2,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE117185,True,4,2,7,flower/anther;leaf,,200,25833,0.5,0.25,"{""flower/anther"": 0.0, ""leaf"": 1.0}",3,
+200,B,fsqn,GSE117733,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE117766,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE119565,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE125558,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE126372,True,7,2,7,leaf;root,,200,25870,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,B,fsqn,GSE128739,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE132280,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE137303,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE140537,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE142713,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE143999,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE148353,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE148527,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE148530,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE151277,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE153345,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE160971,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE161505,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE163914,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE164382,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE165807,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE167407,True,4,2,7,root;stem/shoot,,200,25882,0.0,0.0,"{""root"": 0.0, ""stem/shoot"": 0.0}",2,
+200,B,fsqn,GSE174607,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE185583,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE185629,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE186754,True,4,2,7,root;stem/shoot,,200,25857,0.25,0.2222,"{""root"": 0.5, ""stem/shoot"": 0.0}",2,
+200,B,fsqn,GSE195546,True,4,2,7,root;stem/shoot,,200,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,B,fsqn,GSE196887,True,4,2,7,root;stem/shoot,,200,25848,0.0,0.0,"{""root"": 0.0, ""stem/shoot"": 0.0}",2,
+200,B,fsqn,GSE196951,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE200978,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE201432,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE206365,False,15,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE210590,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE215074,False,6,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE217631,True,4,2,7,leaf;root,,200,25853,0.5,0.2667,"{""leaf"": 1.0, ""root"": 0.0}",2,
+200,B,fsqn,GSE220056,True,4,2,7,leaf;root,,200,25885,0.75,0.5556,"{""leaf"": 1.0, ""root"": 0.5}",3,
+200,B,fsqn,GSE232676,True,8,2,7,flower/anther;leaf,,200,25762,0.6667,0.4697,"{""flower/anther"": 0.5, ""leaf"": 0.8333}",3,
+200,B,fsqn,GSE235023,True,4,2,7,fruit;leaf,,200,25898,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,B,fsqn,GSE245512,True,4,2,7,fruit;leaf,,200,25867,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,B,fsqn,GSE245759,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE246016,False,6,1,6,seed/embryo,seed/embryo,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE255611,False,12,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE261229,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE264066,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE267088,True,4,2,7,leaf;stem/shoot,,200,25910,0.5,0.2667,"{""leaf"": 1.0, ""stem/shoot"": 0.0}",2,
+200,B,fsqn,GSE273944,True,8,2,7,fruit;leaf,,200,25875,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,B,fsqn,GSE294808,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE303938,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE320482,True,4,2,7,fruit;leaf,,200,25863,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,B,fsqn,GSE341900,True,4,2,7,leaf;root,,200,25871,0.75,0.7333,"{""leaf"": 1.0, ""root"": 0.5}",2,
+200,B,fsqn,GSE49289,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE56610,True,2,2,7,flower/anther;leaf,,200,25876,0.5,0.3333,"{""flower/anther"": 0.0, ""leaf"": 1.0}",1,
+200,B,fsqn,GSE64087,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE65242,False,6,1,6,meristem,meristem,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE68500,True,3,2,7,flower/anther;leaf,,200,25874,0.5,0.3333,"{""flower/anther"": 0.0, ""leaf"": 1.0}",2,
+200,B,fsqn,GSE73300,False,4,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE85859,False,4,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE90747,False,1,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,fsqn,GSE97697,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE102374,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE106337,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE109672,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE109772,False,2,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE117185,True,4,2,7,flower/anther;leaf,,200,25833,0.75,0.7333,"{""flower/anther"": 0.5, ""leaf"": 1.0}",2,
+200,B,qn_target,GSE117733,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE117766,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE119565,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE125558,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE126372,True,7,2,7,leaf;root,,200,25870,0.25,0.2222,"{""leaf"": 0.0, ""root"": 0.5}",2,
+200,B,qn_target,GSE128739,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE132280,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE137303,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE140537,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE142713,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE143999,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE148353,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE148527,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE148530,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE151277,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE153345,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE160971,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE161505,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE163914,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE164382,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE165807,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE167407,True,4,2,7,root;stem/shoot,,200,25882,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,B,qn_target,GSE174607,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE185583,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE185629,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE186754,True,4,2,7,root;stem/shoot,,200,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,B,qn_target,GSE195546,True,4,2,7,root;stem/shoot,,200,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+200,B,qn_target,GSE196887,True,4,2,7,root;stem/shoot,,200,25848,0.75,0.5556,"{""root"": 1.0, ""stem/shoot"": 0.5}",3,
+200,B,qn_target,GSE196951,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE200978,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE201432,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE206365,False,15,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE210590,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE215074,False,6,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE217631,True,4,2,7,leaf;root,,200,25853,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,B,qn_target,GSE220056,True,4,2,7,leaf;root,,200,25885,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,B,qn_target,GSE232676,True,8,2,7,flower/anther;leaf,,200,25762,0.9167,0.6364,"{""flower/anther"": 1.0, ""leaf"": 0.8333}",3,
+200,B,qn_target,GSE235023,True,4,2,7,fruit;leaf,,200,25898,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,B,qn_target,GSE245512,True,4,2,7,fruit;leaf,,200,25867,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,B,qn_target,GSE245759,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE246016,False,6,1,6,seed/embryo,seed/embryo,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE255611,False,12,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE261229,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE264066,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE267088,True,4,2,7,leaf;stem/shoot,,200,25910,1.0,1.0,"{""leaf"": 1.0, ""stem/shoot"": 1.0}",2,
+200,B,qn_target,GSE273944,True,8,2,7,fruit;leaf,,200,25875,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,B,qn_target,GSE294808,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE303938,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE320482,True,4,2,7,fruit;leaf,,200,25863,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+200,B,qn_target,GSE341900,True,4,2,7,leaf;root,,200,25871,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+200,B,qn_target,GSE49289,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE56610,True,2,2,7,flower/anther;leaf,,200,25876,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+200,B,qn_target,GSE64087,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE65242,False,6,1,6,meristem,meristem,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE68500,True,3,2,7,flower/anther;leaf,,200,25874,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+200,B,qn_target,GSE73300,False,4,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE85859,False,4,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE90747,False,1,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+200,B,qn_target,GSE97697,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE102374,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE106337,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE109672,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE109772,False,2,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE117185,True,4,2,7,flower/anther;leaf,,2000,25833,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,A,raw_log2,GSE117733,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE117766,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE119565,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE125558,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE126372,True,7,2,7,leaf;root,,2000,25870,0.5,0.3333,"{""leaf"": 0.0, ""root"": 1.0}",2,
+2000,A,raw_log2,GSE128739,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE132280,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE137303,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE140537,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE142713,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE143999,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE148353,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE148527,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE148530,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE151277,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE153345,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE160971,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE161505,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE163914,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE164382,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE165807,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE167407,True,4,2,7,root;stem/shoot,,2000,25882,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,A,raw_log2,GSE174607,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE185583,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE185629,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE186754,True,4,2,7,root;stem/shoot,,2000,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,A,raw_log2,GSE195546,True,4,2,7,root;stem/shoot,,2000,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,A,raw_log2,GSE196887,True,4,2,7,root;stem/shoot,,2000,25848,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,A,raw_log2,GSE196951,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE200978,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE201432,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE206365,False,15,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE210590,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE215074,False,6,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE217631,True,4,2,7,leaf;root,,2000,25853,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,A,raw_log2,GSE220056,True,4,2,7,leaf;root,,2000,25885,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,A,raw_log2,GSE232676,True,8,2,7,flower/anther;leaf,,2000,25762,0.75,0.5556,"{""flower/anther"": 1.0, ""leaf"": 0.5}",3,
+2000,A,raw_log2,GSE235023,True,4,2,7,fruit;leaf,,2000,25898,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,A,raw_log2,GSE245512,True,4,2,7,fruit;leaf,,2000,25867,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,A,raw_log2,GSE245759,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE246016,False,6,1,6,seed/embryo,seed/embryo,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE255611,False,12,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE261229,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE264066,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE267088,True,4,2,7,leaf;stem/shoot,,2000,25910,1.0,1.0,"{""leaf"": 1.0, ""stem/shoot"": 1.0}",2,
+2000,A,raw_log2,GSE273944,True,8,2,7,fruit;leaf,,2000,25875,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,A,raw_log2,GSE294808,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE303938,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE320482,True,4,2,7,fruit;leaf,,2000,25863,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,A,raw_log2,GSE341900,True,4,2,7,leaf;root,,2000,25871,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,A,raw_log2,GSE49289,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE56610,True,2,2,7,flower/anther;leaf,,2000,25876,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,A,raw_log2,GSE64087,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE65242,False,6,1,6,meristem,meristem,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE68500,True,3,2,7,flower/anther;leaf,,2000,25874,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,A,raw_log2,GSE73300,False,4,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE85859,False,4,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE90747,False,1,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,raw_log2,GSE97697,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE102374,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE106337,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE109672,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE109772,False,2,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE117185,True,4,2,7,flower/anther;leaf,,2000,25833,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,A,yugene,GSE117733,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE117766,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE119565,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE125558,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE126372,True,7,2,7,leaf;root,,2000,25870,0.5,0.3333,"{""leaf"": 0.0, ""root"": 1.0}",2,
+2000,A,yugene,GSE128739,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE132280,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE137303,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE140537,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE142713,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE143999,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE148353,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE148527,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE148530,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE151277,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE153345,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE160971,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE161505,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE163914,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE164382,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE165807,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE167407,True,4,2,7,root;stem/shoot,,2000,25882,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,A,yugene,GSE174607,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE185583,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE185629,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE186754,True,4,2,7,root;stem/shoot,,2000,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,A,yugene,GSE195546,True,4,2,7,root;stem/shoot,,2000,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,A,yugene,GSE196887,True,4,2,7,root;stem/shoot,,2000,25848,0.5,0.25,"{""root"": 1.0, ""stem/shoot"": 0.0}",3,
+2000,A,yugene,GSE196951,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE200978,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE201432,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE206365,False,15,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE210590,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE215074,False,6,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE217631,True,4,2,7,leaf;root,,2000,25853,0.75,0.7333,"{""leaf"": 1.0, ""root"": 0.5}",2,
+2000,A,yugene,GSE220056,True,4,2,7,leaf;root,,2000,25885,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,A,yugene,GSE232676,True,8,2,7,flower/anther;leaf,,2000,25762,0.75,0.5556,"{""flower/anther"": 1.0, ""leaf"": 0.5}",3,
+2000,A,yugene,GSE235023,True,4,2,7,fruit;leaf,,2000,25898,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,A,yugene,GSE245512,True,4,2,7,fruit;leaf,,2000,25867,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,A,yugene,GSE245759,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE246016,False,6,1,6,seed/embryo,seed/embryo,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE255611,False,12,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE261229,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE264066,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE267088,True,4,2,7,leaf;stem/shoot,,2000,25910,1.0,1.0,"{""leaf"": 1.0, ""stem/shoot"": 1.0}",2,
+2000,A,yugene,GSE273944,True,8,2,7,fruit;leaf,,2000,25875,0.5833,0.4286,"{""fruit"": 1.0, ""leaf"": 0.1667}",3,
+2000,A,yugene,GSE294808,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE303938,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE320482,True,4,2,7,fruit;leaf,,2000,25863,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,A,yugene,GSE341900,True,4,2,7,leaf;root,,2000,25871,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,A,yugene,GSE49289,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE56610,True,2,2,7,flower/anther;leaf,,2000,25876,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,A,yugene,GSE64087,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE65242,False,6,1,6,meristem,meristem,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE68500,True,3,2,7,flower/anther;leaf,,2000,25874,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,A,yugene,GSE73300,False,4,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE85859,False,4,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE90747,False,1,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,yugene,GSE97697,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE102374,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE106337,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE109672,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE109772,False,2,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE117185,True,4,2,7,flower/anther;leaf,,2000,25833,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,A,upc_approx,GSE117733,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE117766,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE119565,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE125558,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE126372,True,7,2,7,leaf;root,,2000,25870,0.5,0.3333,"{""leaf"": 0.0, ""root"": 1.0}",2,
+2000,A,upc_approx,GSE128739,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE132280,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE137303,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE140537,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE142713,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE143999,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE148353,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE148527,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE148530,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE151277,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE153345,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE160971,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE161505,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE163914,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE164382,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE165807,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE167407,True,4,2,7,root;stem/shoot,,2000,25882,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,A,upc_approx,GSE174607,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE185583,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE185629,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE186754,True,4,2,7,root;stem/shoot,,2000,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,A,upc_approx,GSE195546,True,4,2,7,root;stem/shoot,,2000,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,A,upc_approx,GSE196887,True,4,2,7,root;stem/shoot,,2000,25848,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,A,upc_approx,GSE196951,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE200978,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE201432,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE206365,False,15,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE210590,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE215074,False,6,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE217631,True,4,2,7,leaf;root,,2000,25853,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,A,upc_approx,GSE220056,True,4,2,7,leaf;root,,2000,25885,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,A,upc_approx,GSE232676,True,8,2,7,flower/anther;leaf,,2000,25762,0.5833,0.4286,"{""flower/anther"": 1.0, ""leaf"": 0.1667}",3,
+2000,A,upc_approx,GSE235023,True,4,2,7,fruit;leaf,,2000,25898,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,A,upc_approx,GSE245512,True,4,2,7,fruit;leaf,,2000,25867,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,A,upc_approx,GSE245759,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE246016,False,6,1,6,seed/embryo,seed/embryo,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE255611,False,12,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE261229,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE264066,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE267088,True,4,2,7,leaf;stem/shoot,,2000,25910,1.0,1.0,"{""leaf"": 1.0, ""stem/shoot"": 1.0}",2,
+2000,A,upc_approx,GSE273944,True,8,2,7,fruit;leaf,,2000,25875,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,A,upc_approx,GSE294808,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE303938,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE320482,True,4,2,7,fruit;leaf,,2000,25863,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,A,upc_approx,GSE341900,True,4,2,7,leaf;root,,2000,25871,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,A,upc_approx,GSE49289,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE56610,True,2,2,7,flower/anther;leaf,,2000,25876,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,A,upc_approx,GSE64087,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE65242,False,6,1,6,meristem,meristem,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE68500,True,3,2,7,flower/anther;leaf,,2000,25874,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,A,upc_approx,GSE73300,False,4,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE85859,False,4,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE90747,False,1,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,upc_approx,GSE97697,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE102374,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE106337,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE109672,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE109772,False,2,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE117185,True,4,2,7,flower/anther;leaf,,2000,25833,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,A,tsp_rank,GSE117733,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE117766,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE119565,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE125558,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE126372,True,7,2,7,leaf;root,,2000,25870,0.5,0.3333,"{""leaf"": 0.0, ""root"": 1.0}",2,
+2000,A,tsp_rank,GSE128739,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE132280,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE137303,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE140537,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE142713,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE143999,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE148353,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE148527,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE148530,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE151277,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE153345,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE160971,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE161505,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE163914,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE164382,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE165807,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE167407,True,4,2,7,root;stem/shoot,,2000,25882,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,A,tsp_rank,GSE174607,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE185583,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE185629,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE186754,True,4,2,7,root;stem/shoot,,2000,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,A,tsp_rank,GSE195546,True,4,2,7,root;stem/shoot,,2000,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,A,tsp_rank,GSE196887,True,4,2,7,root;stem/shoot,,2000,25848,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,A,tsp_rank,GSE196951,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE200978,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE201432,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE206365,False,15,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE210590,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE215074,False,6,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE217631,True,4,2,7,leaf;root,,2000,25853,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,A,tsp_rank,GSE220056,True,4,2,7,leaf;root,,2000,25885,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,A,tsp_rank,GSE232676,True,8,2,7,flower/anther;leaf,,2000,25762,0.5833,0.4286,"{""flower/anther"": 1.0, ""leaf"": 0.1667}",3,
+2000,A,tsp_rank,GSE235023,True,4,2,7,fruit;leaf,,2000,25898,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,A,tsp_rank,GSE245512,True,4,2,7,fruit;leaf,,2000,25867,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,A,tsp_rank,GSE245759,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE246016,False,6,1,6,seed/embryo,seed/embryo,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE255611,False,12,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE261229,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE264066,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE267088,True,4,2,7,leaf;stem/shoot,,2000,25910,1.0,1.0,"{""leaf"": 1.0, ""stem/shoot"": 1.0}",2,
+2000,A,tsp_rank,GSE273944,True,8,2,7,fruit;leaf,,2000,25875,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,A,tsp_rank,GSE294808,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE303938,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE320482,True,4,2,7,fruit;leaf,,2000,25863,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,A,tsp_rank,GSE341900,True,4,2,7,leaf;root,,2000,25871,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,A,tsp_rank,GSE49289,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE56610,True,2,2,7,flower/anther;leaf,,2000,25876,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,A,tsp_rank,GSE64087,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE65242,False,6,1,6,meristem,meristem,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE68500,True,3,2,7,flower/anther;leaf,,2000,25874,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,A,tsp_rank,GSE73300,False,4,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE85859,False,4,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE90747,False,1,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,A,tsp_rank,GSE97697,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE102374,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE106337,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE109672,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE109772,False,2,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE117185,True,4,2,7,flower/anther;leaf,,2000,25833,0.75,0.5556,"{""flower/anther"": 0.5, ""leaf"": 1.0}",3,
+2000,B,combat_addon,GSE117733,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE117766,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE119565,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE125558,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE126372,True,7,2,7,leaf;root,,2000,25870,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,B,combat_addon,GSE128739,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE132280,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE137303,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE140537,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE142713,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE143999,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE148353,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE148527,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE148530,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE151277,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE153345,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE160971,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE161505,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE163914,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE164382,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE165807,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE167407,True,4,2,7,root;stem/shoot,,2000,25882,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,B,combat_addon,GSE174607,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE185583,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE185629,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE186754,True,4,2,7,root;stem/shoot,,2000,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,B,combat_addon,GSE195546,True,4,2,7,root;stem/shoot,,2000,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,B,combat_addon,GSE196887,True,4,2,7,root;stem/shoot,,2000,25848,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,B,combat_addon,GSE196951,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE200978,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE201432,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE206365,False,15,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE210590,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE215074,False,6,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE217631,True,4,2,7,leaf;root,,2000,25853,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,B,combat_addon,GSE220056,True,4,2,7,leaf;root,,2000,25885,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,B,combat_addon,GSE232676,True,8,2,7,flower/anther;leaf,,2000,25762,0.9167,0.6364,"{""flower/anther"": 1.0, ""leaf"": 0.8333}",3,
+2000,B,combat_addon,GSE235023,True,4,2,7,fruit;leaf,,2000,25898,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,B,combat_addon,GSE245512,True,4,2,7,fruit;leaf,,2000,25867,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,B,combat_addon,GSE245759,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE246016,False,6,1,6,seed/embryo,seed/embryo,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE255611,False,12,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE261229,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE264066,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE267088,True,4,2,7,leaf;stem/shoot,,2000,25910,0.75,0.5556,"{""leaf"": 1.0, ""stem/shoot"": 0.5}",3,
+2000,B,combat_addon,GSE273944,True,8,2,7,fruit;leaf,,2000,25875,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,B,combat_addon,GSE294808,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE303938,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE320482,True,4,2,7,fruit;leaf,,2000,25863,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,B,combat_addon,GSE341900,True,4,2,7,leaf;root,,2000,25871,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,B,combat_addon,GSE49289,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE56610,True,2,2,7,flower/anther;leaf,,2000,25876,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,B,combat_addon,GSE64087,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE65242,False,6,1,6,meristem,meristem,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE68500,True,3,2,7,flower/anther;leaf,,2000,25874,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,B,combat_addon,GSE73300,False,4,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE85859,False,4,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE90747,False,1,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,combat_addon,GSE97697,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE102374,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE106337,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE109672,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE109772,False,2,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE117185,True,4,2,7,flower/anther;leaf,,2000,25833,0.5,0.25,"{""flower/anther"": 0.0, ""leaf"": 1.0}",3,
+2000,B,fsqn,GSE117733,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE117766,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE119565,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE125558,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE126372,True,7,2,7,leaf;root,,2000,25870,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,B,fsqn,GSE128739,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE132280,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE137303,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE140537,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE142713,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE143999,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE148353,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE148527,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE148530,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE151277,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE153345,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE160971,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE161505,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE163914,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE164382,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE165807,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE167407,True,4,2,7,root;stem/shoot,,2000,25882,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,B,fsqn,GSE174607,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE185583,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE185629,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE186754,True,4,2,7,root;stem/shoot,,2000,25857,0.25,0.2222,"{""root"": 0.5, ""stem/shoot"": 0.0}",2,
+2000,B,fsqn,GSE195546,True,4,2,7,root;stem/shoot,,2000,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,B,fsqn,GSE196887,True,4,2,7,root;stem/shoot,,2000,25848,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,B,fsqn,GSE196951,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE200978,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE201432,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE206365,False,15,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE210590,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE215074,False,6,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE217631,True,4,2,7,leaf;root,,2000,25853,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,B,fsqn,GSE220056,True,4,2,7,leaf;root,,2000,25885,0.75,0.5556,"{""leaf"": 1.0, ""root"": 0.5}",3,
+2000,B,fsqn,GSE232676,True,8,2,7,flower/anther;leaf,,2000,25762,0.4167,0.2083,"{""flower/anther"": 0.0, ""leaf"": 0.8333}",3,
+2000,B,fsqn,GSE235023,True,4,2,7,fruit;leaf,,2000,25898,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,B,fsqn,GSE245512,True,4,2,7,fruit;leaf,,2000,25867,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,B,fsqn,GSE245759,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE246016,False,6,1,6,seed/embryo,seed/embryo,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE255611,False,12,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE261229,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE264066,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE267088,True,4,2,7,leaf;stem/shoot,,2000,25910,0.75,0.5556,"{""leaf"": 1.0, ""stem/shoot"": 0.5}",3,
+2000,B,fsqn,GSE273944,True,8,2,7,fruit;leaf,,2000,25875,0.9167,0.6364,"{""fruit"": 1.0, ""leaf"": 0.8333}",3,
+2000,B,fsqn,GSE294808,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE303938,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE320482,True,4,2,7,fruit;leaf,,2000,25863,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,B,fsqn,GSE341900,True,4,2,7,leaf;root,,2000,25871,0.75,0.7333,"{""leaf"": 1.0, ""root"": 0.5}",2,
+2000,B,fsqn,GSE49289,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE56610,True,2,2,7,flower/anther;leaf,,2000,25876,0.5,0.3333,"{""flower/anther"": 0.0, ""leaf"": 1.0}",2,
+2000,B,fsqn,GSE64087,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE65242,False,6,1,6,meristem,meristem,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE68500,True,3,2,7,flower/anther;leaf,,2000,25874,0.5,0.3333,"{""flower/anther"": 0.0, ""leaf"": 1.0}",2,
+2000,B,fsqn,GSE73300,False,4,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE85859,False,4,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE90747,False,1,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,fsqn,GSE97697,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE102374,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE106337,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE109672,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE109772,False,2,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE117185,True,4,2,7,flower/anther;leaf,,2000,25833,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,B,qn_target,GSE117733,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE117766,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE119565,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE125558,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE126372,True,7,2,7,leaf;root,,2000,25870,0.5,0.3333,"{""leaf"": 0.0, ""root"": 1.0}",2,
+2000,B,qn_target,GSE128739,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE132280,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE137303,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE140537,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE142713,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE143999,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE148353,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE148527,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE148530,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE151277,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE153345,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE160971,False,2,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE161505,False,2,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE163914,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE164382,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE165807,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE167407,True,4,2,7,root;stem/shoot,,2000,25882,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,B,qn_target,GSE174607,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE185583,False,2,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE185629,False,1,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE186754,True,4,2,7,root;stem/shoot,,2000,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,B,qn_target,GSE195546,True,4,2,7,root;stem/shoot,,2000,25857,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,B,qn_target,GSE196887,True,4,2,7,root;stem/shoot,,2000,25848,0.5,0.3333,"{""root"": 1.0, ""stem/shoot"": 0.0}",2,
+2000,B,qn_target,GSE196951,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE200978,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE201432,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE206365,False,15,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE210590,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE215074,False,6,1,7,root,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE217631,True,4,2,7,leaf;root,,2000,25853,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,B,qn_target,GSE220056,True,4,2,7,leaf;root,,2000,25885,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,B,qn_target,GSE232676,True,8,2,7,flower/anther;leaf,,2000,25762,0.6667,0.5,"{""flower/anther"": 1.0, ""leaf"": 0.3333}",3,
+2000,B,qn_target,GSE235023,True,4,2,7,fruit;leaf,,2000,25898,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,B,qn_target,GSE245512,True,4,2,7,fruit;leaf,,2000,25867,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,B,qn_target,GSE245759,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE246016,False,6,1,6,seed/embryo,seed/embryo,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE255611,False,12,1,7,stem/shoot,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE261229,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE264066,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE267088,True,4,2,7,leaf;stem/shoot,,2000,25910,1.0,1.0,"{""leaf"": 1.0, ""stem/shoot"": 1.0}",2,
+2000,B,qn_target,GSE273944,True,8,2,7,fruit;leaf,,2000,25875,0.9167,0.6364,"{""fruit"": 1.0, ""leaf"": 0.8333}",3,
+2000,B,qn_target,GSE294808,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE303938,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE320482,True,4,2,7,fruit;leaf,,2000,25863,1.0,1.0,"{""fruit"": 1.0, ""leaf"": 1.0}",2,
+2000,B,qn_target,GSE341900,True,4,2,7,leaf;root,,2000,25871,1.0,1.0,"{""leaf"": 1.0, ""root"": 1.0}",2,
+2000,B,qn_target,GSE49289,False,6,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE56610,True,2,2,7,flower/anther;leaf,,2000,25876,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,B,qn_target,GSE64087,False,4,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE65242,False,6,1,6,meristem,meristem,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE68500,True,3,2,7,flower/anther;leaf,,2000,25874,1.0,1.0,"{""flower/anther"": 1.0, ""leaf"": 1.0}",2,
+2000,B,qn_target,GSE73300,False,4,1,7,fruit,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE85859,False,4,1,7,flower/anther,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE90747,False,1,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
+2000,B,qn_target,GSE97697,False,6,1,7,leaf,,0,0,,,,0,test study has <2 tissue classes
