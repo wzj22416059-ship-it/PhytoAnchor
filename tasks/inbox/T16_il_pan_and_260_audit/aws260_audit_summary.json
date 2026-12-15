@@ -1,0 +1,1556 @@
+{
+  "inputs": {
+    "fingerprints": {
+      "path": "data/pilot_260/tomato_full_qc_fingerprints.csv",
+      "sha256": "1bf66c11629a3d42aada5ab62c3857686b0c1e7c1247570d6c353679a83311c0"
+    },
+    "missing": {
+      "path": "data/pilot_260/tomato_full_missing_samples.txt",
+      "sha256": "0668d20298d5acf6733e03870837cb65aab1972822149d05dff50335c472e5c1"
+    },
+    "canonical": {
+      "path": "data/canonical/tomato_samples_clean.csv",
+      "sha256": "76cebdd9e9ffc6c864406f6725b1e9c3d3eb94ac70ecdac4e614ec34309093c6"
+    },
+    "manifest": {
+      "path": "data/manifests/tomato_pilot_284_srr_resolved.csv",
+      "sha256": "88d558cbf4d1043ca75e24879541eaed5ae534ca0832472f5d341434243e4851"
+    },
+    "batch_script": {
+      "path": "scripts/cloud/02_run_pilot_batch.sh",
+      "sha256": "037af1f928712d5468209839abafa77c99519748f6bf98ce78cd4f7db245d332"
+    },
+    "worker_script": {
+      "path": "scripts/cloud/01_run_sample_worker.sh",
+      "sha256": "0433d9f3574b76d189083884377382919c2a798aaa716d24926518ccbe413b93"
+    },
+    "budget_quote": {
+      "path": "reports/T04_aws_us_east_1_budget_quote.md",
+      "sha256": "5908776fe5c7be6977f6ac6d019e2b256ef86c34991bce9b78ac1530fd282c2a"
+    }
+  },
+  "completion": {
+    "manifest_gsms": 284,
+    "queued_gsms": 272,
+    "pass_gsms": 260,
+    "missing_gsms": 12,
+    "completion_rate": 0.9559,
+    "all_pass_rows_are_in_the_queued_set": true,
+    "queued_equals_pass_plus_missing": true,
+    "qc_status_counts": {
+      "PASS": 260
+    },
+    "how_a_sample_becomes_missing": "a queued GSM without a .DONE marker: the worker stopped before writing results, or the QC gate failed (salmon_percent_mapped below 10%, exit 3 before the marker is written); per-sample logs stay on the instance",
+    "unresolved_gsms_without_run_accession": {
+      "GSE139405": 4,
+      "GSE245528": 6,
+      "GSE296870": 2
+    },
+    "missing_by_study": {
+      "GSE117733": {
+        "queued": 2,
+        "pass": 1,
+        "missing": 1
+      },
+      "GSE148887": {
+        "queued": 4,
+        "pass": 0,
+        "missing": 4
+      },
+      "GSE38028": {
+        "queued": 6,
+        "pass": 0,
+        "missing": 6
+      },
+      "GSE68500": {
+        "queued": 4,
+        "pass": 3,
+        "missing": 1
+      }
+    },
+    "missing_by_platform": {
+      "HiSeq 2k": 2,
+      "MGI/BGI": 4,
+      "GA/MiSeq": 6
+    },
+    "missing_by_cultivar": {
+      "Moneymaker": 7,
+      "(not assigned)": 1,
+      "Micro-Tom": 4
+    },
+    "missing_by_evidence": {
+      "unknown": 2,
+      "measured": 2,
+      "same study as a measured failure": 2,
+      "inferred from the manifest read length": 6
+    },
+    "missing_samples": [
+      {
+        "gsm": "GSM1673890",
+        "gse": "GSE68500",
+        "title": "Anther_WT_Control_MACE",
+        "cultivar": "Moneymaker",
+        "platform": "HiSeq 2k",
+        "instrument": "Illumina HiSeq 2000",
+        "layout": "SINGLE",
+        "runs": [
+          "SRR2006795"
+        ],
+        "read_count": 12687296,
+        "fastq_gb": 0.336,
+        "read_length_bp": 44.0,
+        "evidence": "unknown",
+        "note": "no reason recorded in the repository"
+      },
+      {
+        "gsm": "GSM3307878",
+        "gse": "GSE117733",
+        "title": "Immature pollen grains-control conditions (IPGs_C)",
+        "cultivar": "",
+        "platform": "HiSeq 2k",
+        "instrument": "Illumina HiSeq 2000",
+        "layout": "SINGLE",
+        "runs": [
+          "SRR7609032"
+        ],
+        "read_count": 5532822,
+        "fastq_gb": 0.405,
+        "read_length_bp": 94.0,
+        "evidence": "unknown",
+        "note": "no reason recorded in the repository"
+      },
+      {
+        "gsm": "GSM4485162",
+        "gse": "GSE148887",
+        "title": "Leaf, CK01 0h",
+        "cultivar": "Micro-Tom",
+        "platform": "MGI/BGI",
+        "instrument": "BGISEQ-500",
+        "layout": "PAIRED",
+        "runs": [
+          "SRR11566605"
+        ],
+        "read_count": 22503542,
+        "fastq_gb": 3.05,
+        "read_length_bp": 300.0,
+        "evidence": "measured",
+        "note": "quantified at 0.0028% mapping in the T09 real run (real_16_qc_fingerprints.csv), below the 10% gate"
+      },
+      {
+        "gsm": "GSM4485163",
+        "gse": "GSE148887",
+        "title": "Leaf, CK02 0h",
+        "cultivar": "Micro-Tom",
+        "platform": "MGI/BGI",
+        "instrument": "BGISEQ-500",
+        "layout": "PAIRED",
+        "runs": [
+          "SRR11566606"
+        ],
+        "read_count": 22305087,
+        "fastq_gb": 3.059,
+        "read_length_bp": 300.0,
+        "evidence": "same study as a measured failure",
+        "note": "same study and platform as samples that mapped at about 0.003% in the T09 real run (real_16_qc_fingerprints.csv)"
+      },
+      {
+        "gsm": "GSM4485164",
+        "gse": "GSE148887",
+        "title": "Leaf, CK03 0h",
+        "cultivar": "Micro-Tom",
+        "platform": "MGI/BGI",
+        "instrument": "BGISEQ-500",
+        "layout": "PAIRED",
+        "runs": [
+          "SRR11566607"
+        ],
+        "read_count": 22041255,
+        "fastq_gb": 3.008,
+        "read_length_bp": 300.0,
+        "evidence": "measured",
+        "note": "quantified at 0.0023% mapping in the T09 real run (real_16_qc_fingerprints.csv), below the 10% gate"
+      },
+      {
+        "gsm": "GSM4485165",
+        "gse": "GSE148887",
+        "title": "Leaf, CK41 4h",
+        "cultivar": "Micro-Tom",
+        "platform": "MGI/BGI",
+        "instrument": "BGISEQ-500",
+        "layout": "PAIRED",
+        "runs": [
+          "SRR11566608"
+        ],
+        "read_count": 22496818,
+        "fastq_gb": 3.077,
+        "read_length_bp": 300.0,
+        "evidence": "same study as a measured failure",
+        "note": "same study and platform as samples that mapped at about 0.003% in the T09 real run (real_16_qc_fingerprints.csv)"
+      },
+      {
+        "gsm": "GSM932558",
+        "gse": "GSE38028",
+        "title": "WT-ni_rep1",
+        "cultivar": "Moneymaker",
+        "platform": "GA/MiSeq",
+        "instrument": "Illumina Genome Analyzer IIx",
+        "layout": "SINGLE",
+        "runs": [
+          "SRR497892"
+        ],
+        "read_count": 792575,
+        "fastq_gb": 0.016,
+        "read_length_bp": 21.0,
+        "evidence": "inferred from the manifest read length",
+        "note": "reads of 21 bp are shorter than salmon's 31-bp k-mer, so they cannot map"
+      },
+      {
+        "gsm": "GSM932559",
+        "gse": "GSE38028",
+        "title": "WT-ni_rep2",
+        "cultivar": "Moneymaker",
+        "platform": "GA/MiSeq",
+        "instrument": "Illumina Genome Analyzer IIx",
+        "layout": "SINGLE",
+        "runs": [
+          "SRR497893"
+        ],
+        "read_count": 5633172,
+        "fastq_gb": 0.114,
+        "read_length_bp": 21.0,
+        "evidence": "inferred from the manifest read length",
+        "note": "reads of 21 bp are shorter than salmon's 31-bp k-mer, so they cannot map"
+      },
+      {
+        "gsm": "GSM932560",
+        "gse": "GSE38028",
+        "title": "WT-in_rep1",
+        "cultivar": "Moneymaker",
+        "platform": "GA/MiSeq",
+        "instrument": "Illumina Genome Analyzer IIx",
+        "layout": "SINGLE",
+        "runs": [
+          "SRR497894"
+        ],
+        "read_count": 522185,
+        "fastq_gb": 0.011,
+        "read_length_bp": 21.0,
+        "evidence": "inferred from the manifest read length",
+        "note": "reads of 21 bp are shorter than salmon's 31-bp k-mer, so they cannot map"
+      },
+      {
+        "gsm": "GSM932562",
+        "gse": "GSE38028",
+        "title": "NIK-ni_rep1",
+        "cultivar": "Moneymaker",
+        "platform": "GA/MiSeq",
+        "instrument": "Illumina Genome Analyzer IIx",
+        "layout": "SINGLE",
+        "runs": [
+          "SRR497896"
+        ],
+        "read_count": 2555096,
+        "fastq_gb": 0.045,
+        "read_length_bp": 21.0,
+        "evidence": "inferred from the manifest read length",
+        "note": "reads of 21 bp are shorter than salmon's 31-bp k-mer, so they cannot map"
+      },
+      {
+        "gsm": "GSM932563",
+        "gse": "GSE38028",
+        "title": "NIK-ni_rep2",
+        "cultivar": "Moneymaker",
+        "platform": "GA/MiSeq",
+        "instrument": "Illumina Genome Analyzer IIx",
+        "layout": "SINGLE",
+        "runs": [
+          "SRR497897"
+        ],
+        "read_count": 1900446,
+        "fastq_gb": 0.034,
+        "read_length_bp": 21.0,
+        "evidence": "inferred from the manifest read length",
+        "note": "reads of 21 bp are shorter than salmon's 31-bp k-mer, so they cannot map"
+      },
+      {
+        "gsm": "GSM932564",
+        "gse": "GSE38028",
+        "title": "NIK-in_rep1",
+        "cultivar": "Moneymaker",
+        "platform": "GA/MiSeq",
+        "instrument": "Illumina Genome Analyzer IIx",
+        "layout": "SINGLE",
+        "runs": [
+          "SRR497898"
+        ],
+        "read_count": 2607609,
+        "fastq_gb": 0.046,
+        "read_length_bp": 21.0,
+        "evidence": "inferred from the manifest read length",
+        "note": "reads of 21 bp are shorter than salmon's 31-bp k-mer, so they cannot map"
+      }
+    ]
+  },
+  "protocol": {
+    "counts": {
+      "polyA_likely": 185,
+      "rRNA_depleted_likely": 75
+    },
+    "rule": "rRNA_depleted_likely when chloroplast_read_frac >= 0.05 or rrna_read_frac >= 0.05, else polyA_likely",
+    "labels_follow_the_rule": true,
+    "driving_component_of_rrna_depleted_labels": {
+      "both": 24,
+      "rRNA": 40,
+      "chloroplast": 11
+    },
+    "fractions": {
+      "chloroplast_read_frac": {
+        "all": {
+          "n": 260,
+          "min": 3.2e-05,
+          "p05": 0.000117,
+          "p25": 0.001301,
+          "median": 0.0053124999999999995,
+          "mean": 0.026920807692307692,
+          "p75": 0.024426,
+          "p95": 0.10071044999999995,
+          "max": 0.498393
+        },
+        "polyA_likely": {
+          "n": 185,
+          "min": 3.2e-05,
+          "p05": 0.00011100000000000001,
+          "p25": 0.000814,
+          "median": 0.002864,
+          "mean": 0.00635092972972973,
+          "p75": 0.007701,
+          "p95": 0.02610699999999999,
+          "max": 0.045833
+        },
+        "rRNA_depleted_likely": {
+          "n": 75,
+          "min": 0.00013,
+          "p05": 0.0025623,
+          "p25": 0.0219155,
+          "median": 0.042042,
+          "mean": 0.07765984,
+          "p75": 0.08498549999999999,
+          "p95": 0.3231838999999999,
+          "max": 0.498393
+        },
+        "largest_gap_between_sorted_values": {
+          "below": 0.34441,
+          "above": 0.493579,
+          "ratio": 1.43
+        },
+        "samples_within_a_factor_of_1.6_of_the_5_percent_threshold": 33,
+        "ashman_d_between_the_two_labels_log10": 1.76,
+        "bimodality_coefficient_log10": 0.409,
+        "bimodality_coefficient_log10_polyA_only": 0.444,
+        "log10_histogram": {
+          "log10_min": -4.494850021680094,
+          "log10_bin_width": 0.17468424815194883,
+          "counts": [
+            2,
+            1,
+            6,
+            6,
+            8,
+            8,
+            8,
+            8,
+            16,
+            17,
+            14,
+            24,
+            20,
+            16,
+            16,
+            17,
+            17,
+            19,
+            10,
+            13,
+            5,
+            3,
+            2,
+            4
+          ]
+        }
+      },
+      "rrna_read_frac": {
+        "all": {
+          "n": 260,
+          "min": 3e-06,
+          "p05": 1.3900000000000002e-05,
+          "p25": 0.003606,
+          "median": 0.0079415,
+          "mean": 0.058336107692307695,
+          "p75": 0.043551,
+          "p95": 0.38615439999999973,
+          "max": 0.546596
+        },
+        "polyA_likely": {
+          "n": 185,
+          "min": 3e-06,
+          "p05": 1.1200000000000001e-05,
+          "p25": 0.002268,
+          "median": 0.005777,
+          "mean": 0.008133210810810811,
+          "p75": 0.009057,
+          "p95": 0.03218159999999998,
+          "max": 0.043773
+        },
+        "rRNA_depleted_likely": {
+          "n": 75,
+          "min": 0.00115,
+          "p05": 0.008938000000000001,
+          "p25": 0.06451599999999999,
+          "median": 0.108085,
+          "mean": 0.18216992,
+          "p75": 0.2963095,
+          "p95": 0.49457339999999994,
+          "max": 0.546596
+        },
+        "largest_gap_between_sorted_values": {
+          "below": 0.000111,
+          "above": 0.00044,
+          "ratio": 3.96
+        },
+        "samples_within_a_factor_of_1.6_of_the_5_percent_threshold": 28,
+        "ashman_d_between_the_two_labels_log10": 1.93,
+        "bimodality_coefficient_log10": 0.497,
+        "bimodality_coefficient_log10_polyA_only": 0.789,
+        "log10_histogram": {
+          "log10_min": -5.522878745280337,
+          "log10_bin_width": 0.2191893831030529,
+          "counts": [
+            4,
+            5,
+            4,
+            7,
+            3,
+            2,
+            1,
+            2,
+            0,
+            1,
+            2,
+            3,
+            14,
+            15,
+            35,
+            50,
+            21,
+            10,
+            17,
+            15,
+            13,
+            12,
+            6,
+            18
+          ]
+        }
+      }
+    },
+    "library_types_reported_by_salmon": {
+      "polyA_likely": {
+        "U": 38,
+        "SF": 9,
+        "IU": 75,
+        "ISR": 45,
+        "SR": 16,
+        "ISF": 2
+      },
+      "rRNA_depleted_likely": {
+        "IU": 6,
+        "ISR": 17,
+        "SF": 26,
+        "U": 17,
+        "ISF": 2,
+        "SR": 7
+      }
+    },
+    "layout": {
+      "polyA_likely": {
+        "SINGLE": 63,
+        "PAIRED": 122
+      },
+      "rRNA_depleted_likely": {
+        "PAIRED": 25,
+        "SINGLE": 50
+      }
+    },
+    "geo_libprep_against_inferred_label": {
+      "GEO: not stated / polyA_likely": 167,
+      "GEO: not stated / rRNA_depleted_likely": 62,
+      "GEO: poly(A) / polyA_likely": 18,
+      "GEO: poly(A) / rRNA_depleted_likely": 13
+    },
+    "median_percent_mapped": {
+      "polyA_likely": 77.20850382111679,
+      "rRNA_depleted_likely": 50.725260242470036
+    },
+    "note": "the label is computed from the two fractions, so agreement with the rule is by construction; bimodality is what says whether the 5% cut falls between two groups"
+  },
+  "reference_bias": {
+    "response": "salmon_percent_mapped against the ITAG4.0 (Heinz 1706) CDS index, 260 PASS samples",
+    "groups": {
+      "Heinz 1706": {
+        "n": 4,
+        "n_studies": 1,
+        "studies": {
+          "GSE140537": 4
+        },
+        "organisms": {
+          "Solanum lycopersicum": 4
+        },
+        "cultivars": {
+          "Heinz 1706": 4
+        },
+        "percent_mapped": {
+          "n": 4,
+          "min": 76.2958258801202,
+          "p05": 76.29940802237608,
+          "p25": 76.31373659139958,
+          "median": 76.61385604867121,
+          "mean": 76.78712102962294,
+          "p75": 77.08724048689457,
+          "p95": 77.51740501020221,
+          "max": 77.62494614102911
+        }
+      },
+      "M82": {
+        "n": 55,
+        "n_studies": 11,
+        "studies": {
+          "GSE117766": 6,
+          "GSE126372": 7,
+          "GSE137303": 4,
+          "GSE143999": 4,
+          "GSE151277": 4,
+          "GSE196887": 4,
+          "GSE201432": 4,
+          "GSE206365": 6,
+          "GSE215074": 6,
+          "GSE255611": 6,
+          "GSE264066": 4
+        },
+        "organisms": {
+          "Solanum lycopersicum": 55
+        },
+        "cultivars": {
+          "M82": 55
+        },
+        "percent_mapped": {
+          "n": 55,
+          "min": 12.377524482582025,
+          "p05": 14.434244745544982,
+          "p25": 20.78518625546446,
+          "median": 72.24801942523693,
+          "mean": 55.530637286345545,
+          "p75": 77.568084277011,
+          "p95": 81.62492953937671,
+          "max": 82.85914693356833
+        }
+      },
+      "Moneymaker": {
+        "n": 58,
+        "n_studies": 14,
+        "studies": {
+          "GSE125558": 4,
+          "GSE128739": 2,
+          "GSE163914": 2,
+          "GSE165807": 4,
+          "GSE167407": 4,
+          "GSE196951": 4,
+          "GSE200978": 4,
+          "GSE206365": 9,
+          "GSE245759": 4,
+          "GSE255611": 6,
+          "GSE294808": 4,
+          "GSE56610": 2,
+          "GSE68500": 3,
+          "GSE97697": 6
+        },
+        "organisms": {
+          "Solanum lycopersicum": 58
+        },
+        "cultivars": {
+          "Moneymaker": 58
+        },
+        "percent_mapped": {
+          "n": 58,
+          "min": 10.341099297054969,
+          "p05": 11.151935644245373,
+          "p25": 38.28240211228858,
+          "median": 71.24558340208463,
+          "mean": 61.48734508171129,
+          "p75": 80.29559529732705,
+          "p95": 85.79005583186044,
+          "max": 87.69274002919896
+        }
+      },
+      "Ailsa Craig": {
+        "n": 31,
+        "n_studies": 7,
+        "studies": {
+          "GSE210590": 6,
+          "GSE235023": 4,
+          "GSE261229": 6,
+          "GSE49289": 6,
+          "GSE64087": 4,
+          "GSE73300": 4,
+          "GSE90747": 1
+        },
+        "organisms": {
+          "Solanum lycopersicum": 31
+        },
+        "cultivars": {
+          "Ailsa Craig": 31
+        },
+        "percent_mapped": {
+          "n": 31,
+          "min": 60.859360330475056,
+          "p05": 64.68532852765527,
+          "p25": 72.501238361943,
+          "median": 75.4103398816195,
+          "mean": 76.71524690614321,
+          "p75": 82.76269436695745,
+          "p95": 84.71370220841891,
+          "max": 85.32239886334885
+        }
+      },
+      "Micro-Tom": {
+        "n": 38,
+        "n_studies": 7,
+        "studies": {
+          "GSE148353": 4,
+          "GSE148530": 4,
+          "GSE174607": 4,
+          "GSE232676": 8,
+          "GSE246016": 6,
+          "GSE273944": 8,
+          "GSE303938": 4
+        },
+        "organisms": {
+          "Solanum lycopersicum": 38
+        },
+        "cultivars": {
+          "Micro-Tom": 38
+        },
+        "percent_mapped": {
+          "n": 38,
+          "min": 66.7319,
+          "p05": 67.43033,
+          "p25": 74.24584095075204,
+          "median": 77.93454118517428,
+          "mean": 77.09614419246917,
+          "p75": 80.20657671917087,
+          "p95": 86.9217896568602,
+          "max": 87.17050403806024
+        }
+      },
+      "other/wild": {
+        "n": 74,
+        "n_studies": 26,
+        "studies": {
+          "GSE102374": 2,
+          "GSE106337": 2,
+          "GSE109672": 2,
+          "GSE109772": 2,
+          "GSE117185": 4,
+          "GSE117733": 1,
+          "GSE119565": 2,
+          "GSE132280": 2,
+          "GSE142713": 2,
+          "GSE148527": 2,
+          "GSE153345": 2,
+          "GSE160971": 2,
+          "GSE161505": 2,
+          "GSE164382": 2,
+          "GSE185583": 2,
+          "GSE185629": 1,
+          "GSE186754": 4,
+          "GSE195546": 4,
+          "GSE217631": 4,
+          "GSE220056": 4,
+          "GSE245512": 4,
+          "GSE267088": 4,
+          "GSE320482": 4,
+          "GSE341900": 4,
+          "GSE65242": 6,
+          "GSE85859": 4
+        },
+        "organisms": {
+          "Solanum lycopersicum": 74
+        },
+        "cultivars": {
+          "(not assigned)": 39,
+          "UNMAPPED_WEAK_OR_OTHER": 15,
+          "Rutgers": 10,
+          "Carol 10": 4,
+          "Red Setter": 2,
+          "EKSTASIS F1": 2,
+          "EXCLUDED_PHENOTYPE_GROUP": 2
+        },
+        "percent_mapped": {
+          "n": 74,
+          "min": 11.046001300390117,
+          "p05": 15.911547909107219,
+          "p25": 70.51514608387623,
+          "median": 75.26974071015351,
+          "mean": 69.16343339412805,
+          "p75": 78.38467195504599,
+          "p95": 83.66818401662105,
+          "max": 88.0372538434267
+        }
+      }
+    },
+    "kruskal_wallis": {
+      "H": 21.411135598225833,
+      "df": 5,
+      "p": 0.0006772371719820714,
+      "n": 260,
+      "groups": {
+        "Heinz 1706": 4,
+        "M82": 55,
+        "Moneymaker": 58,
+        "Ailsa Craig": 31,
+        "Micro-Tom": 38,
+        "other/wild": 74
+      }
+    },
+    "pairwise": [
+      {
+        "comparison": "M82 vs Heinz 1706",
+        "reference": "Heinz 1706",
+        "median_reference": 76.61385604867121,
+        "n1": 55,
+        "n2": 4,
+        "U": 68.0,
+        "p": 0.22007971418903777,
+        "method": "exact",
+        "rank_biserial": -0.38181818181818183,
+        "hodges_lehmann_difference": -4.68985181705262,
+        "median_difference": -4.3658366234342765,
+        "p_holm": 1.0
+      },
+      {
+        "comparison": "Moneymaker vs Heinz 1706",
+        "reference": "Heinz 1706",
+        "median_reference": 76.61385604867121,
+        "n1": 58,
+        "n2": 4,
+        "U": 88.0,
+        "p": 0.44603787790515287,
+        "method": "exact",
+        "rank_biserial": -0.24137931034482762,
+        "hodges_lehmann_difference": -5.268953432095614,
+        "median_difference": -5.3682726465865755,
+        "p_holm": 1.0
+      },
+      {
+        "comparison": "Ailsa Craig vs Heinz 1706",
+        "reference": "Heinz 1706",
+        "median_reference": 76.61385604867121,
+        "n1": 31,
+        "n2": 4,
+        "U": 58.0,
+        "p": 0.8611535523300229,
+        "method": "exact",
+        "rank_biserial": -0.06451612903225812,
+        "hodges_lehmann_difference": -1.1352419531725602,
+        "median_difference": -1.2035161670517027,
+        "p_holm": 1.0
+      },
+      {
+        "comparison": "Micro-Tom vs Heinz 1706",
+        "reference": "Heinz 1706",
+        "median_reference": 76.61385604867121,
+        "n1": 38,
+        "n2": 4,
+        "U": 79.0,
+        "p": 0.9176985616010006,
+        "method": "exact",
+        "rank_biserial": 0.03947368421052633,
+        "hodges_lehmann_difference": 0.7501834548517721,
+        "median_difference": 1.320685136503073,
+        "p_holm": 1.0
+      },
+      {
+        "comparison": "other/wild vs Heinz 1706",
+        "reference": "Heinz 1706",
+        "median_reference": 76.61385604867121,
+        "n1": 74,
+        "n2": 4,
+        "U": 116.0,
+        "p": 0.49014985014985013,
+        "method": "exact",
+        "rank_biserial": -0.21621621621621623,
+        "hodges_lehmann_difference": -1.8647703380065863,
+        "median_difference": -1.344115338517696,
+        "p_holm": 1.0
+      },
+      {
+        "comparison": "Heinz 1706 vs M82",
+        "reference": "M82",
+        "median_reference": 72.24801942523693,
+        "n1": 4,
+        "n2": 55,
+        "U": 152.0,
+        "p": 0.22007971418903777,
+        "method": "exact",
+        "rank_biserial": 0.38181818181818183,
+        "hodges_lehmann_difference": 4.68985181705262,
+        "median_difference": 4.3658366234342765,
+        "p_holm": 1.0
+      },
+      {
+        "comparison": "Moneymaker vs M82",
+        "reference": "M82",
+        "median_reference": 72.24801942523693,
+        "n1": 58,
+        "n2": 55,
+        "U": 1808.0,
+        "p": 0.22220628303606654,
+        "method": "normal approximation with tie and continuity correction",
+        "rank_biserial": 0.13354231974921627,
+        "hodges_lehmann_difference": 3.196660334709698,
+        "median_difference": -1.002436023152299,
+        "p_holm": 1.0
+      },
+      {
+        "comparison": "Ailsa Craig vs M82",
+        "reference": "M82",
+        "median_reference": 72.24801942523693,
+        "n1": 31,
+        "n2": 55,
+        "U": 1240.0,
+        "p": 0.0004999081619132608,
+        "method": "normal approximation with tie and continuity correction",
+        "rank_biserial": 0.4545454545454546,
+        "hodges_lehmann_difference": 8.094470955400453,
+        "median_difference": 3.1623204563825738,
+        "p_holm": 0.004499173457219347
+      },
+      {
+        "comparison": "Micro-Tom vs M82",
+        "reference": "M82",
+        "median_reference": 72.24801942523693,
+        "n1": 38,
+        "n2": 55,
+        "U": 1504.0,
+        "p": 0.00033917632294947934,
+        "method": "normal approximation with tie and continuity correction",
+        "rank_biserial": 0.43923444976076564,
+        "hodges_lehmann_difference": 7.712318031540736,
+        "median_difference": 5.686521759937349,
+        "p_holm": 0.0033917632294947933
+      },
+      {
+        "comparison": "other/wild vs M82",
+        "reference": "M82",
+        "median_reference": 72.24801942523693,
+        "n1": 74,
+        "n2": 55,
+        "U": 2480.0,
+        "p": 0.034271164039372325,
+        "method": "normal approximation with tie and continuity correction",
+        "rank_biserial": 0.21867321867321876,
+        "hodges_lehmann_difference": 3.8411324425760895,
+        "median_difference": 3.0217212849165804,
+        "p_holm": 0.2741693123149786
+      }
+    ],
+    "medians": {
+      "Heinz 1706": 76.61385604867121,
+      "M82": 72.24801942523693,
+      "Moneymaker": 71.24558340208463,
+      "Ailsa Craig": 75.4103398816195,
+      "Micro-Tom": 77.93454118517428,
+      "other/wild": 75.26974071015351
+    },
+    "rank_of_heinz_1706_median": 2,
+    "samples_above_every_heinz_1706_sample": 93,
+    "within_protocol": {
+      "polyA_likely": {
+        "n": 185,
+        "medians": {
+          "Heinz 1706": 76.61385604867121,
+          "M82": 78.42270784743195,
+          "Moneymaker": 78.33019467202614,
+          "Ailsa Craig": 75.1725244011339,
+          "Micro-Tom": 78.31940790413073,
+          "other/wild": 76.72697026053979
+        },
+        "n_by_group": {
+          "Heinz 1706": 4,
+          "M82": 21,
+          "Moneymaker": 39,
+          "Ailsa Craig": 30,
+          "Micro-Tom": 37,
+          "other/wild": 54
+        },
+        "kruskal_wallis": {
+          "H": 2.362178648720092,
+          "df": 5,
+          "p": 0.7970928225522282,
+          "n": 185,
+          "groups": {
+            "Heinz 1706": 4,
+            "M82": 21,
+            "Moneymaker": 39,
+            "Ailsa Craig": 30,
+            "Micro-Tom": 37,
+            "other/wild": 54
+          }
+        },
+        "pairwise": [
+          {
+            "comparison": "M82 vs Heinz 1706",
+            "reference": "Heinz 1706",
+            "median_reference": 76.61385604867121,
+            "n1": 21,
+            "n2": 4,
+            "U": 61.0,
+            "p": 0.17707509881422925,
+            "method": "exact",
+            "rank_biserial": 0.45238095238095233,
+            "hodges_lehmann_difference": 1.8155352113923016,
+            "median_difference": 1.8088517987607418,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "Moneymaker vs Heinz 1706",
+            "reference": "Heinz 1706",
+            "median_reference": 76.61385604867121,
+            "n1": 39,
+            "n2": 4,
+            "U": 84.0,
+            "p": 0.821602787456446,
+            "method": "exact",
+            "rank_biserial": 0.07692307692307687,
+            "hodges_lehmann_difference": 1.393485905574238,
+            "median_difference": 1.716338623354929,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "Ailsa Craig vs Heinz 1706",
+            "reference": "Heinz 1706",
+            "median_reference": 76.61385604867121,
+            "n1": 30,
+            "n2": 4,
+            "U": 54.0,
+            "p": 0.7769104709332413,
+            "method": "exact",
+            "rank_biserial": -0.09999999999999998,
+            "hodges_lehmann_difference": -1.441331647537318,
+            "median_difference": -1.4413316475373108,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "Micro-Tom vs Heinz 1706",
+            "reference": "Heinz 1706",
+            "median_reference": 76.61385604867121,
+            "n1": 37,
+            "n2": 4,
+            "U": 79.0,
+            "p": 0.848780487804878,
+            "method": "exact",
+            "rank_biserial": 0.06756756756756754,
+            "hodges_lehmann_difference": 1.2419081119113855,
+            "median_difference": 1.7055518554595182,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "other/wild vs Heinz 1706",
+            "reference": "Heinz 1706",
+            "median_reference": 76.61385604867121,
+            "n1": 54,
+            "n2": 4,
+            "U": 104.0,
+            "p": 0.9175006481721545,
+            "method": "exact",
+            "rank_biserial": -0.03703703703703709,
+            "hodges_lehmann_difference": -0.17670745969812174,
+            "median_difference": 0.11311421186857729,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "Heinz 1706 vs M82",
+            "reference": "M82",
+            "median_reference": 78.42270784743195,
+            "n1": 4,
+            "n2": 21,
+            "U": 23.0,
+            "p": 0.17707509881422925,
+            "method": "exact",
+            "rank_biserial": -0.45238095238095233,
+            "hodges_lehmann_difference": -1.8155352113923016,
+            "median_difference": -1.8088517987607418,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "Moneymaker vs M82",
+            "reference": "M82",
+            "median_reference": 78.42270784743195,
+            "n1": 39,
+            "n2": 21,
+            "U": 354.0,
+            "p": 0.3939822792544874,
+            "method": "normal approximation with tie and continuity correction",
+            "rank_biserial": -0.1355311355311355,
+            "hodges_lehmann_difference": -1.3506491516192796,
+            "median_difference": -0.09251317540581283,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "Ailsa Craig vs M82",
+            "reference": "M82",
+            "median_reference": 78.42270784743195,
+            "n1": 30,
+            "n2": 21,
+            "U": 286.0,
+            "p": 0.5854366414098053,
+            "method": "normal approximation with tie and continuity correction",
+            "rank_biserial": -0.09206349206349207,
+            "hodges_lehmann_difference": -1.4008974032128663,
+            "median_difference": -3.2501834462980526,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "Micro-Tom vs M82",
+            "reference": "M82",
+            "median_reference": 78.42270784743195,
+            "n1": 37,
+            "n2": 21,
+            "U": 337.0,
+            "p": 0.40929573315678125,
+            "method": "normal approximation with tie and continuity correction",
+            "rank_biserial": -0.13256113256113256,
+            "hodges_lehmann_difference": -1.0799330966080163,
+            "median_difference": -0.1032999433012236,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "other/wild vs M82",
+            "reference": "M82",
+            "median_reference": 78.42270784743195,
+            "n1": 54,
+            "n2": 21,
+            "U": 421.0,
+            "p": 0.0860008460090406,
+            "method": "normal approximation with tie and continuity correction",
+            "rank_biserial": -0.25749559082892415,
+            "hodges_lehmann_difference": -1.9482593637997425,
+            "median_difference": -1.6957375868921645,
+            "p_holm": 0.8600084600904059
+          }
+        ]
+      },
+      "rRNA_depleted_likely": {
+        "n": 75,
+        "medians": {
+          "M82": 27.640430927453778,
+          "Moneymaker": 34.159106438874566,
+          "Ailsa Craig": 84.56768409388536,
+          "Micro-Tom": 75.40018113765875,
+          "other/wild": 61.980223358437804
+        },
+        "n_by_group": {
+          "M82": 34,
+          "Moneymaker": 19,
+          "Ailsa Craig": 1,
+          "Micro-Tom": 1,
+          "other/wild": 20
+        },
+        "kruskal_wallis": {
+          "H": 5.955680951605018,
+          "df": 4,
+          "p": 0.20248258466604918,
+          "n": 75,
+          "groups": {
+            "M82": 34,
+            "Moneymaker": 19,
+            "Ailsa Craig": 1,
+            "Micro-Tom": 1,
+            "other/wild": 20
+          }
+        },
+        "pairwise": [
+          {
+            "comparison": "Moneymaker vs M82",
+            "reference": "M82",
+            "median_reference": 27.640430927453778,
+            "n1": 19,
+            "n2": 34,
+            "U": 310.0,
+            "p": 0.81666264898237,
+            "method": "normal approximation with tie and continuity correction",
+            "rank_biserial": -0.04024767801857587,
+            "hodges_lehmann_difference": -2.2856585680705974,
+            "median_difference": 6.518675511420788,
+            "p_holm": 1.0
+          },
+          {
+            "comparison": "Ailsa Craig vs M82",
+            "reference": "M82",
+            "median_reference": 27.640430927453778,
+            "n1": 1,
+            "n2": 34,
+            "U": 34.0,
+            "p": 0.05714285714285714,
+            "method": "exact",
+            "rank_biserial": 1.0,
+            "hodges_lehmann_difference": 56.92725316643158,
+            "median_difference": 56.92725316643158,
+            "p_holm": 0.22857142857142856
+          },
+          {
+            "comparison": "Micro-Tom vs M82",
+            "reference": "M82",
+            "median_reference": 27.640430927453778,
+            "n1": 1,
+            "n2": 34,
+            "U": 30.0,
+            "p": 0.2857142857142857,
+            "method": "exact",
+            "rank_biserial": 0.7647058823529411,
+            "hodges_lehmann_difference": 47.75975021020497,
+            "median_difference": 47.75975021020497,
+            "p_holm": 0.8571428571428571
+          },
+          {
+            "comparison": "other/wild vs M82",
+            "reference": "M82",
+            "median_reference": 27.640430927453778,
+            "n1": 20,
+            "n2": 34,
+            "U": 369.0,
+            "p": 0.6096979744546378,
+            "method": "normal approximation with tie and continuity correction",
+            "rank_biserial": 0.08529411764705874,
+            "hodges_lehmann_difference": 1.4103019577535933,
+            "median_difference": 34.339792430984026,
+            "p_holm": 1.0
+          }
+        ]
+      }
+    },
+    "rank_inside_protocol_x_layout_strata": {
+      "strata": {
+        "polyA_likely x PAIRED": 122,
+        "polyA_likely x SINGLE": 63,
+        "rRNA_depleted_likely x PAIRED": 25,
+        "rRNA_depleted_likely x SINGLE": 50
+      },
+      "mean_percentile_by_group": {
+        "Ailsa Craig": 0.635,
+        "M82": 0.534,
+        "Moneymaker": 0.522,
+        "other/wild": 0.452,
+        "Micro-Tom": 0.428,
+        "Heinz 1706": 0.242
+      },
+      "kruskal_wallis": {
+        "H": 15.500293089645657,
+        "df": 5,
+        "p": 0.008425478028361728,
+        "n": 260,
+        "groups": {
+          "Heinz 1706": 4,
+          "M82": 55,
+          "Moneymaker": 58,
+          "Ailsa Craig": 31,
+          "Micro-Tom": 38,
+          "other/wild": 74
+        }
+      }
+    },
+    "within_study_contrasts": [
+      {
+        "gse": "GSE206365",
+        "comparison": "M82 vs Moneymaker",
+        "n1": 6,
+        "n2": 9,
+        "protocols": [
+          "polyA_likely",
+          "rRNA_depleted_likely"
+        ],
+        "layouts": [
+          "PAIRED",
+          "SINGLE"
+        ],
+        "platforms": [
+          "NextSeq"
+        ],
+        "median_first": 76.47237462804424,
+        "median_second": 68.08816015891637,
+        "U": 54.0,
+        "p": 0.0003996003996003996,
+        "method": "exact",
+        "rank_biserial": 1.0,
+        "hodges_lehmann_difference": 8.659107377357081,
+        "median_difference": 8.384214469127869
+      },
+      {
+        "gse": "GSE255611",
+        "comparison": "M82 vs Moneymaker",
+        "n1": 6,
+        "n2": 6,
+        "protocols": [
+          "rRNA_depleted_likely"
+        ],
+        "layouts": [
+          "SINGLE"
+        ],
+        "platforms": [
+          "NextSeq"
+        ],
+        "median_first": 22.79458275066621,
+        "median_second": 32.46477845360739,
+        "U": 2.0,
+        "p": 0.008658008658008658,
+        "method": "exact",
+        "rank_biserial": -0.8888888888888888,
+        "hodges_lehmann_difference": -8.076853533060621,
+        "median_difference": -9.670195702941179
+      }
+    ],
+    "medians_by_group_protocol_layout": {
+      "Heinz 1706": {
+        "polyA_likely PAIRED": {
+          "n": 4,
+          "median": 76.61385604867121
+        }
+      },
+      "M82": {
+        "polyA_likely PAIRED": {
+          "n": 16,
+          "median": 79.84260242316199
+        },
+        "polyA_likely SINGLE": {
+          "n": 5,
+          "median": 73.9020157068377
+        },
+        "rRNA_depleted_likely PAIRED": {
+          "n": 8,
+          "median": 74.92151285658701
+        },
+        "rRNA_depleted_likely SINGLE": {
+          "n": 26,
+          "median": 20.307431289464503
+        }
+      },
+      "Moneymaker": {
+        "polyA_likely PAIRED": {
+          "n": 21,
+          "median": 81.12625465940495
+        },
+        "polyA_likely SINGLE": {
+          "n": 18,
+          "median": 71.03881292221084
+        },
+        "rRNA_depleted_likely PAIRED": {
+          "n": 3,
+          "median": 52.76573586972554
+        },
+        "rRNA_depleted_likely SINGLE": {
+          "n": 16,
+          "median": 33.19951148606306
+        }
+      },
+      "Ailsa Craig": {
+        "polyA_likely PAIRED": {
+          "n": 15,
+          "median": 82.66474498366784
+        },
+        "polyA_likely SINGLE": {
+          "n": 15,
+          "median": 72.81996653186276
+        },
+        "rRNA_depleted_likely PAIRED": {
+          "n": 1,
+          "median": 84.56768409388536
+        }
+      },
+      "Micro-Tom": {
+        "polyA_likely PAIRED": {
+          "n": 29,
+          "median": 79.23325626742908
+        },
+        "polyA_likely SINGLE": {
+          "n": 8,
+          "median": 69.34819999999999
+        },
+        "rRNA_depleted_likely PAIRED": {
+          "n": 1,
+          "median": 75.40018113765875
+        }
+      },
+      "other/wild": {
+        "polyA_likely PAIRED": {
+          "n": 37,
+          "median": 77.75742734668215
+        },
+        "polyA_likely SINGLE": {
+          "n": 17,
+          "median": 73.54982197624994
+        },
+        "rRNA_depleted_likely PAIRED": {
+          "n": 12,
+          "median": 71.39488792160438
+        },
+        "rRNA_depleted_likely SINGLE": {
+          "n": 8,
+          "median": 15.816413990243838
+        }
+      }
+    },
+    "confounding": {
+      "n_studies": 64,
+      "studies_with_more_than_one_named_cultivar": [
+        "GSE206365",
+        "GSE255611"
+      ],
+      "wild_species_samples": 0
+    },
+    "reading": [
+      "Heinz 1706 has 4 samples from a single study, so its comparison carries little power either way.",
+      "Cultivar and study almost coincide: a mapping-rate difference between cultivars is a difference between studies unless a study compares cultivars itself.",
+      "Mapping rate also depends on protocol, platform and read length; see within_protocol and rank_inside_protocol_x_layout_strata."
+    ]
+  },
+  "scaling": {
+    "wall_seconds": {
+      "all": {
+        "n": 260,
+        "min": 40.0,
+        "p05": 102.85000000000001,
+        "p25": 238.75,
+        "median": 577.0,
+        "mean": 540.6,
+        "p75": 799.75,
+        "p95": 931.2499999999999,
+        "max": 1516.0
+      },
+      "sum_hours": 39.04,
+      "by_layout": {
+        "PAIRED": {
+          "n": 147,
+          "min": 309.0,
+          "p05": 465.3,
+          "p25": 647.0,
+          "median": 777.0,
+          "mean": 744.843537414966,
+          "p75": 858.5,
+          "p95": 940.5,
+          "max": 1516.0
+        },
+        "SINGLE": {
+          "n": 113,
+          "min": 40.0,
+          "p05": 56.0,
+          "p25": 161.0,
+          "median": 223.0,
+          "mean": 274.9026548672566,
+          "p75": 336.0,
+          "p95": 631.4,
+          "max": 1150.0
+        }
+      },
+      "by_platform": {
+        "HiSeq 2k": {
+          "n": 87,
+          "min": 76.0,
+          "p05": 108.2,
+          "p25": 238.5,
+          "median": 476.0,
+          "mean": 471.57471264367814,
+          "p75": 672.5,
+          "p95": 930.9000000000001,
+          "max": 1516.0
+        },
+        "HiSeq 4k": {
+          "n": 20,
+          "min": 150.0,
+          "p05": 150.95,
+          "p25": 187.25,
+          "median": 497.5,
+          "mean": 481.3,
+          "p75": 732.75,
+          "p95": 886.35,
+          "max": 893.0
+        },
+        "HiSeq X": {
+          "n": 4,
+          "min": 313.0,
+          "p05": 316.9,
+          "p25": 332.5,
+          "median": 342.5,
+          "mean": 336.75,
+          "p75": 346.75,
+          "p95": 348.55,
+          "max": 349.0
+        },
+        "MGI/BGI": {
+          "n": 22,
+          "min": 482.0,
+          "p05": 485.05,
+          "p25": 525.75,
+          "median": 629.0,
+          "mean": 644.3181818181819,
+          "p75": 647.5,
+          "p95": 1117.8499999999997,
+          "max": 1150.0
+        },
+        "NextSeq": {
+          "n": 46,
+          "min": 40.0,
+          "p05": 49.75,
+          "p25": 122.5,
+          "median": 182.0,
+          "mean": 234.69565217391303,
+          "p75": 237.0,
+          "p95": 676.0,
+          "max": 722.0
+        },
+        "NovaSeq": {
+          "n": 81,
+          "min": 244.0,
+          "p05": 325.0,
+          "p25": 766.0,
+          "median": 835.0,
+          "mean": 785.0,
+          "p75": 874.0,
+          "p95": 958.0,
+          "max": 1105.0
+        }
+      }
+    },
+    "configuration": {
+      "instance": "c6i.8xlarge",
+      "parallel_workers": 8,
+      "parallel_workers_for_big_samples": 3,
+      "big_sample_threshold_gb": 15.0,
+      "threads_per_worker": 4,
+      "spot_usd_per_instance_hour": 0.55,
+      "on_demand_usd_per_instance_hour": 1.36,
+      "source": "scripts/cloud/02_run_pilot_batch.sh and reports/T04_aws_us_east_1_budget_quote.md"
+    },
+    "projections": [
+      {
+        "samples": 260,
+        "per_sample_seconds": "mean",
+        "per_sample_seconds_value": 540.6,
+        "worker_hours": 39.0,
+        "instance_hours": 4.9,
+        "vcpu_hours": 156.2,
+        "spot_usd": 2.68,
+        "on_demand_usd": 6.64
+      },
+      {
+        "samples": 260,
+        "per_sample_seconds": "median",
+        "per_sample_seconds_value": 577.0,
+        "worker_hours": 41.7,
+        "instance_hours": 5.2,
+        "vcpu_hours": 166.7,
+        "spot_usd": 2.86,
+        "on_demand_usd": 7.08
+      },
+      {
+        "samples": 260,
+        "per_sample_seconds": "p95",
+        "per_sample_seconds_value": 931.2,
+        "worker_hours": 67.3,
+        "instance_hours": 8.4,
+        "vcpu_hours": 269.0,
+        "spot_usd": 4.62,
+        "on_demand_usd": 11.43
+      },
+      {
+        "samples": 1000,
+        "per_sample_seconds": "mean",
+        "per_sample_seconds_value": 540.6,
+        "worker_hours": 150.2,
+        "instance_hours": 18.8,
+        "vcpu_hours": 600.7,
+        "spot_usd": 10.32,
+        "on_demand_usd": 25.53
+      },
+      {
+        "samples": 1000,
+        "per_sample_seconds": "median",
+        "per_sample_seconds_value": 577.0,
+        "worker_hours": 160.3,
+        "instance_hours": 20.0,
+        "vcpu_hours": 641.1,
+        "spot_usd": 11.02,
+        "on_demand_usd": 27.25
+      },
+      {
+        "samples": 1000,
+        "per_sample_seconds": "p95",
+        "per_sample_seconds_value": 931.2,
+        "worker_hours": 258.7,
+        "instance_hours": 32.3,
+        "vcpu_hours": 1034.7,
+        "spot_usd": 17.78,
+        "on_demand_usd": 43.98
+      },
+      {
+        "samples": 3206,
+        "per_sample_seconds": "mean",
+        "per_sample_seconds_value": 540.6,
+        "worker_hours": 481.4,
+        "instance_hours": 60.2,
+        "vcpu_hours": 1925.7,
+        "spot_usd": 33.1,
+        "on_demand_usd": 81.84
+      },
+      {
+        "samples": 3206,
+        "per_sample_seconds": "median",
+        "per_sample_seconds_value": 577.0,
+        "worker_hours": 513.9,
+        "instance_hours": 64.2,
+        "vcpu_hours": 2055.4,
+        "spot_usd": 35.33,
+        "on_demand_usd": 87.35
+      },
+      {
+        "samples": 3206,
+        "per_sample_seconds": "p95",
+        "per_sample_seconds_value": 931.2,
+        "worker_hours": 829.3,
+        "instance_hours": 103.7,
+        "vcpu_hours": 3317.3,
+        "spot_usd": 57.02,
+        "on_demand_usd": 140.99
+      }
+    ],
+    "target_3206": {
+      "definition": "rows of data/canonical/tomato_samples_clean.csv whose qc_status is not EXCLUDE (PASS or WARN)",
+      "rows": 3206,
+      "unique_gsms": 3099,
+      "by_qc_status": {
+        "PASS": 3156,
+        "WARN": 50
+      }
+    },
+    "assumptions": [
+      "wall_seconds scales linearly with the number of samples and the pilot's platform mix is representative",
+      "instance_hours = worker_hours / 8: the regular-sample concurrency of the pilot on one c6i.8xlarge; samples above 15.0 GB ran with 3 workers",
+      "storage, data transfer and the reference setup are not included"
+    ]
+  },
+  "self_check": {
+    "passed": true,
+    "mann_whitney_exact_vs_enumeration_max_abs_p_difference": 0.0,
+    "kruskal_h_vs_separate_formula_max_abs_difference": 1.509903313490213e-14,
+    "chi_square_sf_vs_closed_forms_df_1_2_4_max_abs_difference": 2.220446049250313e-16,
+    "kruskal_permutation_p_vs_chi_square_p_max_abs_difference_on_small_tied_samples": 0.2767
+  }
+}

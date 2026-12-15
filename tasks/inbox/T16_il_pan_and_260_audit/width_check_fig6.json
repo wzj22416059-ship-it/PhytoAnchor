@@ -1,0 +1,74 @@
+{
+  "figure": "fig6_aws260_qc_protocol_and_refbias",
+  "journal_width_mm": 180.0,
+  "font_floor_pt": 6.5,
+  "native_size": {
+    "width_mm": 180.02,
+    "height_mm": 121.92,
+    "width_in": 7.0875
+  },
+  "scale_to_journal_width": 0.9999,
+  "smallest_font_pt_at_journal_width": 7.0,
+  "meets_font_floor": true,
+  "smallest_texts": [
+    {
+      "pt": 7.0,
+      "text": "18.8 h\n$10 Spot\n$26 on-demand"
+    },
+    {
+      "pt": 7.0,
+      "text": "260\nmeasured"
+    },
+    {
+      "pt": 7.0,
+      "text": "260 samples = 39.0 worker-hours"
+    },
+    {
+      "pt": 7.0,
+      "text": "4.9 h\n$3 Spot\n$7 on-demand"
+    },
+    {
+      "pt": 7.0,
+      "text": "5% rule behind the labels"
+    },
+    {
+      "pt": 7.0,
+      "text": "60.2 h\n$33 Spot\n$82 on-demand"
+    },
+    {
+      "pt": 7.0,
+      "text": "Ailsa\nCraig\nn = 31"
+    },
+    {
+      "pt": 7.0,
+      "text": "Heinz\n1706\nn = 4"
+    }
+  ],
+  "files": {
+    "png": {
+      "path": "fig6_aws260_qc_protocol_and_refbias.png",
+      "pixels": [
+        2126,
+        1440
+      ],
+      "dpi": 300.0,
+      "width_mm": 180.0
+    },
+    "pdf": {
+      "path": "fig6_aws260_qc_protocol_and_refbias.pdf",
+      "width_pt": 510.3,
+      "height_pt": 345.6,
+      "width_mm": 180.02,
+      "height_mm": 121.92
+    },
+    "svg": {
+      "path": "fig6_aws260_qc_protocol_and_refbias.svg",
+      "width_pt": 510.3,
+      "height_pt": 345.6,
+      "width_mm": 180.02,
+      "height_mm": 121.92
+    }
+  },
+  "all_files_are_journal_width": true,
+  "png_is_300_dpi": true
+}
