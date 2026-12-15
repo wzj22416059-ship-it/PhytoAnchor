@@ -101,9 +101,15 @@ def load_metadata(qc_path: str | Path, canonical_path: str | Path,
     meta = pd.DataFrame(index=pd.Index(samples, name="gsm"))
     meta["study"] = [canon["gse"].get(s, "NA") for s in samples]
     meta["tissue"] = [canon["tissue"].get(s, "other/unknown") for s in samples]
+    # curated organ label (has fruit, where the coarse ``tissue`` column did not)
+    if "tissue_v2" in canon.columns:
+        meta["tissue_v2"] = [canon["tissue_v2"].get(s, "other/unknown") for s in samples]
+    else:
+        meta["tissue_v2"] = meta["tissue"]
     qci = qc.drop_duplicates("gsm").set_index(qc["gsm"].astype(str))
     for col in ("inferred_protocol_task1", "chloroplast_read_frac",
-                "rrna_read_frac", "salmon_percent_mapped", "fastp_after_reads"):
+                "rrna_read_frac", "salmon_percent_mapped", "fastp_after_reads",
+                "fastp_gc_content"):
         meta[col] = [qci[col].get(s, np.nan) for s in samples]
     return meta
 

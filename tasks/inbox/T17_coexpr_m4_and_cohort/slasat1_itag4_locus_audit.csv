@@ -1,0 +1,104 @@
+﻿gene_id,n_tpm_gt0,n_tpm_ge1,median_tpm,mean_tpm,max_tpm,in_GO_0016747,go_terms
+Solyc12g006000,206,101,0.62,1.94,165.25,False,GO:0005543|phospholipid binding
+Solyc12g006003,260,260,410.303,517.89,2753.54,False,NA
+Solyc12g006007,89,89,0.0,383.69,9958.76,False,NA
+Solyc12g006020,233,156,2.133,4.02,33.11,False,NA
+Solyc12g006030,255,247,12.559,12.63,41.89,False,GO:0008168|methyltransferase activity
+Solyc12g006040,184,90,0.441,1.27,11.73,False,GO:0043531|ADP binding
+Solyc12g006050,227,165,2.526,20.82,326.49,False,GO:0022857|transmembrane transporter activity
+Solyc12g006060,256,229,3.43,4.02,19.72,False,GO:0003682|chromatin binding
+Solyc12g006080,17,17,0.0,9.64,977.02,False,NA
+Solyc12g006090,12,5,0.0,0.22,19.95,False,NA
+Solyc12g006100,108,0,0.0,0.08,0.87,False,GO:0016787|hydrolase activity
+Solyc12g006110,37,17,0.0,1.91,108.55,False,NA
+Solyc12g006120,249,226,4.016,5.46,36.92,False,NA
+Solyc12g006130,42,11,0.0,0.21,8.25,False,NA
+Solyc12g006140,233,219,83.826,479.38,3669.49,False,NA
+Solyc12g006160,257,257,53.876,59.0,201.34,False,NA
+Solyc12g006170,259,249,7.059,7.76,26.85,False,GO:0003700|DNA-binding transcription factor activity;GO:0043565|sequence-specific DNA binding
+Solyc12g006180,256,236,14.044,15.57,82.9,False,GO:0003676|nucleic acid binding
+Solyc12g006190,17,0,0.0,0.01,0.5,False,NA
+Solyc12g006200,256,210,2.528,3.23,14.88,False,NA
+Solyc12g006210,137,137,3.406,18.37,248.52,False,NA
+Solyc12g006220,135,134,1.605,9.04,153.1,False,NA
+Solyc12g006230,243,243,27.485,51.19,693.31,False,NA
+Solyc12g006240,238,144,1.337,6.69,61.71,False,NA
+Solyc12g006250,259,246,6.19,6.57,18.39,False,GO:0016192|vesicle-mediated transport
+Solyc12g006260,231,224,10.182,33.54,293.16,False,NA
+Solyc12g006270,230,109,0.76,1.71,23.31,False,NA
+Solyc12g006280,147,92,0.478,4.09,237.68,False,NA
+Solyc12g006290,259,256,38.155,40.16,109.71,False,NA
+Solyc12g006293,32,18,0.0,63.8,9334.42,False,GO:0005975|carbohydrate metabolic process;GO:0004650|polygalacturonase activity
+Solyc12g006297,257,255,22.061,26.59,283.63,False,NA
+Solyc12g006300,231,174,1.604,2.15,9.88,False,NA
+Solyc12g006310,241,227,6.336,8.46,119.67,False,NA
+Solyc12g006317,257,226,3.008,3.36,20.71,False,NA
+Solyc12g006320,258,245,51.012,64.3,304.07,False,GO:0003676|nucleic acid binding
+Solyc12g006340,238,234,11.952,16.17,91.98,False,NA
+Solyc12g006350,235,228,10.44,14.61,71.51,False,NA
+Solyc12g006360,73,19,0.0,0.41,14.01,False,GO:0006855|xenobiotic transmembrane transport;GO:0015238|GO:0015238;GO:0015297|antiporter activity
+Solyc12g006370,258,236,15.89,20.77,349.74,False,GO:0016491|oxidoreductase activity
+Solyc12g006380,242,195,5.117,15.04,299.41,False,GO:0016491|oxidoreductase activity
+Solyc12g006400,11,11,0.0,3.92,346.21,False,NA
+Solyc12g006410,76,6,0.0,0.29,18.13,False,NA
+Solyc12g006420,248,221,7.338,10.8,83.43,False,NA
+Solyc12g006430,38,21,0.0,0.57,36.56,False,NA
+Solyc12g006440,206,206,23.668,121.02,2310.55,False,NA
+Solyc12g006450,257,245,11.271,17.01,169.65,False,GO:0030170|pyridoxal phosphate binding;GO:0008483|transaminase activity
+Solyc12g006460,251,238,41.358,71.6,480.9,False,"GO:0005506|iron ion binding;GO:0016705|oxidoreductase activity, acting on paired donors, with incorporation or reduction of molecular oxygen"
+Solyc12g006470,255,249,142.471,272.78,1268.63,False,GO:0030170|pyridoxal phosphate binding;GO:0008483|transaminase activity
+Solyc12g006480,257,232,5.09,6.34,34.79,False,GO:0005643|nuclear pore
+Solyc12g006490,248,226,4.316,5.44,27.63,False,GO:0008375|acetylglucosaminyltransferase activity
+Solyc12g006500,260,253,14.646,15.87,108.18,False,NA
+Solyc12g006505,195,61,0.373,0.72,11.95,False,NA
+Solyc12g006520,243,178,3.935,5.92,67.29,False,NA
+Solyc12g006530,223,142,1.235,5.9,71.4,False,NA
+Solyc12g006540,259,258,94.377,110.32,375.14,False,NA
+Solyc12g006550,259,258,33.722,40.65,232.28,False,GO:0005634|nucleus;GO:0042254|ribosome biogenesis
+Solyc12g006560,43,43,0.0,4.66,288.99,False,NA
+Solyc12g006570,186,66,0.327,5.1,260.79,False,GO:0016829|lyase activity;GO:0010333|terpene synthase activity
+Solyc12g006575,236,87,0.605,0.85,4.95,False,GO:0008270|zinc ion binding
+Solyc12g006590,195,172,2.689,8.49,179.6,False,NA
+Solyc12g006600,109,71,0.0,1.33,44.52,False,NA
+Solyc12g006620,228,56,0.406,0.82,17.56,False,NA
+Solyc12g006630,216,196,4.553,7.12,62.01,False,GO:0007017|microtubule-based process;GO:0030286|dynein complex
+Solyc12g006640,55,34,0.0,0.93,64.73,False,NA
+Solyc12g006650,259,253,4.562,5.02,12.56,False,GO:0003712|transcription coregulator activity;GO:0006357|regulation of transcription by RNA polymerase II;GO:0016592|mediator complex
+Solyc12g006660,240,210,2.788,3.8,47.79,False,NA
+Solyc12g006670,246,231,6.604,6.54,18.08,False,NA
+Solyc12g006680,72,72,0.0,28.47,1855.04,False,NA
+Solyc12g006690,254,179,1.543,2.58,23.64,False,NA
+Solyc12g006695,260,260,93.102,348.05,9482.56,False,NA
+Solyc12g006700,260,258,30.079,31.75,122.78,False,NA
+Solyc12g006705,225,225,37.584,50.47,397.95,False,NA
+Solyc12g006710,252,208,1.917,2.06,6.1,False,NA
+Solyc12g006720,36,36,0.0,3.33,274.71,False,NA
+Solyc12g006730,43,43,0.0,5.91,216.2,False,NA
+Solyc12g006740,39,36,0.0,1.3,57.85,False,NA
+Solyc12g006750,49,49,0.0,5.57,213.15,False,NA
+Solyc12g006760,144,143,1.916,24.15,652.95,False,NA
+Solyc12g006770,168,167,3.262,20.16,401.85,False,NA
+Solyc12g006780,19,19,0.0,0.36,15.41,False,NA
+Solyc12g006790,228,128,0.964,2.14,18.18,False,GO:0003676|nucleic acid binding
+Solyc12g006800,247,217,3.876,4.66,20.09,False,NA
+Solyc12g006805,233,208,7.245,16.68,89.57,False,NA
+Solyc12g006820,46,7,0.0,0.57,89.68,True,"GO:0016747|acyltransferase activity, transferring groups other than amino-acyl groups;GO:0006633|fatty acid biosynthetic process"
+Solyc12g006830,259,258,34.757,36.01,97.94,False,GO:0000786|nucleosome
+Solyc12g006840,199,94,0.371,1.81,34.76,False,NA
+Solyc12g006850,254,173,1.792,4.18,41.53,False,GO:0005216|monoatomic ion channel activity;GO:0006811|monoatomic ion transport
+Solyc12g006860,230,108,0.819,2.35,38.71,False,"GO:0005506|iron ion binding;GO:0016705|oxidoreductase activity, acting on paired donors, with incorporation or reduction of molecular oxygen"
+Solyc12g006870,259,256,34.662,34.55,108.75,False,GO:0016787|hydrolase activity
+Solyc12g006880,253,242,10.266,11.77,60.52,False,NA
+Solyc12g006890,67,67,0.0,9.84,128.44,False,NA
+Solyc12g006900,248,214,3.03,3.28,11.75,False,NA
+Solyc12g006920,258,254,18.582,20.46,69.42,False,GO:0007165|signal transduction;GO:0019888|protein phosphatase regulator activity;GO:0000159|protein phosphatase type 2A complex
+Solyc12g006930,259,248,54.932,62.41,378.51,False,GO:0006633|fatty acid biosynthetic process
+Solyc12g006940,245,234,10.178,10.45,35.84,False,NA
+Solyc12g006950,14,5,0.0,0.41,50.0,False,GO:0008272|obsolete sulfate transport;GO:0015116|sulfate transmembrane transporter activity
+Solyc12g006960,29,13,0.0,4.27,810.52,False,GO:0008272|obsolete sulfate transport;GO:0015116|sulfate transmembrane transporter activity
+Solyc12g006970,161,161,98.724,315.23,4492.39,False,NA
+Solyc12g006973,38,30,0.0,1.01,39.41,False,NA
+Solyc12g006977,35,35,0.0,9.89,326.85,False,NA
+Solyc12g006980,255,239,25.92,37.45,363.03,False,NA
+Solyc12g006990,255,240,17.081,17.67,67.78,False,GO:0005096|GTPase activator activity
+Solyc12g006997,226,212,7.003,16.83,164.11,False,GO:0046872|metal ion binding;GO:0030001|metal ion transport

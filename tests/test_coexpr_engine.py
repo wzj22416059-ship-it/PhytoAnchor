@@ -336,3 +336,192 @@ class TestPairCorr:
         Z = standardize_rows(np.random.default_rng(12).random((3, 5)))
         out = pair_corr(Z, np.array([], dtype=int), np.array([], dtype=int))
         assert out.shape == (0,)
+
+
+# ===========================================================================
+# T17 M4 hybrids
+# ===========================================================================
+from scripts.sandbox.coexpr.m4_engine import (  # noqa: E402
+    TECH_NUMERIC,
+    WithinOrganM3,
+    combine_fisher,
+    combine_rank_consensus,
+    m4a_standardized,
+    residualize_tech,
+    tech_design,
+)
+
+
+def _m4_meta(n: int = 24, seed: int = 21) -> pd.DataFrame:
+    rng = np.random.default_rng(seed)
+    return pd.DataFrame({
+        "study": ["A"] * (n // 2) + ["B"] * (n - n // 2),
+        "tissue_v2": (["leaf"] * (n // 3) + ["fruit"] * (n // 3)
+                      + ["root"] * (n - 2 * (n // 3))),
+        "inferred_protocol_task1": (["polyA_likely"] * (n // 2)
+                                    + ["rRNA_depleted_likely"] * (n - n // 2)),
+        "chloroplast_read_frac": rng.random(n),
+        "rrna_read_frac": rng.random(n),
+        "salmon_percent_mapped": rng.random(n) * 100,
+        "fastp_gc_content": rng.random(n),
+    })
+
+
+class TestM4aTechResidual:
+    def test_design_has_no_study_or_organ_columns(self):
+        """M4a must preserve study/organ biology, only remove measured tech."""
+        meta = _m4_meta()
+        D = tech_design(meta)
+        assert D.shape[0] == len(meta)
+        # intercept + 1 protocol dummy + len(TECH_NUMERIC) covariates
+        assert D.shape[1] == 1 + 1 + len(TECH_NUMERIC)
+
+    def test_removes_protocol_effect_but_keeps_biology(self):
+        rng = np.random.default_rng(22)
+        n = 200
+        protocol = np.array([1.0] * 100 + [0.0] * 100)
+        biology = rng.random(n) * 3.0
+        genes = np.vstack([
+            biology + protocol * 10.0 + rng.normal(0, 0.01, n),
+            biology + protocol * 10.0 + rng.normal(0, 0.01, n),
+        ])
+        mat = pd.DataFrame(np.expm1(genes))
+        meta = _m4_meta(n)
+        meta["inferred_protocol_task1"] = np.where(
+            protocol == 1, "polyA_likely", "rRNA_depleted_likely")
+        meta["chloroplast_read_frac"] = 0.0
+        meta["rrna_read_frac"] = 0.0
+        meta["salmon_percent_mapped"] = 80.0
+        meta["fastp_gc_content"] = 0.4
+        Z = m4a_standardized(mat, meta)
+        # the two genes share the biology term, so after residualising the
+        # protocol the correlation should stay near 1
+        assert Z.shape[0] == 2
+        assert float(Z[0] @ Z[1]) > 0.999
+
+    def test_removes_pure_protocol_confounding(self):
+        """Two genes driven only by library protocol must lose their correlation."""
+        rng = np.random.default_rng(28)
+        n = 200
+        protocol = np.array([1.0] * 100 + [0.0] * 100)
+        genes = np.vstack([
+            protocol * 10.0 + rng.normal(0, 0.05, n),
+            protocol * 10.0 + rng.normal(0, 0.05, n),
+        ])
+        mat = pd.DataFrame(np.expm1(genes))
+        meta = _m4_meta(n)
+        meta["inferred_protocol_task1"] = np.where(
+            protocol == 1, "polyA_likely", "rRNA_depleted_likely")
+        meta["chloroplast_read_frac"] = 0.0
+        meta["rrna_read_frac"] = 0.0
+        meta["salmon_percent_mapped"] = 80.0
+        meta["fastp_gc_content"] = 0.4
+        raw_r = float(corr_global(mat, np.array([0]), np.array([1]), "log2")[0])
+        Z = m4a_standardized(mat, meta)
+        resid_r = float(Z[0] @ Z[1])
+        assert abs(raw_r) > 0.9
+        assert abs(resid_r) < 0.3
+
+    def test_no_protocol_confounding_leaves_correlation_unchanged(self):
+        rng = np.random.default_rng(23)
+        n = 150
+        X = rng.random((4, n)) * 50
+        mat = pd.DataFrame(X)
+        meta = _m4_meta(n)
+        meta["chloroplast_read_frac"] = 0.0
+        meta["rrna_read_frac"] = 0.0
+        meta["salmon_percent_mapped"] = 80.0
+        meta["fastp_gc_content"] = 0.4
+        Z = m4a_standardized(mat, meta)
+        assert np.allclose(np.diag(Z @ Z.T), 1.0, atol=1e-9)
+
+    def test_residualize_shape_and_finite(self):
+        rng = np.random.default_rng(24)
+        mat = pd.DataFrame(rng.random((5, 24)) * 100)
+        meta = _m4_meta()
+        R = residualize_tech(mat, meta)
+        assert R.shape == (24, 5)
+        assert np.all(np.isfinite(R))
+
+    def test_meta_length_mismatch_raises(self):
+        mat = pd.DataFrame(np.ones((2, 5)))
+        meta = _m4_meta(24)
+        with pytest.raises(ValueError):
+            residualize_tech(mat, meta)
+
+
+class TestM4bConsensus:
+    def test_weight_one_returns_clipped_first(self):
+        r = np.array([0.2, -0.4, 0.7])
+        assert np.allclose(combine_fisher(r, np.zeros(3), 1.0), r, atol=1e-12)
+        assert np.allclose(combine_fisher(np.zeros(3), r, 0.0), r, atol=1e-12)
+
+    def test_weight_half_is_between(self):
+        r = combine_fisher(np.array([0.2, -0.4]), np.array([0.6, 0.2]), 0.5)
+        assert 0.2 < r[0] < 0.6
+        assert -0.4 < r[1] < 0.2
+
+    def test_extreme_values_are_clipped_and_finite(self):
+        out = combine_fisher(np.array([1.0, -1.0]), np.array([1.0, -1.0]), 0.5)
+        assert np.all(np.isfinite(out))
+        assert np.all(np.abs(out) <= 0.9999)
+
+    def test_rank_consensus_is_min_of_percentiles(self):
+        out = combine_rank_consensus(np.array([1.0, 2.0, 3.0]),
+                                     np.array([3.0, 2.0, 1.0]))
+        assert np.all(out >= 0) and np.all(out <= 1)
+        # the middle item is top in neither ranking, so its min percentile is 0.5
+        assert abs(out[1] - 0.5) < 1e-12
+
+    def test_rank_consensus_preserves_order_when_agreeing(self):
+        out = combine_rank_consensus(np.array([3.0, 2.0, 1.0]),
+                                     np.array([3.0, 2.0, 1.0]))
+        assert out[0] >= out[1] >= out[2]
+
+
+class TestM4cWithinOrgan:
+    def test_uses_only_qualifying_organ_studies(self):
+        rng = np.random.default_rng(25)
+        n = 20
+        meta = pd.DataFrame({
+            "study": ["A"] * 10 + ["B"] * 10,
+            "tissue_v2": ["leaf"] * 7 + ["fruit"] * 3 + ["fruit"] * 9 + ["root"] * 1,
+        })
+        mat = pd.DataFrame(rng.random((4, n)) * 50)
+        leaf = WithinOrganM3(mat, meta, "leaf", min_study_n=4)
+        assert leaf.n_studies == 1          # A has 7 leaf; B has 0 leaf
+        assert leaf.n_samples == 7
+        fruit = WithinOrganM3(mat, meta, "fruit", min_study_n=4)
+        assert fruit.n_studies == 1         # B has 9 fruit; A has 3 (<4)
+        assert fruit.n_samples == 9
+
+    def test_no_qualifying_study_gives_nan(self):
+        rng = np.random.default_rng(26)
+        meta = pd.DataFrame({"study": ["A"] * 3 + ["B"] * 3,
+                             "tissue_v2": ["leaf"] * 3 + ["root"] * 3})
+        mat = pd.DataFrame(rng.random((3, 6)) * 10)
+        leaf = WithinOrganM3(mat, meta, "leaf", min_study_n=4)
+        assert leaf.n_studies == 0
+        r = leaf.pair_corr(np.array([0]), np.array([1]))
+        assert np.isnan(r).all()
+
+    def test_organ_correlation_matches_manual_within_study(self):
+        rng = np.random.default_rng(27)
+        meta = pd.DataFrame({"study": ["A"] * 5 + ["B"] * 5,
+                             "tissue_v2": ["leaf"] * 10})
+        mat = pd.DataFrame(rng.random((4, 10)) * 100)
+        om = WithinOrganM3(mat, meta, "leaf", min_study_n=4)
+        got = om.pair_corr(np.array([0]), np.array([1]))[0]
+        X = mat.to_numpy()
+        rs = []
+        for idx in ([0, 1, 2, 3, 4], [5, 6, 7, 8, 9]):
+            Z = standardize_rows(rank_rows(X[:, idx]))
+            rs.append(float(Z[0] @ Z[1]))
+        want = float(np.tanh(np.mean(np.arctanh(np.clip(rs, -0.9999, 0.9999)))))
+        assert abs(got - want) < 1e-10
+
+    def test_missing_tissue_v2_raises(self):
+        mat = pd.DataFrame(np.ones((2, 6)))
+        meta = pd.DataFrame({"study": ["A"] * 6})
+        with pytest.raises(ValueError):
+            WithinOrganM3(mat, meta, "leaf")

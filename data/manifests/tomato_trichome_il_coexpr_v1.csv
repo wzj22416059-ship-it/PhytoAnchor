@@ -1,0 +1,1539 @@
+﻿gsm,gse,tissue_v2,canonical_cultivar,category,already_in_pilot260,source,match_basis,line_name,line_class
+GSM2722734,GSE102070,meristem,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM2722735,GSE102070,meristem,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM2722736,GSE102070,meristem,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM2722737,GSE102070,meristem,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM2722738,GSE102070,meristem,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM2722739,GSE102070,meristem,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM2722740,GSE102070,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM2722741,GSE102070,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM2722742,GSE102070,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM3308405,GSE117766,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM3308406,GSE117766,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM3308407,GSE117766,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM3308408,GSE117766,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM3308409,GSE117766,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM3308410,GSE117766,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM3308411,GSE117766,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM3308412,GSE117766,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM3597331,GSE126372,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM3597332,GSE126372,root,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM3597333,GSE126372,root,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM3597334,GSE126372,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM3597335,GSE126372,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM3597336,GSE126372,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM3597337,GSE126372,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM3597338,GSE126372,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM3597339,GSE126372,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM3597340,GSE126372,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM3673796,GSE128409,leaf,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-6),IL2-6,IL
+GSM3673797,GSE128409,leaf,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-6),IL2-6,IL
+GSM3673798,GSE128409,leaf,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-6),IL2-6,IL
+GSM3673799,GSE128409,leaf,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-2),IL3-2,IL
+GSM3673800,GSE128409,leaf,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-2),IL3-2,IL
+GSM3673801,GSE128409,leaf,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-2),IL3-2,IL
+GSM4074979,GSE137303,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM4074980,GSE137303,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM4074981,GSE137303,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM4074982,GSE137303,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM4074983,GSE137303,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4074984,GSE137303,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4277876,GSE143999,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM4277877,GSE143999,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM4277878,GSE143999,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM4277879,GSE143999,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM4277880,GSE143999,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4277881,GSE143999,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4277882,GSE143999,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4277883,GSE143999,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4277884,GSE143999,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570167,GSE151277,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM4570168,GSE151277,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM4570169,GSE151277,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM4570170,GSE151277,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM4570171,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570172,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570173,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570174,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570175,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570176,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570177,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570178,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570179,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570180,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570181,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570182,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570183,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570184,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570185,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570186,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570187,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570188,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570189,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570190,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570191,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570192,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570193,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570194,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570195,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570196,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570197,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570198,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570199,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570200,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570201,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570202,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570203,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570204,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4570205,GSE151277,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM4578173,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6561),BIL 6561,BIL
+GSM4578174,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6482),BIL 6482,BIL
+GSM4578175,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6644),BIL 6644,BIL
+GSM4578176,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6484),BIL 6484,BIL
+GSM4578177,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-4),IL12-4,IL
+GSM4578178,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6202),BIL 6202,BIL
+GSM4578179,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6465),BIL 6465,BIL
+GSM4578180,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-3),IL9-3,IL
+GSM4578181,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-3),IL4-3,IL
+GSM4578182,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6205a),BIL 6205a,BIL
+GSM4578183,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6496),BIL 6496,BIL
+GSM4578184,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6173),BIL 6173,BIL
+GSM4578185,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6277),BIL 6277,BIL
+GSM4578186,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-2),IL9-2,IL
+GSM4578187,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6387),BIL 6387,BIL
+GSM4578188,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6430),BIL 6430,BIL
+GSM4578189,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6440),BIL 6440,BIL
+GSM4578190,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6439),BIL 6439,BIL
+GSM4578191,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6565),BIL 6565,BIL
+GSM4578192,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6257),BIL 6257,BIL
+GSM4578193,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6378),BIL 6378,BIL
+GSM4578194,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6487),BIL 6487,BIL
+GSM4578195,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6488),BIL 6488,BIL
+GSM4578196,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6275),BIL 6275,BIL
+GSM4578197,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6278),BIL 6278,BIL
+GSM4578198,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6276),BIL 6276,BIL
+GSM4578199,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6228),BIL 6228,BIL
+GSM4578200,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6516),BIL 6516,BIL
+GSM4578201,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-3),IL2-3,IL
+GSM4578202,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-3),IL3-3,IL
+GSM4578203,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6538),BIL 6538,BIL
+GSM4578204,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-2),IL7-2,IL
+GSM4578205,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6284),BIL 6284,BIL
+GSM4578206,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6576),BIL 6576,BIL
+GSM4578207,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6473),BIL 6473,BIL
+GSM4578208,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6263),BIL 6263,BIL
+GSM4578209,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6460),BIL 6460,BIL
+GSM4578210,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6500),BIL 6500,BIL
+GSM4578211,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6205b),BIL 6205b,BIL
+GSM4578212,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6267),BIL 6267,BIL
+GSM4578213,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-1),IL1-1,IL
+GSM4578214,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6610),BIL 6610,BIL
+GSM4578215,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6190a),BIL 6190a,BIL
+GSM4578216,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6535),BIL 6535,BIL
+GSM4578217,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-4-1),IL12-4-1,IL
+GSM4578218,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6443),BIL 6443,BIL
+GSM4578219,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6663),BIL 6663,BIL
+GSM4578220,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6551),BIL 6551,BIL
+GSM4578221,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6218),BIL 6218,BIL
+GSM4578222,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6637),BIL 6637,BIL
+GSM4578223,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6417),BIL 6417,BIL
+GSM4578224,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6659),BIL 6659,BIL
+GSM4578225,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-2),IL2-2,IL
+GSM4578226,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6469),BIL 6469,BIL
+GSM4578227,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6268),BIL 6268,BIL
+GSM4578228,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6468),BIL 6468,BIL
+GSM4578229,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-3-1),IL12-3-1,IL
+GSM4578230,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6226),BIL 6226,BIL
+GSM4578231,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6295),BIL 6295,BIL
+GSM4578232,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6372),BIL 6372,BIL
+GSM4578233,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-2-1),IL8-2-1,IL
+GSM4578234,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6322),BIL 6322,BIL
+GSM4578235,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6167a),BIL 6167a,BIL
+GSM4578236,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6569),BIL 6569,BIL
+GSM4578237,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6212a),BIL 6212a,BIL
+GSM4578238,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6697),BIL 6697,BIL
+GSM4578239,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6552),BIL 6552,BIL
+GSM4578240,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6597),BIL 6597,BIL
+GSM4578241,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6304),BIL 6304,BIL
+GSM4578242,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6235),BIL 6235,BIL
+GSM4578243,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6520),BIL 6520,BIL
+GSM4578244,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6486),BIL 6486,BIL
+GSM4578245,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6462),BIL 6462,BIL
+GSM4578246,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6641),BIL 6641,BIL
+GSM4578247,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6253),BIL 6253,BIL
+GSM4578248,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6640),BIL 6640,BIL
+GSM4578249,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-2-2),IL10-2-2,IL
+GSM4578250,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6572),BIL 6572,BIL
+GSM4578251,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6279),BIL 6279,BIL
+GSM4578252,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6476),BIL 6476,BIL
+GSM4578253,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6167b),BIL 6167b,BIL
+GSM4578254,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6461),BIL 6461,BIL
+GSM4578255,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6313),BIL 6313,BIL
+GSM4578256,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6490),BIL 6490,BIL
+GSM4578257,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-2-2),IL6-2-2,IL
+GSM4578258,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6545),BIL 6545,BIL
+GSM4578259,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6179a),BIL 6179a,BIL
+GSM4578260,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6265),BIL 6265,BIL
+GSM4578261,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6562),BIL 6562,BIL
+GSM4578262,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6662),BIL 6662,BIL
+GSM4578263,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6609),BIL 6609,BIL
+GSM4578264,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6649),BIL 6649,BIL
+GSM4578265,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6537),BIL 6537,BIL
+GSM4578266,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6661),BIL 6661,BIL
+GSM4578267,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6172),BIL 6172,BIL
+GSM4578268,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6382),BIL 6382,BIL
+GSM4578269,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6614),BIL 6614,BIL
+GSM4578270,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6447),BIL 6447,BIL
+GSM4578271,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6519),BIL 6519,BIL
+GSM4578272,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-3-1),IL9-3-1,IL
+GSM4578273,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6340),BIL 6340,BIL
+GSM4578274,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6539),BIL 6539,BIL
+GSM4578275,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6354),BIL 6354,BIL
+GSM4578276,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6550),BIL 6550,BIL
+GSM4578277,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6503),BIL 6503,BIL
+GSM4578278,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6588),BIL 6588,BIL
+GSM4578279,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6232),BIL 6232,BIL
+GSM4578280,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6485),BIL 6485,BIL
+GSM4578281,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6251),BIL 6251,BIL
+GSM4578282,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6433),BIL 6433,BIL
+GSM4578283,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6553),BIL 6553,BIL
+GSM4578284,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6586),BIL 6586,BIL
+GSM4578285,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6361),BIL 6361,BIL
+GSM4578286,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6590),BIL 6590,BIL
+GSM4578287,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6643),BIL 6643,BIL
+GSM4578288,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6499),BIL 6499,BIL
+GSM4578289,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6168),BIL 6168,BIL
+GSM4578290,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6421),BIL 6421,BIL
+GSM4578291,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6472),BIL 6472,BIL
+GSM4578292,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6493),BIL 6493,BIL
+GSM4578293,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6403),BIL 6403,BIL
+GSM4578294,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6680),BIL 6680,BIL
+GSM4578295,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6558),BIL 6558,BIL
+GSM4578296,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6541),BIL 6541,BIL
+GSM4578297,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6701),BIL 6701,BIL
+GSM4578298,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6618),BIL 6618,BIL
+GSM4578299,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6346),BIL 6346,BIL
+GSM4578300,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-1),IL12-1,IL
+GSM4578301,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6563),BIL 6563,BIL
+GSM4578302,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6620),BIL 6620,BIL
+GSM4578303,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-1-3),IL9-1-3,IL
+GSM4578304,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6686),BIL 6686,BIL
+GSM4578305,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6695),BIL 6695,BIL
+GSM4578306,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6560),BIL 6560,BIL
+GSM4578307,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6492),BIL 6492,BIL
+GSM4578308,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6629),BIL 6629,BIL
+GSM4578309,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6266),BIL 6266,BIL
+GSM4578310,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6594),BIL 6594,BIL
+GSM4578311,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6575),BIL 6575,BIL
+GSM4578312,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6515),BIL 6515,BIL
+GSM4578313,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6287),BIL 6287,BIL
+GSM4578314,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6425),BIL 6425,BIL
+GSM4578315,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6166),BIL 6166,BIL
+GSM4578316,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6185),BIL 6185,BIL
+GSM4578317,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6518),BIL 6518,BIL
+GSM4578318,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6405),BIL 6405,BIL
+GSM4578319,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6670),BIL 6670,BIL
+GSM4578320,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6450),BIL 6450,BIL
+GSM4578321,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6312),BIL 6312,BIL
+GSM4578322,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6596),BIL 6596,BIL
+GSM4578323,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6324),BIL 6324,BIL
+GSM4578324,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6388),BIL 6388,BIL
+GSM4578325,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6480),BIL 6480,BIL
+GSM4578326,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6288),BIL 6288,BIL
+GSM4578327,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6422),BIL 6422,BIL
+GSM4578328,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6604),BIL 6604,BIL
+GSM4578329,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6273),BIL 6273,BIL
+GSM4578330,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6567),BIL 6567,BIL
+GSM4578331,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-5),IL5-5,IL
+GSM4578332,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6286),BIL 6286,BIL
+GSM4578333,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6566),BIL 6566,BIL
+GSM4578334,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6302),BIL 6302,BIL
+GSM4578335,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6385),BIL 6385,BIL
+GSM4578336,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6307),BIL 6307,BIL
+GSM4578337,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6241),BIL 6241,BIL
+GSM4578338,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6583),BIL 6583,BIL
+GSM4578339,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6505),BIL 6505,BIL
+GSM4578340,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6364),BIL 6364,BIL
+GSM4578341,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6578),BIL 6578,BIL
+GSM4578342,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6234),BIL 6234,BIL
+GSM4578343,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6393),BIL 6393,BIL
+GSM4578344,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6377),BIL 6377,BIL
+GSM4578345,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6389),BIL 6389,BIL
+GSM4578346,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6219),BIL 6219,BIL
+GSM4578347,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6652),BIL 6652,BIL
+GSM4578348,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6294),BIL 6294,BIL
+GSM4578349,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6555),BIL 6555,BIL
+GSM4578350,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6667),BIL 6667,BIL
+GSM4578351,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6454),BIL 6454,BIL
+GSM4578352,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6309),BIL 6309,BIL
+GSM4578353,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6540),BIL 6540,BIL
+GSM4578354,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-4-1),IL11-4-1,IL
+GSM4578355,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6638),BIL 6638,BIL
+GSM4578356,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6524),BIL 6524,BIL
+GSM4578357,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6603),BIL 6603,BIL
+GSM4578358,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6622),BIL 6622,BIL
+GSM4578359,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6198),BIL 6198,BIL
+GSM4578360,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6587),BIL 6587,BIL
+GSM4578361,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6335),BIL 6335,BIL
+GSM4578362,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6579),BIL 6579,BIL
+GSM4578363,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6376),BIL 6376,BIL
+GSM4578364,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6363),BIL 6363,BIL
+GSM4578365,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6331),BIL 6331,BIL
+GSM4578366,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6411),BIL 6411,BIL
+GSM4578367,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6323),BIL 6323,BIL
+GSM4578368,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-1),IL9-1,IL
+GSM4578369,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6311),BIL 6311,BIL
+GSM4578370,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-1),IL11-1,IL
+GSM4578371,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6654),BIL 6654,BIL
+GSM4578372,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6349),BIL 6349,BIL
+GSM4578373,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6400),BIL 6400,BIL
+GSM4578374,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6639),BIL 6639,BIL
+GSM4578375,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6325),BIL 6325,BIL
+GSM4578376,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6368),BIL 6368,BIL
+GSM4578377,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6299),BIL 6299,BIL
+GSM4578378,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-2-5),IL9-2-5,IL
+GSM4578379,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6436),BIL 6436,BIL
+GSM4578380,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6321),BIL 6321,BIL
+GSM4578381,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6344),BIL 6344,BIL
+GSM4578382,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6434),BIL 6434,BIL
+GSM4578383,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6301),BIL 6301,BIL
+GSM4578384,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6428),BIL 6428,BIL
+GSM4578385,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6525),BIL 6525,BIL
+GSM4578386,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6358),BIL 6358,BIL
+GSM4578387,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6380),BIL 6380,BIL
+GSM4578388,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6523),BIL 6523,BIL
+GSM4578389,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6648),BIL 6648,BIL
+GSM4578390,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6413),BIL 6413,BIL
+GSM4578391,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6700),BIL 6700,BIL
+GSM4578392,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6547),BIL 6547,BIL
+GSM4578393,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6634),BIL 6634,BIL
+GSM4578394,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6681),BIL 6681,BIL
+GSM4578395,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6568),BIL 6568,BIL
+GSM4578396,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6635),BIL 6635,BIL
+GSM4578397,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6269),BIL 6269,BIL
+GSM4578398,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6230),BIL 6230,BIL
+GSM4578399,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6466),BIL 6466,BIL
+GSM4578400,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6497),BIL 6497,BIL
+GSM4578401,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-1),IL5-1,IL
+GSM4578402,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6544),BIL 6544,BIL
+GSM4578403,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6329),BIL 6329,BIL
+GSM4578404,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6254),BIL 6254,BIL
+GSM4578405,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6314),BIL 6314,BIL
+GSM4578406,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6631),BIL 6631,BIL
+GSM4578407,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-4),IL3-4,IL
+GSM4578408,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6401),BIL 6401,BIL
+GSM4578409,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-3-2),IL9-3-2,IL
+GSM4578410,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-1-2),IL1-1-2,IL
+GSM4578411,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6293),BIL 6293,BIL
+GSM4578412,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6702),BIL 6702,BIL
+GSM4578413,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6625),BIL 6625,BIL
+GSM4578414,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6210),BIL 6210,BIL
+GSM4578415,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6647),BIL 6647,BIL
+GSM4578416,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6690),BIL 6690,BIL
+GSM4578417,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6456),BIL 6456,BIL
+GSM4578418,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-1-1),IL12-1-1,IL
+GSM4578419,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6672),BIL 6672,BIL
+GSM4578420,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6508),BIL 6508,BIL
+GSM4578421,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6204),BIL 6204,BIL
+GSM4578422,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6458),BIL 6458,BIL
+GSM4578423,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6668),BIL 6668,BIL
+GSM4578424,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6626),BIL 6626,BIL
+GSM4578425,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6459),BIL 6459,BIL
+GSM4578426,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6402),BIL 6402,BIL
+GSM4578427,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6529),BIL 6529,BIL
+GSM4578428,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6359),BIL 6359,BIL
+GSM4578429,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6290),BIL 6290,BIL
+GSM4578430,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6271),BIL 6271,BIL
+GSM4578431,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6514),BIL 6514,BIL
+GSM4578432,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6414),BIL 6414,BIL
+GSM4578433,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6336),BIL 6336,BIL
+GSM4578434,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6174),BIL 6174,BIL
+GSM4578435,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6283),BIL 6283,BIL
+GSM4578436,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6489),BIL 6489,BIL
+GSM4578437,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6453),BIL 6453,BIL
+GSM4578438,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-1),IL7-1,IL
+GSM4578439,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-1),IL3-1,IL
+GSM4578440,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6170),BIL 6170,BIL
+GSM4578441,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6315),BIL 6315,BIL
+GSM4578442,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6573),BIL 6573,BIL
+GSM4578443,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6351),BIL 6351,BIL
+GSM4578444,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6671),BIL 6671,BIL
+GSM4578445,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-3),IL6-3,IL
+GSM4578446,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6225),BIL 6225,BIL
+GSM4578447,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6471),BIL 6471,BIL
+GSM4578448,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6348),BIL 6348,BIL
+GSM4578449,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6498),BIL 6498,BIL
+GSM4578450,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6248),BIL 6248,BIL
+GSM4578451,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6384),BIL 6384,BIL
+GSM4578452,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6229),BIL 6229,BIL
+GSM4578453,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6244),BIL 6244,BIL
+GSM4578454,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6250),BIL 6250,BIL
+GSM4578455,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6660),BIL 6660,BIL
+GSM4578456,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6308),BIL 6308,BIL
+GSM4578457,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6352a),BIL 6352a,BIL
+GSM4578458,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6528),BIL 6528,BIL
+GSM4578459,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6504),BIL 6504,BIL
+GSM4578460,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6452),BIL 6452,BIL
+GSM4578461,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6559),BIL 6559,BIL
+GSM4578462,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6593),BIL 6593,BIL
+GSM4578463,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6383a),BIL 6383a,BIL
+GSM4578464,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6441a),BIL 6441a,BIL
+GSM4578465,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6330),BIL 6330,BIL
+GSM4578466,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6599),BIL 6599,BIL
+GSM4578467,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6199a),BIL 6199a,BIL
+GSM4578468,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6645),BIL 6645,BIL
+GSM4578469,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6646),BIL 6646,BIL
+GSM4578470,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6502a),BIL 6502a,BIL
+GSM4578471,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6209),BIL 6209,BIL
+GSM4578472,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-3),IL7-3,IL
+GSM4578473,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6367a),BIL 6367a,BIL
+GSM4578474,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6255),BIL 6255,BIL
+GSM4578475,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6216),BIL 6216,BIL
+GSM4578476,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-3),IL1-3,IL
+GSM4578477,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6391),BIL 6391,BIL
+GSM4578478,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6527),BIL 6527,BIL
+GSM4578479,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6291),BIL 6291,BIL
+GSM4578480,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6419),BIL 6419,BIL
+GSM4578481,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-3),IL12-3,IL
+GSM4578482,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6193),BIL 6193,BIL
+GSM4578483,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6694),BIL 6694,BIL
+GSM4578484,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6350),BIL 6350,BIL
+GSM4578485,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6222a),BIL 6222a,BIL
+GSM4578486,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6392a),BIL 6392a,BIL
+GSM4578487,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6224),BIL 6224,BIL
+GSM4578488,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6373),BIL 6373,BIL
+GSM4578489,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6592),BIL 6592,BIL
+GSM4578490,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6657),BIL 6657,BIL
+GSM4578491,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6483a),BIL 6483a,BIL
+GSM4578492,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6213a),BIL 6213a,BIL
+GSM4578493,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6213b),BIL 6213b,BIL
+GSM4578494,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6699),BIL 6699,BIL
+GSM4578495,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-2),IL5-2,IL
+GSM4578496,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-4),IL7-4,IL
+GSM4578497,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6341),BIL 6341,BIL
+GSM4578498,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6683),BIL 6683,BIL
+GSM4578499,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-2),IL4-2,IL
+GSM4578500,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6326),BIL 6326,BIL
+GSM4578501,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6381),BIL 6381,BIL
+GSM4578502,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6512),BIL 6512,BIL
+GSM4578503,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6211),BIL 6211,BIL
+GSM4578504,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6281),BIL 6281,BIL
+GSM4578505,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6408),BIL 6408,BIL
+GSM4578506,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6223a),BIL 6223a,BIL
+GSM4578507,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6236),BIL 6236,BIL
+GSM4578508,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6233),BIL 6233,BIL
+GSM4578509,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6585a),BIL 6585a,BIL
+GSM4578510,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6206),BIL 6206,BIL
+GSM4578511,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6258a),BIL 6258a,BIL
+GSM4578512,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6410),BIL 6410,BIL
+GSM4578513,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6177),BIL 6177,BIL
+GSM4578514,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6270a),BIL 6270a,BIL
+GSM4578515,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6328),BIL 6328,BIL
+GSM4578516,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6669),BIL 6669,BIL
+GSM4578517,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6231),BIL 6231,BIL
+GSM4578518,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-3),IL6-3,IL
+GSM4578519,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6664),BIL 6664,BIL
+GSM4578520,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6390),BIL 6390,BIL
+GSM4578521,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6677),BIL 6677,BIL
+GSM4578522,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6665),BIL 6665,BIL
+GSM4578523,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6703),BIL 6703,BIL
+GSM4578524,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6424),BIL 6424,BIL
+GSM4578525,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-6),IL2-6,IL
+GSM4578526,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6682),BIL 6682,BIL
+GSM4578527,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6298),BIL 6298,BIL
+GSM4578528,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6687),BIL 6687,BIL
+GSM4578529,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6477),BIL 6477,BIL
+GSM4578530,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6343),BIL 6343,BIL
+GSM4578531,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6245),BIL 6245,BIL
+GSM4578532,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6642),BIL 6642,BIL
+GSM4578533,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6676a),BIL 6676a,BIL
+GSM4578534,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6582),BIL 6582,BIL
+GSM4578535,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6183),BIL 6183,BIL
+GSM4578536,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6475),BIL 6475,BIL
+GSM4578537,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6272),BIL 6272,BIL
+GSM4578538,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6423),BIL 6423,BIL
+GSM4578539,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6463),BIL 6463,BIL
+GSM4578540,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6406),BIL 6406,BIL
+GSM4578541,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6352b),BIL 6352b,BIL
+GSM4578542,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6260),BIL 6260,BIL
+GSM4578543,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6180a),BIL 6180a,BIL
+GSM4578544,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-4),IL1-4,IL
+GSM4578545,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6633),BIL 6633,BIL
+GSM4578546,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6317),BIL 6317,BIL
+GSM4578547,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6448),BIL 6448,BIL
+GSM4578548,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6624),BIL 6624,BIL
+GSM4578549,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6246),BIL 6246,BIL
+GSM4578550,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6585b),BIL 6585b,BIL
+GSM4578551,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6398),BIL 6398,BIL
+GSM4578552,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6397),BIL 6397,BIL
+GSM4578553,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6220a),BIL 6220a,BIL
+GSM4578554,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6431),BIL 6431,BIL
+GSM4578555,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6239),BIL 6239,BIL
+GSM4578556,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-4),IL2-4,IL
+GSM4578557,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6651),BIL 6651,BIL
+GSM4578558,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6318),BIL 6318,BIL
+GSM4578559,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6392b),BIL 6392b,BIL
+GSM4578560,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5),IL7-5,IL
+GSM4578561,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6296),BIL 6296,BIL
+GSM4578562,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6199b),BIL 6199b,BIL
+GSM4578563,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6270b),BIL 6270b,BIL
+GSM4578564,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6441b),BIL 6441b,BIL
+GSM4578565,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6203),BIL 6203,BIL
+GSM4578566,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6369),BIL 6369,BIL
+GSM4578567,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6502b),BIL 6502b,BIL
+GSM4578568,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-4),IL5-4,IL
+GSM4578569,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6457),BIL 6457,BIL
+GSM4578570,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6342),BIL 6342,BIL
+GSM4578571,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6220b),BIL 6220b,BIL
+GSM4578572,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6627),BIL 6627,BIL
+GSM4578573,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6615),BIL 6615,BIL
+GSM4578574,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6412),BIL 6412,BIL
+GSM4578575,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6258b),BIL 6258b,BIL
+GSM4578576,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6223b),BIL 6223b,BIL
+GSM4578577,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6632),BIL 6632,BIL
+GSM4578578,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1-3),IL8-1-3,IL
+GSM4578579,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6692),BIL 6692,BIL
+GSM4578580,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6418),BIL 6418,BIL
+GSM4578581,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6676b),BIL 6676b,BIL
+GSM4578582,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6580),BIL 6580,BIL
+GSM4578583,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6180b),BIL 6180b,BIL
+GSM4578584,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6442),BIL 6442,BIL
+GSM4578585,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6194),BIL 6194,BIL
+GSM4578586,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6337),BIL 6337,BIL
+GSM4578587,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6589),BIL 6589,BIL
+GSM4578588,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6169),BIL 6169,BIL
+GSM4578589,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6601),BIL 6601,BIL
+GSM4578590,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6501),BIL 6501,BIL
+GSM4578591,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6426),BIL 6426,BIL
+GSM4578592,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6605),BIL 6605,BIL
+GSM4578593,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6200),BIL 6200,BIL
+GSM4578594,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6650),BIL 6650,BIL
+GSM4578595,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-4-18),IL1-4-18,IL
+GSM4578596,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6517),BIL 6517,BIL
+GSM4578597,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6222b),BIL 6222b,BIL
+GSM4578598,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6208),BIL 6208,BIL
+GSM4578599,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-4),IL4-4,IL
+GSM4578600,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6178),BIL 6178,BIL
+GSM4578601,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6522),BIL 6522,BIL
+GSM4578602,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6184),BIL 6184,BIL
+GSM4578603,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6656),BIL 6656,BIL
+GSM4578604,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6383b),BIL 6383b,BIL
+GSM4578605,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6262),BIL 6262,BIL
+GSM4578606,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6420),BIL 6420,BIL
+GSM4578607,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1-1),IL8-1-1,IL
+GSM4578608,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6289),BIL 6289,BIL
+GSM4578609,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6175),BIL 6175,BIL
+GSM4578610,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6526),BIL 6526,BIL
+GSM4578611,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6521a),BIL 6521a,BIL
+GSM4578612,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6429),BIL 6429,BIL
+GSM4578613,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6445),BIL 6445,BIL
+GSM4578614,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6521b),BIL 6521b,BIL
+GSM4578615,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6345),BIL 6345,BIL
+GSM4578616,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6179b),BIL 6179b,BIL
+GSM4578617,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6292),BIL 6292,BIL
+GSM4578618,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6357),BIL 6357,BIL
+GSM4578619,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6192),BIL 6192,BIL
+GSM4578620,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6367b),BIL 6367b,BIL
+GSM4578621,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6658),BIL 6658,BIL
+GSM4578622,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6197),BIL 6197,BIL
+GSM4578623,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6212b),BIL 6212b,BIL
+GSM4578624,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6327),BIL 6327,BIL
+GSM4578625,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6409),BIL 6409,BIL
+GSM4578626,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6483b),BIL 6483b,BIL
+GSM4578627,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6362),BIL 6362,BIL
+GSM4578628,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6176),BIL 6176,BIL
+GSM4578629,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6394),BIL 6394,BIL
+GSM4578630,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6191),BIL 6191,BIL
+GSM4578631,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6280),BIL 6280,BIL
+GSM4578632,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6182),BIL 6182,BIL
+GSM4578633,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6546),BIL 6546,BIL
+GSM4578634,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-1-1),IL4-1-1,IL
+GSM4578635,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6256),BIL 6256,BIL
+GSM4578636,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-3),IL3-3,IL
+GSM4578637,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-3),IL2-3,IL
+GSM4578638,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-5),IL2-5,IL
+GSM4578639,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6366),BIL 6366,BIL
+GSM4578640,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6190b),BIL 6190b,BIL
+GSM4578641,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6238),BIL 6238,BIL
+GSM4578642,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6479),BIL 6479,BIL
+GSM4578643,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6252),BIL 6252,BIL
+GSM4578644,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6396),BIL 6396,BIL
+GSM4578645,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6370),BIL 6370,BIL
+GSM4578646,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6513),BIL 6513,BIL
+GSM4578647,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6303),BIL 6303,BIL
+GSM4578648,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6571),BIL 6571,BIL
+GSM4578649,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6404),BIL 6404,BIL
+GSM4578650,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6188),BIL 6188,BIL
+GSM4578651,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-3),IL5-3,IL
+GSM4578652,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6557),BIL 6557,BIL
+GSM4578653,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6570),BIL 6570,BIL
+GSM4578654,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-4-1),IL7-4-1,IL
+GSM4578655,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6416),BIL 6416,BIL
+GSM4578656,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6595),BIL 6595,BIL
+GSM4578657,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6285),BIL 6285,BIL
+GSM4578658,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6491),BIL 6491,BIL
+GSM4578659,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6556),BIL 6556,BIL
+GSM4578660,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-3),IL10-3,IL
+GSM4578661,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6347),BIL 6347,BIL
+GSM4578662,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6617),BIL 6617,BIL
+GSM4578663,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6688),BIL 6688,BIL
+GSM4578664,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6478),BIL 6478,BIL
+GSM4578665,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6297),BIL 6297,BIL
+GSM4578666,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6673),BIL 6673,BIL
+GSM4578667,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6449),BIL 6449,BIL
+GSM4578668,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-2),IL10-2,IL
+GSM4578669,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6534),BIL 6534,BIL
+GSM4578670,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6532),BIL 6532,BIL
+GSM4578671,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6679),BIL 6679,BIL
+GSM4578672,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6195),BIL 6195,BIL
+GSM4578673,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6506),BIL 6506,BIL
+GSM4578674,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6237),BIL 6237,BIL
+GSM4578675,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6598),BIL 6598,BIL
+GSM4578676,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6704),BIL 6704,BIL
+GSM4578677,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6628),BIL 6628,BIL
+GSM4578678,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1),IL8-1,IL
+GSM4578679,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6320),BIL 6320,BIL
+GSM4578680,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6242),BIL 6242,BIL
+GSM4578681,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6240),BIL 6240,BIL
+GSM4578682,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6306),BIL 6306,BIL
+GSM4578683,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6249),BIL 6249,BIL
+GSM4578684,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6274),BIL 6274,BIL
+GSM4578685,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6432),BIL 6432,BIL
+GSM4578686,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6427),BIL 6427,BIL
+GSM4578687,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-2),IL11-2,IL
+GSM4578688,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6399),BIL 6399,BIL
+GSM4578689,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6181),BIL 6181,BIL
+GSM4578690,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6319),BIL 6319,BIL
+GSM4578691,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-1),IL10-1,IL
+GSM4578692,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6602),BIL 6602,BIL
+GSM4578693,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6494),BIL 6494,BIL
+GSM4578694,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6305),BIL 6305,BIL
+GSM4578695,GSE151451,fruit,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,BIL line (BIL 6261),BIL 6261,BIL
+GSM5088611,GSE166929,meristem,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM5088612,GSE166929,meristem,EXCLUDED_MUTANT_OR_TRANSGENIC,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM5088613,GSE166929,meristem,EXCLUDED_MUTANT_OR_TRANSGENIC,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM5088614,GSE166929,meristem,EXCLUDED_MUTANT_OR_TRANSGENIC,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM5088615,GSE166929,meristem,EXCLUDED_MUTANT_OR_TRANSGENIC,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM5088616,GSE166929,meristem,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM5903715,GSE196887,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM5903716,GSE196887,root,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM5903717,GSE196887,root,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM5903718,GSE196887,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM5903719,GSE196887,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM5903720,GSE196887,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM5903721,GSE196887,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM5903722,GSE196887,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM5903723,GSE196887,stem/shoot,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM5903724,GSE196887,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM5903725,GSE196887,stem/shoot,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM5903726,GSE196887,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6063601,GSE201432,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM6063602,GSE201432,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM6063603,GSE201432,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM6063604,GSE201432,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM6063605,GSE201432,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6063606,GSE201432,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6063607,GSE201432,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6063608,GSE201432,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6063609,GSE201432,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6252595,GSE206365,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM6252596,GSE206365,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM6252597,GSE206365,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM6252598,GSE206365,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM6252599,GSE206365,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM6252600,GSE206365,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM6529487,GSE212405,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6529488,GSE212405,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6529489,GSE212405,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6529490,GSE212405,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6529491,GSE212405,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6529492,GSE212405,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6529493,GSE212405,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6529494,GSE212405,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6620798,GSE215074,root,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM6620799,GSE215074,root,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM6620800,GSE215074,root,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM6620801,GSE215074,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6620802,GSE215074,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6620803,GSE215074,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6620804,GSE215074,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6620805,GSE215074,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6620806,GSE215074,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6620807,GSE215074,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6620808,GSE215074,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6620809,GSE215074,root,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM6620810,GSE215074,root,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM6620811,GSE215074,root,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM6620812,GSE215074,root,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM578007,GSE23562,whole_plant/seedling,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-1),IL1-1,IL
+GSM578008,GSE23562,whole_plant/seedling,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-5),IL2-5,IL
+GSM578009,GSE23562,whole_plant/seedling,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1-1),IL8-1-1,IL
+GSM578010,GSE23562,whole_plant/seedling,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1),IL8-1,IL
+GSM578011,GSE23562,whole_plant/seedling,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1-3),IL8-1-3,IL
+GSM578012,GSE23562,whole_plant/seedling,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-2),IL8-2,IL
+GSM578013,GSE23562,whole_plant/seedling,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-2-1),IL8-2-1,IL
+GSM578014,GSE23562,whole_plant/seedling,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-3),IL8-3,IL
+GSM578015,GSE23562,whole_plant/seedling,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-3-1),IL8-3-1,IL
+GSM7843168,GSE245472,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-2),IL6-2,IL
+GSM7843169,GSE245472,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-2),IL6-2,IL
+GSM7843170,GSE245472,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-2),IL6-2,IL
+GSM7843171,GSE245472,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-2),IL6-2,IL
+GSM7843172,GSE245472,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-2),IL6-2,IL
+GSM7843173,GSE245472,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-2),IL6-2,IL
+GSM7843174,GSE245472,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-3),IL6-3,IL
+GSM7843175,GSE245472,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-3),IL6-3,IL
+GSM7843176,GSE245472,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-3),IL6-3,IL
+GSM7843177,GSE245472,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-3),IL6-3,IL
+GSM7843178,GSE245472,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-3),IL6-3,IL
+GSM7843179,GSE245472,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-3),IL6-3,IL
+GSM7844572,GSE245528,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7844573,GSE245528,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7844574,GSE245528,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7844575,GSE245528,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7844576,GSE245528,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7844577,GSE245528,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7867785,GSE246372,flower/anther,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7867790,GSE246372,flower/anther,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7867795,GSE246372,flower/anther,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7867800,GSE246372,flower/anther,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7867805,GSE246372,flower/anther,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7867810,GSE246372,flower/anther,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7867815,GSE246372,flower/anther,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7867820,GSE246372,flower/anther,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7867825,GSE246372,flower/anther,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7867830,GSE246372,flower/anther,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7867835,GSE246372,flower/anther,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM7867840,GSE246372,flower/anther,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075942,GSE255611,stem/shoot,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM8075943,GSE255611,stem/shoot,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM8075944,GSE255611,stem/shoot,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM8075945,GSE255611,stem/shoot,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM8075946,GSE255611,stem/shoot,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM8075947,GSE255611,stem/shoot,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM8075948,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075949,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075950,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075951,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075952,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075953,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075954,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075955,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075956,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075957,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075958,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075959,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075960,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075961,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075962,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075963,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075964,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075965,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075966,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075967,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075968,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075969,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075970,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075971,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075972,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075973,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075974,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075975,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075976,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075977,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075978,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075979,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075980,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8075981,GSE255611,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209505,GSE264066,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM8209506,GSE264066,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM8209507,GSE264066,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM8209508,GSE264066,leaf,M82,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM8209509,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209510,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209511,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209512,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209513,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209514,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209515,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209516,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209517,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209518,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209519,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209520,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209521,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209522,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209523,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209524,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8209525,GSE264066,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259563,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259564,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259565,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259566,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259567,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259568,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259569,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259570,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259571,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259572,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259573,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259574,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259575,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259576,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259577,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259578,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259579,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259580,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259581,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259582,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259583,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259584,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259585,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259586,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259587,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259588,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259589,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259590,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259591,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259592,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259593,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259594,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259595,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259596,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259597,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259598,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259599,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259600,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259601,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259602,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259603,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259604,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259605,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259606,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259607,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259608,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259609,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259610,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259611,GSE267088,leaf,,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM8259612,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259613,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259614,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259615,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259616,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259617,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259618,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259619,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259620,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259621,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259622,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259623,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259624,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259625,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259626,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259627,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259628,GSE267088,stem/shoot,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259629,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259630,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259631,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259632,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259633,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259634,GSE267088,leaf,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259635,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259636,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259637,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259638,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259639,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259640,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259641,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259642,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259643,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259644,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259645,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259646,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259647,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM8259648,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259649,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259650,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM8259651,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259652,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259653,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,True,canonical,M82|M82_parent_cultivar_only,,
+GSM8259654,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259655,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259656,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259657,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259658,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259659,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259660,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259661,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259662,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259663,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259664,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259665,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259666,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259667,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259668,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259669,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259670,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259671,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259672,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259673,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259674,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259675,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259676,GSE267088,stem/shoot,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259677,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259678,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259679,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259680,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259681,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM8259682,GSE267088,leaf,UNMAPPED_WEAK_OR_OTHER,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM9877424,GSE338566,leaf,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-4),IL6-4,IL
+GSM9877425,GSE338566,leaf,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-4),IL6-4,IL
+GSM9877426,GSE338566,leaf,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-4),IL6-4,IL
+GSM9877427,GSE338566,leaf,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-4),IL6-4,IL
+GSM9877428,GSE338566,leaf,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-4),IL6-4,IL
+GSM9877429,GSE338566,leaf,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-4),IL6-4,IL
+GSM9877430,GSE338566,leaf,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-4),IL6-4,IL
+GSM9877431,GSE338566,leaf,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-4),IL6-4,IL
+GSM10069109,GSE348253,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM10069110,GSE348253,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM10069111,GSE348253,stem/shoot,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1661202,GSE68018,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1661203,GSE68018,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1661204,GSE68018,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1661205,GSE68018,leaf,M82,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1905696,GSE73908,fruit,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1905697,GSE73908,fruit,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1905698,GSE73908,fruit,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1905699,GSE73908,fruit,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1905700,GSE73908,fruit,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1905701,GSE73908,fruit,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1905702,GSE73908,fruit,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1905703,GSE73908,fruit,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1905704,GSE73908,fruit,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1905705,GSE73908,fruit,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1905706,GSE73908,fruit,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1905707,GSE73908,fruit,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1905708,GSE73908,fruit,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM1905709,GSE73908,fruit,,il_bil,False,canonical,M82|M82_parent_cultivar_only,,
+GSM2323496,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-1-2),IL1-1-2,IL
+GSM2323497,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-1-2),IL1-1-2,IL
+GSM2323498,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-1-2),IL1-1-2,IL
+GSM2323499,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-1-2),IL1-1-2,IL
+GSM2323500,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-1-3),IL1-1-3,IL
+GSM2323501,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-1-3),IL1-1-3,IL
+GSM2323502,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-1-3),IL1-1-3,IL
+GSM2323503,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-1-3),IL1-1-3,IL
+GSM2323504,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-1-4),IL1-1-4,IL
+GSM2323505,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-1-4),IL1-1-4,IL
+GSM2323506,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-1-4),IL1-1-4,IL
+GSM2323507,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-1-4),IL1-1-4,IL
+GSM2323508,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-3),IL1-3,IL
+GSM2323509,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-3),IL1-3,IL
+GSM2323510,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-3),IL1-3,IL
+GSM2323511,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-3),IL1-3,IL
+GSM2323512,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-4),IL1-4,IL
+GSM2323513,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-4),IL1-4,IL
+GSM2323514,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-4),IL1-4,IL
+GSM2323515,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-4),IL1-4,IL
+GSM2323516,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-4-18),IL1-4-18,IL
+GSM2323517,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-4-18),IL1-4-18,IL
+GSM2323518,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-4-18),IL1-4-18,IL
+GSM2323519,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-4-18),IL1-4-18,IL
+GSM2323520,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-1),IL2-1,IL
+GSM2323521,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-1),IL2-1,IL
+GSM2323522,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-1),IL2-1,IL
+GSM2323523,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-1),IL2-1,IL
+GSM2323524,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-1-1),IL2-1-1,IL
+GSM2323525,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-1-1),IL2-1-1,IL
+GSM2323526,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-1-1),IL2-1-1,IL
+GSM2323527,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-1-1),IL2-1-1,IL
+GSM2323528,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-2),IL2-2,IL
+GSM2323529,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-2),IL2-2,IL
+GSM2323530,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-2),IL2-2,IL
+GSM2323531,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-2),IL2-2,IL
+GSM2323532,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-3),IL2-3,IL
+GSM2323533,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-3),IL2-3,IL
+GSM2323534,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-3),IL2-3,IL
+GSM2323535,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-3),IL2-3,IL
+GSM2323536,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-4),IL2-4,IL
+GSM2323537,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-4),IL2-4,IL
+GSM2323538,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-4),IL2-4,IL
+GSM2323539,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-4),IL2-4,IL
+GSM2323540,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-5),IL2-5,IL
+GSM2323541,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-5),IL2-5,IL
+GSM2323542,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-5),IL2-5,IL
+GSM2323543,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-5),IL2-5,IL
+GSM2323544,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-6),IL2-6,IL
+GSM2323545,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-6),IL2-6,IL
+GSM2323546,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-6),IL2-6,IL
+GSM2323547,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-6),IL2-6,IL
+GSM2323548,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-6-5),IL2-6-5,IL
+GSM2323549,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-6-5),IL2-6-5,IL
+GSM2323550,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-6-5),IL2-6-5,IL
+GSM2323551,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-6-5),IL2-6-5,IL
+GSM2323552,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-1),IL3-1,IL
+GSM2323553,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-1),IL3-1,IL
+GSM2323554,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-1),IL3-1,IL
+GSM2323555,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-1),IL3-1,IL
+GSM2323556,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-2),IL3-2,IL
+GSM2323557,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-2),IL3-2,IL
+GSM2323558,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-2),IL3-2,IL
+GSM2323559,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-2),IL3-2,IL
+GSM2323560,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-4),IL3-4,IL
+GSM2323561,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-4),IL3-4,IL
+GSM2323562,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-4),IL3-4,IL
+GSM2323563,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-4),IL3-4,IL
+GSM2323564,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-5),IL3-5,IL
+GSM2323565,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-5),IL3-5,IL
+GSM2323566,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-5),IL3-5,IL
+GSM2323567,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL3-5),IL3-5,IL
+GSM2323568,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-1),IL4-1,IL
+GSM2323569,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-1),IL4-1,IL
+GSM2323570,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-1),IL4-1,IL
+GSM2323571,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-1),IL4-1,IL
+GSM2323572,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-2),IL4-2,IL
+GSM2323573,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-2),IL4-2,IL
+GSM2323574,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-2),IL4-2,IL
+GSM2323575,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-2),IL4-2,IL
+GSM2323576,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-3),IL4-3,IL
+GSM2323577,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-3),IL4-3,IL
+GSM2323578,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-3),IL4-3,IL
+GSM2323579,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-3),IL4-3,IL
+GSM2323580,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-3-2),IL4-3-2,IL
+GSM2323581,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-3-2),IL4-3-2,IL
+GSM2323582,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-3-2),IL4-3-2,IL
+GSM2323583,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-3-2),IL4-3-2,IL
+GSM2323584,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-4),IL4-4,IL
+GSM2323585,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-4),IL4-4,IL
+GSM2323586,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-4),IL4-4,IL
+GSM2323587,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL4-4),IL4-4,IL
+GSM2323588,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-1),IL5-1,IL
+GSM2323589,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-1),IL5-1,IL
+GSM2323590,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-1),IL5-1,IL
+GSM2323591,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-1),IL5-1,IL
+GSM2323592,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-2),IL5-2,IL
+GSM2323593,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-2),IL5-2,IL
+GSM2323594,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-2),IL5-2,IL
+GSM2323595,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-2),IL5-2,IL
+GSM2323596,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-3),IL5-3,IL
+GSM2323597,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-3),IL5-3,IL
+GSM2323598,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-3),IL5-3,IL
+GSM2323599,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-3),IL5-3,IL
+GSM2323600,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-4),IL5-4,IL
+GSM2323601,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-4),IL5-4,IL
+GSM2323602,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-4),IL5-4,IL
+GSM2323603,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-4),IL5-4,IL
+GSM2323604,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-5),IL5-5,IL
+GSM2323605,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-5),IL5-5,IL
+GSM2323606,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-5),IL5-5,IL
+GSM2323607,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL5-5),IL5-5,IL
+GSM2323608,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-1),IL6-1,IL
+GSM2323609,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-1),IL6-1,IL
+GSM2323610,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-1),IL6-1,IL
+GSM2323611,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-1),IL6-1,IL
+GSM2323612,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-2),IL6-2,IL
+GSM2323613,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-2),IL6-2,IL
+GSM2323614,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-2),IL6-2,IL
+GSM2323615,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-2),IL6-2,IL
+GSM2323616,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-3),IL6-3,IL
+GSM2323617,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-3),IL6-3,IL
+GSM2323618,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-3),IL6-3,IL
+GSM2323619,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-3),IL6-3,IL
+GSM2323620,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-4),IL6-4,IL
+GSM2323621,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-4),IL6-4,IL
+GSM2323622,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-4),IL6-4,IL
+GSM2323623,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL6-4),IL6-4,IL
+GSM2323624,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-1),IL7-1,IL
+GSM2323625,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-1),IL7-1,IL
+GSM2323626,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-1),IL7-1,IL
+GSM2323627,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-1),IL7-1,IL
+GSM2323628,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-2),IL7-2,IL
+GSM2323629,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-2),IL7-2,IL
+GSM2323630,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-2),IL7-2,IL
+GSM2323631,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-2),IL7-2,IL
+GSM2323632,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-3),IL7-3,IL
+GSM2323633,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-3),IL7-3,IL
+GSM2323634,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-3),IL7-3,IL
+GSM2323635,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-3),IL7-3,IL
+GSM2323636,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-4),IL7-4,IL
+GSM2323637,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-4),IL7-4,IL
+GSM2323638,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-4),IL7-4,IL
+GSM2323639,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-4),IL7-4,IL
+GSM2323640,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-4-1),IL7-4-1,IL
+GSM2323641,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-4-1),IL7-4-1,IL
+GSM2323642,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-4-1),IL7-4-1,IL
+GSM2323643,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-4-1),IL7-4-1,IL
+GSM2323644,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5),IL7-5,IL
+GSM2323645,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5),IL7-5,IL
+GSM2323646,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5),IL7-5,IL
+GSM2323647,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5-1),IL7-5-1,IL
+GSM2323648,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5-1),IL7-5-1,IL
+GSM2323649,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5-1),IL7-5-1,IL
+GSM2323650,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5-1),IL7-5-1,IL
+GSM2323651,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5-5),IL7-5-5,IL
+GSM2323652,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5-5),IL7-5-5,IL
+GSM2323653,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5-5),IL7-5-5,IL
+GSM2323654,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5-5),IL7-5-5,IL
+GSM2323655,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5),IL7-5,IL
+GSM2323656,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5),IL7-5,IL
+GSM2323657,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5),IL7-5,IL
+GSM2323658,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5),IL7-5,IL
+GSM2323659,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5),IL7-5,IL
+GSM2323660,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5),IL7-5,IL
+GSM2323661,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5),IL7-5,IL
+GSM2323662,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL7-5),IL7-5,IL
+GSM2323663,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1),IL8-1,IL
+GSM2323664,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1),IL8-1,IL
+GSM2323665,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1),IL8-1,IL
+GSM2323666,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1),IL8-1,IL
+GSM2323667,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1-1),IL8-1-1,IL
+GSM2323668,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1-1),IL8-1-1,IL
+GSM2323669,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1-1),IL8-1-1,IL
+GSM2323670,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1-1),IL8-1-1,IL
+GSM2323671,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1-5),IL8-1-5,IL
+GSM2323672,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1-5),IL8-1-5,IL
+GSM2323673,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1-5),IL8-1-5,IL
+GSM2323674,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-1-5),IL8-1-5,IL
+GSM2323675,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-2),IL8-2,IL
+GSM2323676,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-2),IL8-2,IL
+GSM2323677,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-2),IL8-2,IL
+GSM2323678,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-2),IL8-2,IL
+GSM2323679,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-2-1),IL8-2-1,IL
+GSM2323680,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-2-1),IL8-2-1,IL
+GSM2323681,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-2-1),IL8-2-1,IL
+GSM2323682,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-2-1),IL8-2-1,IL
+GSM2323683,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-3),IL8-3,IL
+GSM2323684,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-3),IL8-3,IL
+GSM2323685,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-3),IL8-3,IL
+GSM2323686,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-3),IL8-3,IL
+GSM2323687,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-3-1),IL8-3-1,IL
+GSM2323688,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-3-1),IL8-3-1,IL
+GSM2323689,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-3-1),IL8-3-1,IL
+GSM2323690,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-3-1),IL8-3-1,IL
+GSM2323691,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-1),IL9-1,IL
+GSM2323692,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-1),IL9-1,IL
+GSM2323693,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-1),IL9-1,IL
+GSM2323694,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-1),IL9-1,IL
+GSM2323695,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-1-2),IL9-1-2,IL
+GSM2323696,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-1-2),IL9-1-2,IL
+GSM2323697,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-1-2),IL9-1-2,IL
+GSM2323698,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-1-3),IL9-1-3,IL
+GSM2323699,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-1-3),IL9-1-3,IL
+GSM2323700,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-1-3),IL9-1-3,IL
+GSM2323701,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-1-3),IL9-1-3,IL
+GSM2323702,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-2),IL9-2,IL
+GSM2323703,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-2),IL9-2,IL
+GSM2323704,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-2),IL9-2,IL
+GSM2323705,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-2),IL9-2,IL
+GSM2323706,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-2-5),IL9-2-5,IL
+GSM2323707,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-2-5),IL9-2-5,IL
+GSM2323708,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-2-5),IL9-2-5,IL
+GSM2323709,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-2-5),IL9-2-5,IL
+GSM2323710,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-2-6),IL9-2-6,IL
+GSM2323711,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-2-6),IL9-2-6,IL
+GSM2323712,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-2-6),IL9-2-6,IL
+GSM2323713,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-2-6),IL9-2-6,IL
+GSM2323714,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-3),IL9-3,IL
+GSM2323715,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-3),IL9-3,IL
+GSM2323716,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-3),IL9-3,IL
+GSM2323717,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-3),IL9-3,IL
+GSM2323718,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-3-1),IL9-3-1,IL
+GSM2323719,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-3-1),IL9-3-1,IL
+GSM2323720,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-3-1),IL9-3-1,IL
+GSM2323721,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-3-1),IL9-3-1,IL
+GSM2323722,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-3-2),IL9-3-2,IL
+GSM2323723,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-3-2),IL9-3-2,IL
+GSM2323724,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-3-2),IL9-3-2,IL
+GSM2323725,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL9-3-2),IL9-3-2,IL
+GSM2323726,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-1),IL10-1,IL
+GSM2323727,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-1),IL10-1,IL
+GSM2323728,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-1),IL10-1,IL
+GSM2323729,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-1),IL10-1,IL
+GSM2323730,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-1-1),IL10-1-1,IL
+GSM2323731,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-1-1),IL10-1-1,IL
+GSM2323732,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-1-1),IL10-1-1,IL
+GSM2323733,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-1-1),IL10-1-1,IL
+GSM2323734,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-2),IL10-2,IL
+GSM2323735,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-2),IL10-2,IL
+GSM2323736,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-2),IL10-2,IL
+GSM2323737,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-2),IL10-2,IL
+GSM2323738,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-2-2),IL10-2-2,IL
+GSM2323739,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-2-2),IL10-2-2,IL
+GSM2323740,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-2-2),IL10-2-2,IL
+GSM2323741,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-2-2),IL10-2-2,IL
+GSM2323742,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-3),IL10-3,IL
+GSM2323743,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-3),IL10-3,IL
+GSM2323744,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-3),IL10-3,IL
+GSM2323745,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL10-3),IL10-3,IL
+GSM2323746,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-1),IL11-1,IL
+GSM2323747,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-1),IL11-1,IL
+GSM2323748,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-1),IL11-1,IL
+GSM2323749,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-1),IL11-1,IL
+GSM2323750,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-2),IL11-2,IL
+GSM2323751,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-2),IL11-2,IL
+GSM2323752,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-2),IL11-2,IL
+GSM2323753,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-2),IL11-2,IL
+GSM2323754,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-3),IL11-3,IL
+GSM2323755,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-3),IL11-3,IL
+GSM2323756,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-3),IL11-3,IL
+GSM2323757,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-3),IL11-3,IL
+GSM2323758,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-4),IL11-4,IL
+GSM2323759,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-4),IL11-4,IL
+GSM2323760,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-4),IL11-4,IL
+GSM2323761,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-4),IL11-4,IL
+GSM2323762,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-4-1),IL11-4-1,IL
+GSM2323763,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-4-1),IL11-4-1,IL
+GSM2323764,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-4-1),IL11-4-1,IL
+GSM2323765,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL11-4-1),IL11-4-1,IL
+GSM2323766,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-1),IL12-1,IL
+GSM2323767,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-1),IL12-1,IL
+GSM2323768,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-1),IL12-1,IL
+GSM2323769,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-1),IL12-1,IL
+GSM2323770,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-1-1),IL12-1-1,IL
+GSM2323771,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-1-1),IL12-1-1,IL
+GSM2323772,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-1-1),IL12-1-1,IL
+GSM2323773,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-1-1),IL12-1-1,IL
+GSM2323774,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-2),IL12-2,IL
+GSM2323775,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-2),IL12-2,IL
+GSM2323776,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-2),IL12-2,IL
+GSM2323777,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-2),IL12-2,IL
+GSM2323778,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-3),IL12-3,IL
+GSM2323779,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-3),IL12-3,IL
+GSM2323780,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-3),IL12-3,IL
+GSM2323781,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-3),IL12-3,IL
+GSM2323782,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-3-1),IL12-3-1,IL
+GSM2323783,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-3-1),IL12-3-1,IL
+GSM2323784,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-3-1),IL12-3-1,IL
+GSM2323785,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-3-1),IL12-3-1,IL
+GSM2323786,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-4),IL12-4,IL
+GSM2323787,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-4),IL12-4,IL
+GSM2323788,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-4),IL12-4,IL
+GSM2323789,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-4),IL12-4,IL
+GSM2323790,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-4-1),IL12-4-1,IL
+GSM2323791,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-4-1),IL12-4-1,IL
+GSM2323792,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-4-1),IL12-4-1,IL
+GSM2323793,GSE87162,root,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL12-4-1),IL12-4-1,IL
+GSM2559655,GSE97206,whole_plant/seedling,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL1-1),IL1-1,IL
+GSM2559656,GSE97206,whole_plant/seedling,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL2-5),IL2-5,IL
+GSM2559657,GSE97206,whole_plant/seedling,M82 x S. pennellii LA0716,il_bil,False,DAT01_metadata,IL line (IL8-3),IL8-3,IL
+GSM3375624,GSE119565,fruit,,pericarp_ripening,True,canonical,pericarp,,
+GSM3375625,GSE119565,fruit,,pericarp_ripening,True,canonical,pericarp,,
+GSM3375626,GSE119565,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM3375627,GSE119565,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM3375628,GSE119565,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM3375629,GSE119565,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM3684207,GSE128739,fruit,Moneymaker,pericarp_ripening,True,canonical,pericarp,,
+GSM3684208,GSE128739,fruit,Moneymaker,pericarp_ripening,True,canonical,pericarp,,
+GSM3684209,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684210,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684211,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684212,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684213,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684214,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684215,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684216,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684217,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684218,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684219,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684220,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684221,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684222,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684223,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684224,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684225,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684226,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684227,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684228,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684229,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684230,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684231,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM3684232,GSE128739,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM4238143,GSE142713,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,True,canonical,pericarp,,
+GSM4238144,GSE142713,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,True,canonical,pericarp,,
+GSM4238145,GSE142713,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM4238146,GSE142713,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM4238147,GSE142713,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM4238148,GSE142713,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM4473172,GSE148527,fruit,,pericarp_ripening,True,canonical,pericarp,,
+GSM4473173,GSE148527,fruit,,pericarp_ripening,True,canonical,pericarp,,
+GSM4473174,GSE148527,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM4473175,GSE148527,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM4473176,GSE148527,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM4473177,GSE148527,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM4985033,GSE163745,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;ripening,,
+GSM4985034,GSE163745,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;ripening,,
+GSM4985035,GSE163745,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;ripening,,
+GSM4985036,GSE163745,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;ripening,,
+GSM4985037,GSE163745,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;ripening,,
+GSM4985038,GSE163745,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;ripening,,
+GSM4985039,GSE163745,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;ripening,,
+GSM4985040,GSE163745,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;ripening,,
+GSM5884816,GSE196474,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,breaker,,
+GSM5884817,GSE196474,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,breaker,,
+GSM5884818,GSE196474,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,breaker,,
+GSM5884819,GSE196474,fruit,,pericarp_ripening,False,canonical,breaker,,
+GSM5884820,GSE196474,fruit,,pericarp_ripening,False,canonical,breaker,,
+GSM5884821,GSE196474,fruit,,pericarp_ripening,False,canonical,breaker,,
+GSM5884822,GSE196474,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,breaker,,
+GSM5884823,GSE196474,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,breaker,,
+GSM5884824,GSE196474,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,breaker,,
+GSM5884825,GSE196474,fruit,,pericarp_ripening,False,canonical,breaker,,
+GSM5884826,GSE196474,fruit,,pericarp_ripening,False,canonical,breaker,,
+GSM5884827,GSE196474,fruit,,pericarp_ripening,False,canonical,breaker,,
+GSM5962382,GSE199011,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,red_ripe,,
+GSM5962383,GSE199011,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,red_ripe,,
+GSM5962384,GSE199011,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,red_ripe,,
+GSM5962385,GSE199011,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,red_ripe,,
+GSM5962386,GSE199011,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,red_ripe,,
+GSM5962387,GSE199011,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,red_ripe,,
+GSM5962388,GSE199011,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,red_ripe,,
+GSM5962389,GSE199011,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,red_ripe,,
+GSM5962390,GSE199011,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,red_ripe,,
+GSM5962391,GSE199011,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,red_ripe,,
+GSM5962392,GSE199011,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,red_ripe,,
+GSM5962393,GSE199011,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,red_ripe,,
+GSM6433190,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433191,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433192,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433196,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433197,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433198,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433202,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433203,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433204,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433205,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433206,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433207,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433208,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433209,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433210,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433211,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433212,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6433213,GSE210590,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM6995221,GSE223774,seed/embryo,Ailsa Craig,pericarp_ripening,False,canonical,pericarp,,
+GSM6995222,GSE223774,seed/embryo,Ailsa Craig,pericarp_ripening,False,canonical,pericarp,,
+GSM6995223,GSE223774,seed/embryo,Ailsa Craig,pericarp_ripening,False,canonical,pericarp,,
+GSM6995224,GSE223774,seed/embryo,Ailsa Craig,pericarp_ripening,False,canonical,pericarp,,
+GSM6995225,GSE223774,seed/embryo,Ailsa Craig,pericarp_ripening,False,canonical,pericarp,,
+GSM6995226,GSE223774,seed/embryo,Ailsa Craig,pericarp_ripening,False,canonical,pericarp,,
+GSM7371696,GSE232676,leaf,Micro-Tom,pericarp_ripening,False,canonical,ripening,,
+GSM7371697,GSE232676,leaf,Micro-Tom,pericarp_ripening,True,canonical,ripening,,
+GSM7371698,GSE232676,leaf,Micro-Tom,pericarp_ripening,False,canonical,ripening,,
+GSM7371711,GSE232676,leaf,Micro-Tom,pericarp_ripening,False,canonical,ripening,,
+GSM7371712,GSE232676,leaf,Micro-Tom,pericarp_ripening,False,canonical,ripening,,
+GSM7371713,GSE232676,leaf,Micro-Tom,pericarp_ripening,False,canonical,ripening,,
+GSM7493330,GSE235023,fruit,Ailsa Craig,pericarp_ripening,False,canonical,red_ripe,,
+GSM7493331,GSE235023,fruit,Ailsa Craig,pericarp_ripening,True,canonical,red_ripe,,
+GSM7493332,GSE235023,fruit,Ailsa Craig,pericarp_ripening,False,canonical,red_ripe,,
+GSM7493333,GSE235023,fruit,Ailsa Craig,pericarp_ripening,False,canonical,red_ripe,,
+GSM7493334,GSE235023,fruit,Ailsa Craig,pericarp_ripening,False,canonical,mature_green,,
+GSM7493335,GSE235023,fruit,Ailsa Craig,pericarp_ripening,False,canonical,mature_green,,
+GSM7493336,GSE235023,fruit,Ailsa Craig,pericarp_ripening,False,canonical,mature_green,,
+GSM7493337,GSE235023,fruit,Ailsa Craig,pericarp_ripening,True,canonical,mature_green,,
+GSM7851076,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851077,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851078,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851079,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851080,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851081,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851082,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851083,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851084,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851085,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851086,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851087,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851088,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851089,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851090,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851091,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851092,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851093,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851094,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851095,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851096,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851097,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851098,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851099,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851100,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851101,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851102,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851103,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851104,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851105,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851106,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851107,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851108,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851109,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851110,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM7851111,GSE245923,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM8138136,GSE261229,fruit,Ailsa Craig,pericarp_ripening,True,canonical,pericarp,,
+GSM8138137,GSE261229,fruit,Ailsa Craig,pericarp_ripening,True,canonical,pericarp,,
+GSM8138138,GSE261229,fruit,Ailsa Craig,pericarp_ripening,True,canonical,pericarp,,
+GSM8138139,GSE261229,fruit,Ailsa Craig,pericarp_ripening,True,canonical,pericarp,,
+GSM8138140,GSE261229,fruit,Ailsa Craig,pericarp_ripening,True,canonical,pericarp,,
+GSM8138141,GSE261229,fruit,Ailsa Craig,pericarp_ripening,True,canonical,pericarp,,
+GSM8262807,GSE267238,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;mature_green,,
+GSM8262808,GSE267238,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;mature_green,,
+GSM8262809,GSE267238,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;mature_green,,
+GSM8262810,GSE267238,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM8262811,GSE267238,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM8262812,GSE267238,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM8262813,GSE267238,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;mature_green,,
+GSM8262814,GSE267238,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;mature_green,,
+GSM8262815,GSE267238,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;mature_green,,
+GSM8262816,GSE267238,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM8262817,GSE267238,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM8262818,GSE267238,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM8377629,GSE271468,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM8377630,GSE271468,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM8377631,GSE271468,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM8377632,GSE271468,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM8377633,GSE271468,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM8377634,GSE271468,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM8377635,GSE271468,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM8377636,GSE271468,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM8377637,GSE271468,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,pericarp,,
+GSM1196876,GSE49289,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM1196877,GSE49289,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM1196878,GSE49289,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM1196882,GSE49289,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM1196883,GSE49289,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM1196884,GSE49289,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM1196888,GSE49289,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM1196889,GSE49289,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM1196890,GSE49289,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM1495545,GSE61014,fruit,Micro-Tom,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM1495546,GSE61014,fruit,Micro-Tom,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM1495547,GSE61014,fruit,Micro-Tom,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM1495548,GSE61014,fruit,Micro-Tom,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM1495549,GSE61014,fruit,Micro-Tom,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM1495550,GSE61014,fruit,Micro-Tom,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM1495551,GSE61014,fruit,Micro-Tom,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM1495552,GSE61014,fruit,Micro-Tom,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM1495553,GSE61014,fruit,Micro-Tom,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM1495554,GSE61014,fruit,Micro-Tom,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM1495555,GSE61014,fruit,Micro-Tom,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM1495556,GSE61014,fruit,Micro-Tom,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM1495557,GSE61014,fruit,Micro-Tom,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM1495558,GSE61014,fruit,Micro-Tom,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM1495559,GSE61014,fruit,Micro-Tom,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM1495560,GSE61014,fruit,Micro-Tom,pericarp_ripening,False,canonical,pericarp;breaker,,
+GSM1495561,GSE61014,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1551497,GSE63521,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1551498,GSE63521,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1551499,GSE63521,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1585485,GSE64981,fruit,Ailsa Craig,pericarp_ripening,False,canonical,mature_green,,
+GSM1585486,GSE64981,fruit,Ailsa Craig,pericarp_ripening,False,canonical,mature_green,,
+GSM1585487,GSE64981,fruit,Ailsa Craig,pericarp_ripening,False,canonical,mature_green,,
+GSM1585488,GSE64981,fruit,Ailsa Craig,pericarp_ripening,False,canonical,mature_green,,
+GSM1585489,GSE64981,fruit,Ailsa Craig,pericarp_ripening,False,canonical,mature_green,,
+GSM1585490,GSE64981,fruit,Ailsa Craig,pericarp_ripening,False,canonical,breaker,,
+GSM1585491,GSE64981,fruit,Ailsa Craig,pericarp_ripening,False,canonical,ripening,,
+GSM1585492,GSE64981,fruit,HG6-61,pericarp_ripening,False,canonical,mature_green,,
+GSM1585493,GSE64981,fruit,HG6-61,pericarp_ripening,False,canonical,mature_green,,
+GSM1585494,GSE64981,fruit,HG6-61,pericarp_ripening,False,canonical,mature_green,,
+GSM1585495,GSE64981,fruit,HG6-61,pericarp_ripening,False,canonical,mature_green,,
+GSM1585496,GSE64981,fruit,HG6-61,pericarp_ripening,False,canonical,mature_green,,
+GSM1585497,GSE64981,fruit,HG6-61,pericarp_ripening,False,canonical,breaker,,
+GSM1585498,GSE64981,fruit,HG6-61,pericarp_ripening,False,canonical,ripening,,
+GSM1857769,GSE72216,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1857770,GSE72216,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1857773,GSE72216,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1857774,GSE72216,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1857777,GSE72216,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1857778,GSE72216,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1857781,GSE72216,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1857782,GSE72216,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1897197,GSE73520,fruit,,pericarp_ripening,False,canonical,mature_green,,
+GSM1897198,GSE73520,fruit,,pericarp_ripening,False,canonical,mature_green,,
+GSM1897199,GSE73520,fruit,,pericarp_ripening,False,canonical,mature_green,,
+GSM1897200,GSE73520,fruit,,pericarp_ripening,False,canonical,mature_green,,
+GSM1897201,GSE73520,fruit,,pericarp_ripening,False,canonical,mature_green,,
+GSM1897202,GSE73520,fruit,,pericarp_ripening,False,canonical,mature_green,,
+GSM1897203,GSE73520,fruit,,pericarp_ripening,False,canonical,mature_green,,
+GSM1897204,GSE73520,fruit,,pericarp_ripening,False,canonical,mature_green,,
+GSM1897205,GSE73520,fruit,,pericarp_ripening,False,canonical,mature_green,,
+GSM1897206,GSE73520,fruit,,pericarp_ripening,False,canonical,mature_green,,
+GSM1905696,GSE73908,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1905697,GSE73908,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1905698,GSE73908,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1905699,GSE73908,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1905700,GSE73908,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1905701,GSE73908,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1905702,GSE73908,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1905703,GSE73908,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1905704,GSE73908,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1905705,GSE73908,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1905706,GSE73908,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1905707,GSE73908,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1905708,GSE73908,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1905709,GSE73908,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1936128,GSE74827,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM1936129,GSE74827,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM1936132,GSE74827,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM1936133,GSE74827,fruit,Moneymaker,pericarp_ripening,False,canonical,pericarp,,
+GSM1948626,GSE75273,fruit,Heinz 1706,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948627,GSE75273,fruit,Heinz 1706,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948628,GSE75273,fruit,Heinz 1706,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948629,GSE75273,fruit,Heinz 1706,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948630,GSE75273,fruit,Heinz 1706,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948631,GSE75273,fruit,Heinz 1706,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948632,GSE75273,fruit,San Marzano,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948633,GSE75273,fruit,San Marzano,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948634,GSE75273,fruit,San Marzano,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948635,GSE75273,fruit,San Marzano,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948636,GSE75273,fruit,San Marzano,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948637,GSE75273,fruit,San Marzano,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948638,GSE75273,fruit,Vesuviano,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948639,GSE75273,fruit,Vesuviano,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948640,GSE75273,fruit,Vesuviano,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948641,GSE75273,fruit,Vesuviano,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948642,GSE75273,fruit,Vesuviano,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948643,GSE75273,fruit,Vesuviano,pericarp_ripening,False,canonical,red_ripe,,
+GSM1948689,GSE75276,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1948690,GSE75276,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1948691,GSE75276,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1948692,GSE75276,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1948693,GSE75276,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM1948694,GSE75276,fruit,,pericarp_ripening,False,canonical,pericarp,,
+GSM2388478,GSE89772,fruit,,pericarp_ripening,False,canonical,red_ripe;ripening,,
+GSM2388479,GSE89772,fruit,UNMAPPED_WEAK_OR_OTHER,pericarp_ripening,False,canonical,red_ripe;ripening,,
+GSM3308405,GSE117766,leaf,M82,trichome,True,canonical,trichome,,
+GSM3308406,GSE117766,leaf,M82,trichome,True,canonical,trichome;glandular,,
+GSM3308407,GSE117766,leaf,M82,trichome,True,canonical,trichome,,
+GSM3308408,GSE117766,leaf,M82,trichome,True,canonical,trichome;glandular,,
+GSM3308409,GSE117766,leaf,M82,trichome,True,canonical,trichome,,
+GSM3308410,GSE117766,leaf,M82,trichome,True,canonical,trichome;glandular,,
+GSM3308411,GSE117766,leaf,M82,trichome,False,canonical,trichome,,
+GSM3308412,GSE117766,leaf,M82,trichome,False,canonical,trichome;glandular,,
+GSM3317953,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317954,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317955,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317956,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317957,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317958,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317959,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317960,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317961,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317962,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317963,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317964,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317965,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317966,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317967,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317968,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317969,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317970,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317971,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317972,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317973,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317974,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317975,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3317976,GSE118065,leaf,UNMAPPED_WEAK_OR_OTHER,trichome,False,canonical,trichome;glandular,,
+GSM3506351,GSE123543,leaf,VF36,trichome,False,canonical,epidermis,,
+GSM3506352,GSE123543,leaf,VF36,trichome,False,canonical,epidermis,,
+GSM3506359,GSE123543,leaf,VF36,trichome,False,canonical,epidermis,,
+GSM3506360,GSE123543,leaf,VF36,trichome,False,canonical,epidermis,,
+GSM3506367,GSE123543,leaf,VF36,trichome,False,canonical,epidermis,,
+GSM3506368,GSE123543,leaf,VF36,trichome,False,canonical,epidermis,,
+GSM4818233,GSE159050,root,,trichome,False,canonical,epidermis,,
+GSM4818239,GSE159050,root,,trichome,False,canonical,epidermis,,
