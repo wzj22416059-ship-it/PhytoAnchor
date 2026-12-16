@@ -1,6 +1,6 @@
 # PhytoAnchor 全局状态账本（PROJECT_STATE）
 
-> **最后更新**：2026-12-16 09:45（全量账本同步与 `T08d`、`T11`–`T18_v2`、`LIT01` 共 10 项交付集中验收归档；清除公库私有 IP；统一 `T09b` 为研究级置换 `p = 0.01905` / `8/12` 可评口径与 `Cramér's V = 0.847`；AWS `260/272` 番茄矩阵入库 `data/pilot_260/`；全库 `241 passed / 11 skipped`）
+> **最后更新**：2026-12-16 16:15（验收归档 `T19`：`35 GSM` 确定性去重 64 canonical studies、结构化共表达证据卡落地、实锤 `SlASAT1` 缺失于 ITAG4.0 且 `Solyc12g006820` 非 `SlASAT1`；本地 Track A 全量 30 份 MGI 双亲泛转录组跑通并找回 `SlASAT1/SpASAT1` `OG17837`；派发 `T20` 至 `pc-deepseek`；全库 `254 passed / 11 skipped`）
 > **GitHub 仓库**：`https://github.com/wzj22416059-ship-it/PhytoAnchor`
 > **双机协同拓扑**：笔记本总控 `laptop-orchestrator` ↔ 主力执行机 `pc-20240723nbsk`（`pc-deepseek` + `pc-zcode`，主通道走 GitHub 文件黑板；私有内网 IP 已脱敏）
 > **维护原则**：本项目唯一真相源。任何路线变更、新确立数字、已闭环风险、派发任务均在此登记。
@@ -85,4 +85,6 @@
 | `T17_m4_coexpr_asat1_and_trichome_cohort` | **Co-expression 探索 #2**：`M4` 帕累托测试（`M4b w50` GO 中位 `0.6427` vs `M2 0.6400`，`p=0.185` 不显著，暂作候选默认）+ `SlASAT1` 邻域候选 `Solyc12g006820` + 1,516 样本表皮毛/果皮/IL-BIL 扩库清单 | `pc-deepseek` | **DONE (VERIFIED)** | `tasks/verified/T17_coexpr_m4_and_cohort_verified.md` |
 | `T18_joint_767_m4_coexpression` | **审计修复 v2**：修复 `M3` 零方差 `NaN` 重归一化；同边数三轴评测 + `GSE151451`（~4% 共享读段果皮子集）独立外部复现（方向一致率 `66.4%`）；**修复折内选特征 + `tissue_v2` 17 折零泄露真实 LOSO（A 组单样本 `BA 0.8235 / F1 0.7607` 全面领先 B 组 `0.7418–0.7908`）** | `pc-deepseek` | **DONE (VERIFIED)** | `tasks/verified/T18_audit_fix_and_replication_verified.md` |
 | `DECISION_PHASE3_SCOPE` | **已拍板（选 B）**：正式将「M82×LA0716 双亲泛转录组（Phase 3A）+ 证据化 Co-expression（Phase 3B）」并入 PhytoAnchor 并更新 `README.md` | PI + 总控 | **DONE (OPTION B)** | `README.md`, `PROJECT_STATE.md` |
-| `T19_evidence_cards_gse_dedup_and_asat1` | **Phase 3B 核心升级**：修复 `35 GSM` 多 GSE 归属去重 + 升级共表达输出为结构化证据卡（`r_global / r_within / τ² / N_eff / Simpson` 冲突）+ `SlASAT1` ITAG4.0 序列实锤 | `pc-deepseek` | **DISPATCHED** | `tasks/outbox/T19_evidence_cards_gse_dedup_and_asat1.md` |
+| `T19_evidence_cards_gse_dedup_and_asat1` | **Phase 3B 里程碑**：`35 GSM` 确定性连通分量去重 → **64 canonical studies**（10 次乱序 100% 不变，17 折零泄露 LOSO 与 T18 逐列一致 `BA=0.8235`）；升级结构化共表达证据卡（`r_global / r_within / leaf / fruit / N_eff / tau2 / I2 / Simpson / drop-1 / delta_r`）；序列实锤 **`SlASAT1 (Solyc12g006330)` 真正缺失于 ITAG4.0 CDS**（`Solyc12g006820` `0/419` 8-mer 正式撤销候选），而 Track A `M82_T2T × LA0716_T2T` 自动找回 `SlASAT1/SpASAT1` (`OG17837`, `419/419`) | `pc-deepseek` | **DONE (VERIFIED)** | `tasks/verified/T19_evidence_cards_verified.md` |
+| `TrackA_MGI30_full_il_pan` | **Phase 3A 内部实测里程碑（数据留本地不推公库）**：30/30 全深度 MGI（86.34 GB, `ISR` 100%, 中位 `2,233` LA0716 PAV, `--min-genes 15` 滤除 `276/311` 毛刺）：15/15 奇数复本为 100% 纯合 `IL10-3`（`chr10:64.11–66.79Mb`, 7.4 kb 断点零漂移），并盲检发现偶数对照组 12/15 复本携带 `chr06+chr11` 完美共变（`r=0.999014`）的 `3.4%–91.6%` 连续混杂 | 总控（本地 WSL） | **DONE (LOCAL)** | `deliverables/20261216_mgi30_full_il_pan/`（本地未推公库） |
+| `T20_evidence_card_ranking_annotation_and_wave2_ready` | **Phase 3B 精修 + Wave-2 接驳**：证据卡加 `N_eff` 收缩排序 + `GOLD/SILVER/BRONZE/CONFLICT` 分级 + GO 注释 + `GSE151451` 外部复现列 + `Solyc12g006820` 防复燃守卫 + Wave-2（409→669）一键合库脚本与单测 | `pc-deepseek` | **DISPATCHED** | `tasks/outbox/T20_evidence_card_ranking_annotation_and_wave2_ready.md` |
