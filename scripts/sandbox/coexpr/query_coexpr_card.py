@@ -27,13 +27,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--top", type=int, default=50)
     ap.add_argument("--out", default=None, help="optional CSV output path")
     ap.add_argument("--min-study-n", type=int, default=4)
+    ap.add_argument("--rank-by", choices=["shrunk", "raw", "lcb90"],
+                    default="shrunk",
+                    help="ranking score (default: support-shrunk within-study score)")
+    ap.add_argument("--shrink-k", type=float, default=5.0,
+                    help="k in sqrt(N_eff/(N_eff+k)); default 5.0")
     args = ap.parse_args(argv)
 
     bait = gene_of(str(args.bait))
     try:
         engine = load_evidence_engine(extra_genes=[bait],
                                       min_study_n=args.min_study_n)
-        cards = engine.top_cards(bait, top=args.top)
+        cards = engine.top_cards(bait, top=args.top, rank_by=args.rank_by,
+                                 shrink_k=args.shrink_k)
     except (KeyError, ValueError) as exc:
         print(f"[query_coexpr_card] {exc}", file=sys.stderr)
         return 2

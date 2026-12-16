@@ -162,6 +162,46 @@ def check_claim_reproducible(commit: str, claimed: str) -> dict:
 # ---------------------------------------------------------------------------
 MEAN_RE = re.compile(r"(LOSO|AUROC|macro[- ]F1)[^\n]{0,60}?(\d\.\d+)", re.I)
 FOLD_HINT_RE = re.compile(r"(folds?|scorable|n\s*=\s*\d+)", re.I)
+RETRACTED_GENE = "solyc12g006820"
+RETRACTED_TARGET_RE = re.compile(r"\b(?:Sl)?ASAT1\b", re.I)
+# Negation cues that make a statement an explicit retraction, not a claim.
+RETRACTION_NEGATION_RE = re.compile(
+    r"(?:\bnot\b|\bnever\b|\bneither\b|\bnor\b|\bnon-?\b|\bisn't\b|\bwasn't\b|\bwas not\b|"
+    r"\bis not\b|\bnot a\b|\bnot equal\b|\bdoes not equal\b|\bno longer\b|\bno evidence\b|\babsent\b|"
+    r"\bretract(?:ed|ion|s)?\b|\bwithdraw(?:n|n)?\b|\bexclud(?:e|ed|es|ing)\b|"
+    r"\bruled out\b|\bdoes not\b|\bdo not\b|\bcannot\b|\bnegative\b|"
+    r"\bwrong(?:ly)?\b|\bfalse(?:ly)?\b|\bmislabel(?:ed|led)?\b|"
+    r"!=|≠|"
+    r"不是|并非|不属于|撤销|撤回|撤稿|排除|否定|误标|误认|错误|不再是|"
+    r"非\s*(?:Sl)?ASAT1|没有|不存在|不能|不可)",
+    re.I,
+)
+
+
+def check_retraction_guard(text: str) -> dict:
+    """Flag reports that assert Solyc12g006820 is a SlASAT1 candidate/ortholog.
+
+    A line containing both the retracted gene id and ``SlASAT1``/``ASAT1`` is a
+    violation unless the same line also carries an explicit negation/retraction
+    cue (e.g. ``is NOT SlASAT1``, ``撤销 ... SlASAT1 候选``).  This guard exists
+    because T19 sequence-verified that Solyc12g006820 is not SlASAT1; the old
+    T17 candidate label must never re-enter future report text.
+    """
+    problems = []
+    for i, line in enumerate(text.splitlines(), 1):
+        low = line.lower()
+        if RETRACTED_GENE not in low or not RETRACTED_TARGET_RE.search(line):
+            continue
+        if RETRACTION_NEGATION_RE.search(line):
+            continue
+        problems.append({
+            "line": i,
+            "text": line.strip()[:160],
+            "reason": ("retracted gene Solyc12g006820 is called SlASAT1/ASAT1 "
+                       "without a negation or retraction cue"),
+        })
+    return {"check": "retraction_guard", "problems": problems,
+            "ok": not problems}
 
 
 def check_report_text(text: str) -> dict:
@@ -174,7 +214,10 @@ def check_report_text(text: str) -> dict:
             continue
         problems.append({"line": i, "text": line.strip()[:120],
                          "reason": "metric stated without a fold count or n"})
-    return {"check": "report_text", "problems": problems, "ok": not problems}
+    retraction = check_retraction_guard(text)
+    problems.extend(retraction["problems"])
+    return {"check": "report_text", "problems": problems, "ok": not problems,
+            "retraction_guard_ok": retraction["ok"]}
 
 
 # ---------------------------------------------------------------------------

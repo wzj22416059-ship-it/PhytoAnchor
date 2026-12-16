@@ -56,9 +56,27 @@ def _clean_gse_set(gses: Iterable[object] | None) -> list[str]:
     return sorted(out)
 
 
+def _manifest_path_list(manifest_path) -> list[Path]:
+    """Normalise a single manifest path or a sequence of paths to a list."""
+    if manifest_path is None:
+        return []
+    if isinstance(manifest_path, (str, Path)):
+        return [Path(manifest_path)]
+    return [Path(p) for p in manifest_path]
+
+
+def _manifest_frames(manifest_df) -> list[pd.DataFrame]:
+    """Accept one frame or a sequence of frames (single-frame API is T19)."""
+    if manifest_df is None:
+        return []
+    if isinstance(manifest_df, pd.DataFrame):
+        return [manifest_df]
+    return list(manifest_df)
+
+
 def collect_gsm_gse_sets(
     canonical_df: pd.DataFrame,
-    manifest_df: pd.DataFrame | None = None,
+    manifest_df: pd.DataFrame | list | tuple | None = None,
     gsms: Iterable[str] | None = None,
 ) -> dict[str, list[str]]:
     """Union GSE memberships per GSM from the supplied metadata frames.
@@ -74,9 +92,7 @@ def collect_gsm_gse_sets(
     if requested is not None:
         for g in requested:
             out[g]  # keep even GSMs with no GSE membership
-    frames = [canonical_df]
-    if manifest_df is not None:
-        frames.append(manifest_df)
+    frames = [canonical_df] + _manifest_frames(manifest_df)
     for df in frames:
         if df is None or len(df) == 0:
             continue
@@ -204,19 +220,34 @@ def load_membership_frames(
     return canon, manifest
 
 
+def load_manifest_frames(
+    manifest_path: str | Path | list | tuple = MANIFEST,
+) -> list[pd.DataFrame]:
+    """Load one or more resolved-sample manifests (gsm/gse columns only)."""
+    frames = []
+    for p in _manifest_path_list(manifest_path):
+        manifest = pd.read_csv(p, low_memory=False, usecols=["gsm", "gse"])
+        manifest["gsm"] = manifest["gsm"].astype(str)
+        frames.append(manifest)
+    return frames
+
+
 def build_gsm_gse_sets_from_files(
     gsms: Iterable[str] | None = None,
     canonical_path: str | Path = CANON,
-    manifest_path: str | Path = MANIFEST,
+    manifest_path: str | Path | list | tuple = MANIFEST,
 ) -> dict[str, list[str]]:
-    canon, manifest = load_membership_frames(canonical_path, manifest_path)
-    return collect_gsm_gse_sets(canon, manifest, gsms)
+    canon = pd.read_csv(canonical_path, low_memory=False,
+                        usecols=["gsm", "gse", "tissue_v2"])
+    canon["gsm"] = canon["gsm"].astype(str)
+    manifests = load_manifest_frames(manifest_path)
+    return collect_gsm_gse_sets(canon, manifests, gsms)
 
 
 def canonical_study_map_from_files(
     gsms: Iterable[str],
     canonical_path: str | Path = CANON,
-    manifest_path: str | Path = MANIFEST,
+    manifest_path: str | Path | list | tuple = MANIFEST,
 ) -> dict[str, str]:
     return canonical_study_assignment(
         build_gsm_gse_sets_from_files(gsms, canonical_path, manifest_path)
@@ -226,7 +257,7 @@ def canonical_study_map_from_files(
 def attach_canonical_studies(
     meta: pd.DataFrame,
     canonical_path: str | Path = CANON,
-    manifest_path: str | Path = MANIFEST,
+    manifest_path: str | Path | list | tuple = MANIFEST,
     gsm_col: str | None = None,
     study_col: str = "study",
 ) -> pd.DataFrame:

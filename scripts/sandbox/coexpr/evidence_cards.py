@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Structured co-expression evidence cards (T19, Phase 3B).
+"""Structured co-expression evidence cards (T20, Phase 3B).
 
 Instead of summing a pair of genes into one opaque ``w50`` score, an evidence
 card reports every component separately:
@@ -13,11 +13,14 @@ card reports every component separately:
 * leave-one-study-out stability,
 * nested technical sensitivity deltas (protocol+rRNA+map vs +chloroplast).
 
-The study labels are the canonical connected-component studies from
-``study_dedup.py``.  Top-50 cards prefer the evidence tier with >=2 valid
-studies, drop-1 sign stability and >=5 valid studies, then sort by |r_within|
-(then |r_global|); lower tiers are fallback only.  ``missing_reason`` and
-``n_valid_studies`` make every row's coverage explicit.
+T20 adds a support-aware score (``r_within_shrunk``), a conservative
+lower-magnitude bound (``r_within_lcb90``), explicit
+GOLD/SILVER/BRONZE/LOW_SUPPORT/CONFLICT tiers, ITAG4.0 GO annotation, and an
+independent GSE151451 fruit-pericarp replication column.  The study labels are
+the canonical connected-component studies from ``study_dedup.py``.  Top-N cards
+default to ranking by |``r_within_shrunk``| while ``--rank-by raw|lcb90``
+remains available; ``missing_reason``, ``n_valid_studies`` and
+``evidence_tier`` keep every row's support explicit.
 """
 
 from __future__ import annotations
@@ -26,6 +29,7 @@ import argparse
 import json
 import sys
 import time
+from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -47,13 +51,22 @@ from scripts.sandbox.coexpr.coexpr_engine import (  # noqa: E402
     standardize_rows,
     study_weight,
 )
+from scripts.sandbox.coexpr.joint_engine import load_gse151451_counts  # noqa: E402
 from scripts.sandbox.coexpr.study_dedup import attach_canonical_studies  # noqa: E402
 
 TPM = REPO_ROOT / "data" / "pilot_260" / "tomato_full_tpm_matrix.tsv.gz"
 QC = REPO_ROOT / "data" / "pilot_260" / "tomato_full_qc_fingerprints.csv"
 CANON = REPO_ROOT / "data" / "canonical" / "tomato_samples_clean.csv"
 MANIFEST = REPO_ROOT / "data" / "manifests" / "tomato_pilot_284_srr_resolved.csv"
-OUT = REPO_ROOT / "tasks" / "inbox" / "T19_evidence_cards"
+GMT = REPO_ROOT / "data" / "reference" / "tomato_itag4_go.gmt"
+GSE151451 = REPO_ROOT / "data" / "pilot_260" / "GSE151451_processed_ind-count.tsv.gz"
+OUT = REPO_ROOT / "tasks" / "inbox" / "T20_evidence_cards_v2"
+
+#: One-sided 90% normal quantile used for the conservative Fisher-z bound.
+Z90 = 1.2815515655446004
+SHRINK_K_DEFAULT = 5.0
+SHRINK_K_SENSITIVITY = (3.0, 5.0, 10.0)
+GSE151451_MIN_TOTAL = 50_000.0
 
 #: T19 module definitions: display label -> ITAG4.0 base gene id.
 MODULES = {
@@ -66,7 +79,6 @@ MODULES = {
         ("ASAT2", "Solyc04g012020"),
         ("ASAT3", "Solyc11g067270"),
         ("ASAT4", "Solyc01g105580"),
-        ("Solyc12g006820", "Solyc12g006820"),
     ],
 }
 
@@ -107,6 +119,46 @@ n_eff = effective_study_count
 N_eff = effective_study_count
 
 
+def shrunk_score(r_within, neff_value, k: float = SHRINK_K_DEFAULT):
+    """Support-shrunk signed score used for T20 ranking.
+
+    ``sign(r) * |r| * sqrt(N_eff / (N_eff + k))``.  It preserves direction while
+    penalising pairs whose apparent r_within rests on only a few effective
+    studies.  Works on scalars or arrays.
+    """
+    r = np.asarray(r_within, dtype=np.float64)
+    n = np.asarray(neff_value, dtype=np.float64)
+    k = float(k)
+    if k < 0:
+        raise ValueError("shrink k must be non-negative")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        scale = np.where((n >= 0) & np.isfinite(n), np.sqrt(n / (n + k)), np.nan)
+        out = np.sign(r) * np.abs(r) * scale
+    out = np.where(np.isfinite(r), out, np.nan)
+    return float(out) if out.ndim == 0 else out
+
+
+def within_study_lcb90(r_within, weight_sum, neff_value, tau2, z90: float = Z90):
+    """Conservative lower-magnitude confidence bound at 90% (Fisher-z based).
+
+    The random-effects standard error is
+    ``sqrt(1 / sum(w_s) + tau2 / N_eff)``.  The function returns the non-negative
+    lower bound on |r|, ``tanh(max(0, |zbar| - z90*se))``; if the interval
+    crosses zero the bound is clamped to 0.  Inputs may be scalars or arrays.
+    """
+    r = np.asarray(r_within, dtype=np.float64)
+    sw = np.asarray(weight_sum, dtype=np.float64)
+    n = np.asarray(neff_value, dtype=np.float64)
+    t2 = np.asarray(tau2, dtype=np.float64)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        se = np.sqrt(1.0 / sw + t2 / n)
+        zbar = np.arctanh(np.clip(r, -R_CLIP, R_CLIP))
+        lower = np.tanh(np.maximum(0.0, np.abs(zbar) - float(z90) * se))
+    lower = np.where(np.isfinite(r) & np.isfinite(se) & (sw > 0) & (n > 0),
+                     lower, np.nan)
+    return float(lower) if lower.ndim == 0 else lower
+
+
 def simpson_conflict(r_global, r_within, min_abs: float = 0.25):
     """True when global and within-study estimates have opposite signs.
 
@@ -123,6 +175,90 @@ def simpson_conflict(r_global, r_within, min_abs: float = 0.25):
     if out.ndim == 0:
         return bool(out)
     return out
+
+
+def assign_evidence_tier(df: pd.DataFrame) -> pd.Series:
+    """Assign T20 evidence tiers to an evidence-card table.
+
+    CONFLICT overrides all other tiers.  GOLD/SILVER/BRONZE require a valid
+    within-study estimate and drop-1 sign stability; all remaining rows are
+    LOW_SUPPORT.  The thresholds are the literal T20 specification.
+    """
+    n = len(df)
+    tier = pd.Series("LOW_SUPPORT", index=df.index, dtype=object)
+    if n == 0:
+        return tier
+    ok = df["missing_reason"].eq("OK") & np.isfinite(df["r_within"])
+    stable = df["sign_stable_drop1"].eq(True)
+    n_valid = pd.to_numeric(df["n_valid_studies"], errors="coerce")
+    neff_v = pd.to_numeric(df["N_eff"], errors="coerce")
+    abs_rw = np.abs(pd.to_numeric(df["r_within"], errors="coerce"))
+    lcb = pd.to_numeric(df["r_within_lcb90"], errors="coerce")
+    bronze = ok & stable & (n_valid >= 5)
+    tier[bronze] = "BRONZE"
+    silver = ok & stable & (neff_v >= 5) & (abs_rw >= 0.35)
+    tier[silver] = "SILVER"
+    gold = (ok & stable & (neff_v >= 10) & (abs_rw >= 0.40)
+            & (lcb >= 0.25))
+    tier[gold] = "GOLD"
+    conflict = df["simpson_conflict"].eq(True)
+    tier[conflict] = "CONFLICT"
+    return tier
+
+
+def load_go_gene_terms(gmt_path: str | Path = GMT) -> dict[str, list[str]]:
+    """Map ITAG4.0 gene id -> sorted GO-term strings (''GOID|name'')."""
+    p = Path(gmt_path)
+    gene_terms: dict[str, set[str]] = defaultdict(set)
+    if not p.is_file():
+        return {}
+    with open(p, encoding="utf-8") as fh:
+        for line in fh:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) < 3:
+                continue
+            go_id, go_name = parts[0], parts[1]
+            label = f"{go_id}|{go_name}"
+            for gene in parts[2:]:
+                if gene:
+                    gene_terms[gene].add(label)
+    return {g: sorted(v) for g, v in gene_terms.items()}
+
+
+def load_gse151451_ranked(
+    gse_path: str | Path | None = GSE151451,
+    genes: list[str] | None = None,
+) -> dict:
+    """Load the independent GSE151451 fruit-pericarp cohort for replication.
+
+    The ``ind-count`` matrix is filtered to samples with >=50k shared reads,
+    CPM-normalised within GSE151451 (totals over all 34,761 genes), then
+    ``log2(CPM+1)`` rank-standardised.  This is strictly an external column:
+    it is never concatenated into the AWS M2/M3 matrix.
+    """
+    if gse_path is None:
+        return {"genes": [], "Z": None, "valid": np.array([], dtype=bool),
+                "depth": {}, "caveat": "GSE151451 not loaded"}
+    p = Path(gse_path)
+    if not p.is_file():
+        return {"genes": [], "Z": None, "valid": np.array([], dtype=bool),
+                "depth": {}, "caveat": f"GSE151451 file not found: {p}"}
+    counts, depth = load_gse151451_counts(p, min_total_reads=GSE151451_MIN_TOTAL)
+    totals = counts.sum(axis=0).astype(float)
+    wanted = list(dict.fromkeys(str(g) for g in (genes or counts.index)))
+    present = [g for g in wanted if g in counts.index]
+    if not present:
+        return {"genes": [], "Z": None, "valid": np.array([], dtype=bool),
+                "depth": depth, "caveat": "no requested genes in GSE151451"}
+    sub = counts.loc[present].div(totals, axis=1) * 1e6
+    log = np.log2(sub.to_numpy(dtype=np.float64) + 1.0)
+    valid = np.ptp(log, axis=1) > 0
+    Z = standardize_rows(rank_rows(log))
+    depth = dict(depth)
+    depth["normalisation"] = "CPM over all GSE151451 genes; log2(CPM+1); Spearman rank rows"
+    depth["caveat"] = ("ind-count is the ~4% dual-parent shared-read subset on "
+                       "breaker skin tissue, independent of AWS and never pooled")
+    return {"genes": present, "Z": Z, "valid": valid, "depth": depth}
 
 
 def _dl_heterogeneity_vec(z: np.ndarray, weights,
@@ -290,7 +426,9 @@ class EvidenceEngine:
     """Compute structured evidence-card metrics for one or more bait genes."""
 
     def __init__(self, mat: pd.DataFrame, meta: pd.DataFrame,
-                 min_study_n: int = 4) -> None:
+                 min_study_n: int = 4,
+                 go_terms: dict[str, list[str]] | None = None,
+                 gse_data: dict | None = None) -> None:
         if len(meta) != mat.shape[1]:
             raise ValueError("meta rows must align with mat columns")
         self.mat = mat
@@ -316,6 +454,30 @@ class EvidenceEngine:
         self.Z_global = standardize_rows(rank_rows(self.X))
         self.Z_res1, self.valid_res1 = self._residual_ranks(False)
         self.Z_res2, self.valid_res2 = self._residual_ranks(True)
+        # GO annotation and independent GSE151451 replication are optional
+        # annotation layers; the core card metrics remain usable without them.
+        self.go_terms = go_terms or {}
+        gse_data = gse_data or {}
+        self.gse_depth = dict(gse_data.get("depth", {}))
+        self.gse_caveat = gse_data.get("caveat", "") or self.gse_depth.get("caveat", "")
+        self.gse_genes = list(gse_data.get("genes", []))
+        self.gse_Z = gse_data.get("Z")
+        self.gse_valid = np.asarray(gse_data.get("valid", []), dtype=bool)
+        self.engine_gse_idx = np.full(self.n_genes, -1, dtype=np.int32)
+        if self.gse_genes and self.gse_Z is not None:
+            gse_index = {g: i for i, g in enumerate(self.gse_genes)}
+            for i, g in enumerate(self.genes):
+                if g in gse_index:
+                    self.engine_gse_idx[i] = gse_index[g]
+        self.gse_engine_indices = np.where(self.engine_gse_idx >= 0)[0]
+        self.gse_rows_for_engine = (
+            self.engine_gse_idx[self.gse_engine_indices]
+            if len(self.gse_engine_indices) else np.array([], dtype=np.int32)
+        )
+        self.gse_valid_engine = np.zeros(self.n_genes, dtype=bool)
+        if len(self.gse_engine_indices):
+            self.gse_valid_engine[self.gse_engine_indices] = (
+                self.gse_valid[self.gse_rows_for_engine])
 
     def _study_blocks(self, tissue_filter: str | None) -> list[StudyBlock]:
         blocks: list[StudyBlock] = []
@@ -353,6 +515,22 @@ class EvidenceEngine:
         ok = valid_res & bool(valid_res[bi])
         return np.where(ok, r, np.nan)
 
+    def _gse_corr(self, bi: int) -> np.ndarray:
+        """Spearman correlation inside GSE151451 for one bait against all genes."""
+        out = np.full(self.n_genes, np.nan, dtype=np.float64)
+        if self.gse_Z is None or not len(self.gse_genes):
+            return out
+        bait_row = int(self.engine_gse_idx[bi])
+        if bait_row < 0 or not self.gse_valid[bait_row]:
+            return out
+        r_present = self.gse_Z[bait_row] @ self.gse_Z.T
+        valid_pair = self.gse_valid[bait_row] & self.gse_valid
+        r_present = np.where(valid_pair, r_present, np.nan)
+        rows = self.gse_rows_for_engine
+        out[self.gse_engine_indices] = r_present[rows]
+        out[~self.gse_valid_engine] = np.nan
+        return out
+
     def _within_stats(self, bi: int) -> dict:
         G = self.n_genes
         blocks = self.main_blocks
@@ -362,6 +540,8 @@ class EvidenceEngine:
             return {
                 "r_within": nan, "n_valid_studies": zero_i,
                 "n_valid_samples": zero_i, "N_eff": nan,
+                "wsum": np.zeros(G, dtype=np.float64),
+                "r_within_lcb90": nan,
                 "tau2": nan, "I2": nan, "I2_percent": nan,
                 "r_within_min_drop1": nan, "r_within_max_drop1": nan,
                 "sign_stable_drop1": np.full(G, np.nan),
@@ -386,11 +566,14 @@ class EvidenceEngine:
         z = np.where(valid, np.arctanh(np.clip(rs, -R_CLIP, R_CLIP)), np.nan)
         dl = _dl_heterogeneity_vec(z, weights)
         drop = _drop1_matrix(rs, weights)
+        lcb90 = within_study_lcb90(r_within, wsum, neff_arr, dl["tau2"])
         return {
             "r_within": r_within,
             "n_valid_studies": n_valid.astype(np.int32),
             "n_valid_samples": n_samples.astype(np.int32),
             "N_eff": neff_arr,
+            "wsum": wsum,
+            "r_within_lcb90": lcb90,
             "tau2": dl["tau2"], "I2": dl["I2"],
             "I2_percent": dl["I2_percent"],
             "r_within_min_drop1": drop["min"],
@@ -439,7 +622,8 @@ class EvidenceEngine:
         reason[(~ok) & zero_all] = "ZERO_VAR_ALL"
         return reason
 
-    def cards_for_bait(self, bait_id: str) -> pd.DataFrame:
+    def cards_for_bait(self, bait_id: str,
+                       shrink_k: float = SHRINK_K_DEFAULT) -> pd.DataFrame:
         """Return one evidence-card row per candidate gene (self excluded)."""
         bait_id = gene_of(str(bait_id))
         if bait_id not in self.gene_index:
@@ -452,6 +636,7 @@ class EvidenceEngine:
         r_leaf, nv_leaf, ns_leaf = self._organ_stats(self.leaf_blocks, bi)
         r_fruit, nv_fruit, ns_fruit = self._organ_stats(self.fruit_blocks, bi)
         reason = self._missing_reason(bi, stats["n_valid_studies"])
+        rgse_all = self._gse_corr(bi)
 
         keep = np.arange(self.n_genes) != bi
         idx = np.where(keep)[0]
@@ -467,11 +652,36 @@ class EvidenceEngine:
             for i in idx
         ], dtype=object)
 
+        # GO functional context (ITAG4.0 GMT; empty when gene has no annotation).
+        go_lists = [self.go_terms.get(g, []) for g in candidates]
+        go_n_terms = np.array([len(x) for x in go_lists], dtype=np.int32)
+        go_preview = ["; ".join(x[:3]) if x else "" for x in go_lists]
+        bait_go = set(self.go_terms.get(bait_id, []))
+        shared_go_n = np.array([len(set(x) & bait_go) for x in go_lists],
+                               dtype=np.int32)
+        shared_go = shared_go_n > 0
+
+        # Independent external replication: GSE151451 fruit-pericarp only.
+        rgse = rgse_all[idx]
+        ref_for_agree = np.where(np.isfinite(r_fruit), r_fruit,
+                                 stats["r_within"])[idx]
+        agree_obj = np.empty(len(idx), dtype=object)
+        for j, (a, b) in enumerate(zip(rgse, ref_for_agree)):
+            if np.isfinite(a) and np.isfinite(b):
+                agree_obj[j] = bool((a > 0 and b > 0) or (a < 0 and b < 0))
+            else:
+                agree_obj[j] = None
+
+        r_within_shrunk = shrunk_score(stats["r_within"], stats["N_eff"],
+                                       shrink_k)[idx]
+
         df = pd.DataFrame({
             "candidate_id": candidates,
             "candidate_symbol": symbol,
             "r_global": rg[idx],
             "r_within": stats["r_within"][idx],
+            "r_within_shrunk": r_within_shrunk,
+            "r_within_lcb90": stats["r_within_lcb90"][idx],
             "r_leaf_within": r_leaf[idx],
             "r_fruit_within": r_fruit[idx],
             "simpson_conflict": simpson_conflict(rg[idx], stats["r_within"][idx]),
@@ -486,6 +696,12 @@ class EvidenceEngine:
             "r_within_max_drop1": stats["r_within_max_drop1"][idx],
             "sign_stable_drop1": stable_obj,
             "n_drop1_valid": stats["n_drop1_valid"][idx],
+            "r_gse151451_pericarp": rgse,
+            "gse151451_sign_agree": agree_obj,
+            "go_n_terms": go_n_terms,
+            "go_terms_preview": go_preview,
+            "shared_go_with_bait": shared_go,
+            "shared_go_with_bait_n": shared_go_n,
             "n_valid_studies_leaf": nv_leaf[idx],
             "n_valid_samples_leaf": ns_leaf[idx],
             "n_valid_studies_fruit": nv_fruit[idx],
@@ -495,34 +711,36 @@ class EvidenceEngine:
             "delta_r_proto_rrna": delta1[idx],
             "delta_r_plus_chloro": delta2[idx],
         })
+        df["evidence_tier"] = assign_evidence_tier(df)
         return df
 
-    def top_cards(self, bait_id: str, top: int = 50) -> pd.DataFrame:
+    def top_cards(self, bait_id: str, top: int = 50,
+                  rank_by: str = "shrunk",
+                  shrink_k: float = SHRINK_K_DEFAULT) -> pd.DataFrame:
         """Evidence cards ranked for one bait.
 
-        Rows with at least two valid studies, drop-1 sign stability and at least
-        five valid studies form the preferred evidence tier; lower tiers are
-        used only if fewer than ``top`` such rows exist.  Within a tier, ranking
-        is by |r_within| (then |r_global|).  ``missing_reason`` and
-        ``n_valid_studies`` are preserved so low-coverage rows can never be
-        mistaken for supported within-study edges.
+        ``rank_by='shrunk'`` (default) sorts by ``|r_within_shrunk|`` so high-
+        N_eff reproducible hits surface first; ``raw`` uses ``|r_within|`` and
+        ``lcb90`` uses the conservative non-negative magnitude bound.  NaNs sort
+        last.  Ties use ``|r_within|`` then candidate id so output is
+        deterministic.  Simpson conflicts are labelled ``evidence_tier=CONFLICT``
+        and separately surfaced in the PI highlights table.
         """
-        df = self.cards_for_bait(bait_id)
-        ok = df["missing_reason"].eq("OK") & np.isfinite(df["r_within"])
-        stable = df["sign_stable_drop1"].eq(True)
-        n5 = df["n_valid_studies"].ge(5)
-        tier = np.full(len(df), 3, dtype=np.int32)
-        tier[ok.to_numpy()] = 2
-        tier[(ok & stable).to_numpy()] = 1
-        tier[(ok & stable & n5).to_numpy()] = 0
-        df = df.copy()
-        df["_tier"] = tier
-        df["_within_abs"] = np.where(ok, np.abs(df["r_within"]), -np.inf)
-        df["_global_abs"] = np.abs(df["r_global"]).fillna(-np.inf)
+        if rank_by not in ("shrunk", "raw", "lcb90"):
+            raise ValueError("rank_by must be one of 'shrunk', 'raw', 'lcb90'")
+        df = self.cards_for_bait(bait_id, shrink_k=shrink_k).copy()
+        if rank_by == "shrunk":
+            score = df["r_within_shrunk"].abs()
+        elif rank_by == "raw":
+            score = df["r_within"].abs()
+        else:
+            score = df["r_within_lcb90"]
+        df["_score"] = score
+        df["_tie"] = df["r_within"].abs()
         df = df.sort_values(
-            ["_tier", "_within_abs", "_global_abs", "candidate_id"],
-            ascending=[True, False, False, True], kind="stable",
-        ).head(int(top)).drop(columns=["_tier", "_within_abs", "_global_abs"])
+            ["_score", "_tie", "candidate_id"],
+            ascending=[False, False, True], na_position="last", kind="stable",
+        ).head(int(top)).drop(columns=["_score", "_tie"])
         df.insert(0, "rank", np.arange(1, len(df) + 1, dtype=int))
         return df.reset_index(drop=True)
 
@@ -538,64 +756,231 @@ def _add_bait_columns(df: pd.DataFrame, bait_label: str, bait_id: str,
     return out
 
 
+def _as_manifest_list(manifest_path) -> list[Path]:
+    if manifest_path is None:
+        return []
+    if isinstance(manifest_path, (str, Path)):
+        return [Path(manifest_path)]
+    return [Path(p) for p in manifest_path]
+
+
+def _manifest_tissue_labels(manifest_path) -> dict[str, str]:
+    """Best-effort tissue_v2 fallback for samples missing from the canonical table."""
+    labels: dict[str, str] = {}
+    for p in _as_manifest_list(manifest_path):
+        if not p.is_file():
+            continue
+        df = pd.read_csv(p, low_memory=False)
+        if "gsm" not in df.columns or "tissue_v2" not in df.columns:
+            continue
+        for gsm, tissue in zip(df["gsm"].astype(str), df["tissue_v2"]):
+            if gsm in labels:
+                continue
+            if pd.isna(tissue):
+                continue
+            s = str(tissue).strip()
+            if s and s.lower() not in ("nan", "other/unknown", "none"):
+                labels[gsm] = s
+    return labels
+
+
 def load_evidence_engine(
     extra_genes: list[str] | None = None,
     tpm_path: str | Path = TPM,
     qc_path: str | Path = QC,
     canonical_path: str | Path = CANON,
-    manifest_path: str | Path = MANIFEST,
+    manifest_path: str | Path | list | tuple = MANIFEST,
     min_tpm: float = 1.0,
     min_samples: int = 10,
     min_study_n: int = 4,
+    gmt_path: str | Path | None = GMT,
+    gse_path: str | Path | None = GSE151451,
+    strict_extra_genes: bool = True,
+    samples: list[str] | None = None,
 ) -> EvidenceEngine:
-    """Load the 260-sample AWS matrix + canonical metadata for evidence cards."""
+    """Load an AWS cohort + metadata for evidence cards.
+
+    ``manifest_path`` may be one manifest or a list (Wave-2 pilot + wave-2
+    manifests).  For samples absent from the canonical table, ``tissue_v2`` is
+    filled from the manifests; canonical study ids are always recomputed from
+    the union of canonical + manifest GSE memberships.
+    """
     raw = load_expression(tpm_path)
+    if samples is not None:
+        wanted_samples = [str(s) for s in samples if str(s) in raw.columns]
+        raw = raw.loc[:, wanted_samples]
     mat = filter_expressed(raw, min_tpm=min_tpm, min_samples=min_samples)
     wanted = [gene_of(str(g)) for g in (extra_genes or [])]
     missing = [g for g in wanted if g not in raw.index]
-    if missing:
+    if missing and strict_extra_genes:
         raise ValueError(f"requested genes are not in the expression matrix: {missing}")
-    extra = [g for g in wanted if g not in mat.index]
+    extra = [g for g in wanted if g in raw.index and g not in mat.index]
     if extra:
         mat = pd.concat([mat, raw.loc[extra]])
     meta = load_metadata(qc_path, canonical_path, list(mat.columns))
+    tissue_fallback = _manifest_tissue_labels(manifest_path)
+    if tissue_fallback:
+        tissues = meta["tissue_v2"].astype(object).tolist()
+        for i, gsm in enumerate(meta.index.astype(str)):
+            current = tissues[i]
+            bad = (current is None or pd.isna(current)
+                   or str(current).strip().lower() in ("", "nan", "none", "other/unknown"))
+            if bad and gsm in tissue_fallback:
+                tissues[i] = tissue_fallback[gsm]
+        meta["tissue_v2"] = tissues
     meta = attach_canonical_studies(meta, canonical_path=canonical_path,
                                     manifest_path=manifest_path)
-    return EvidenceEngine(mat, meta, min_study_n=min_study_n)
+    go_terms = load_go_gene_terms(gmt_path) if gmt_path else {}
+    gse_data = (load_gse151451_ranked(gse_path, genes=list(mat.index))
+                if gse_path else {})
+    return EvidenceEngine(mat, meta, min_study_n=min_study_n,
+                          go_terms=go_terms, gse_data=gse_data)
+
+
+def _collect_module_cards(engine: EvidenceEngine, shrink_k: float) -> pd.DataFrame:
+    frames = []
+    for module, baits in MODULES.items():
+        for label, gid in baits:
+            if gid not in engine.gene_index:
+                continue
+            cards = engine.cards_for_bait(gid, shrink_k=shrink_k)
+            frames.append(_add_bait_columns(cards, label, gid, module))
+    if not frames:
+        return pd.DataFrame()
+    return pd.concat(frames, ignore_index=True)
+
+
+HIGHLIGHT_COLUMNS = [
+    "highlight_type", "highlight_rank", "module", "bait_label", "bait_id",
+    "candidate_id", "candidate_symbol", "evidence_tier",
+    "r_global", "r_within", "r_within_shrunk", "r_within_lcb90",
+    "r_leaf_within", "r_fruit_within", "r_gse151451_pericarp",
+    "gse151451_sign_agree", "N_eff", "n_valid_studies",
+    "sign_stable_drop1", "simpson_conflict",
+    "cross_organ_opposite", "shared_go_with_bait",
+    "shared_go_with_bait_n", "go_terms_preview",
+    "tau2", "I2", "r_within_min_drop1", "r_within_max_drop1",
+]
+
+
+def _highlight_columns(df: pd.DataFrame) -> pd.DataFrame:
+    return df[[c for c in HIGHLIGHT_COLUMNS if c in df.columns]].copy()
+
+
+def build_pi_highlights(engine: EvidenceEngine,
+                        top_per_module: int = 15,
+                        top_conflicts: int = 10,
+                        shrink_k: float = SHRINK_K_DEFAULT) -> pd.DataFrame:
+    """PI-ready compact table: replicated GOLD/SILVER hits + conflict pairs."""
+    full = _collect_module_cards(engine, shrink_k)
+    if full.empty:
+        return pd.DataFrame(columns=HIGHLIGHT_COLUMNS)
+    full["cross_organ_opposite"] = (
+        np.isfinite(full["r_leaf_within"])
+        & np.isfinite(full["r_fruit_within"])
+        & (full["r_leaf_within"] * full["r_fruit_within"] < 0)
+    )
+    tier_rank = {"GOLD": 0, "SILVER": 1}
+    rep = full[
+        full["evidence_tier"].isin(["GOLD", "SILVER"])
+        & full["gse151451_sign_agree"].eq(True)
+    ].copy()
+    rep["_tier_rank"] = rep["evidence_tier"].map(tier_rank).fillna(9)
+    rep["_score"] = rep["r_within_shrunk"].abs()
+    pieces = []
+    for module in MODULES:
+        sub = rep[rep["module"] == module].sort_values(
+            ["_tier_rank", "_score", "r_within_lcb90", "candidate_id"],
+            ascending=[True, False, False, True], na_position="last",
+            kind="stable",
+        ).head(int(top_per_module)).copy()
+        if sub.empty:
+            continue
+        sub["highlight_type"] = "GOLD_SILVER_REPLICATED"
+        sub["highlight_rank"] = np.arange(1, len(sub) + 1, dtype=int)
+        pieces.append(sub)
+    conflict = full[full["evidence_tier"].eq("CONFLICT")].copy()
+    if not conflict.empty:
+        conflict["_cross"] = conflict["cross_organ_opposite"].astype(int)
+        conflict["_cross_interest"] = np.where(
+            conflict["cross_organ_opposite"],
+            np.minimum(conflict["r_leaf_within"].abs(),
+                       conflict["r_fruit_within"].abs()), 0.0)
+        conflict["_conflict_strength"] = np.minimum(
+            conflict["r_global"].abs(), conflict["r_within"].abs())
+        conflict = conflict.sort_values(
+            ["_cross", "_cross_interest", "_conflict_strength", "candidate_id"],
+            ascending=[False, False, False, True], na_position="last",
+            kind="stable",
+        ).head(int(top_conflicts)).copy()
+        if not conflict.empty:
+            conflict["highlight_type"] = "CONFLICT_CROSS_ORGAN"
+            conflict["highlight_rank"] = np.arange(1, len(conflict) + 1, dtype=int)
+            pieces.append(conflict)
+    if not pieces:
+        return pd.DataFrame(columns=HIGHLIGHT_COLUMNS)
+    out = pd.concat(pieces, ignore_index=True)
+    return _highlight_columns(out)
 
 
 def export_evidence_cards(out_dir: str | Path = OUT, top: int = 50,
-                          engine: EvidenceEngine | None = None) -> dict:
-    """Export the two T19 module top-N evidence-card tables."""
+                          engine: EvidenceEngine | None = None,
+                          rank_by: str = "shrunk",
+                          shrink_k: float = SHRINK_K_DEFAULT,
+                          include_pi_highlights: bool = True) -> dict:
+    """Export T20 module top-N cards plus PI gold/silver/conflict highlights."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     if engine is None:
         engine = load_evidence_engine(
-            extra_genes=[g for baits in MODULES.values() for _, g in baits]
+            extra_genes=[g for baits in MODULES.values() for _, g in baits],
+            strict_extra_genes=False,
         )
     files = {}
     stats = {}
     for module, baits in MODULES.items():
         pieces = []
         for label, gid in baits:
-            cards = engine.top_cards(gid, top=top)
+            if gid not in engine.gene_index:
+                continue
+            cards = engine.top_cards(gid, top=top, rank_by=rank_by,
+                                     shrink_k=shrink_k)
             cards = _add_bait_columns(cards, label, gid, module)
             pieces.append(cards)
             stats[f"{module}:{label}"] = {
                 "n_rows": int(len(cards)),
-                "n_ok": int((cards["missing_reason"] == "OK").sum()),
-                "n_valid_studies_max": int(cards["n_valid_studies"].max()) if len(cards) else 0,
+                "n_ok": int((cards["missing_reason"] == "OK").sum())
+                if len(cards) else 0,
+                "n_valid_studies_max": int(cards["n_valid_studies"].max())
+                if len(cards) else 0,
+                "tier_counts": cards["evidence_tier"].value_counts().to_dict()
+                if len(cards) else {},
             }
-        combined = pd.concat(pieces, ignore_index=True)
         if module.startswith("carotenoid"):
-            fname = "lcye_psy1_rin_evidence_cards.csv"
+            fname = "lcye_psy1_rin_cards_v2.csv"
         else:
-            fname = "asat_evidence_cards.csv"
+            fname = "asat234_cards_v2.csv"
+        combined = (pd.concat(pieces, ignore_index=True) if pieces
+                    else pd.DataFrame())
         combined.to_csv(out_dir / fname, index=False, encoding="utf-8-sig")
         files[module] = str(out_dir / fname)
+    if include_pi_highlights:
+        highlights = build_pi_highlights(engine, shrink_k=shrink_k)
+        highlights.to_csv(out_dir / "pi_gold_highlights_v2.csv", index=False,
+                          encoding="utf-8-sig")
+        files["pi_gold_highlights_v2"] = str(out_dir / "pi_gold_highlights_v2.csv")
+    summary = {
+        "top": int(top),
+        "rank_by": rank_by,
+        "shrink_k": float(shrink_k),
+        "files": files,
+        "bait_stats": stats,
+        "gse151451_depth": engine.gse_depth,
+        "gse151451_caveat": engine.gse_caveat,
+        "n_genes": int(engine.n_genes),
+    }
     (out_dir / "evidence_cards_summary.json").write_text(
-        json.dumps({"top": int(top), "files": files, "bait_stats": stats},
-                   indent=2, ensure_ascii=False) + "\n",
+        json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8")
     return {"files": files, "bait_stats": stats}
 
@@ -604,9 +989,15 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out-dir", default=str(OUT))
     ap.add_argument("--top", type=int, default=50)
+    ap.add_argument("--rank-by", choices=["shrunk", "raw", "lcb90"],
+                    default="shrunk")
+    ap.add_argument("--shrink-k", type=float, default=SHRINK_K_DEFAULT)
+    ap.add_argument("--no-pi-highlights", action="store_true")
     args = ap.parse_args(argv)
     t0 = time.time()
-    res = export_evidence_cards(args.out_dir, top=args.top)
+    res = export_evidence_cards(args.out_dir, top=args.top,
+                                rank_by=args.rank_by, shrink_k=args.shrink_k,
+                                include_pi_highlights=not args.no_pi_highlights)
     for k, v in res["files"].items():
         print(f"wrote {v}")
     print(f"bait stats: {json.dumps(res['bait_stats'], ensure_ascii=False)}")

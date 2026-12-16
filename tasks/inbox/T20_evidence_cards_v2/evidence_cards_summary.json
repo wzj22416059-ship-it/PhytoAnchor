@@ -1,0 +1,86 @@
+{
+  "top": 50,
+  "rank_by": "shrunk",
+  "shrink_k": 5.0,
+  "files": {
+    "carotenoid_ripening_LCYE_PSY1_RIN": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\PhytoAnchor\\tasks\\inbox\\T20_evidence_cards_v2\\lcye_psy1_rin_cards_v2.csv",
+    "acylsugar_ASAT": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\PhytoAnchor\\tasks\\inbox\\T20_evidence_cards_v2\\asat234_cards_v2.csv",
+    "pi_gold_highlights_v2": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\PhytoAnchor\\tasks\\inbox\\T20_evidence_cards_v2\\pi_gold_highlights_v2.csv"
+  },
+  "bait_stats": {
+    "carotenoid_ripening_LCYE_PSY1_RIN:LCYE": {
+      "n_rows": 50,
+      "n_ok": 50,
+      "n_valid_studies_max": 43,
+      "tier_counts": {
+        "GOLD": 50
+      }
+    },
+    "carotenoid_ripening_LCYE_PSY1_RIN:PSY1": {
+      "n_rows": 50,
+      "n_ok": 50,
+      "n_valid_studies_max": 44,
+      "tier_counts": {
+        "GOLD": 48,
+        "SILVER": 2
+      }
+    },
+    "carotenoid_ripening_LCYE_PSY1_RIN:RIN": {
+      "n_rows": 50,
+      "n_ok": 50,
+      "n_valid_studies_max": 27,
+      "tier_counts": {
+        "SILVER": 25,
+        "LOW_SUPPORT": 15,
+        "BRONZE": 10
+      }
+    },
+    "acylsugar_ASAT:ASAT2": {
+      "n_rows": 50,
+      "n_ok": 50,
+      "n_valid_studies_max": 37,
+      "tier_counts": {
+        "LOW_SUPPORT": 25,
+        "SILVER": 10,
+        "BRONZE": 9,
+        "GOLD": 6
+      }
+    },
+    "acylsugar_ASAT:ASAT3": {
+      "n_rows": 50,
+      "n_ok": 50,
+      "n_valid_studies_max": 33,
+      "tier_counts": {
+        "SILVER": 22,
+        "GOLD": 13,
+        "LOW_SUPPORT": 9,
+        "BRONZE": 6
+      }
+    },
+    "acylsugar_ASAT:ASAT4": {
+      "n_rows": 50,
+      "n_ok": 50,
+      "n_valid_studies_max": 14,
+      "tier_counts": {
+        "LOW_SUPPORT": 27,
+        "SILVER": 18,
+        "BRONZE": 5
+      }
+    }
+  },
+  "gse151451_depth": {
+    "n_samples_total": 523,
+    "n_samples_kept": 507,
+    "min_total_reads": 50000.0,
+    "kept_min": 56078,
+    "kept_median": 335285.0,
+    "kept_max": 5096237,
+    "n_kept_ge_500k": 100,
+    "n_kept_ge_1m": 16,
+    "n_dropped_below_min": 16,
+    "normalisation": "CPM over all GSE151451 genes; log2(CPM+1); Spearman rank rows",
+    "caveat": "ind-count is the ~4% dual-parent shared-read subset on breaker skin tissue, independent of AWS and never pooled"
+  },
+  "gse151451_caveat": "ind-count is the ~4% dual-parent shared-read subset on breaker skin tissue, independent of AWS and never pooled",
+  "n_genes": 25923
+}

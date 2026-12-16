@@ -7,6 +7,10 @@ import pandas as pd
 
 from scripts.sandbox.coexpr import evidence_cards as ec
 from scripts.sandbox.coexpr import study_dedup as sd
+from scripts.sandbox.qc.preflight_selfaudit import (
+    check_report_text,
+    check_retraction_guard,
+)
 
 
 class TestCanonicalStudyDedup:
@@ -126,3 +130,112 @@ class TestDrop1Stability:
         # an extra "drop" equal to the full estimate.
         assert res["n_drop1_valid"] == 3
         assert res["sign_stable_drop1"] is False
+
+
+class TestMultiManifestMembership:
+    def test_manifest_list_is_unioned(self):
+        canon = pd.DataFrame({"gsm": ["g1"], "gse": ["GSE1"],
+                              "tissue_v2": ["leaf"]})
+        m1 = pd.DataFrame({"gsm": ["g1", "g2"], "gse": ["GSE2", "GSE2"]})
+        m2 = pd.DataFrame({"gsm": ["g2"], "gse": ["GSE3"]})
+        sets = sd.collect_gsm_gse_sets(canon, [m1, m2])
+        assert set(sets["g1"]) == {"GSE1", "GSE2"}
+        assert set(sets["g2"]) == {"GSE2", "GSE3"}
+
+
+class TestT20SupportAwareScores:
+    def test_shrunk_score_formula_and_sign(self):
+        expected = 0.8 * np.sqrt(10.0 / 15.0)
+        assert np.isclose(ec.shrunk_score(0.8, 10.0, 5.0), expected)
+        assert np.isclose(ec.shrunk_score(-0.8, 10.0, 5.0), -expected)
+        assert np.isclose(ec.shrunk_score(0.8, 10.0), expected)
+        assert ec.shrunk_score(0.8, 0.0, 5.0) == 0.0
+        assert np.isnan(ec.shrunk_score(np.nan, 10.0, 5.0))
+
+    def test_lcb90_is_conservative_magnitude_bound(self):
+        r, sw, ne, t2 = 0.6, 20.0, 15.0, 0.04
+        se = np.sqrt(1.0 / sw + t2 / ne)
+        expected = np.tanh(abs(np.arctanh(r)) - ec.Z90 * se)
+        got = ec.within_study_lcb90(r, sw, ne, t2)
+        assert np.isclose(got, expected)
+        assert got < abs(r)
+        # Negative r has the same non-negative magnitude lower bound.
+        assert np.isclose(ec.within_study_lcb90(-r, sw, ne, t2), got)
+        # Interval crossing zero clamps to zero.
+        assert ec.within_study_lcb90(0.05, 4.0, 3.0, 0.5) == 0.0
+
+
+class TestT20EvidenceTiers:
+    @staticmethod
+    def _frame(rows):
+        return pd.DataFrame(rows)
+
+    def test_tiers_and_conflict_override(self):
+        base = {
+            "simpson_conflict": False,
+            "missing_reason": "OK",
+            "sign_stable_drop1": True,
+            "N_eff": 20.0,
+            "r_within": 0.5,
+            "r_within_lcb90": 0.4,
+            "n_valid_studies": 10,
+        }
+        df = self._frame([
+            base,
+            dict(base, r_within=-0.5),
+            dict(base, N_eff=6.0, r_within=0.4, n_valid_studies=8),
+            dict(base, N_eff=4.0, r_within=0.3, n_valid_studies=5),
+            dict(base, N_eff=3.0, r_within=0.3, n_valid_studies=4),
+            dict(base, simpson_conflict=True),
+            dict(base, missing_reason="too_few_studies"),
+        ])
+        got = ec.assign_evidence_tier(df).tolist()
+        assert got == ["GOLD", "GOLD", "SILVER", "BRONZE",
+                       "LOW_SUPPORT", "CONFLICT", "LOW_SUPPORT"]
+
+
+class TestT20Annotations:
+    def test_go_loader(self, tmp_path):
+        p = tmp_path / "toy.gmt"
+        p.write_text(
+            "GO:0000001\tterm one\tSolycA\tSolycB\n"
+            "GO:0000002\tterm two\tSolycB\n",
+            encoding="utf-8")
+        got = ec.load_go_gene_terms(p)
+        assert got["SolycB"] == ["GO:0000001|term one",
+                                 "GO:0000002|term two"]
+
+    def test_gse151451_is_loaded_as_external(self, tmp_path):
+        counts = pd.DataFrame({
+            "s1": [20_000, 20_000, 20_000],
+            "s2": [10_000, 20_000, 30_000],
+            "s3": [30_000, 10_000, 20_000],
+            "low": [100, 100, 100],
+        }, index=["SolycA", "SolycB", "SolycC"])
+        p = tmp_path / "gse.tsv.gz"
+        counts.to_csv(p, sep="\t", compression="gzip")
+        got = ec.load_gse151451_ranked(p, genes=["SolycA", "SolycB", "SolycC"])
+        assert got["genes"] == ["SolycA", "SolycB", "SolycC"]
+        assert got["depth"]["n_samples_total"] == 4
+        assert got["depth"]["n_samples_kept"] == 3
+        assert got["Z"].shape == (3, 3)
+
+
+class TestRetractionGuard:
+    def test_false_slasat1_claim_is_flagged(self):
+        res = check_retraction_guard("Solyc12g006820 is a SlASAT1 candidate.")
+        assert not res["ok"]
+        assert res["problems"][0]["line"] == 1
+
+    def test_negated_statements_pass(self):
+        for text in [
+            "Solyc12g006820 is NOT SlASAT1.",
+            "Solyc12g006820 != SlASAT1.",
+            "Solyc12g006820 was retracted as a SlASAT1 candidate.",
+            "Solyc12g006820 不是 SlASAT1 候选。",
+        ]:
+            assert check_retraction_guard(text)["ok"], text
+
+    def test_report_scan_integrates_guard(self):
+        assert not check_report_text(
+            "Solyc12g006820 is a SlASAT1 candidate.")["ok"]
