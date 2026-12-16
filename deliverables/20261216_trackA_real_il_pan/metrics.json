@@ -1,0 +1,26 @@
+{
+  "task_id": "TrackA_real_M82_LA0716_il_pan",
+  "project_id": "phytoanchor",
+  "harness": "antigravity",
+  "status": "DONE",
+  "headline": "Zero-DNA M82xLA0716 dual-parent pan-transcriptome beats both single parents (+2.15-2.32% over M82, +5.76-7.06% over LA0716), recovers ~2,100 expressed LA0716 PAVs/sample, and pinpoints S26F2149 chr10:64.11-66.78Mb homozygous BB (172 genes, la_frac=0.940) identically across both biological replicates.",
+  "decision_needed": "Confirm S26F2149 (chr10 BB) & S26F2148 (chr11/chr06 AB) against lab sample sheet; if matched, scale to all remaining MGI IL libraries.",
+  "key_metrics": {
+    "n_samples": 4,
+    "orthogroup_1to1_pairs": 19034,
+    "total_unified_genes": 56772,
+    "mean_gain_over_m82_pct": 2.22,
+    "mean_gain_over_la0716_pct": 6.37,
+    "la_pav_expressed_tpm1_range": [1993, 2128],
+    "s26f2149_bb_chr10_genes": 172,
+    "s26f2149_bb_chr10_la_frac": 0.9398,
+    "library_strandedness": "ISR (93.1-94.7%)"
+  },
+  "artifacts": [
+    "artifacts/mapping_comparison_3way.csv",
+    "artifacts/il_segments.tsv",
+    "artifacts/il_breakpoints.bed",
+    "artifacts/trackA_real_il_pan_summary.json",
+    "artifacts/il_unified_gene_tpm_sly_indexed.tsv"
+  ]
+}

@@ -159,8 +159,8 @@ if [ ! -s "$INDEX_DIR/info.json" ]; then
   if [ -n "${SALMON_INDEX:-}" ]; then
     die "SALMON_INDEX=$INDEX_DIR holds no info.json, so it is not a salmon index"
   fi
-  echo "[INDEX] building the dual-parent index (k=$KMER) from $(basename "$PAN_FA")"
-  "$SALMON" index -t "$PAN_FA" -i "$INDEX_DIR" -k "$KMER" -p "$THREADS" \
+  echo "[INDEX] building the dual-parent index (k=$KMER, --keepDuplicates) from $(basename "$PAN_FA")"
+  "$SALMON" index -t "$PAN_FA" -i "$INDEX_DIR" -k "$KMER" --keepDuplicates -p "$THREADS" \
     > "$OUT_DIR/logs/salmon_index.log" 2>&1 || die "salmon index failed, see $OUT_DIR/logs/salmon_index.log"
 fi
 

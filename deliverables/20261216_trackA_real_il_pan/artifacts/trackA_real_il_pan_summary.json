@@ -1,0 +1,519 @@
+{
+  "mapping_comparison": [
+    {
+      "sample_id": "S26F2148_rep1",
+      "m82_only_map_pct": 64.212,
+      "la0716_only_map_pct": 59.599,
+      "dual_pan_map_pct": 66.359,
+      "gain_over_m82_pct": 2.146,
+      "gain_over_la_pct": 6.76,
+      "lib_type": "ISR"
+    },
+    {
+      "sample_id": "S26F2148_rep2",
+      "m82_only_map_pct": 66.346,
+      "la0716_only_map_pct": 61.457,
+      "dual_pan_map_pct": 68.517,
+      "gain_over_m82_pct": 2.171,
+      "gain_over_la_pct": 7.06,
+      "lib_type": "ISR"
+    },
+    {
+      "sample_id": "S26F2149_rep1",
+      "m82_only_map_pct": 66.719,
+      "la0716_only_map_pct": 63.276,
+      "dual_pan_map_pct": 69.035,
+      "gain_over_m82_pct": 2.316,
+      "gain_over_la_pct": 5.759,
+      "lib_type": "ISR"
+    },
+    {
+      "sample_id": "S26F2149_rep2",
+      "m82_only_map_pct": 64.951,
+      "la0716_only_map_pct": 61.283,
+      "dual_pan_map_pct": 67.198,
+      "gain_over_m82_pct": 2.247,
+      "gain_over_la_pct": 5.915,
+      "lib_type": "ISR"
+    }
+  ],
+  "pav_expression_recovery": {
+    "S26F2148_rep1": {
+      "la_pav_tpm1": 2128,
+      "m82_pav_tpm1": 4550,
+      "la_pav_tpm10": 748,
+      "m82_pav_tpm10": 2286
+    },
+    "S26F2148_rep2": {
+      "la_pav_tpm1": 1993,
+      "m82_pav_tpm1": 4306,
+      "la_pav_tpm10": 686,
+      "m82_pav_tpm10": 2033
+    },
+    "S26F2149_rep1": {
+      "la_pav_tpm1": 2126,
+      "m82_pav_tpm1": 4577,
+      "la_pav_tpm10": 772,
+      "m82_pav_tpm10": 2306
+    },
+    "S26F2149_rep2": {
+      "la_pav_tpm1": 2101,
+      "m82_pav_tpm1": 4443,
+      "la_pav_tpm10": 763,
+      "m82_pav_tpm10": 2169
+    }
+  },
+  "build_summary": {
+    "m82_genes": 35514,
+    "la0716_genes": 40292,
+    "orthogroup_pairs": 19034,
+    "pairs_by_tier": {
+      "HIGH": 15381,
+      "MEDIUM": 3653
+    },
+    "m82_pav": 16480,
+    "la0716_pav": 21258,
+    "transcripts_in_index": 75806,
+    "genes_in_index": 56772,
+    "pairs_without_coordinates": 0,
+    "pairs_unresolvable_for_allelic_ratio": 128,
+    "transcripts_with_duplicated_sequence": 745,
+    "pav_m82_with_coordinates": 0,
+    "m82_genes_with_sly_id": 22052,
+    "lengths_not_multiple_of_three": 0,
+    "pairs_skipped_by_tier": {},
+    "pairs_reduced_to_pav": 0,
+    "cds_below_min_length": 0,
+    "parameters": {
+      "tiers": [
+        "HIGH",
+        "MEDIUM"
+      ],
+      "min_cds_bp": 90,
+      "id_regex": "^(\\S+)",
+      "skip_missing": false,
+      "drop_short": false
+    },
+    "inputs": {
+      "m82_cds": "M82.cds.fa",
+      "la_cds": "LA0716.cds.fa",
+      "ortho": "m82_la0716_ortho.tsv",
+      "sly_map": "m82_to_solyc.tsv"
+    },
+    "outputs": {
+      "fasta": {
+        "path": "m82_la0716_pantranscriptome.fa",
+        "sha256": "fa1ab7362c7349c81782e64da3ef7c15873e009f643779388c056d2030d47000"
+      },
+      "map": {
+        "path": "pantranscriptome_index_map.tsv",
+        "sha256": "c9bcd8fda86ff23b53fc6e74ab6d801c8acf75cdc7902fa27af7ae1b5fedec5f"
+      }
+    }
+  },
+  "introgression_summary": {
+    "parameters": {
+      "min_reads": 10,
+      "min_genes": 5,
+      "aa_max": 0.15,
+      "bb_min": 0.85,
+      "switch_rate": 0.01,
+      "emission_error": 0.05
+    },
+    "state_definitions": {
+      "AA": "la_frac <= 0.15",
+      "AB": "0.15 < la_frac < 0.85",
+      "BB": "la_frac >= 0.85"
+    },
+    "n_samples": 4,
+    "n_orthogroups": 56772,
+    "n_ortholog_pairs": 19034,
+    "n_pav_m82": 16480,
+    "n_pav_la0716": 21258,
+    "n_ratio_rows": 45637,
+    "sly_bridge": {
+      "n_orthogroups_with_sly_id": 22052,
+      "n_sly_ids": 22052,
+      "n_sly_ids_summing_several_orthogroups": 0,
+      "sly_indexed_matrix_written": true
+    },
+    "max_abs_column_sum_deviation_from_1e6": 7.800396997481585e-05,
+    "samples": {
+      "S26F2148_rep1": {
+        "group": "S26F2148",
+        "replicate": "1",
+        "n_orthogroups_with_reads": 22530,
+        "n_ratio_genes": 11446,
+        "n_callable_genes": 11398,
+        "n_segments": 23,
+        "segments_by_state": {
+          "AA": 16,
+          "AB": 7,
+          "BB": 0
+        },
+        "callable_genes_by_state": {
+          "AA": 11118,
+          "AB": 280,
+          "BB": 0
+        },
+        "callable_genes_in_called_segments": 11398,
+        "span_of_callable_genes_bp": 803612145,
+        "bp_by_state": {
+          "AA": 790299807,
+          "AB": 12684911,
+          "BB": 0
+        },
+        "chromosomes_below_min_genes": [],
+        "introgressed_segments": [
+          {
+            "m82_chr": "chr01",
+            "m82_start": 33236275,
+            "m82_end": 40354335,
+            "state": "AB",
+            "n_genes": 8,
+            "mean_la_frac": 0.28369622542567463
+          },
+          {
+            "m82_chr": "chr02",
+            "m82_start": 44720970,
+            "m82_end": 44817306,
+            "state": "AB",
+            "n_genes": 7,
+            "mean_la_frac": 0.25295735273261916
+          },
+          {
+            "m82_chr": "chr03",
+            "m82_start": 52950429,
+            "m82_end": 53483715,
+            "state": "AB",
+            "n_genes": 11,
+            "mean_la_frac": 0.2788963360108904
+          },
+          {
+            "m82_chr": "chr06",
+            "m82_start": 586388,
+            "m82_end": 2060833,
+            "state": "AB",
+            "n_genes": 57,
+            "mean_la_frac": 0.4007023097008918
+          },
+          {
+            "m82_chr": "chr06",
+            "m82_start": 45617544,
+            "m82_end": 45700880,
+            "state": "AB",
+            "n_genes": 6,
+            "mean_la_frac": 0.39384520382395377
+          },
+          {
+            "m82_chr": "chr07",
+            "m82_start": 68954282,
+            "m82_end": 69007777,
+            "state": "AB",
+            "n_genes": 5,
+            "mean_la_frac": 0.423745858383768
+          },
+          {
+            "m82_chr": "chr11",
+            "m82_start": 56844621,
+            "m82_end": 60170567,
+            "state": "AB",
+            "n_genes": 186,
+            "mean_la_frac": 0.43018280197930275
+          }
+        ],
+        "frac_callable_genes_AB": 0.024566,
+        "frac_span_bp_AB": 0.015785,
+        "frac_callable_genes_BB": 0.0,
+        "frac_span_bp_BB": 0.0
+      },
+      "S26F2148_rep2": {
+        "group": "S26F2148",
+        "replicate": "2",
+        "n_orthogroups_with_reads": 21851,
+        "n_ratio_genes": 11203,
+        "n_callable_genes": 11156,
+        "n_segments": 28,
+        "segments_by_state": {
+          "AA": 19,
+          "AB": 9,
+          "BB": 0
+        },
+        "callable_genes_by_state": {
+          "AA": 10868,
+          "AB": 288,
+          "BB": 0
+        },
+        "callable_genes_in_called_segments": 11156,
+        "span_of_callable_genes_bp": 804326374,
+        "bp_by_state": {
+          "AA": 778044757,
+          "AB": 23614090,
+          "BB": 0
+        },
+        "chromosomes_below_min_genes": [],
+        "introgressed_segments": [
+          {
+            "m82_chr": "chr02",
+            "m82_start": 44720970,
+            "m82_end": 44817306,
+            "state": "AB",
+            "n_genes": 7,
+            "mean_la_frac": 0.2563062111681203
+          },
+          {
+            "m82_chr": "chr03",
+            "m82_start": 52950429,
+            "m82_end": 53483715,
+            "state": "AB",
+            "n_genes": 9,
+            "mean_la_frac": 0.38909598709885107
+          },
+          {
+            "m82_chr": "chr06",
+            "m82_start": 586388,
+            "m82_end": 2066041,
+            "state": "AB",
+            "n_genes": 60,
+            "mean_la_frac": 0.4675219378234084
+          },
+          {
+            "m82_chr": "chr06",
+            "m82_start": 30445870,
+            "m82_end": 33689949,
+            "state": "AB",
+            "n_genes": 5,
+            "mean_la_frac": 0.3752382260665996
+          },
+          {
+            "m82_chr": "chr06",
+            "m82_start": 45617544,
+            "m82_end": 45700880,
+            "state": "AB",
+            "n_genes": 6,
+            "mean_la_frac": 0.419558606058815
+          },
+          {
+            "m82_chr": "chr10",
+            "m82_start": 39700971,
+            "m82_end": 40902174,
+            "state": "AB",
+            "n_genes": 8,
+            "mean_la_frac": 0.33796354020862995
+          },
+          {
+            "m82_chr": "chr11",
+            "m82_start": 6551736,
+            "m82_end": 6868783,
+            "state": "AB",
+            "n_genes": 6,
+            "mean_la_frac": 0.2960219149241171
+          },
+          {
+            "m82_chr": "chr11",
+            "m82_start": 56844621,
+            "m82_end": 60167071,
+            "state": "AB",
+            "n_genes": 177,
+            "mean_la_frac": 0.5286312007439401
+          },
+          {
+            "m82_chr": "chr12",
+            "m82_start": 15014528,
+            "m82_end": 28351219,
+            "state": "AB",
+            "n_genes": 10,
+            "mean_la_frac": 0.24411996402530045
+          }
+        ],
+        "frac_callable_genes_AB": 0.025816,
+        "frac_span_bp_AB": 0.029359,
+        "frac_callable_genes_BB": 0.0,
+        "frac_span_bp_BB": 0.0
+      },
+      "S26F2149_rep1": {
+        "group": "S26F2149",
+        "replicate": "1",
+        "n_orthogroups_with_reads": 22611,
+        "n_ratio_genes": 11560,
+        "n_callable_genes": 11513,
+        "n_segments": 26,
+        "segments_by_state": {
+          "AA": 18,
+          "AB": 7,
+          "BB": 1
+        },
+        "callable_genes_by_state": {
+          "AA": 11295,
+          "AB": 46,
+          "BB": 172
+        },
+        "callable_genes_in_called_segments": 11513,
+        "span_of_callable_genes_bp": 804314852,
+        "bp_by_state": {
+          "AA": 794031403,
+          "AB": 6327150,
+          "BB": 2671620
+        },
+        "chromosomes_below_min_genes": [],
+        "introgressed_segments": [
+          {
+            "m82_chr": "chr02",
+            "m82_start": 54561359,
+            "m82_end": 54632960,
+            "state": "AB",
+            "n_genes": 6,
+            "mean_la_frac": 0.27504691631903583
+          },
+          {
+            "m82_chr": "chr03",
+            "m82_start": 52950429,
+            "m82_end": 53483715,
+            "state": "AB",
+            "n_genes": 10,
+            "mean_la_frac": 0.3538863641860437
+          },
+          {
+            "m82_chr": "chr05",
+            "m82_start": 57757361,
+            "m82_end": 60563690,
+            "state": "AB",
+            "n_genes": 8,
+            "mean_la_frac": 0.26555948399979107
+          },
+          {
+            "m82_chr": "chr07",
+            "m82_start": 46274523,
+            "m82_end": 48281422,
+            "state": "AB",
+            "n_genes": 7,
+            "mean_la_frac": 0.32776246026490324
+          },
+          {
+            "m82_chr": "chr07",
+            "m82_start": 68954282,
+            "m82_end": 69007777,
+            "state": "AB",
+            "n_genes": 5,
+            "mean_la_frac": 0.2569262609412511
+          },
+          {
+            "m82_chr": "chr10",
+            "m82_start": 2593458,
+            "m82_end": 2673962,
+            "state": "AB",
+            "n_genes": 5,
+            "mean_la_frac": 0.3006296174204466
+          },
+          {
+            "m82_chr": "chr10",
+            "m82_start": 39700971,
+            "m82_end": 40476000,
+            "state": "AB",
+            "n_genes": 5,
+            "mean_la_frac": 0.30554144870255173
+          },
+          {
+            "m82_chr": "chr10",
+            "m82_start": 64107954,
+            "m82_end": 66779573,
+            "state": "BB",
+            "n_genes": 172,
+            "mean_la_frac": 0.9391256321378503
+          }
+        ],
+        "frac_callable_genes_AB": 0.003995,
+        "frac_span_bp_AB": 0.007867,
+        "frac_callable_genes_BB": 0.01494,
+        "frac_span_bp_BB": 0.003322
+      },
+      "S26F2149_rep2": {
+        "group": "S26F2149",
+        "replicate": "2",
+        "n_orthogroups_with_reads": 22323,
+        "n_ratio_genes": 11428,
+        "n_callable_genes": 11380,
+        "n_segments": 22,
+        "segments_by_state": {
+          "AA": 16,
+          "AB": 5,
+          "BB": 1
+        },
+        "callable_genes_by_state": {
+          "AA": 11175,
+          "AB": 33,
+          "BB": 172
+        },
+        "callable_genes_in_called_segments": 11380,
+        "span_of_callable_genes_bp": 803596297,
+        "bp_by_state": {
+          "AA": 796745801,
+          "AB": 3205333,
+          "BB": 2671620
+        },
+        "chromosomes_below_min_genes": [],
+        "introgressed_segments": [
+          {
+            "m82_chr": "chr03",
+            "m82_start": 742110,
+            "m82_end": 848877,
+            "state": "AB",
+            "n_genes": 6,
+            "mean_la_frac": 0.5311212417382928
+          },
+          {
+            "m82_chr": "chr05",
+            "m82_start": 55310309,
+            "m82_end": 57820769,
+            "state": "AB",
+            "n_genes": 6,
+            "mean_la_frac": 0.31327865935762383
+          },
+          {
+            "m82_chr": "chr07",
+            "m82_start": 68954282,
+            "m82_end": 69007777,
+            "state": "AB",
+            "n_genes": 5,
+            "mean_la_frac": 0.3788522095098114
+          },
+          {
+            "m82_chr": "chr10",
+            "m82_start": 2620070,
+            "m82_end": 2762543,
+            "state": "AB",
+            "n_genes": 7,
+            "mean_la_frac": 0.30302369917982225
+          },
+          {
+            "m82_chr": "chr10",
+            "m82_start": 64107954,
+            "m82_end": 66779573,
+            "state": "BB",
+            "n_genes": 172,
+            "mean_la_frac": 0.9404528215551152
+          },
+          {
+            "m82_chr": "chr11",
+            "m82_start": 6476650,
+            "m82_end": 6868783,
+            "state": "AB",
+            "n_genes": 9,
+            "mean_la_frac": 0.28951424717272606
+          }
+        ],
+        "frac_callable_genes_AB": 0.0029,
+        "frac_span_bp_AB": 0.003989,
+        "frac_callable_genes_BB": 0.015114,
+        "frac_span_bp_BB": 0.003325
+      }
+    },
+    "outputs": [
+      "il_unified_gene_tpm.tsv",
+      "il_unified_gene_tpm_sly_indexed.tsv",
+      "il_allelic_ratio_by_gene.tsv",
+      "il_segments.tsv",
+      "il_breakpoints.bed"
+    ]
+  }
+}

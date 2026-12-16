@@ -1,0 +1,48 @@
+{
+  "m82_genes": 35514,
+  "la0716_genes": 40292,
+  "orthogroup_pairs": 19034,
+  "pairs_by_tier": {
+    "HIGH": 15381,
+    "MEDIUM": 3653
+  },
+  "m82_pav": 16480,
+  "la0716_pav": 21258,
+  "transcripts_in_index": 75806,
+  "genes_in_index": 56772,
+  "pairs_without_coordinates": 0,
+  "pairs_unresolvable_for_allelic_ratio": 128,
+  "transcripts_with_duplicated_sequence": 745,
+  "pav_m82_with_coordinates": 0,
+  "m82_genes_with_sly_id": 22052,
+  "lengths_not_multiple_of_three": 0,
+  "pairs_skipped_by_tier": {},
+  "pairs_reduced_to_pav": 0,
+  "cds_below_min_length": 0,
+  "parameters": {
+    "tiers": [
+      "HIGH",
+      "MEDIUM"
+    ],
+    "min_cds_bp": 90,
+    "id_regex": "^(\\S+)",
+    "skip_missing": false,
+    "drop_short": false
+  },
+  "inputs": {
+    "m82_cds": "M82.cds.fa",
+    "la_cds": "LA0716.cds.fa",
+    "ortho": "m82_la0716_ortho.tsv",
+    "sly_map": "m82_to_solyc.tsv"
+  },
+  "outputs": {
+    "fasta": {
+      "path": "m82_la0716_pantranscriptome.fa",
+      "sha256": "fa1ab7362c7349c81782e64da3ef7c15873e009f643779388c056d2030d47000"
+    },
+    "map": {
+      "path": "pantranscriptome_index_map.tsv",
+      "sha256": "c9bcd8fda86ff23b53fc6e74ab6d801c8acf75cdc7902fa27af7ae1b5fedec5f"
+    }
+  }
+}

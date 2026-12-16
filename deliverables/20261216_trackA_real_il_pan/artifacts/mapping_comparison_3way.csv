@@ -1,0 +1,5 @@
+sample_id,m82_only_map_pct,la0716_only_map_pct,dual_pan_map_pct,gain_over_m82_pct,gain_over_la_pct,lib_type
+S26F2148_rep1,64.212,59.599,66.359,2.146,6.76,ISR
+S26F2148_rep2,66.346,61.457,68.517,2.171,7.06,ISR
+S26F2149_rep1,66.719,63.276,69.035,2.316,5.759,ISR
+S26F2149_rep2,64.951,61.283,67.198,2.247,5.915,ISR

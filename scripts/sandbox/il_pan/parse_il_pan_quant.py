@@ -375,9 +375,11 @@ def check_strandedness(quant_dir: Path) -> dict:
     mapping bias behind that choice agrees with it (about 0 or 1 for a stranded library,
     about 0.5 for an unstranded one)."""
     quant_dir = Path(quant_dir)
-    counts_path = quant_dir / "aux_info" / "lib_format_counts.json"
+    counts_path = quant_dir / "lib_format_counts.json"
     if not counts_path.is_file():
-        raise QuantError(f"{quant_dir}: aux_info/lib_format_counts.json not found; not a salmon output "
+        counts_path = quant_dir / "aux_info" / "lib_format_counts.json"
+    if not counts_path.is_file():
+        raise QuantError(f"{quant_dir}: lib_format_counts.json not found (checked root and aux_info/); not a salmon output "
                          "directory?")
     data = json.loads(counts_path.read_text(encoding="utf-8"))
     nested = data.get("counts") if isinstance(data.get("counts"), dict) else {}
