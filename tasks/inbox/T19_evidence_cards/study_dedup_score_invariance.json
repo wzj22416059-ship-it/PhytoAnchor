@@ -1,0 +1,427 @@
+{
+  "task": "T19 study-dedup M3/LOSO score invariance under metadata row shuffles",
+  "n_shuffles": 10,
+  "n_genes_m3_subset": 400,
+  "n_pairs_m3": 198,
+  "n_samples": 260,
+  "base_m3_signature_sha256": "0ec578eca9b389b1fc21fdd8bb6c0ce50898f3e0b6b1832d8b7da89aa82ed751",
+  "base_fold_partition_sha256": "5249d8b4b9feb663af5cf53cb6394ad309404886c100ef75736063fcb28f797a",
+  "all_mapping_equal": true,
+  "all_m3_equal": true,
+  "all_m3_used_equal": true,
+  "all_fold_partition_equal": true,
+  "fold_partition_detail": [
+    {
+      "study": "GSE102374",
+      "scorable": false,
+      "n_test": 2
+    },
+    {
+      "study": "GSE106337",
+      "scorable": false,
+      "n_test": 2
+    },
+    {
+      "study": "GSE109672",
+      "scorable": false,
+      "n_test": 2
+    },
+    {
+      "study": "GSE109772",
+      "scorable": false,
+      "n_test": 2
+    },
+    {
+      "study": "GSE117185",
+      "scorable": true,
+      "n_test": 4
+    },
+    {
+      "study": "GSE117733",
+      "scorable": false,
+      "n_test": 1
+    },
+    {
+      "study": "GSE117766",
+      "scorable": false,
+      "n_test": 6
+    },
+    {
+      "study": "GSE119493",
+      "scorable": false,
+      "n_test": 2
+    },
+    {
+      "study": "GSE125558",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE126372",
+      "scorable": true,
+      "n_test": 7
+    },
+    {
+      "study": "GSE128739",
+      "scorable": false,
+      "n_test": 2
+    },
+    {
+      "study": "GSE132280",
+      "scorable": false,
+      "n_test": 2
+    },
+    {
+      "study": "GSE137303",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE140537",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE142713",
+      "scorable": false,
+      "n_test": 2
+    },
+    {
+      "study": "GSE143999",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE148353",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE148526",
+      "scorable": false,
+      "n_test": 2
+    },
+    {
+      "study": "GSE148530",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE151277",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE153345",
+      "scorable": false,
+      "n_test": 2
+    },
+    {
+      "study": "GSE160971",
+      "scorable": false,
+      "n_test": 2
+    },
+    {
+      "study": "GSE161505",
+      "scorable": false,
+      "n_test": 2
+    },
+    {
+      "study": "GSE163914",
+      "scorable": false,
+      "n_test": 2
+    },
+    {
+      "study": "GSE164382",
+      "scorable": false,
+      "n_test": 2
+    },
+    {
+      "study": "GSE165807",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE167407",
+      "scorable": true,
+      "n_test": 4
+    },
+    {
+      "study": "GSE174607",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE185583",
+      "scorable": false,
+      "n_test": 2
+    },
+    {
+      "study": "GSE185629",
+      "scorable": false,
+      "n_test": 1
+    },
+    {
+      "study": "GSE186754",
+      "scorable": true,
+      "n_test": 4
+    },
+    {
+      "study": "GSE195546",
+      "scorable": true,
+      "n_test": 4
+    },
+    {
+      "study": "GSE196887",
+      "scorable": true,
+      "n_test": 4
+    },
+    {
+      "study": "GSE196951",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE200978",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE201432",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE206365",
+      "scorable": false,
+      "n_test": 15
+    },
+    {
+      "study": "GSE210589",
+      "scorable": false,
+      "n_test": 6
+    },
+    {
+      "study": "GSE215074",
+      "scorable": false,
+      "n_test": 6
+    },
+    {
+      "study": "GSE217631",
+      "scorable": true,
+      "n_test": 4
+    },
+    {
+      "study": "GSE220056",
+      "scorable": true,
+      "n_test": 4
+    },
+    {
+      "study": "GSE232676",
+      "scorable": true,
+      "n_test": 8
+    },
+    {
+      "study": "GSE235023",
+      "scorable": true,
+      "n_test": 4
+    },
+    {
+      "study": "GSE245512",
+      "scorable": true,
+      "n_test": 4
+    },
+    {
+      "study": "GSE245759",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE246016",
+      "scorable": false,
+      "n_test": 6
+    },
+    {
+      "study": "GSE255611",
+      "scorable": false,
+      "n_test": 12
+    },
+    {
+      "study": "GSE261229",
+      "scorable": false,
+      "n_test": 6
+    },
+    {
+      "study": "GSE264066",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE267088",
+      "scorable": true,
+      "n_test": 4
+    },
+    {
+      "study": "GSE273944",
+      "scorable": true,
+      "n_test": 8
+    },
+    {
+      "study": "GSE294808",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE303938",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE320482",
+      "scorable": true,
+      "n_test": 4
+    },
+    {
+      "study": "GSE341900",
+      "scorable": true,
+      "n_test": 4
+    },
+    {
+      "study": "GSE49289",
+      "scorable": false,
+      "n_test": 6
+    },
+    {
+      "study": "GSE56610",
+      "scorable": true,
+      "n_test": 2
+    },
+    {
+      "study": "GSE64087",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE65242",
+      "scorable": false,
+      "n_test": 6
+    },
+    {
+      "study": "GSE68500",
+      "scorable": true,
+      "n_test": 3
+    },
+    {
+      "study": "GSE73300",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE85859",
+      "scorable": false,
+      "n_test": 4
+    },
+    {
+      "study": "GSE90747",
+      "scorable": false,
+      "n_test": 1
+    },
+    {
+      "study": "GSE97697",
+      "scorable": false,
+      "n_test": 6
+    }
+  ],
+  "per_shuffle": [
+    {
+      "shuffle": 0,
+      "mapping_equal": true,
+      "m3_equal": true,
+      "m3_used_equal": true,
+      "m3_hash": "0ec578eca9b389b1fc21fdd8bb6c0ce50898f3e0b6b1832d8b7da89aa82ed751",
+      "fold_partition_equal": true,
+      "fold_hash": "5249d8b4b9feb663af5cf53cb6394ad309404886c100ef75736063fcb28f797a"
+    },
+    {
+      "shuffle": 1,
+      "mapping_equal": true,
+      "m3_equal": true,
+      "m3_used_equal": true,
+      "m3_hash": "0ec578eca9b389b1fc21fdd8bb6c0ce50898f3e0b6b1832d8b7da89aa82ed751",
+      "fold_partition_equal": true,
+      "fold_hash": "5249d8b4b9feb663af5cf53cb6394ad309404886c100ef75736063fcb28f797a"
+    },
+    {
+      "shuffle": 2,
+      "mapping_equal": true,
+      "m3_equal": true,
+      "m3_used_equal": true,
+      "m3_hash": "0ec578eca9b389b1fc21fdd8bb6c0ce50898f3e0b6b1832d8b7da89aa82ed751",
+      "fold_partition_equal": true,
+      "fold_hash": "5249d8b4b9feb663af5cf53cb6394ad309404886c100ef75736063fcb28f797a"
+    },
+    {
+      "shuffle": 3,
+      "mapping_equal": true,
+      "m3_equal": true,
+      "m3_used_equal": true,
+      "m3_hash": "0ec578eca9b389b1fc21fdd8bb6c0ce50898f3e0b6b1832d8b7da89aa82ed751",
+      "fold_partition_equal": true,
+      "fold_hash": "5249d8b4b9feb663af5cf53cb6394ad309404886c100ef75736063fcb28f797a"
+    },
+    {
+      "shuffle": 4,
+      "mapping_equal": true,
+      "m3_equal": true,
+      "m3_used_equal": true,
+      "m3_hash": "0ec578eca9b389b1fc21fdd8bb6c0ce50898f3e0b6b1832d8b7da89aa82ed751",
+      "fold_partition_equal": true,
+      "fold_hash": "5249d8b4b9feb663af5cf53cb6394ad309404886c100ef75736063fcb28f797a"
+    },
+    {
+      "shuffle": 5,
+      "mapping_equal": true,
+      "m3_equal": true,
+      "m3_used_equal": true,
+      "m3_hash": "0ec578eca9b389b1fc21fdd8bb6c0ce50898f3e0b6b1832d8b7da89aa82ed751",
+      "fold_partition_equal": true,
+      "fold_hash": "5249d8b4b9feb663af5cf53cb6394ad309404886c100ef75736063fcb28f797a"
+    },
+    {
+      "shuffle": 6,
+      "mapping_equal": true,
+      "m3_equal": true,
+      "m3_used_equal": true,
+      "m3_hash": "0ec578eca9b389b1fc21fdd8bb6c0ce50898f3e0b6b1832d8b7da89aa82ed751",
+      "fold_partition_equal": true,
+      "fold_hash": "5249d8b4b9feb663af5cf53cb6394ad309404886c100ef75736063fcb28f797a"
+    },
+    {
+      "shuffle": 7,
+      "mapping_equal": true,
+      "m3_equal": true,
+      "m3_used_equal": true,
+      "m3_hash": "0ec578eca9b389b1fc21fdd8bb6c0ce50898f3e0b6b1832d8b7da89aa82ed751",
+      "fold_partition_equal": true,
+      "fold_hash": "5249d8b4b9feb663af5cf53cb6394ad309404886c100ef75736063fcb28f797a"
+    },
+    {
+      "shuffle": 8,
+      "mapping_equal": true,
+      "m3_equal": true,
+      "m3_used_equal": true,
+      "m3_hash": "0ec578eca9b389b1fc21fdd8bb6c0ce50898f3e0b6b1832d8b7da89aa82ed751",
+      "fold_partition_equal": true,
+      "fold_hash": "5249d8b4b9feb663af5cf53cb6394ad309404886c100ef75736063fcb28f797a"
+    },
+    {
+      "shuffle": 9,
+      "mapping_equal": true,
+      "m3_equal": true,
+      "m3_used_equal": true,
+      "m3_hash": "0ec578eca9b389b1fc21fdd8bb6c0ce50898f3e0b6b1832d8b7da89aa82ed751",
+      "fold_partition_equal": true,
+      "fold_hash": "5249d8b4b9feb663af5cf53cb6394ad309404886c100ef75736063fcb28f797a"
+    }
+  ]
+}

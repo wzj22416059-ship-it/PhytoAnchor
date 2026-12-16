@@ -1,0 +1,83 @@
+{
+  "n_shuffles": 10,
+  "seed": 20261216,
+  "n_samples": 260,
+  "n_canonical_studies": 64,
+  "fingerprint": "e9e2060f2babab5ad70f12647b721ae03c14e429a706d09c87a52b7a0b25f447",
+  "partition_fingerprint": "76c51fa40865605ace047f28b99be51f1b305f746196f99f6733b91843daf0e8",
+  "identical_mapping": true,
+  "identical_study_count": true,
+  "identical_partition": true,
+  "per_shuffle": [
+    {
+      "shuffle": 0,
+      "fingerprint": "e9e2060f2babab5ad70f12647b721ae03c14e429a706d09c87a52b7a0b25f447",
+      "n_studies": 64,
+      "mapping_equal": true,
+      "partition_equal": true
+    },
+    {
+      "shuffle": 1,
+      "fingerprint": "e9e2060f2babab5ad70f12647b721ae03c14e429a706d09c87a52b7a0b25f447",
+      "n_studies": 64,
+      "mapping_equal": true,
+      "partition_equal": true
+    },
+    {
+      "shuffle": 2,
+      "fingerprint": "e9e2060f2babab5ad70f12647b721ae03c14e429a706d09c87a52b7a0b25f447",
+      "n_studies": 64,
+      "mapping_equal": true,
+      "partition_equal": true
+    },
+    {
+      "shuffle": 3,
+      "fingerprint": "e9e2060f2babab5ad70f12647b721ae03c14e429a706d09c87a52b7a0b25f447",
+      "n_studies": 64,
+      "mapping_equal": true,
+      "partition_equal": true
+    },
+    {
+      "shuffle": 4,
+      "fingerprint": "e9e2060f2babab5ad70f12647b721ae03c14e429a706d09c87a52b7a0b25f447",
+      "n_studies": 64,
+      "mapping_equal": true,
+      "partition_equal": true
+    },
+    {
+      "shuffle": 5,
+      "fingerprint": "e9e2060f2babab5ad70f12647b721ae03c14e429a706d09c87a52b7a0b25f447",
+      "n_studies": 64,
+      "mapping_equal": true,
+      "partition_equal": true
+    },
+    {
+      "shuffle": 6,
+      "fingerprint": "e9e2060f2babab5ad70f12647b721ae03c14e429a706d09c87a52b7a0b25f447",
+      "n_studies": 64,
+      "mapping_equal": true,
+      "partition_equal": true
+    },
+    {
+      "shuffle": 7,
+      "fingerprint": "e9e2060f2babab5ad70f12647b721ae03c14e429a706d09c87a52b7a0b25f447",
+      "n_studies": 64,
+      "mapping_equal": true,
+      "partition_equal": true
+    },
+    {
+      "shuffle": 8,
+      "fingerprint": "e9e2060f2babab5ad70f12647b721ae03c14e429a706d09c87a52b7a0b25f447",
+      "n_studies": 64,
+      "mapping_equal": true,
+      "partition_equal": true
+    },
+    {
+      "shuffle": 9,
+      "fingerprint": "e9e2060f2babab5ad70f12647b721ae03c14e429a706d09c87a52b7a0b25f447",
+      "n_studies": 64,
+      "mapping_equal": true,
+      "partition_equal": true
+    }
+  ]
+}

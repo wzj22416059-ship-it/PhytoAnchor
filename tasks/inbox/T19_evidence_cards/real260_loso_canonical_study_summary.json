@@ -1,0 +1,65 @@
+{
+  "task": "T19 canonical-study zero-leakage tissue_v2 LOSO",
+  "study_source": "deterministic connected-component canonical studies (study_dedup.py)",
+  "n_genes_total": 33950,
+  "n_samples_total": 260,
+  "n_studies_total": 64,
+  "n_multi_tissue_studies": 17,
+  "multi_tissue_studies": [
+    "GSE117185",
+    "GSE126372",
+    "GSE167407",
+    "GSE186754",
+    "GSE195546",
+    "GSE196887",
+    "GSE217631",
+    "GSE220056",
+    "GSE232676",
+    "GSE235023",
+    "GSE245512",
+    "GSE267088",
+    "GSE273944",
+    "GSE320482",
+    "GSE341900",
+    "GSE56610",
+    "GSE68500"
+  ],
+  "n_samples_in_multi_tissue_studies": 76,
+  "tissue_v2_counts": {
+    "leaf": 132,
+    "fruit": 42,
+    "stem/shoot": 28,
+    "root": 24,
+    "flower/anther": 22,
+    "meristem": 6,
+    "seed/embryo": 6
+  },
+  "feature_selection": "in-fold: training samples only; expression TPM>=1 in >=10 training samples, then top variance (raw TPM)",
+  "feature_sizes": [
+    200,
+    2000
+  ],
+  "group_means_by_n_features": {
+    "200": {
+      "A": {
+        "balanced_accuracy_mean": 0.8235,
+        "macro_f1_mean": 0.7607
+      },
+      "B": {
+        "balanced_accuracy_mean": 0.7418,
+        "macro_f1_mean": 0.6521
+      }
+    },
+    "2000": {
+      "A": {
+        "balanced_accuracy_mean": 0.8235,
+        "macro_f1_mean": 0.7605
+      },
+      "B": {
+        "balanced_accuracy_mean": 0.7908,
+        "macro_f1_mean": 0.7002
+      }
+    }
+  },
+  "runtime_seconds": 22.0
+}

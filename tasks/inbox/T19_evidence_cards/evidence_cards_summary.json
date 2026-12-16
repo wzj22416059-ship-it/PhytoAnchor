@@ -1,0 +1,44 @@
+{
+  "top": 50,
+  "files": {
+    "carotenoid_ripening_LCYE_PSY1_RIN": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\PhytoAnchor\\tasks\\inbox\\T19_evidence_cards\\lcye_psy1_rin_evidence_cards.csv",
+    "acylsugar_ASAT": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\PhytoAnchor\\tasks\\inbox\\T19_evidence_cards\\asat_evidence_cards.csv"
+  },
+  "bait_stats": {
+    "carotenoid_ripening_LCYE_PSY1_RIN:LCYE": {
+      "n_rows": 50,
+      "n_ok": 50,
+      "n_valid_studies_max": 43
+    },
+    "carotenoid_ripening_LCYE_PSY1_RIN:PSY1": {
+      "n_rows": 50,
+      "n_ok": 50,
+      "n_valid_studies_max": 44
+    },
+    "carotenoid_ripening_LCYE_PSY1_RIN:RIN": {
+      "n_rows": 50,
+      "n_ok": 50,
+      "n_valid_studies_max": 26
+    },
+    "acylsugar_ASAT:ASAT2": {
+      "n_rows": 50,
+      "n_ok": 50,
+      "n_valid_studies_max": 35
+    },
+    "acylsugar_ASAT:ASAT3": {
+      "n_rows": 50,
+      "n_ok": 50,
+      "n_valid_studies_max": 11
+    },
+    "acylsugar_ASAT:ASAT4": {
+      "n_rows": 50,
+      "n_ok": 50,
+      "n_valid_studies_max": 15
+    },
+    "acylsugar_ASAT:Solyc12g006820": {
+      "n_rows": 50,
+      "n_ok": 50,
+      "n_valid_studies_max": 12
+    }
+  }
+}

@@ -1,5 +1,11 @@
 #!/usr/bin/env python
-"""T18 v2 zero-leakage tissue_v2 leave-one-study-out (LOSO) on the 260-sample AWS matrix.
+"""T19 canonical-study zero-leakage tissue_v2 leave-one-study-out (LOSO).
+
+The original T18 LOSO used the first canonical metadata row per GSM, which is
+ambiguous for the 35 GSMs that belong to multiple overlapping GSE series.  This
+version uses the deterministic connected-component study ids from
+``study_dedup.py`` (64 canonical studies); the M3/LOSO grouping is therefore
+independent of metadata row order.
 
 Fixes two T15 issues called out by the red-team audit:
 
@@ -36,6 +42,7 @@ from scripts.sandbox.coexpr.coexpr_engine import (  # noqa: E402
     load_expression,
     load_metadata,
 )
+from scripts.sandbox.coexpr.study_dedup import attach_canonical_studies  # noqa: E402
 from scripts.sandbox.norm_bench.evaluate import _classifier, _macro_f1  # noqa: E402
 from scripts.sandbox.norm_bench.methods_a import (  # noqa: E402
     RawLog2TPM, TSPRank, UPCApprox, YuGene,
@@ -47,7 +54,8 @@ from scripts.sandbox.norm_bench.methods_b import (  # noqa: E402
 TPM = REPO_ROOT / "data" / "pilot_260" / "tomato_full_tpm_matrix.tsv.gz"
 QC = REPO_ROOT / "data" / "pilot_260" / "tomato_full_qc_fingerprints.csv"
 CANON = REPO_ROOT / "data" / "canonical" / "tomato_samples_clean.csv"
-OUT = REPO_ROOT / "tasks" / "inbox" / "T18_joint_767_coexpr"
+MANIFEST = REPO_ROOT / "data" / "manifests" / "tomato_pilot_284_srr_resolved.csv"
+OUT = REPO_ROOT / "tasks" / "inbox" / "T19_evidence_cards"
 
 METHODS = {
     "A": {"raw_log2": RawLog2TPM, "yugene": YuGene, "upc_approx": UPCApprox,
@@ -92,14 +100,18 @@ def main() -> int:
     ap.add_argument("--feature-sizes", default="200,2000")
     ap.add_argument("--min-tpm", type=float, default=1.0)
     ap.add_argument("--min-samples", type=int, default=10)
+    ap.add_argument("--out-dir", default=str(OUT))
     args = ap.parse_args()
+    out_dir = Path(args.out_dir)
     feature_sizes = [int(x) for x in args.feature_sizes.split(",") if x.strip()]
-    OUT.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
 
-    print("[T18-v2 LOSO] loading 260-sample AWS matrix")
+    print("[T19 LOSO] loading 260-sample AWS matrix")
     raw = load_expression(TPM)
     meta = load_metadata(QC, CANON, list(raw.columns))
+    meta = attach_canonical_studies(meta, canonical_path=CANON,
+                                    manifest_path=MANIFEST)
     X_all = raw.to_numpy(dtype=np.float64)               # genes x samples
     studies = meta["study"].astype(str).to_numpy()
     y = meta["tissue_v2"].astype(str).to_numpy()
@@ -206,7 +218,7 @@ def main() -> int:
             "balanced_accuracy", "macro_f1", "per_class_recall",
             "n_pred_classes", "reason"]
     folds = folds[cols]
-    folds.to_csv(OUT / "real260_tissue_v2_loso_folds.csv", index=False,
+    folds.to_csv(out_dir / "real260_loso_canonical_study_folds.csv", index=False,
                  encoding="utf-8-sig")
 
     # ---- method-level summary ----
@@ -248,12 +260,13 @@ def main() -> int:
                     "mean_per_class_recall": json.dumps(mean_rec, ensure_ascii=False),
                 })
     summary = pd.DataFrame(summary_rows)
-    summary.to_csv(OUT / "real260_tissue_v2_loso_noleak.csv", index=False,
+    summary.to_csv(out_dir / "real260_loso_canonical_study.csv", index=False,
                    encoding="utf-8-sig")
 
     # ---- extra JSON summary + group stats ----
     out_json = {
-        "task": "T18 v2 zero-leakage tissue_v2 LOSO",
+        "task": "T19 canonical-study zero-leakage tissue_v2 LOSO",
+        "study_source": "deterministic connected-component canonical studies (study_dedup.py)",
         "n_genes_total": int(X_all.shape[0]),
         "n_samples_total": int(X_all.shape[1]),
         "n_studies_total": int(len(unique_studies)),
@@ -279,11 +292,11 @@ def main() -> int:
         },
         "runtime_seconds": round(time.time() - t0, 1),
     }
-    (OUT / "real260_tissue_v2_loso_noleak_summary.json").write_text(
+    (out_dir / "real260_loso_canonical_study_summary.json").write_text(
         json.dumps(out_json, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     print(summary.to_string(index=False, max_colwidth=40))
-    print(f"\nwrote {OUT}  ({out_json['runtime_seconds']}s)")
+    print(f"\nwrote {out_dir}  ({out_json['runtime_seconds']}s)")
     return 0
 
 

@@ -1,0 +1,146 @@
+{
+  "task": "T19 SlASAT1 sequence verification",
+  "generated_at": "2026-12-16 10:17:58 +0800",
+  "reference": {
+    "gene": "Solyc12g006330",
+    "name": "SlASAT1 / acylsugar acyltransferase 1",
+    "publication": "Fan et al. 2016 PNAS 113(2):E239-E248, doi:10.1073/pnas.1517930113",
+    "uniprot": {
+      "accession": "A0A3Q7JRD5",
+      "gene": "ASAT1",
+      "protein_length": 426,
+      "ensembl_plants": "Solyc12g006330.1.1",
+      "protein_sha256": "1140cb6d759b055beb31f796086a0f593f5d593c0e3223166b8b6c5735b13d73"
+    },
+    "ncbi": {
+      "refseq_protein": "NP_001316332.1",
+      "refseq_mrna": "NM_001329403.1",
+      "gene_id": "101259316",
+      "cds_length": 1281,
+      "protein_length": 426,
+      "cds_sha256": "21fec0af63efb49a8af93dfe0a5706007e5e5d635cc69043cddfe119083b2ea6",
+      "protein_sha256": "1140cb6d759b055beb31f796086a0f593f5d593c0e3223166b8b6c5735b13d73",
+      "cds_fasta_header": "lcl|NM_001329403.1_cds_NP_001316332.1_1",
+      "protein_equals_uniprot_A0A3Q7JRD5": true
+    },
+    "reference_cds_sequence": "ATGTCTGCTTCAAGACTTGTTTCACTTTCAAGAAAGATTATTAAACCTTCTTCACCAACTCCACTTTCACATAGAATTCACAAGCTCTCACTTATGGATCAAATGGGGACTCACTCCTATATGGCAGCTTTGATATTCTACCCGAAACAGAACACAACGACAAGCATGCCAGAACCAACGAAGATATCTCGAGTTCTAGAAAAATCCCTTTCCAAAGTCCTAACGTCATACTATCCGTTTGCTGGACAAGTAAGAGACAACTCCTTTGTCGAATGTAATGACATAGGGGCCGATCTATCCCAAGTCCGAATTGATTGTCCAATGTCTAGTATCTTTGATCACCCTCGTACTTACATCGATAATCTAGTACTTCCTTTTGATCCTTGGTTCCCATCAACGGACAGTTTAGTCGCAGCTAAGCTTTGTCATTTTGAATGTGGTGGCGTAGCGCTTGGTGTATGCCTTTCACACAAGGTTAGTGATGGTTACAGTTTGGGTAAATTCTTGAAGGACTGGTCCATGGTAGCGCGCGATTCAGAAGCAAAACTATCTCTTCTGTTTAATGGATCATCAATATTTAAACCATCAAACTCTTCATCATTTCAAGTAGTTGCTGATCCTCCTTTATACAAAAATGAATCAAAAAGGTTTCATTTTTCAGCCTCCAACTTAAAATCTCTCAAGTCCTTGATTAGTTCAGCTGATTCCGCAACTCAAATCTGTCCTACGACAGTAGAAGCAATCACTGCATTCATATACAGATGTGTTAGTACACCACAATCGTTGCTGATACAAGCAGTAGATCAACGCGGAACAAGTAATGATGCACTAGTTCCAGCAGACTTAACCGGGAATGCTATTCTTCCTTTCGTTGTATCAGCAACGAATAAGGAAGAGATGAATTTGGAAAGACTAGTTAGTGAGCTTAGAAAAGGTAAAGAGAAGATACAAGATATGCTAAAATACATTGAATCAGAAGAGTTTCTATGTTCAAAGGTATCTGATATAGCTAGAGAACTAAACAAACGAACCTCAAACAACGATATTCCTATGTATAGATTTAGTAGTTTAAGGAGATTCCCATCAAATGACATAAATTTTGGATGGGGGAGGCCAAGACAAGTTGATATTTCTACTTTTCCAATCAATATGTTCATTTTGATGGATAACCAAAATGGGGACGGAGTTGAAGTGATCGCAAGCTTGCAAGACGGAGAGTTGTCTGCATTAGAAAGAAATGATGATTTTCTTCAGTTTGCTTCTCCATGCTTAGGATTCTAA",
+    "reference_protein_sequence": "MSASRLVSLSRKIIKPSSPTPLSHRIHKLSLMDQMGTHSYMAALIFYPKQNTTTSMPEPTKISRVLEKSLSKVLTSYYPFAGQVRDNSFVECNDIGADLSQVRIDCPMSSIFDHPRTYIDNLVLPFDPWFPSTDSLVAAKLCHFECGGVALGVCLSHKVSDGYSLGKFLKDWSMVARDSEAKLSLLFNGSSIFKPSNSSSFQVVADPPLYKNESKRFHFSASNLKSLKSLISSADSATQICPTTVEAITAFIYRCVSTPQSLLIQAVDQRGTSNDALVPADLTGNAILPFVVSATNKEEMNLERLVSELRKGKEKIQDMLKYIESEEFLCSKVSDIARELNKRTSNNDIPMYRFSSLRRFPSNDINFGWGRPRQVDISTFPINMFILMDNQNGDGVEVIASLQDGELSALERNDDFLQFASPCLGF"
+  },
+  "itag4_cds": {
+    "path_on_this_machine": "/mnt/wslg/distro/scratch/phytoanchor_ref/ITAG4.0_cds.fasta",
+    "n_records": 34075,
+    "sha256": "8ad9a0f858a940f78d0ff74eab11244a6718ab51d739bf6be1d53fb07ae23248",
+    "expected_sha256_from_REFERENCE_SHA256SUMS": "8ad9a0f858a940f78d0ff74eab11244a6718ab51d739bf6be1d53fb07ae23248",
+    "sha256_matches_reference_sheet": true
+  },
+  "search": {
+    "method": "exact CDS match + exact translated-protein match + translated 8-mer k-mer scan over all 34,075 ITAG4.0 CDS records",
+    "n_records_screened": 34075,
+    "solyc12g006330_header_present": false,
+    "exact_cds_matches": [],
+    "exact_protein_matches": [],
+    "solyc12g006820": {
+      "id": "Solyc12g006820.1.1",
+      "protein_length": 500,
+      "target_8mer_hits": 0,
+      "target_8mer_total": 419,
+      "first_residues": "MPPSSNKLPDYNKSVKLKYVKLGYHYLITHGMYLLLTPLV"
+    },
+    "top_8mer_hits": [
+      {
+        "id": "Solyc07g043700.3.1",
+        "protein_length": 429,
+        "target_8mer_hits": 5,
+        "target_8mer_total": 419,
+        "fraction_of_target_8mers": 0.011933
+      },
+      {
+        "id": "Solyc07g043670.1.1",
+        "protein_length": 431,
+        "target_8mer_hits": 4,
+        "target_8mer_total": 419,
+        "fraction_of_target_8mers": 0.009547
+      },
+      {
+        "id": "Solyc04g009680.2.1",
+        "protein_length": 129,
+        "target_8mer_hits": 3,
+        "target_8mer_total": 419,
+        "fraction_of_target_8mers": 0.00716
+      },
+      {
+        "id": "Solyc04g012020.1.1",
+        "protein_length": 446,
+        "target_8mer_hits": 3,
+        "target_8mer_total": 419,
+        "fraction_of_target_8mers": 0.00716
+      },
+      {
+        "id": "Solyc07g043710.4.1",
+        "protein_length": 442,
+        "target_8mer_hits": 3,
+        "target_8mer_total": 419,
+        "fraction_of_target_8mers": 0.00716
+      },
+      {
+        "id": "Solyc08g014490.1.1",
+        "protein_length": 436,
+        "target_8mer_hits": 2,
+        "target_8mer_total": 419,
+        "fraction_of_target_8mers": 0.004773
+      },
+      {
+        "id": "Solyc01g006880.4.1",
+        "protein_length": 1664,
+        "target_8mer_hits": 1,
+        "target_8mer_total": 419,
+        "fraction_of_target_8mers": 0.002387
+      },
+      {
+        "id": "Solyc07g006670.1.1",
+        "protein_length": 461,
+        "target_8mer_hits": 1,
+        "target_8mer_total": 419,
+        "fraction_of_target_8mers": 0.002387
+      },
+      {
+        "id": "Solyc07g006680.1.1",
+        "protein_length": 452,
+        "target_8mer_hits": 1,
+        "target_8mer_total": 419,
+        "fraction_of_target_8mers": 0.002387
+      },
+      {
+        "id": "Solyc11g067270.1.1",
+        "protein_length": 430,
+        "target_8mer_hits": 1,
+        "target_8mer_total": 419,
+        "fraction_of_target_8mers": 0.002387
+      },
+      {
+        "id": "Solyc11g067290.1.1",
+        "protein_length": 427,
+        "target_8mer_hits": 1,
+        "target_8mer_total": 419,
+        "fraction_of_target_8mers": 0.002387
+      },
+      {
+        "id": "Solyc12g005430.1.1",
+        "protein_length": 457,
+        "target_8mer_hits": 1,
+        "target_8mer_total": 419,
+        "fraction_of_target_8mers": 0.002387
+      }
+    ],
+    "max_target_8mer_hits": 5,
+    "max_target_8mer_fraction": 0.011933,
+    "interpretation": "No ITAG4.0 record matches the reference CDS or protein exactly; the largest translated-8mer overlap is only 5/419 (~1.19%), consistent with nonspecific BAHD-family background rather than an annotated ASAT1 locus."
+  },
+  "conclusion": {
+    "solyc12g006820_is_slasat1": false,
+    "any_itag4_gene_is_slasat1": false,
+    "slasat1_present_in_itag4_cds": false,
+    "solyc12g006330_present": false,
+    "text": "Solyc12g006820 is not SlASAT1: its ITAG4.0 CDS translates to a 500-aa protein with 0 shared 8-mers with the 426-aa SlASAT1 protein. No other ITAG4.0 CDS matches the reference CDS/protein exactly. SlASAT1 (Solyc12g006330) is genuinely absent from the ITAG4.0 CDS annotation; Solyc12g006820 should no longer be labelled a SlASAT1 candidate."
+  }
+}
