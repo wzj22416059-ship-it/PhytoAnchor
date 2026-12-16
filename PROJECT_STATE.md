@@ -1,8 +1,8 @@
 # PhytoAnchor 全局状态账本（PROJECT_STATE）
 
-> **最后更新**：2026-12-08 12:05（`T09b` 全票验收 PASS：Task 1 质控后 14 洁净番茄样本真实跨研究/跨平台/跨器官 RNA-SNP 达成 **`AUROC = 0.9398, p = 1.19e-6`**, 27.6× 分离！加固云端 worker 解决 56 GB 磁盘峰值；提前派发双机中期自治队列 `T11 -> T12` 与 `T08d -> T13`！）
+> **最后更新**：2026-12-16 09:45（全量账本同步与 `T08d`、`T11`–`T18_v2`、`LIT01` 共 10 项交付集中验收归档；清除公库私有 IP；统一 `T09b` 为研究级置换 `p = 0.01905` / `8/12` 可评口径与 `Cramér's V = 0.847`；AWS `260/272` 番茄矩阵入库 `data/pilot_260/`；全库 `241 passed / 11 skipped`）
 > **GitHub 仓库**：`https://github.com/wzj22416059-ship-it/PhytoAnchor`
-> **双机 Tailscale 拓扑**：笔记本总控 `laptop-4g54j6lm` (`100.75.39.126`) ↔ 主力执行机 `pc-20240723nbsk` (`100.123.68.103`)（形态 2 桌面端 Harness，主通道走 GitHub 黑板，SSH 修复中）
+> **双机协同拓扑**：笔记本总控 `laptop-orchestrator` ↔ 主力执行机 `pc-20240723nbsk`（`pc-deepseek` + `pc-zcode`，主通道走 GitHub 文件黑板；私有内网 IP 已脱敏）
 > **维护原则**：本项目唯一真相源。任何路线变更、新确立数字、已闭环风险、派发任务均在此登记。
 
 ---
@@ -34,7 +34,7 @@
   - **水稻**：原始 11,730 → 洁净 Bulk **9,803**（硬剔除 **1,927** = 16.43%，含 775 条 ChIP-Seq、237 条 Bisulfite 等）。
   - **`p1_manifest_300.csv`（291 样本）**：检出 **8 条污染**（2 条 scRNA `GSE157759`、2 条 `smRNASeq` `GSE15286`、4 条标为 `Phyllachora maydis` 的 `GSE296174`），详见 `data/canonical/p1_manifest_300_qc.csv`。
   - **番茄 `tissue_v2` 抢救**：原始正则漏掉 `fruit` 并将 179 条 `Fruit pericarp` 错判为 `seed/kernel`！修复后 **`fruit` 0 → 549 条**，`other/unknown` **677 → 47 条**，多组织桥接研究 **16 → 20 个**。
-  - **番茄 53 个原始强标签规范化**（`data/canonical/tomato_label_map.tsv`，0 未映射）：新增 `is_engineered_or_mutant` 标记，揪出 145+ 条挂自然品种名但实为单基因突变体/RNAi/过表达的样本；纯自然野生型品种 × 研究 **Cramér's V = 0.822**（N = 1,126），含 ≥2 自然野生型品种的桥接研究共 **7 个**（四大主力品种同框：`GSE206365` leaf 与 `GSE255611` stem）。
+  - **番茄 53 个原始强标签规范化**（`data/canonical/tomato_label_map.tsv`，0 未映射）：新增 `is_engineered_or_mutant` 标记，揪出 145+ 条挂自然品种名但实为单基因突变体/RNAi/过表达的样本；纯自然野生型品种 × 研究 **Cramér's V = 0.847**（全 20×89 列联表 `scipy` 复核校正，原 `0.822` 漏计空单元格，N = 1,126），含 ≥2 自然野生型品种的桥接研究共 **7 个**（四大主力品种同框：`GSE206365` leaf 与 `GSE255611` stem）。
 - **T04 番茄三套 Pilot 均衡抽样清单（v1）**（`scripts/verify/run_T04_tomato_manifests.py`，详报 `reports/T04_tomato_manifest_design_report.md`）：
   - `data/manifests/tomato_task2_tissue_v1.csv`：**107 样本 / 37 研究**（5 大器官，含 18 个多组织桥接研究）
   - `data/manifests/tomato_task4_cultivar_leaf_v1.csv`：**111 样本 / 25 研究**（Moneymaker 36 / M82 36 / Micro-Tom 28 / Ailsa Craig 7 / Heinz 1706 4，含叶桥接与茎跨器官桥接）
@@ -71,12 +71,17 @@
 | `T08_figures_and_t07a_audit` | **Phase 2A+**：独立复核 T07a + 3 张 300-DPI 主图；`T08b` 精修标签 + 新增 Fig4 消融图（**并揪出 `11.7×` 笔误**） | `pc-zcode` | **DONE (VERIFIED)** | `tasks/verified/T08_figures_verified.md`, `T08b_figures_verified.md` |
 | `T08c_sync_fig1c_retraction` | **Phase 2A+**：同步刷新 Fig1 Panel C 对齐 `T07a` 1 折真值 + Fig4 补注 `(≈11.7x fold)` | `pc-zcode` | **DONE (VERIFIED)** | `tasks/verified/T08c_figures_verified.md` |
 | `T09_real_snp_cross_study_16` | **Phase 2A+**：16/16 真实番茄全跑通（M82 跨研究+跨器官 4/4=100%；初版跨研究 4/14=28.6%，但总控法医审计揪出 `vcf_fingerprint.py` L172 `max_block_len=200` 与 L244 `min_alt_depth` 误杀 `AD=1,99` 纯合 SNP 两处 P0 Bug） | `pc-deepseek` | **DONE (VERIFIED → T09b)** | `tasks/verified/T09_real_snp_16_verified.md` |
-| `T09b_forensic_snp_rescue` | **Phase 2A+ 里程碑**：修复 `vcf_fingerprint.py` 双 P0 Bug（位点数 22× 暴涨至 29,310 纯合位点，91 pytest 全过）+ Task 1 质控（`mapped > 10%` 拦截 2 例 0.0028%/85% rRNA 废库）后，**14 洁净番茄样本真实跨研究/跨平台/跨器官 RNA-SNP 达成 `AUROC = 0.9398 (p = 1.19e-6)`、27.6× 中位 IBS 分离、Ailsa Craig 4/4 & M82 4/4 = 100%**！锁定 R2 + `mapped >= 10%` 为默认纯系协议 | `pc-deepseek` | **DONE (VERIFIED)** | `tasks/verified/T09b_forensic_snp_verified.md` |
-| `T08d_fig5_real_rna_snp_proof` | **自治中期队列 #1 (`pc-zcode`)**：绘制 Fig 5（14 样本真实跨研究/跨平台/跨器官 RNA-SNP IBS 热图 + R0→R2+QC 救援消融图） | `pc-zcode` | **DISPATCHED** | `tasks/outbox/T08d_fig5_real_rna_snp_proof.md` |
-| `T11_moneymaker_introgression_and_bridge` | **自治中期队列 #1 (`pc-deepseek`)**：零下载定位 Moneymaker `GSE294808` 染色体渗入/亚系区间 + 250k–5M 真实深度饱和曲线 + 1 个小体积同研究多品种桥接研究 | `pc-deepseek` | **DISPATCHED** | `tasks/outbox/T11_moneymaker_introgression_and_bridge.md` |
-| `T12_real_h2_isogenic_and_kmer_tier2` | **自治中期队列 #2 (`pc-deepseek`, T11 后自动接力)**：真实番茄 H2 公共近等基因代理实证（2 个小体积 WT vs 突变体研究）+ 真实 FASTQ 无参 Tier-2 k-mer 基准 | `pc-deepseek` | **QUEUED_AUTO** | `tasks/outbox/T12_real_h2_isogenic_and_kmer_tier2.md` |
-| `T13_manuscript_tables_and_draft_kit` | **自治中期队列 #2 (`pc-zcode`, T08d 后自动接力)**：自动化论文表 Tables 1–3（含撤回数字 Linter）+ Fig 1–5 矢量 PDF/SVG 套装 + 英文 Methods/Results 骨架 | `pc-zcode` | **QUEUED_AUTO** | `tasks/outbox/T13_manuscript_tables_and_draft_kit.md` |
+| `T09b_forensic_snp_rescue` | **Phase 2A+ 里程碑**：修复 `vcf_fingerprint.py` 双 P0 Bug（29,310 纯合位点）+ Task 1 质控（`mapped >= 10%` 拦 2 例 0.0028% 废库）后，14 洁净样本（7 研究）跨研究配对 **`AUROC = 0.9398 (U = 812/864)`，研究级精确置换单侧 `p = 0.01905 (12/630)`**（未校正配对 MW `p = 1.23e-6` 仅作描述），中位 IBS 分离 **`38×`**（`0.00077` vs `0.0293`）；跨研究 1-NN 可评 `12` 样本中命中 **`8/12 (66.7%)`**（Ailsa Craig 4/4、M82 4/4、Moneymaker 0/4、Micro-Tom 无跨研究候选未测）；LOCO 留一面板防线 `1.00/1.00/0.80/0.75` | `pc-deepseek` | **DONE (VERIFIED + AUDITED)** | `tasks/verified/T09b_forensic_snp_verified.md` |
+| `T08d_fig5_real_rna_snp_proof` | **Phase 2A+**：300-DPI Fig 5（14 洁净样本真实 IBS 热图 + R0→R2+QC 救援阶梯，精确核实 `38×` 与 `p = 1.23e-6`） | `pc-zcode` | **DONE (VERIFIED)** | `tasks/verified/T08d_fig5_verified.md` |
+| `T11_moneymaker_introgression_and_bridge` | **Phase 2A+**：Moneymaker `GSE294808` 234 位点富集 ch06 (`3.0×`)/ch11 (`3.9×`) 区域分歧；250k–5M 深度无饱和（1M 仅占 5M 24.2%）；`GSE135232` 桥接实证 RNA-SNP 边际 `186×` vs 表达谱 `1.32×`（`29×` 边际优势） | `pc-deepseek` | **DONE (VERIFIED)** | `tasks/verified/T11_snp_deepdive_verified.md` |
+| `T12_real_h2_isogenic_and_kmer_tier2` | **Phase 2A+**：`GSE49289` 1,231 位点 0 差异证实 H2 序列通道；单研究无参 21-mer 300k/2.1s 达 `AUROC = 1.0`（`GSE65242 0.41` 后在 `T14` 纠偏为中性面板 `0.0205`） | `pc-deepseek` | **DONE (VERIFIED + REVISED IN T14)** | `tasks/verified/T12_h2_and_kmer_verified.md` |
+| `T13_manuscript_tables_and_draft_kit` | **Phase 2A+**：Tables 1–3 自动化构建 + 三门禁撤回数字 Linter（0 告警）+ Fig 1–5 矢量母版 + 27 篇引文 Methods/Results 骨架；校出全表 `Cramér's V = 0.847` | `pc-zcode` | **DONE (VERIFIED)** | `tasks/verified/T13_manuscript_kit_verified.md` |
+| `T14_cross_study_kmer_msh1_and_maize` | **Phase 2A+**：纠偏 `GSE65242` 为中性面板 `0.0205 WARN_BORDERLINE` + 固化 `isogenic_guard` / `flag_low_mapping` / `preflight_selfaudit`；诚实证伪无参 k-mer 跨研究（`AUROC 0.495–0.526` → 限单研究内）；玉米 `GSE39232` 演示 `AUROC 0.75`；LOCO 留一面板防线 `4/4` 过线 | `pc-deepseek` | **DONE (VERIFIED)** | `tasks/verified/T14_cross_study_and_maize_verified.md` |
+| `LIT01_rnaseq_progress_2024_2026` | **2024–2026 文献增补**：104 篇 DOI 核验最新文献（13 环节），证实核心缺口在 2026 年仍空白 | `pc-zcode` | **DONE (VERIFIED)** | `tasks/verified/LIT01_rnaseq_progress_2024_2026_verified.md` |
 | `T10_nn_domain_gen_prototype` | **Phase 2C 预备**：8 种子 + 真实番茄 445 通路 GO GMT 复测完毕（`PathwaySparseDANN` 从 `0.140 → 0.237` 大幅回血，但 `N≈300` 仍显著输于线性 `0.419–0.472`, `p=0.0078` → 小样本不晋级，封存待 3,206 全量启） | `pc-deepseek` | **DONE (VERIFIED)** | `tasks/verified/T10_nn_domain_gen_verified.md`, `data/reference/tomato_itag4_go.gmt` |
-| `T07_aws_smoke_and_ablation` | **Phase 2B**：12 样本云端冒烟（`< $1`）+ `head vs seqtk` 消融（Gate 1） | AWS `us-east-1` + 总控 | AWAITING_BUDGET | `reports/T04_aws_us_east_1_budget_quote.md` |
-| `T08_aws_stage1_tomato_272` | **Phase 2B**：272 样本全量（3.2–7.0h，`$2.5–5.85` Spot） | AWS `us-east-1` | AWAITING_GATE1 | `/scratch/out/` → S3 → 执行机 |
-| `T09–T12_real_benchmarks_h2` | **Phase 2C**：真实番茄 Task 1/2/4 决胜 + 混系筛查 + H2 裁决（Gate 2） | 主力执行机 + 总控 | QUEUED | `reports/` |
+| `T07_T08_aws_pilot_260` | **Phase 2B (AWS `us-east-1` 实跑完成)**：`272` 队列完成 **`260 PASS (95.6%)`**，核心表达矩阵（`33,950 × 260`）与 QC 指纹已入库 `data/pilot_260/`；均耗时 `541 s/样本`（推算 1,000 样本 `\$10.32` Spot / 3,206 样本 `\$33.10` Spot） | AWS `us-east-1` + 总控 | **DONE (PARTIAL 260/272)** | `data/pilot_260/*`, `tasks/verified/T16_il_pan_and_260_audit_verified.md` |
+| `T15_coexpression_engine_and_asat_benchmark` | **Co-expression 探索 #1**：260 份真实番茄 `M0–M3b` 共表达基准 + `ASAT` 阳性对照（揭示 `Solyc12g006330` 缺失及表皮毛稀疏） | `pc-deepseek` | **DONE (VERIFIED)** | `tasks/verified/T15_coexpression_260_verified.md` |
+| `T16_il_pantranscriptome_and_coexpr_viz` | **IL/BIL 泛转录组 + AWS-260 审计**：纯标准库 M82×LA0716 双亲泛转录组流水线（21 项单测）+ 260 样本审计（揭穿低比对尾为 `rRNA-depleted`，栽培种 polyA 无 Heinz 偏倚 `p=0.80`）+ 180 mm 规范 Fig 6 | `pc-zcode` | **DONE (VERIFIED)** | `tasks/verified/T16_il_pan_and_260_audit_verified.md` |
+| `T17_m4_coexpr_asat1_and_trichome_cohort` | **Co-expression 探索 #2**：`M4` 帕累托测试（`M4b w50` GO 中位 `0.6427` vs `M2 0.6400`，`p=0.185` 不显著，暂作候选默认）+ `SlASAT1` 邻域候选 `Solyc12g006820` + 1,516 样本表皮毛/果皮/IL-BIL 扩库清单 | `pc-deepseek` | **DONE (VERIFIED)** | `tasks/verified/T17_coexpr_m4_and_cohort_verified.md` |
+| `T18_joint_767_m4_coexpression` | **审计修复 v2**：修复 `M3` 零方差 `NaN` 重归一化；同边数三轴评测 + `GSE151451`（~4% 共享读段果皮子集）独立外部复现（方向一致率 `66.4%`）；**修复折内选特征 + `tissue_v2` 17 折零泄露真实 LOSO（A 组单样本 `BA 0.8235 / F1 0.7607` 全面领先 B 组 `0.7418–0.7908`）** | `pc-deepseek` | **DONE (VERIFIED)** | `tasks/verified/T18_audit_fix_and_replication_verified.md` |
+| `DECISION_PHASE3_SCOPE` | **待拍板架构定位**：A. 共表达拆出独立课题，PhytoAnchor 聚焦身份/质控/组织主线；B. 共表达 + M82×LA0716 渐渗系正式并入为 Phase 3 并重写 README | PI + 总控 | **AWAITING_DECISION** | `PROJECT_STATE.md`, `README.md` |
