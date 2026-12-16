@@ -1,0 +1,16 @@
+{
+  "total_selected_gsms": 417,
+  "resolved_gsms": 409,
+  "unresolved_gsms": 8,
+  "resolved_gsms_by_category": {
+    "trichome": 34,
+    "pericarp_ripening": 265,
+    "il_bil": 110
+  },
+  "total_runs": 608,
+  "total_sra_gb_est": 608.39,
+  "total_fastq_gb": 935.99,
+  "est_c6i_8xlarge_8w_hours": 7.68,
+  "est_spot_usd": 4.22,
+  "est_ondemand_usd": 10.44
+}
