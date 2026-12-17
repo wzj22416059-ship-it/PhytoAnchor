@@ -15,6 +15,14 @@ il_unified_gene_tpm_sly_indexed.tsv  the same matrix restricted to orthogroups w
                                      Solyc bridge and keyed by Solyc gene id: the
                                      shape PhytoAnchor's co-expression loader reads.
                                      Only written when the map has a bridge.
+il_unified_gene_counts.tsv            the same orthogroup-by-sample layout in raw
+                                     salmon NumReads (summed per orthogroup); the
+                                     count and TPM matrices are built from the same
+                                     ``reads[orthogroup]`` pass.
+il_unified_gene_counts_sly_indexed.tsv  counts keyed by Solyc id (only when a bridge
+                                     exists), with the same row sums as the base matrix.
+il_unified_gene_counts_m82_indexed.tsv  counts keyed by M82 T2T gene id (LA-only true
+                                     PAVs fall back to their orthogroup id).
 il_allelic_ratio_by_gene.tsv         long table with la_frac = LA0716 reads / (M82 +
                                      LA0716 reads) for every 1:1 ortholog with at
                                      least --min-reads reads in that sample.
@@ -41,11 +49,19 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import json
 import math
+import random
 import re
 import sys
 from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from scripts.sandbox.il_pan import build_dual_parent_pantranscriptome as builder  # noqa: E402
 
 PARENT_M82, PARENT_LA = "M82", "LA0716"
 STATES = ("AA", "AB", "BB")
@@ -55,6 +71,9 @@ MAP_COLUMNS = ("transcript_id", "orthogroup_id", "parent", "gene_id", "sly_id", 
                "m82_start", "m82_end", "is_pav")
 MATRIX_NAME = "il_unified_gene_tpm.tsv"
 MATRIX_SLY_NAME = "il_unified_gene_tpm_sly_indexed.tsv"
+COUNTS_NAME = "il_unified_gene_counts.tsv"
+COUNTS_SLY_NAME = "il_unified_gene_counts_sly_indexed.tsv"
+COUNTS_M82_NAME = "il_unified_gene_counts_m82_indexed.tsv"
 RATIO_NAME = "il_allelic_ratio_by_gene.tsv"
 BED_NAME = "il_breakpoints.bed"
 SEGMENTS_NAME = "il_segments.tsv"
@@ -152,7 +171,14 @@ def read_quant_sf(path: Path) -> dict:
 
 
 def _pan_index(map_rows: list) -> dict:
-    """Orthogroups in map order, both alleles of each pair, and transcript name -> orthogroup."""
+    """Orthogroups in map order, alleles per parent, and transcript -> orthogroup.
+
+    A non-PAV orthogroup has at least one M82 and at least one LA0716 transcript.
+    T21 multi-copy/homolog-linked groups may have several alleles of one parent;
+    they are kept as lists so their reads are summed exactly once.  Groups marked
+    ``HOMOLOG_LINKED`` (or with more than one allele on a side) are listed in
+    ``homolog`` and are never used for allelic-ratio breakpoints.
+    """
     order, pair, pav, by_name = [], {}, set(), {}
     for row in map_rows:
         orthogroup = row["orthogroup_id"]
@@ -162,16 +188,28 @@ def _pan_index(map_rows: list) -> dict:
             pav.add(orthogroup)
         else:
             fresh = orthogroup not in pair and orthogroup not in pav
-            pair.setdefault(orthogroup, {})[row["parent"]] = row
+            pair.setdefault(orthogroup, {}).setdefault(row["parent"], []).append(row)
         if fresh:
             order.append(orthogroup)
-    broken = [orthogroup for orthogroup, alleles in pair.items() if set(alleles) != {PARENT_M82, PARENT_LA}]
+    broken = [orthogroup for orthogroup, alleles in pair.items()
+              if set(alleles) != {PARENT_M82, PARENT_LA}]
     if broken:
-        raise QuantError(f"the index map has {len(broken)} orthogroup(s) without exactly one M82 and one "
+        raise QuantError(f"the index map has {len(broken)} orthogroup(s) without an M82 and an "
                          f"LA0716 allele, e.g. {broken[:3]}")
     if pav & set(pair):
         raise QuantError("the index map uses one orthogroup id for both a pair and a presence/absence gene")
-    return {"order": order, "pair": pair, "by_name": by_name, "names": set(by_name)}
+    homolog = set()
+    for orthogroup, alleles in pair.items():
+        rows = [row for parent_rows in alleles.values() for row in parent_rows]
+        if any(len(parent_rows) != 1 for parent_rows in alleles.values()):
+            homolog.add(orthogroup)
+            continue
+        if any((row.get("homology_tier", "").upper() == "HOMOLOG_LINKED"
+                or row.get("tier", "").upper() == "HOMOLOG_LINKED") for row in rows):
+            homolog.add(orthogroup)
+    return {"order": order, "pair": pair, "by_name": by_name, "names": set(by_name),
+            "pav": pav, "homolog": homolog,
+            "strict": set(pair) - homolog}
 
 
 def hard_state(la_frac: float, aa_max: float, bb_min: float) -> str:
@@ -276,8 +314,14 @@ def call_segments(genes: list, min_genes: int = 5, aa_max: float = 0.15, bb_min:
     return segments
 
 
-def quantify_sample(sample: dict, index: dict, min_reads: int) -> tuple:
-    """(orthogroup TPM, orthogroup reads, allelic-ratio rows) of one sample."""
+def quantify_sample(sample: dict, index: dict, min_reads: int,
+                    allow_missing_transcripts: bool = False) -> tuple:
+    """(orthogroup TPM, orthogroup reads, allelic-ratio rows) of one sample.
+
+    ``allow_missing_transcripts`` is used by the two-pass runner, whose sample-
+    specific reference intentionally omits alleles that do not match the inferred
+    genotype; omitted transcripts contribute zero.
+    """
     try:
         quant = read_quant_sf(Path(sample["quant_sf_path"]))
     except OSError as exc:
@@ -286,7 +330,8 @@ def quantify_sample(sample: dict, index: dict, min_reads: int) -> tuple:
     except ValueError as exc:
         raise QuantError(f"{sample['sample_id']}: {exc}") from None
     expected = index["names"]
-    if set(quant) != expected:
+    unknown_set, absent_set = set(quant) - expected, expected - set(quant)
+    if unknown_set or (absent_set and not allow_missing_transcripts):
         unknown, absent = sorted(set(quant) - expected), sorted(expected - set(quant))
         raise QuantError(
             f"{sample['sample_id']}: quant.sf does not match the index map ({len(unknown)} unknown and "
@@ -300,19 +345,26 @@ def quantify_sample(sample: dict, index: dict, min_reads: int) -> tuple:
         reads[orthogroup] += count
     ratios = []
     for orthogroup, alleles in index["pair"].items():
-        m82, la = alleles[PARENT_M82], alleles[PARENT_LA]
-        m82_reads = quant[m82["transcript_id"]][1]
-        la_reads = quant[la["transcript_id"]][1]
+        m82_rows, la_rows = alleles[PARENT_M82], alleles[PARENT_LA]
+        m82 = m82_rows[0]
+        m82_reads = sum(quant.get(row["transcript_id"], (0.0, 0.0))[1] for row in m82_rows)
+        la_reads = sum(quant.get(row["transcript_id"], (0.0, 0.0))[1] for row in la_rows)
         total = m82_reads + la_reads
         if total < min_reads:
             continue
+        is_homolog = orthogroup in index.get("homolog", set())
+        segment_callable = int(
+            not is_homolog and len(m82_rows) == 1 and len(la_rows) == 1
+            and bool(m82["m82_chr"]) and bool(m82["allele_resolvable"]))
+        joined = lambda rows, key: ";".join(row[key] for row in rows)  # noqa: E731
         ratios.append({
             "sample_id": sample["sample_id"], "group": sample["group"], "replicate": sample["replicate"],
-            "orthogroup_id": orthogroup, "m82_gene_id": m82["gene_id"], "la_gene_id": la["gene_id"],
+            "orthogroup_id": orthogroup, "m82_gene_id": joined(m82_rows, "gene_id"),
+            "la_gene_id": joined(la_rows, "gene_id"),
             "sly_id": m82["sly_id"], "m82_chr": m82["m82_chr"], "m82_start": m82["m82_start"],
             "m82_end": m82["m82_end"], "m82_reads": m82_reads, "la_reads": la_reads, "total_reads": total,
             "la_frac": la_reads / total,
-            "segment_callable": int(bool(m82["m82_chr"]) and bool(m82["allele_resolvable"])),
+            "segment_callable": segment_callable,
         })
     return tpm, reads, ratios
 
@@ -435,9 +487,23 @@ def _write_matrix(path: Path, header: str, row_labels: list, keys: list, columns
     return max(abs(total - 1e6) for total in totals) if totals else 0.0
 
 
+def _m82_indexed_labels(index: dict, map_rows: list) -> list:
+    """One count-matrix key per orthogroup: M82 gene id, or orthogroup id if LA-only."""
+    by_orthogroup: dict[str, list[str]] = {}
+    for row in map_rows:
+        if row["parent"] == PARENT_M82:
+            by_orthogroup.setdefault(row["orthogroup_id"], []).append(row["gene_id"])
+    labels = []
+    for orthogroup in index["order"]:
+        ids = sorted(set(by_orthogroup.get(orthogroup, [])), key=natural_key)
+        labels.append(";".join(ids) if ids else orthogroup)
+    return labels
+
+
 def run(samplesheet: Path, map_path: Path, out_dir: Path, min_reads: int = 10, min_genes: int = 5,
         aa_max: float = 0.15, bb_min: float = 0.85, switch_rate: float = 0.01,
-        emission_error: float = 0.05, log=print) -> dict:
+        emission_error: float = 0.05, log=print,
+        allow_missing_transcripts: bool = False) -> dict:
     """Write every output named in the module docstring into out_dir; return the summary.
 
     Every sample is read and checked before anything is written, so a bad samplesheet
@@ -450,13 +516,15 @@ def run(samplesheet: Path, map_path: Path, out_dir: Path, min_reads: int = 10, m
     index = _pan_index(map_rows)
     samples = read_samplesheet(samplesheet)
 
-    columns, ratio_rows, segment_rows, summaries = [], [], [], {}
+    columns, read_columns, ratio_rows, segment_rows, summaries = [], [], [], [], {}
     for sample in samples:
-        tpm, reads, ratios = quantify_sample(sample, index, min_reads)
+        tpm, reads, ratios = quantify_sample(sample, index, min_reads,
+                                             allow_missing_transcripts=allow_missing_transcripts)
         summary, segments = summarize_sample(sample, ratios, params)
         summary["n_orthogroups_with_reads"] = sum(1 for count in reads.values() if count > 0)
         summaries[sample["sample_id"]] = summary
         columns.append(tpm)
+        read_columns.append(reads)
         ratio_rows.extend(ratios)
         segment_rows.extend(segments)
         log(f"{sample['sample_id']}: {summary['n_callable_genes']} callable genes, "
@@ -476,13 +544,21 @@ def run(samplesheet: Path, map_path: Path, out_dir: Path, min_reads: int = 10, m
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     sample_ids = "\t".join(sample["sample_id"] for sample in samples)
+    base_labels = [f"{orthogroup}\t{sly.get(orthogroup, '')}" for orthogroup in index["order"]]
     drift = _write_matrix(out_dir / MATRIX_NAME, "orthogroup_id\tsly_id\t" + sample_ids,
-                          [f"{orthogroup}\t{sly.get(orthogroup, '')}" for orthogroup in index["order"]],
-                          index["order"], columns)
+                          base_labels, index["order"], columns)
+    _write_matrix(out_dir / COUNTS_NAME, "orthogroup_id\tsly_id\t" + sample_ids,
+                  base_labels, index["order"], read_columns)
     if bridge_order:
         bridged = [{sly_id: sum(column[orthogroup] for orthogroup in bridge[sly_id])
                     for sly_id in bridge_order} for column in columns]
         _write_matrix(out_dir / MATRIX_SLY_NAME, "gene_id\t" + sample_ids, bridge_order, bridge_order, bridged)
+        bridged_counts = [{sly_id: sum(column[orthogroup] for orthogroup in bridge[sly_id])
+                           for sly_id in bridge_order} for column in read_columns]
+        _write_matrix(out_dir / COUNTS_SLY_NAME, "gene_id\t" + sample_ids, bridge_order,
+                      bridge_order, bridged_counts)
+    _write_matrix(out_dir / COUNTS_M82_NAME, "m82_gene_id\t" + sample_ids,
+                  _m82_indexed_labels(index, map_rows), index["order"], read_columns)
 
     with open(out_dir / RATIO_NAME, "w", encoding="utf-8", newline="\n") as handle:
         writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
@@ -511,7 +587,14 @@ def run(samplesheet: Path, map_path: Path, out_dir: Path, min_reads: int = 10, m
         "state_definitions": {"AA": f"la_frac <= {aa_max}", "AB": f"{aa_max} < la_frac < {bb_min}",
                               "BB": f"la_frac >= {bb_min}"},
         "n_samples": len(samples), "n_orthogroups": len(index["order"]),
-        "n_ortholog_pairs": len(index["pair"]),
+        "n_ortholog_pairs": len(index.get("strict", index["pair"])),
+        "n_homolog_groups": len(index.get("homolog", set())),
+        "n_pav_groups": len(index.get("pav", set())),
+        "homology_tier_counts": {
+            "ORTHO_1TO1": sum(1 for row in map_rows if row.get("homology_tier") == "ORTHO_1TO1"),
+            "HOMOLOG_LINKED": sum(1 for row in map_rows if row.get("homology_tier") == "HOMOLOG_LINKED"),
+            "TRUE_PAV": sum(1 for row in map_rows if row.get("homology_tier") == "TRUE_PAV"),
+        },
         "n_pav_m82": sum(1 for row in map_rows if row["is_pav"] and row["parent"] == PARENT_M82),
         "n_pav_la0716": sum(1 for row in map_rows if row["is_pav"] and row["parent"] == PARENT_LA),
         "n_ratio_rows": len(ratio_rows),
@@ -522,8 +605,10 @@ def run(samplesheet: Path, map_path: Path, out_dir: Path, min_reads: int = 10, m
         },
         "max_abs_column_sum_deviation_from_1e6": drift,
         "samples": summaries,
-        "outputs": [name for name in (MATRIX_NAME, MATRIX_SLY_NAME, RATIO_NAME, SEGMENTS_NAME, BED_NAME,
+        "outputs": [name for name in (MATRIX_NAME, MATRIX_SLY_NAME, COUNTS_NAME, COUNTS_SLY_NAME,
+                                      COUNTS_M82_NAME, RATIO_NAME, SEGMENTS_NAME, BED_NAME,
                                       SUMMARY_NAME) if (out_dir / name).exists()],
+        "allow_missing_transcripts": bool(allow_missing_transcripts),
     }
     with open(out_dir / SUMMARY_NAME, "w", encoding="utf-8", newline="\n") as handle:
         json.dump(summary, handle, indent=2)
@@ -532,8 +617,310 @@ def run(samplesheet: Path, map_path: Path, out_dir: Path, min_reads: int = 10, m
     return summary
 
 
+def _is_gzip_file(path: Path) -> bool:
+    if Path(path).suffix.lower() == ".gz":
+        return True
+    try:
+        with open(path, "rb") as handle:
+            return handle.read(2) == b"\x1f\x8b"
+    except OSError:
+        return False
+
+
+def _fastq_handle(path: Path, mode: str):
+    """Open plain or gzipped FASTQ in text mode; writing uses .gz to choose gzip."""
+    path = Path(path)
+    gz = _is_gzip_file(path) if "r" in mode else path.suffix.lower() == ".gz"
+    if "t" in mode:
+        if gz:
+            return gzip.open(path, mode, encoding="utf-8", newline="")
+        return open(path, mode, encoding="utf-8", newline="")
+    return gzip.open(path, mode) if gz else open(path, mode)
+
+
+def _iter_fastq(path: Path):
+    with _fastq_handle(path, "rt") as handle:
+        record_number = 0
+        while True:
+            header = handle.readline()
+            if not header:
+                return
+            record_number += 1
+            seq = handle.readline()
+            plus = handle.readline()
+            qual = handle.readline()
+            if not qual:
+                raise QuantError(f"{path}: truncated FASTQ record at record {record_number}")
+            yield tuple(line.rstrip("\r\n") for line in (header, seq, plus, qual))
+
+
+def reservoir_sample_indices(total: int, n_reads: int, seed: int = 42) -> list:
+    """Deterministic uniform Algorithm-R sample of ``n_reads`` indices from ``total``."""
+    if total < 0 or n_reads < 0:
+        raise QuantError("FASTQ record counts must be non-negative")
+    if n_reads >= total:
+        return list(range(max(0, total)))
+    if n_reads == 0:
+        return []
+    rng = random.Random(int(seed))
+    reservoir = list(range(n_reads))
+    for index in range(n_reads, total):
+        choice = rng.randrange(index + 1)
+        if choice < n_reads:
+            reservoir[choice] = index
+    return sorted(reservoir)
+
+
+def subsample_fastq_files(input_paths: list, output_paths: list, n_reads: int,
+                          seed: int = 42) -> dict:
+    """Uniformly subsample one read file or a paired set in lockstep.
+
+    Paired R1/R2 files are read together and the same Algorithm-R reservoir is
+    applied to complete records, so mates are always retained together.  Output
+    order is the original file order (the reservoir stores indices and sorts
+    them before writing); no prefix/head truncation is used.
+    """
+    if len(input_paths) != len(output_paths):
+        raise QuantError("subsample needs one output path per input path")
+    if not input_paths:
+        raise QuantError("subsample needs at least one input FASTQ")
+    if n_reads < 0:
+        raise QuantError("--subsample-reads must be non-negative")
+    input_paths = [Path(path) for path in input_paths]
+    output_paths = [Path(path) for path in output_paths]
+    for output in output_paths:
+        output.parent.mkdir(parents=True, exist_ok=True)
+    rng = random.Random(int(seed))
+    reservoir: list = []
+    readers = [_iter_fastq(path) for path in input_paths]
+    n_records = 0
+    while True:
+        records = []
+        for reader in readers:
+            try:
+                records.append(next(reader))
+            except StopIteration:
+                records.append(None)
+        if all(record is None for record in records):
+            break
+        if any(record is None for record in records):
+            raise QuantError("subsample: paired FASTQ files have different numbers of records")
+        if n_reads and n_records < n_reads:
+            reservoir.append((n_records, records))
+        elif n_reads:
+            choice = rng.randrange(n_records + 1)
+            if choice < n_reads:
+                reservoir[choice] = (n_records, records)
+        n_records += 1
+    reservoir.sort(key=lambda item: item[0])
+    handles = [_fastq_handle(path, "wt") for path in output_paths]
+    try:
+        for _index, records in reservoir:
+            for handle, record in zip(handles, records):
+                handle.write("\n".join(record) + "\n")
+    finally:
+        for handle in handles:
+            handle.close()
+    return {
+        "n_input_records": n_records,
+        "n_output_records": len(reservoir),
+        "n_reads_requested": int(n_reads),
+        "seed": int(seed),
+        "selected_indices": [item[0] for item in reservoir],
+        "input_files": [str(path) for path in input_paths],
+        "output_files": [str(path) for path in output_paths],
+    }
+
+
+def read_segments(path: Path, sample_id: str | None = None) -> list:
+    """Read il_segments.tsv, optionally restricted to one sample."""
+    required = ("sample_id", "state", "m82_chr", "m82_start", "m82_end")
+    rows = [row for row, _line_no in _table(Path(path), required)
+            if row.get("sample_id") and row.get("state") in STATES]
+    if sample_id is not None:
+        rows = [row for row in rows if row["sample_id"] == str(sample_id)]
+    return rows
+
+
+def _transcript_state(row: dict, segments: list):
+    """Largest-overlap segment state for a transcript's M82 interval, or None."""
+    chrom = str(row.get("m82_chr", "") or "")
+    try:
+        start, end = int(row.get("m82_start", "")), int(row.get("m82_end", ""))
+    except (TypeError, ValueError):
+        return None
+    if not chrom:
+        return None
+    overlaps = []
+    for segment in segments:
+        if str(segment.get("m82_chr", "")) != chrom:
+            continue
+        try:
+            seg_start, seg_end = int(segment["m82_start"]), int(segment["m82_end"])
+        except (TypeError, ValueError):
+            continue
+        overlap = max(0, min(end, seg_end) - max(start, seg_start) + 1)
+        if overlap:
+            overlaps.append((overlap, -seg_start, segment["state"]))
+    if not overlaps:
+        return None
+    return max(overlaps)[2]
+
+
+def select_transcripts_for_two_pass(map_rows: list, segments: list,
+                                   sample_id: str | None = None) -> set:
+    """Genotype-matched transcript set for one sample.
+
+    AA segments keep the M82 allele; BB segments keep the LA0716 allele (true
+    LA-only PAVs are retained even without M82 coordinates); AB and unsegmented
+    regions keep both.  True M82-only PAVs follow their M82 interval; a true PAV
+    with no interval is retained.
+    """
+    selected = set()
+    sample_segments = segments
+    if sample_id is not None:
+        sample_segments = [segment for segment in segments
+                           if str(segment.get("sample_id", "")) == str(sample_id)]
+    for row in map_rows:
+        transcript = row["transcript_id"]
+        try:
+            is_pav = int(row.get("is_pav") or 0)
+        except (TypeError, ValueError):
+            is_pav = 0
+        if is_pav and row.get("parent") == PARENT_LA:
+            selected.add(transcript)
+            continue
+        state = _transcript_state(row, sample_segments)
+        if state is None or state == "AB":
+            selected.add(transcript)
+        elif state == "AA":
+            if row.get("parent") == PARENT_M82:
+                selected.add(transcript)
+        elif state == "BB":
+            if row.get("parent") == PARENT_LA:
+                selected.add(transcript)
+    return selected
+
+
+def _read_pan_fasta(path: Path) -> dict:
+    """Read a pan-transcriptome FASTA keyed by its full transcript id.
+
+    Unlike the builder's gene-CDS reader, transcript headers contain '|', so
+    this local reader deliberately does not apply the builder's gene-id check.
+    """
+    records, header, chunks = {}, None, []
+    with open(path, encoding="utf-8-sig") as handle:
+        for line_number, raw in enumerate(handle, 1):
+            line = raw.strip()
+            if not line:
+                continue
+            if line.startswith(">"):
+                if header is not None:
+                    records[header] = "".join(chunks)
+                header = line[1:].strip().split()[0] if line[1:].strip() else ""
+                if not header:
+                    raise QuantError(f"{path} line {line_number}: empty FASTA header")
+                chunks = []
+            elif header is None:
+                raise QuantError(f"{path} line {line_number}: sequence before first header")
+            else:
+                chunks.append("".join(line.split()))
+    if header is not None:
+        records[header] = "".join(chunks)
+    if not records:
+        raise QuantError(f"{path}: no FASTA records")
+    return records
+
+
+def crop_two_pass_reference(pan_fasta: Path, map_path: Path, segments_path: Path,
+                            sample_id: str, out_fasta: Path,
+                            out_map: Path | None = None) -> dict:
+    """Write one sample's genotype-matched FASTA (and optionally cropped map)."""
+    map_rows = read_map(Path(map_path))
+    segments = read_segments(Path(segments_path), sample_id)
+    selected = select_transcripts_for_two_pass(map_rows, segments, sample_id)
+    fasta_records = _read_pan_fasta(Path(pan_fasta))
+    out_fasta = Path(out_fasta)
+    out_fasta.parent.mkdir(parents=True, exist_ok=True)
+    chosen_rows = []
+    with open(out_fasta, "w", encoding="utf-8", newline="\n") as handle:
+        for row in map_rows:
+            transcript = row["transcript_id"]
+            if transcript not in selected:
+                continue
+            if transcript not in fasta_records:
+                raise QuantError(f"{pan_fasta}: missing transcript {transcript} selected for {sample_id}")
+            sequence = fasta_records[transcript]
+            handle.write(f">{transcript}\n")
+            for start in range(0, len(sequence), 60):
+                handle.write(sequence[start:start + 60] + "\n")
+            chosen_rows.append(row)
+    if out_map is not None:
+        out_map = Path(out_map)
+        out_map.parent.mkdir(parents=True, exist_ok=True)
+        fieldnames = list(map_rows[0].keys()) if map_rows else []
+        with open(out_map, "w", encoding="utf-8", newline="\n") as handle:
+            writer = csv.DictWriter(handle, fieldnames=fieldnames, delimiter="\t",
+                                    lineterminator="\n", extrasaction="ignore")
+            writer.writeheader()
+            writer.writerows(chosen_rows)
+    return {
+        "sample_id": sample_id,
+        "n_segments": len(segments),
+        "n_transcripts_selected": len(selected),
+        "n_transcripts_total": len(map_rows),
+        "n_m82_selected": sum(1 for row in chosen_rows if row["parent"] == PARENT_M82),
+        "n_la0716_selected": sum(1 for row in chosen_rows if row["parent"] == PARENT_LA),
+        "out_fasta": str(out_fasta),
+        "out_map": str(out_map) if out_map is not None else None,
+    }
+
+
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else list(argv)
+    if argv and argv[0] == "subsample":
+        parser = argparse.ArgumentParser(
+            prog="parse_il_pan_quant.py subsample",
+            description="Uniform Algorithm-R FASTQ subsampling (paired-end safe).")
+        parser.add_argument("--r1", required=True, type=Path)
+        parser.add_argument("--r2", type=Path)
+        parser.add_argument("--out-r1", required=True, type=Path)
+        parser.add_argument("--out-r2", type=Path)
+        parser.add_argument("--reads", required=True, type=int)
+        parser.add_argument("--seed", type=int, default=42)
+        args = parser.parse_args(argv[1:])
+        if bool(args.r2) != bool(args.out_r2):
+            print("ERROR: --r2 and --out-r2 must be given together", file=sys.stderr)
+            return 2
+        inputs = [args.r1] + ([args.r2] if args.r2 else [])
+        outputs = [args.out_r1] + ([args.out_r2] if args.out_r2 else [])
+        try:
+            result = subsample_fastq_files(inputs, outputs, args.reads, args.seed)
+        except (QuantError, OSError, ValueError) as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
+        summary = {key: value for key, value in result.items() if key != "selected_indices"}
+        print(json.dumps(summary))
+        return 0
+    if argv and argv[0] == "two-pass-crop":
+        parser = argparse.ArgumentParser(
+            prog="parse_il_pan_quant.py two-pass-crop",
+            description="Crop a genotype-matched pan-transcriptome for one sample.")
+        parser.add_argument("--pan-fasta", required=True, type=Path)
+        parser.add_argument("--map", required=True, type=Path)
+        parser.add_argument("--segments", required=True, type=Path)
+        parser.add_argument("--sample-id", required=True)
+        parser.add_argument("--out-fasta", required=True, type=Path)
+        parser.add_argument("--out-map", type=Path)
+        args = parser.parse_args(argv[1:])
+        try:
+            result = crop_two_pass_reference(args.pan_fasta, args.map, args.segments,
+                                             args.sample_id, args.out_fasta, args.out_map)
+        except (QuantError, OSError, builder.BuildError, ValueError) as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
+        print(json.dumps(result))
+        return 0
     if argv and argv[0] == "strandedness":
         parser = argparse.ArgumentParser(
             prog="parse_il_pan_quant.py strandedness",
@@ -563,11 +950,14 @@ def main(argv=None) -> int:
                         help="prior probability that a gene starts a new segment")
     parser.add_argument("--emission-error", type=float, default=0.05,
                         help="prior probability that a gene's call contradicts its segment")
+    parser.add_argument("--allow-missing-transcripts", action="store_true",
+                        help="allow a sample's quant.sf to omit transcripts (two-pass references); omitted alleles count as zero")
     args = parser.parse_args(argv)
     try:
         run(args.samplesheet, args.map, args.out_dir, min_reads=args.min_reads, min_genes=args.min_genes,
             aa_max=args.aa_max, bb_min=args.bb_min, switch_rate=args.switch_rate,
-            emission_error=args.emission_error)
+            emission_error=args.emission_error,
+            allow_missing_transcripts=args.allow_missing_transcripts)
     except (QuantError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

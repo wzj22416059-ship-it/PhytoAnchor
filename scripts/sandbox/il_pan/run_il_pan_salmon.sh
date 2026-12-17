@@ -17,6 +17,7 @@
 #         --pantranscriptome m82_la0716_pantranscriptome.fa \
 #         --map pantranscriptome_index_map.tsv --out-dir il_pan_out \
 #         [--threads 8] [--kmer 31] [--force] [--libtype A] \
+#         [--subsample-reads 0 --subsample-seed 42 --two-pass] \
 #         [--min-reads 10 --min-genes 5 --aa-max 0.15 --bb-min 0.85 \
 #          --switch-rate 0.01 --emission-error 0.05]
 #
@@ -28,6 +29,7 @@
 #
 # Environment:
 #     SALMON_BIN          salmon executable (default: salmon on PATH)
+#     SEQTK_BIN           seqtk executable (default: seqtk on PATH; set empty to force Python fallback)
 #     IL_PAN_PYTHON       Python 3 interpreter (default: python3, else python)
 #     SALMON_INDEX        reuse this index instead of building <out-dir>/salmon_index
 #     SALMON_QUANT_FLAGS  default "--validateMappings --gcBias --seqBias"
@@ -46,6 +48,9 @@ THREADS=8
 KMER=31
 FORCE=0
 LIBTYPE="A"
+SUBSAMPLE_READS=0
+SUBSAMPLE_SEED=42
+TWO_PASS=0
 SAMPLESHEET=""
 PAN_FA=""
 MAP=""
@@ -68,6 +73,9 @@ while [ $# -gt 0 ]; do
     --kmer) KMER="$2"; shift 2 ;;
     --libtype) LIBTYPE="$2"; shift 2 ;;
     --force) FORCE=1; shift ;;
+    --subsample-reads) SUBSAMPLE_READS="$2"; shift 2 ;;
+    --subsample-seed) SUBSAMPLE_SEED="$2"; shift 2 ;;
+    --two-pass) TWO_PASS=1; shift ;;
     --rebuild-index) REBUILD_INDEX=1; shift ;;
     --min-reads|--min-genes|--aa-max|--bb-min|--switch-rate|--emission-error)
       PARSE_ARGS+=("$1" "$2"); shift 2 ;;
@@ -90,6 +98,8 @@ command -v "$SALMON" >/dev/null 2>&1 || die "salmon not found ($SALMON); set SAL
 command -v "$PYTHON" >/dev/null 2>&1 || die "Python 3 not found; set IL_PAN_PYTHON"
 [ "$THREADS" -ge 1 ] 2>/dev/null || die "--threads must be a positive integer"
 [ "$KMER" -ge 11 ] 2>/dev/null && [ "$KMER" -le 31 ] 2>/dev/null || die "--kmer must be from 11 to 31"
+[ "$SUBSAMPLE_READS" -ge 0 ] 2>/dev/null || die "--subsample-reads must be a non-negative integer"
+[ "$SUBSAMPLE_SEED" -ge 0 ] 2>/dev/null || die "--subsample-seed must be a non-negative integer"
 mkdir -p "$OUT_DIR"
 OUT_DIR="$(cd "$OUT_DIR" && pwd)"
 mkdir -p "$OUT_DIR/logs" "$OUT_DIR/quant"
@@ -147,6 +157,53 @@ while IFS= read -r -d '' sample_id && IFS= read -r -d '' r1 && IFS= read -r -d '
 done < <(emit_samplesheet)
 [ "${#SAMPLE_IDS[@]}" -gt 0 ] || die "no samples read from $SAMPLESHEET"
 
+# 0. Optional uniform random read subsampling.  seqtk is preferred; if it is
+# not installed, parse_il_pan_quant.py applies Algorithm R to complete records.
+# Both mates of a pair use the same seed and the same selected record indices;
+# we never take the first N reads.
+if [ "$SUBSAMPLE_READS" -gt 0 ]; then
+  if [ -n "${SEQTK_BIN+x}" ]; then
+    SEQTK="$SEQTK_BIN"
+  else
+    SEQTK="$(command -v seqtk 2>/dev/null || true)"
+  fi
+  SUBSAMPLE_DIR="$OUT_DIR/subsample/N${SUBSAMPLE_READS}_s${SUBSAMPLE_SEED}"
+  mkdir -p "$SUBSAMPLE_DIR"
+  for number in "${!SAMPLE_IDS[@]}"; do
+    sample_id="${SAMPLE_IDS[$number]}"
+    out1="$SUBSAMPLE_DIR/${sample_id}.R1.fq"
+    if [ -n "${R2S[$number]}" ]; then
+      out2="$SUBSAMPLE_DIR/${sample_id}.R2.fq"
+      if [ "$FORCE" = "1" ] || [ ! -s "$out1" ] || [ ! -s "$out2" ]; then
+        echo "[SUBSAMPLE] $sample_id ($SUBSAMPLE_READS reads, $( [ -n "$SEQTK" ] && echo seqtk || echo python-Algorithm-R ))"
+        if [ -n "$SEQTK" ]; then
+          "$SEQTK" sample -s"$SUBSAMPLE_SEED" "${R1S[$number]}" "$SUBSAMPLE_READS" > "$out1"
+          "$SEQTK" sample -s"$SUBSAMPLE_SEED" "${R2S[$number]}" "$SUBSAMPLE_READS" > "$out2"
+        else
+          "$PYTHON" "$SCRIPT_DIR/parse_il_pan_quant.py" subsample \
+            --r1 "${R1S[$number]}" --r2 "${R2S[$number]}" \
+            --out-r1 "$out1" --out-r2 "$out2" \
+            --reads "$SUBSAMPLE_READS" --seed "$SUBSAMPLE_SEED" >/dev/null
+        fi
+      fi
+      R1S[$number]="$out1"
+      R2S[$number]="$out2"
+    else
+      if [ "$FORCE" = "1" ] || [ ! -s "$out1" ]; then
+        echo "[SUBSAMPLE] $sample_id ($SUBSAMPLE_READS reads, $( [ -n "$SEQTK" ] && echo seqtk || echo python-Algorithm-R ))"
+        if [ -n "$SEQTK" ]; then
+          "$SEQTK" sample -s"$SUBSAMPLE_SEED" "${R1S[$number]}" "$SUBSAMPLE_READS" > "$out1"
+        else
+          "$PYTHON" "$SCRIPT_DIR/parse_il_pan_quant.py" subsample \
+            --r1 "${R1S[$number]}" --out-r1 "$out1" \
+            --reads "$SUBSAMPLE_READS" --seed "$SUBSAMPLE_SEED" >/dev/null
+        fi
+      fi
+      R1S[$number]="$out1"
+    fi
+  done
+fi
+
 # 1. One index for every sample.
 INDEX_DIR="${SALMON_INDEX:-$OUT_DIR/salmon_index}"
 if [ "$REBUILD_INDEX" = "1" ]; then
@@ -182,7 +239,7 @@ for number in "${!SAMPLE_IDS[@]}"; do
     echo "[QUANT] $sample_id"
     if ! "$SALMON" quant -i "$INDEX_DIR" -l "$LIBTYPE" ${QUANT_FLAGS[@]+"${QUANT_FLAGS[@]}"} \
          -p "$THREADS" "${reads[@]}" -o "$quant_dir" > "$log" 2>&1; then
-      hint="$(grep -i 'library type' "$log" | head -n 2 | tr '\n' ' ')"
+      hint="$(grep -m 2 -i 'library type' "$log" | tr '\n' ' ')"
       die "salmon quant failed for $sample_id, see $log${hint:+ ($hint)}"
     fi
   fi
@@ -209,4 +266,59 @@ fi
 echo "[PARSE] unified matrix, allelic ratios and AA/AB/BB segments"
 "$PYTHON" "$SCRIPT_DIR/parse_il_pan_quant.py" --samplesheet "$QUANT_SHEET" --map "$MAP" \
   --out-dir "$OUT_DIR" ${PARSE_ARGS[@]+"${PARSE_ARGS[@]}"}
+
+# 5. Optional two-pass: infer AA/AB/BB from Pass 1, then quantify every sample
+# against its own genotype-matched reference (AA keeps M82, BB keeps LA0716
+# including true PAVs, AB keeps both).  Counts and TPM are written to two_pass/.
+if [ "$TWO_PASS" = "1" ]; then
+  TWO_DIR="$OUT_DIR/two_pass"
+  mkdir -p "$TWO_DIR/refs" "$TWO_DIR/index" "$TWO_DIR/quant" "$TWO_DIR/logs"
+  TWO_SHEET="$TWO_DIR/samplesheet.quant.csv"
+  printf 'sample_id,quant_sf_path,group,replicate\n' > "$TWO_SHEET"
+  for number in "${!SAMPLE_IDS[@]}"; do
+    sample_id="${SAMPLE_IDS[$number]}"
+    ref_fa="$TWO_DIR/refs/${sample_id}.fa"
+    ref_map="$TWO_DIR/refs/${sample_id}.map.tsv"
+    echo "[TWO-PASS] $sample_id: cropping genotype-matched reference"
+    "$PYTHON" "$SCRIPT_DIR/parse_il_pan_quant.py" two-pass-crop \
+      --pan-fasta "$PAN_FA" --map "$MAP" --segments "$OUT_DIR/il_segments.tsv" \
+      --sample-id "$sample_id" --out-fasta "$ref_fa" --out-map "$ref_map" \
+      > "$TWO_DIR/logs/crop_${sample_id}.json"
+    idx_dir="$TWO_DIR/index/$sample_id"
+    if [ "$FORCE" = "1" ]; then
+      rm -rf -- "$idx_dir"
+    fi
+    if [ ! -s "$idx_dir/info.json" ]; then
+      "$SALMON" index -t "$ref_fa" -i "$idx_dir" -k "$KMER" --keepDuplicates -p "$THREADS" \
+        > "$TWO_DIR/logs/index_${sample_id}.log" 2>&1 || die "two-pass salmon index failed for $sample_id, see $TWO_DIR/logs/index_${sample_id}.log"
+    fi
+    quant_dir="$TWO_DIR/quant/$sample_id"
+    log="$TWO_DIR/logs/quant_${sample_id}.log"
+    if [ -s "$quant_dir/quant.sf" ] && [ "$FORCE" = "0" ]; then
+      echo "[TWO-PASS] $sample_id: quant.sf exists, skipping"
+    else
+      if [ -n "${R2S[$number]}" ]; then
+        reads=(-1 "${R1S[$number]}" -2 "${R2S[$number]}")
+      else
+        reads=(-r "${R1S[$number]}")
+      fi
+      echo "[TWO-PASS] $sample_id: salmon quant"
+      if ! "$SALMON" quant -i "$idx_dir" -l "$LIBTYPE" ${QUANT_FLAGS[@]+"${QUANT_FLAGS[@]}"} \
+           -p "$THREADS" "${reads[@]}" -o "$quant_dir" > "$log" 2>&1; then
+        die "two-pass salmon quant failed for $sample_id, see $log"
+      fi
+    fi
+    "$PYTHON" - "$TWO_SHEET" "$sample_id" "$quant_dir/quant.sf" "${SAMPLE_GROUPS[$number]:-}" \
+      "${REPLICATES[$number]:-}" <<'PY'
+import csv, sys
+
+path, sample_id, quant, group, replicate = sys.argv[1:6]
+with open(path, "a", encoding="utf-8", newline="") as handle:
+    csv.writer(handle, lineterminator="\n").writerow([sample_id, quant, group, replicate])
+PY
+  done
+  echo "[TWO-PASS] parsing genotype-matched counts and TPM"
+  "$PYTHON" "$SCRIPT_DIR/parse_il_pan_quant.py" --samplesheet "$TWO_SHEET" --map "$MAP" \
+    --out-dir "$TWO_DIR" --allow-missing-transcripts ${PARSE_ARGS[@]+"${PARSE_ARGS[@]}"}
+fi
 echo "[DONE] results in $OUT_DIR"

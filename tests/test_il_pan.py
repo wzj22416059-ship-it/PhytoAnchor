@@ -683,3 +683,355 @@ def test_figure6_keeps_the_journal_width_and_the_font_floor(aws260, tmp_path, mo
     assert check["meets_font_floor"] and check["smallest_font_pt_at_journal_width"] >= 6.5
     assert set(check["files"]) == {"png", "pdf", "svg"}
     assert all((tmp_path / check["files"][kind]["path"]).stat().st_size > 1000 for kind in check["files"])
+
+
+# ---------------------------------------------------------------------------
+# T21: three-tier homolog grouping, counts, subsampling and two-pass cropping
+# ---------------------------------------------------------------------------
+def _linked_build(root: Path) -> tuple:
+    """Build the toy pan-transcriptome with one M82 + two LA0716 homolog copies."""
+    inputs = make_inputs(root)
+    ortho_rows = [dict(row) for row in inputs["ortho_rows"]]
+    ortho_rows.append({"m82_id": "M82PAV_chr01_0", "la_id": "", "chr": "chr01",
+                       "start": "50000", "end": "50299", "tier": "HIGH"})
+    _write_table(root / "ortho_m82only.tsv", ortho_rows)
+    _write_table(root / "homolog_links.tsv", [
+        {"la_id": "LAPAV_chr01_0", "m82_id": "M82PAV_chr01_0", "ident": "78", "cov": "0.81"},
+        {"la_id": "LAPAV_chr01_1", "m82_id": "M82PAV_chr01_0", "ident": "74", "cov": "0.78"},
+    ])
+    summary = build_inputs(root, ortho=root / "ortho_m82only.tsv",
+                           homolog_links=root / "homolog_links.tsv")
+    return summary, quant.read_map(root / "pan" / builder.MAP_NAME)
+
+
+def test_homolog_links_three_tier_grouping(tmp_path):
+    root = tmp_path / "linked"
+    root.mkdir()
+    summary, map_rows = _linked_build(root)
+    linked = [row for row in map_rows
+              if row["gene_id"] in {"M82PAV_chr01_0", "LAPAV_chr01_0", "LAPAV_chr01_1"}]
+    assert len(linked) == 3
+    assert len({row["orthogroup_id"] for row in linked}) == 1
+    assert {row["parent"] for row in linked} == {"M82", "LA0716"}
+    assert all(row["is_pav"] == 0 and row["tier"] == "HOMOLOG_LINKED"
+               and row["allele_resolvable"] == 0
+               and row["homology_tier"] == "HOMOLOG_LINKED" for row in linked)
+    assert all(row["m82_chr"] == "chr01" for row in linked)
+    assert summary["orthogroup_pairs"] == len(CHROMOSOMES) * N_PAIRS
+    assert summary["m82_pav"] == len(CHROMOSOMES) * N_PAV - 1
+    assert summary["la0716_pav"] == len(CHROMOSOMES) * N_PAV - 2
+    assert summary["homolog_linked_groups"] == 1
+    assert summary["homology_tier_group_counts"]["HOMOLOG_LINKED"] == 1
+    assert summary["homology_tier_group_counts"]["ORTHO_1TO1"] == len(CHROMOSOMES) * N_PAIRS
+    assert summary["homology_tier_counts"]["HOMOLOG_LINKED"] == 3
+    strict = [row for row in map_rows if row["homology_tier"] == "ORTHO_1TO1"]
+    assert len(strict) == 2 * len(CHROMOSOMES) * N_PAIRS
+    assert all(row["is_pav"] == 0 for row in strict)
+    assert any(row["allele_resolvable"] == 1 for row in strict)
+    true_pav = [row for row in map_rows if row["homology_tier"] == "TRUE_PAV"]
+    assert len(true_pav) == summary["m82_pav"] + summary["la0716_pav"]
+    # The linked LA0716 genes are no longer present as PAV rows.
+    pav_ids = {row["gene_id"] for row in true_pav}
+    assert {"LAPAV_chr01_0", "LAPAV_chr01_1"}.isdisjoint(pav_ids)
+
+
+def test_homolog_linked_reads_are_summed_and_do_not_contaminate_breakpoints(tmp_path):
+    root = tmp_path / "linked"
+    root.mkdir()
+    summary, map_rows = _linked_build(root)
+    built_linked = {"pan": root / "pan", "map_rows": map_rows}
+    samples = ["M82_rep1", "IL_rep1", "LA0716_rep1"]
+    result_summary = quantify(built_linked, tmp_path, samples)
+    result = result_summary["_result"]
+    orthogroup = next(row["orthogroup_id"] for row in map_rows
+                      if row["gene_id"] == "M82PAV_chr01_0")
+    counts = {row["orthogroup_id"]: row for row in _read_tsv(result / quant.COUNTS_NAME)}
+    for sample in samples:
+        transcript_values = transcript_reads(map_rows, sample)
+        expected = sum(transcript_values[row["transcript_id"]] for row in map_rows
+                       if row["orthogroup_id"] == orthogroup)
+        assert float(counts[orthogroup][sample]) == pytest.approx(expected, abs=1e-6)
+        assert float(counts[orthogroup][sample]) > 0
+    ratios = [row for row in _read_tsv(result / quant.RATIO_NAME)
+              if row["orthogroup_id"] == orthogroup]
+    assert ratios and all(row["segment_callable"] == "0" for row in ratios)
+    # one identical allele and one low-read IL gene are not callable; the
+    # homolog-linked group must not add another callable gene.
+    assert result_summary["samples"]["IL_rep1"]["n_callable_genes"] == (
+        len(CHROMOSOMES) * N_PAIRS - 2)
+    segments = _read_tsv(result / quant.SEGMENTS_NAME)
+    assert all(row["first_gene"] != orthogroup and row["last_gene"] != orthogroup
+               for row in segments)
+    assert result_summary["n_ortholog_pairs"] == len(CHROMOSOMES) * N_PAIRS
+
+
+def test_native_unified_gene_counts_and_indexed_views(built, tmp_path):
+    samples = ["M82_rep1", "IL_rep1"]
+    summary = quantify(built, tmp_path, samples)
+    result = summary["_result"]
+    tpm_rows = _read_tsv(result / quant.MATRIX_NAME)
+    counts_rows = _read_tsv(result / quant.COUNTS_NAME)
+    assert list(counts_rows[0]) == list(tpm_rows[0])
+    assert [row["orthogroup_id"] for row in counts_rows] == [
+        row["orthogroup_id"] for row in tpm_rows]
+
+    for sample in samples:
+        transcript_values = transcript_reads(built["map_rows"], sample)
+        expected = {}
+        for row in built["map_rows"]:
+            expected[row["orthogroup_id"]] = expected.get(row["orthogroup_id"], 0.0) + \
+                transcript_values[row["transcript_id"]]
+        for row in counts_rows:
+            assert float(row[sample]) == pytest.approx(expected[row["orthogroup_id"]], abs=1e-6)
+
+    sly_rows = _read_tsv(result / quant.COUNTS_SLY_NAME)
+    assert list(sly_rows[0]) == ["gene_id"] + samples
+    sly_by_orthogroup = {row["orthogroup_id"]: row["sly_id"] for row in built["map_rows"]
+                         if row["sly_id"]}
+    base_by_orthogroup = {row["orthogroup_id"]: row for row in counts_rows}
+    for row in sly_rows:
+        members = [orthogroup for orthogroup, sly_id in sly_by_orthogroup.items()
+                   if sly_id == row["gene_id"]]
+        assert members
+        for sample in samples:
+            expected = sum(float(base_by_orthogroup[orthogroup][sample]) for orthogroup in members)
+            assert float(row[sample]) == pytest.approx(expected, abs=1e-6)
+
+    m82_rows = _read_tsv(result / quant.COUNTS_M82_NAME)
+    assert list(m82_rows[0]) == ["m82_gene_id"] + samples
+    assert len(m82_rows) == len(counts_rows)
+    m82_by_key = {row["m82_gene_id"]: row for row in m82_rows}
+    strict = next(row for row in counts_rows if row["orthogroup_id"] == "OG00001")
+    first_m82 = next(row["gene_id"] for row in built["map_rows"]
+                     if row["orthogroup_id"] == "OG00001" and row["parent"] == "M82")
+    for sample in samples:
+        assert float(m82_by_key[first_m82][sample]) == pytest.approx(float(strict[sample]))
+    pav_la = next(row for row in counts_rows if row["orthogroup_id"].startswith("PAV_LA_"))
+    assert pav_la["orthogroup_id"] in m82_by_key
+    assert quant.COUNTS_NAME in summary["outputs"]
+    assert quant.COUNTS_M82_NAME in summary["outputs"]
+    assert quant.COUNTS_SLY_NAME in summary["outputs"]
+
+
+def test_counts_exports_without_a_sly_bridge(tmp_path):
+    root = tmp_path / "no_bridge"
+    root.mkdir()
+    make_inputs(root)
+    build_inputs(root, sly_map=None)
+    built = {"pan": root / "pan", "map_rows": quant.read_map(root / "pan" / builder.MAP_NAME)}
+    summary = quantify(built, tmp_path, ["M82_rep1"])
+    result = summary["_result"]
+    assert (result / quant.COUNTS_NAME).is_file()
+    assert (result / quant.COUNTS_M82_NAME).is_file()
+    assert not (result / quant.COUNTS_SLY_NAME).exists()
+    assert summary["sly_bridge"]["sly_indexed_matrix_written"] is False
+
+
+def _write_fastq(path: Path, read_ids: list, offset: int = 0) -> None:
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        for number, read_id in enumerate(read_ids):
+            handle.write(f"@{read_id}\nACGTACGT\n+\nIIIIIIII\n")
+
+
+def _fastq_headers(path: Path) -> list:
+    lines = Path(path).read_text(encoding="utf-8").splitlines()
+    return [lines[position][1:] for position in range(0, len(lines), 4)]
+
+
+def test_algorithm_r_subsampling_is_uniform_and_pair_synced(tmp_path):
+    read_ids = [f"read{number:03d}" for number in range(20)]
+    r1, r2 = tmp_path / "r1.fq", tmp_path / "r2.fq"
+    o1, o2 = tmp_path / "out1.fq", tmp_path / "out2.fq"
+    _write_fastq(r1, read_ids)
+    _write_fastq(r2, read_ids)
+    selected = quant.reservoir_sample_indices(len(read_ids), 5, seed=20261217)
+    result = quant.subsample_fastq_files([r1, r2], [o1, o2], 5, seed=20261217)
+    assert result["selected_indices"] == selected
+    assert _fastq_headers(o1) == [read_ids[index] for index in selected]
+    assert _fastq_headers(o2) == _fastq_headers(o1)
+    # Deterministic with the same seed, and a different seed moves the sample.
+    first_o1, first_o2 = o1.read_bytes(), o2.read_bytes()
+    quant.subsample_fastq_files([r1, r2], [o1, o2], 5, seed=20261217)
+    assert o1.read_bytes() == first_o1 and o2.read_bytes() == first_o2
+    other = quant.reservoir_sample_indices(len(read_ids), 5, seed=20261218)
+    assert other != selected
+    # Algorithm R gives every input index a chance (loose uniformity check).
+    observed = Counter(index for seed in range(300)
+                       for index in quant.reservoir_sample_indices(len(read_ids), 5, seed))
+    assert set(observed) == set(range(len(read_ids)))
+    assert min(observed.values()) > 20 and max(observed.values()) < 140
+
+
+def test_two_pass_transcript_cropping_logic(built, tmp_path):
+    segments = [
+        {"sample_id": "S1", "state": "AA", "m82_chr": "chr01",
+         "m82_start": str(_gene_position(0)[0]), "m82_end": str(_gene_position(0)[1])},
+        {"sample_id": "S1", "state": "BB", "m82_chr": "chr04",
+         "m82_start": str(_gene_position(0)[0]), "m82_end": str(_gene_position(0)[1])},
+        {"sample_id": "S1", "state": "AB", "m82_chr": "chr01",
+         "m82_start": str(_gene_position(1)[0]), "m82_end": str(_gene_position(1)[1])},
+    ]
+    selected = quant.select_transcripts_for_two_pass(built["map_rows"], segments, "S1")
+    # AA keeps only M82, BB keeps only LA0716, AB keeps both.
+    assert (f"OG00001|M82|M82_chr01_00" in selected) is True
+    assert ("OG00001|LA0716|LA_chr01_00" in selected) is False
+    assert ("OG00019|M82|M82_chr04_00" in selected) is False
+    assert ("OG00019|LA0716|LA_chr04_00" in selected) is True
+    assert ("OG00002|M82|M82_chr01_01" in selected) is True
+    assert ("OG00002|LA0716|LA_chr01_01" in selected) is True
+    # A true LA0716-only PAV has no M82 interval and is retained.
+    assert any(transcript.startswith("PAV_LA_") for transcript in selected)
+    # A different sample's segments must not affect this sample.
+    selected_other = quant.select_transcripts_for_two_pass(built["map_rows"], segments, "S2")
+    assert selected_other == {row["transcript_id"] for row in built["map_rows"]}
+
+    segments_path = tmp_path / "segments.tsv"
+    _write_table(segments_path, [dict(row) for row in segments])
+    out_fa, out_map = tmp_path / "ref.fa", tmp_path / "ref.map.tsv"
+    summary = quant.crop_two_pass_reference(
+        built["pan"] / builder.FASTA_NAME, built["pan"] / builder.MAP_NAME,
+        segments_path, "S1", out_fa, out_map)
+    headers = [line[1:] for line in out_fa.read_text(encoding="utf-8").splitlines()
+               if line.startswith(">")]
+    assert set(headers) == selected
+    assert summary["n_transcripts_selected"] == len(selected)
+    assert {row["transcript_id"] for row in _read_tsv(out_map)} == selected
+
+
+@requires_bash
+def test_runner_subsample_reads_falls_back_to_algorithm_r_and_keeps_pairs_synced(built, tmp_path):
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    stub = bin_dir / "salmon"
+    stub.write_text(STUB_SALMON, encoding="utf-8", newline="\n")
+    stub.chmod(0o755)
+    paired_ids = [f"pair{number:02d}" for number in range(12)]
+    single_ids = [f"single{number:02d}" for number in range(8)]
+    r1, r2, single = tmp_path / "paired.R1.fq", tmp_path / "paired.R2.fq", tmp_path / "single.fq"
+    _write_fastq(r1, paired_ids)
+    _write_fastq(r2, paired_ids)
+    _write_fastq(single, single_ids)
+    sheet = tmp_path / "samplesheet.csv"
+    sheet.write_text(
+        "sample_id,r1,r2,group,replicate\n"
+        f"S26F2148_rep1,{_portable(r1)},{_portable(r2)},M82,1\n"
+        f'IL4-1_leaf_a,"{_portable(single)}",,IL,1\n', encoding="utf-8")
+    log = tmp_path / "stub.log"
+    log.write_text("", encoding="utf-8")
+    env = dict(os.environ,
+               PATH=str(bin_dir) + os.pathsep + os.environ.get("PATH", ""),
+               STUB_LOG=_portable(log), IL_PAN_PYTHON=_portable(sys.executable),
+               PYTHONDONTWRITEBYTECODE="1", SEQTK_BIN="")
+    out = tmp_path / "run"
+    command = [BASH, _portable(IL_PAN_DIR / "run_il_pan_salmon.sh"),
+               "--samplesheet", _portable(sheet),
+               "--pantranscriptome", _portable(built["pan"] / builder.FASTA_NAME),
+               "--map", _portable(built["pan"] / builder.MAP_NAME),
+               "--out-dir", _portable(out), "--threads", "2", "--min-genes", "5",
+               "--subsample-reads", "5"]
+    done = subprocess.run(command, capture_output=True, text=True, env=env)
+    assert done.returncode == 0, f"runner failed:\n{done.stdout}\n{done.stderr}"
+    sampled = out / "subsample" / "N5_s42"
+    headers_r1 = _fastq_headers(sampled / "S26F2148_rep1.R1.fq")
+    headers_r2 = _fastq_headers(sampled / "S26F2148_rep1.R2.fq")
+    assert len(headers_r1) == len(headers_r2) == 5
+    assert headers_r1 == headers_r2
+    assert set(headers_r1).issubset(set(paired_ids))
+    assert len(_fastq_headers(sampled / "IL4-1_leaf_a.R1.fq")) == 5
+    calls = log.read_text(encoding="utf-8").split("\n--\n")
+    quant_calls = [call.split("\n") for call in calls if call.startswith("quant")]
+    assert len(quant_calls) == 2
+    assert all("/subsample/N5_s42/" in " ".join(call) for call in quant_calls)
+
+
+@requires_bash
+def test_runner_subsample_prefers_seqtk_and_passes_the_configured_seed(built, tmp_path):
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    stub = bin_dir / "salmon"
+    stub.write_text(STUB_SALMON, encoding="utf-8", newline="\n")
+    stub.chmod(0o755)
+    seqtk = tmp_path / "fake_seqtk"
+    seqtk.write_text(
+        "#!/usr/bin/env bash\n"
+        "printf '%s\\n' \"$@\" >> \"$SEQTK_LOG\"\n"
+        "echo '--' >> \"$SEQTK_LOG\"\n"
+        "cat \"$3\"\n", encoding="utf-8", newline="\n")
+    seqtk.chmod(0o755)
+    ids = [f"m{number}" for number in range(6)]
+    r1, r2 = tmp_path / "p.R1.fq", tmp_path / "p.R2.fq"
+    _write_fastq(r1, ids)
+    _write_fastq(r2, ids)
+    sheet = tmp_path / "sheet.csv"
+    sheet.write_text(
+        "sample_id,r1,r2,group,replicate\n"
+        f"S26F2148_rep1,{_portable(r1)},{_portable(r2)},M82,1\n", encoding="utf-8")
+    seqtk_log = tmp_path / "seqtk.log"
+    seqtk_log.write_text("", encoding="utf-8")
+    salmon_log = tmp_path / "salmon.log"
+    salmon_log.write_text("", encoding="utf-8")
+    env = dict(os.environ,
+               PATH=str(bin_dir) + os.pathsep + os.environ.get("PATH", ""),
+               STUB_LOG=_portable(salmon_log), IL_PAN_PYTHON=_portable(sys.executable),
+               PYTHONDONTWRITEBYTECODE="1", SEQTK_BIN=_portable(seqtk),
+               SEQTK_LOG=_portable(seqtk_log))
+    out = tmp_path / "run"
+    command = [BASH, _portable(IL_PAN_DIR / "run_il_pan_salmon.sh"),
+               "--samplesheet", _portable(sheet),
+               "--pantranscriptome", _portable(built["pan"] / builder.FASTA_NAME),
+               "--map", _portable(built["pan"] / builder.MAP_NAME),
+               "--out-dir", _portable(out), "--threads", "2", "--min-genes", "5",
+               "--subsample-reads", "3", "--subsample-seed", "77"]
+    done = subprocess.run(command, capture_output=True, text=True, env=env)
+    assert done.returncode == 0, f"runner failed:\n{done.stdout}\n{done.stderr}"
+    # The fake log contains one argument per line; inspect the two mate invocations.
+    seqtk_invocations = seqtk_log.read_text(encoding="utf-8").split("\n--\n")
+    seqtk_invocations = [call.splitlines() for call in seqtk_invocations if call.strip()]
+    assert len(seqtk_invocations) == 2
+    for call in seqtk_invocations:
+        assert call[0] == "sample" and call[1] == "-s77" and call[3] == "3"
+    assert {call[2] for call in seqtk_invocations} == {_portable(r1), _portable(r2)}
+    sampled = out / "subsample" / "N3_s77"
+    assert len(_fastq_headers(sampled / "S26F2148_rep1.R1.fq")) == 6
+
+
+@requires_bash
+def test_runner_two_pass_writes_two_pass_counts_and_tpm(built, tmp_path):
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    stub = bin_dir / "salmon"
+    stub.write_text(STUB_SALMON, encoding="utf-8", newline="\n")
+    stub.chmod(0o755)
+    r1, r2 = tmp_path / "p.R1.fq", tmp_path / "p.R2.fq"
+    r1.write_text("", encoding="utf-8")
+    r2.write_text("", encoding="utf-8")
+    sheet = tmp_path / "sheet.csv"
+    sheet.write_text(
+        "sample_id,r1,r2,group,replicate\n"
+        f"S26F2148_rep1,{_portable(r1)},{_portable(r2)},M82,1\n", encoding="utf-8")
+    log = tmp_path / "salmon.log"
+    log.write_text("", encoding="utf-8")
+    env = dict(os.environ,
+               PATH=str(bin_dir) + os.pathsep + os.environ.get("PATH", ""),
+               STUB_LOG=_portable(log), IL_PAN_PYTHON=_portable(sys.executable),
+               PYTHONDONTWRITEBYTECODE="1")
+    out = tmp_path / "run"
+    command = [BASH, _portable(IL_PAN_DIR / "run_il_pan_salmon.sh"),
+               "--samplesheet", _portable(sheet),
+               "--pantranscriptome", _portable(built["pan"] / builder.FASTA_NAME),
+               "--map", _portable(built["pan"] / builder.MAP_NAME),
+               "--out-dir", _portable(out), "--threads", "2", "--min-genes", "5",
+               "--two-pass"]
+    done = subprocess.run(command, capture_output=True, text=True, env=env)
+    assert done.returncode == 0, f"runner failed:\n{done.stdout}\n{done.stderr}"
+    two = out / "two_pass"
+    assert (two / quant.COUNTS_NAME).is_file()
+    assert (two / quant.MATRIX_NAME).is_file()
+    assert (two / quant.COUNTS_M82_NAME).is_file()
+    assert (two / "refs" / "S26F2148_rep1.fa").is_file()
+    assert (two / "refs" / "S26F2148_rep1.map.tsv").is_file()
+    calls = log.read_text(encoding="utf-8").split("\n--\n")
+    quant_calls = [call for call in calls if call.startswith("quant")]
+    index_calls = [call for call in calls if call.startswith("index")]
+    assert len(quant_calls) == 2 and len(index_calls) == 2
+    assert any("/two_pass/quant/" in call for call in quant_calls)

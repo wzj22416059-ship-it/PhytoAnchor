@@ -13,6 +13,13 @@ and a gene without a partner keeps a presence/absence id of its own::
     >PAV_M82_0001|M82|<m82_id>
     >PAV_LA_0001|LA0716|<la_id>
 
+An optional ``--homolog-links`` table promotes non-1:1 homology hits into a
+three-tier grouping.  Strict 1:1 RBH pairs are ``ORTHO_1TO1`` and remain usable
+for allelic-ratio breakpoints; genes linked only by a homolog hit are
+``HOMOLOG_LINKED`` and share one orthogroup id with their M82 partner (reads are
+summed, but the group is not used for breakpoints); genes in neither input are
+the true presence/absence genes (``TRUE_PAV``).
+
 ``parse_il_pan_quant.py`` later sums the two alleles of an orthogroup into one
 gene-level value, so every gene is counted exactly once.
 
@@ -27,6 +34,9 @@ Inputs
                      an M82-only gene its coordinates.
 --sly-map            optional table with the columns m82_id, sly_id: the bridge from
                      the M82 T2T gene id to the ITAG / Solyc id.
+--homolog-links      optional table with the columns la_id, m82_id, ident, cov:
+                     non-1:1 homology hits (ident/cov are recorded but not
+                     thresholded here).
 
 Outputs, written to --out-dir
 -----------------------------
@@ -56,6 +66,9 @@ from pathlib import Path
 
 PARENT_M82, PARENT_LA = "M82", "LA0716"
 DEFAULT_TIERS = ("HIGH", "MEDIUM")
+ORTHO_TIER = "ORTHO_1TO1"
+HOMOLOG_TIER = "HOMOLOG_LINKED"
+TRUE_PAV_TIER = "TRUE_PAV"
 IUPAC = set("ACGTNRYKMSWBDHV")
 FASTA_NAME = "m82_la0716_pantranscriptome.fa"
 MAP_NAME = "pantranscriptome_index_map.tsv"
@@ -63,6 +76,7 @@ SUMMARY_NAME = "pantranscriptome_build_summary.json"
 MAP_COLUMNS = (
     "transcript_id", "orthogroup_id", "parent", "gene_id", "sly_id", "m82_chr", "m82_start",
     "m82_end", "is_pav", "tier", "length_bp", "allele_resolvable", "duplicate_sequence",
+    "homology_tier",
 )
 
 
@@ -175,7 +189,7 @@ def _sha256(path: Path) -> str:
 def build(m82_cds: Path, la_cds: Path, ortho: Path, out_dir: Path, sly_map: Path = None,
           tiers: tuple = DEFAULT_TIERS, min_cds_bp: int = 90, id_regex: str = r"^(\S+)",
           skip_missing: bool = False, drop_short: bool = False, line_width: int = 60,
-          log=print) -> dict:
+          log=print, homolog_links: Path = None) -> dict:
     """Write the fasta, the map and the summary; return the summary dict."""
     if min_cds_bp < 1:
         raise BuildError("--min-cds-bp must be positive")
@@ -242,21 +256,118 @@ def build(m82_cds: Path, la_cds: Path, ortho: Path, out_dir: Path, sly_map: Path
         return (pair["coords"] is None, natural_key(chrom), start, end, pair["m82_id"])
 
     pairs.sort(key=pair_order)
-    pav_m82 = [(gene_id, m82_coords.get(gene_id)) for gene_id, _seq in m82_records
-               if gene_id not in pair_m82 and gene_id not in short]
-    pav_la = [gene_id for gene_id, _seq in la_records if gene_id not in pair_la and gene_id not in short]
-
-    # every transcript: (orthogroup_id, parent, gene_id, tier, is_pav, coords, sequence)
-    transcripts = []
     for number, pair in enumerate(pairs, 1):
-        og, coords = f"OG{number:05d}", pair["coords"] or ("", "", "")
-        transcripts.append((og, PARENT_M82, pair["m82_id"], pair["tier"], 0, coords, m82_seq[pair["m82_id"]]))
-        transcripts.append((og, PARENT_LA, pair["la_id"], pair["tier"], 0, coords, la_seq[pair["la_id"]]))
+        pair["og"] = f"OG{number:05d}"
+    strict_by_m82 = {pair["m82_id"]: pair for pair in pairs}
+    strict_by_la = {pair["la_id"]: pair for pair in pairs}
+
+    # Tier-2 homology links.  The table is intentionally NOT a second 1:1 RBH
+    # table: several LA0716 paralogs may share one M82 orthogroup, while a
+    # single LA0716 gene is not allowed to point at two M82 genes (that would
+    # make its orthogroup id ambiguous).  Links that repeat a strict 1:1 pair
+    # are ignored; strict pairs keep their original OG numbers.
+    homolog_links = Path(homolog_links) if homolog_links is not None else None
+    link_by_m82: dict[str, list[str]] = {}
+    link_la_to_m82: dict[str, str] = {}
+    links_read = 0
+    links_skipped_missing = 0
+    links_redundant = 0
+    if homolog_links is not None:
+        for line_no, row in enumerate(read_table(homolog_links, ("la_id", "m82_id")), 2):
+            where = f"{homolog_links.name} line {line_no}"
+            m82_id, la_id = row["m82_id"], row["la_id"]
+            _check_gene_id(m82_id, where)
+            _check_gene_id(la_id, where)
+            links_read += 1
+            m82_ok = m82_id in m82_seq and m82_id not in short
+            la_ok = la_id in la_seq and la_id not in short
+            if not (m82_ok and la_ok):
+                if not lenient:
+                    absent = m82_id if m82_id not in m82_seq else (la_id if la_id not in la_seq else "")
+                    if not absent:
+                        raise BuildError(
+                            f"{where}: an allele of {m82_id} / {la_id} is shorter than "
+                            f"{min_cds_bp} bp; use --drop-short to skip this homolog link")
+                    raise BuildError(
+                        f"{where}: {absent} is not in its fasta; use --skip-missing to skip this homolog link")
+                links_skipped_missing += 1
+                continue
+            if la_id in strict_by_la:
+                if strict_by_la[la_id]["m82_id"] == m82_id:
+                    links_redundant += 1
+                    continue
+                raise BuildError(
+                    f"{where}: {la_id} is already the LA0716 allele of the 1:1 pair with "
+                    f"{strict_by_la[la_id]['m82_id']} and cannot also link to {m82_id}")
+            prior_m82 = link_la_to_m82.get(la_id)
+            if prior_m82 is not None:
+                if prior_m82 != m82_id:
+                    raise BuildError(
+                        f"{where}: {la_id} is linked to both {prior_m82} and {m82_id}; "
+                        "a homolog-linked LA0716 gene must have one M82 orthogroup")
+                links_redundant += 1
+                continue
+            link_by_m82.setdefault(m82_id, []).append(la_id)
+            link_la_to_m82[la_id] = m82_id
+    for m82_id in list(link_by_m82):
+        link_by_m82[m82_id] = sorted(set(link_by_m82[m82_id]), key=natural_key)
+
+    link_only_m82s = [m82_id for m82_id in link_by_m82 if m82_id not in strict_by_m82]
+
+    def link_group_order(m82_id: str) -> tuple:
+        coords = m82_coords.get(m82_id)
+        chrom, start, end = coords or ("", 0, 0)
+        return (coords is None, natural_key(chrom), start, end, m82_id)
+
+    link_only_m82s.sort(key=link_group_order)
+    link_only_groups = []
+    next_og = len(pairs) + 1
+    for m82_id in link_only_m82s:
+        link_only_groups.append({
+            "og": f"OG{next_og:05d}", "m82_id": m82_id,
+            "la_ids": link_by_m82[m82_id], "coords": m82_coords.get(m82_id),
+        })
+        next_og += 1
+    extra_la_by_og = {
+        strict_by_m82[m82_id]["og"]: link_by_m82[m82_id]
+        for m82_id in link_by_m82 if m82_id in strict_by_m82
+    }
+    mixed_ogs = set(extra_la_by_og)
+    homolog_linked_m82 = set(link_by_m82)
+    homolog_linked_la = set(link_la_to_m82)
+
+    pav_m82 = [(gene_id, m82_coords.get(gene_id)) for gene_id, _seq in m82_records
+               if gene_id not in pair_m82 and gene_id not in homolog_linked_m82
+               and gene_id not in short]
+    pav_la = [gene_id for gene_id, _seq in la_records
+              if gene_id not in pair_la and gene_id not in homolog_linked_la
+              and gene_id not in short]
+
+    # every transcript: (orthogroup_id, parent, gene_id, tier, is_pav, coords, sequence,
+    #                    homology_tier)
+    transcripts = []
+    for pair in pairs:
+        og, coords = pair["og"], pair["coords"] or ("", "", "")
+        transcripts.append((og, PARENT_M82, pair["m82_id"], pair["tier"], 0, coords,
+                            m82_seq[pair["m82_id"]], ORTHO_TIER))
+        transcripts.append((og, PARENT_LA, pair["la_id"], pair["tier"], 0, coords,
+                            la_seq[pair["la_id"]], ORTHO_TIER))
+        for la_id in extra_la_by_og.get(og, []):
+            transcripts.append((og, PARENT_LA, la_id, HOMOLOG_TIER, 0, coords,
+                                la_seq[la_id], HOMOLOG_TIER))
+    for group in link_only_groups:
+        og, coords = group["og"], group["coords"] or ("", "", "")
+        transcripts.append((og, PARENT_M82, group["m82_id"], HOMOLOG_TIER, 0, coords,
+                            m82_seq[group["m82_id"]], HOMOLOG_TIER))
+        for la_id in group["la_ids"]:
+            transcripts.append((og, PARENT_LA, la_id, HOMOLOG_TIER, 0, coords,
+                                la_seq[la_id], HOMOLOG_TIER))
     for number, (gene_id, coords) in enumerate(pav_m82, 1):
-        transcripts.append((f"PAV_M82_{number:04d}", PARENT_M82, gene_id, "", 1, coords or ("", "", ""),
-                            m82_seq[gene_id]))
+        transcripts.append((f"PAV_M82_{number:04d}", PARENT_M82, gene_id, "", 1,
+                            coords or ("", "", ""), m82_seq[gene_id], TRUE_PAV_TIER))
     for number, gene_id in enumerate(pav_la, 1):
-        transcripts.append((f"PAV_LA_{number:04d}", PARENT_LA, gene_id, "", 1, ("", "", ""), la_seq[gene_id]))
+        transcripts.append((f"PAV_LA_{number:04d}", PARENT_LA, gene_id, "", 1,
+                            ("", "", ""), la_seq[gene_id], TRUE_PAV_TIER))
 
     fingerprint = {gene_id: hashlib.md5(seq.encode()).hexdigest() for gene_id, seq in m82_records + la_records}
     copies = {}
@@ -266,10 +377,12 @@ def build(m82_cds: Path, la_cds: Path, ortho: Path, out_dir: Path, sly_map: Path
     partner.update({pair["la_id"]: m82_seq[pair["m82_id"]] for pair in pairs})
 
     rows = []
-    for og, parent, gene_id, tier, is_pav, (chrom, start, end), seq in transcripts:
+    for og, parent, gene_id, tier, is_pav, (chrom, start, end), seq, homology_tier in transcripts:
         own, repeated = fingerprint[gene_id], copies[fingerprint[gene_id]] > 1
         if is_pav:
             resolvable = ""
+        elif homology_tier == HOMOLOG_TIER or og in mixed_ogs:
+            resolvable = 0
         else:
             # salmon cannot tell identical CDS apart: every sample would look heterozygous
             resolvable = int(hashlib.md5(partner[gene_id].encode()).hexdigest() != own and not repeated)
@@ -278,6 +391,7 @@ def build(m82_cds: Path, la_cds: Path, ortho: Path, out_dir: Path, sly_map: Path
             "gene_id": gene_id, "sly_id": sly.get(gene_id, "") if parent == PARENT_M82 else "",
             "m82_chr": chrom, "m82_start": start, "m82_end": end, "is_pav": is_pav, "tier": tier,
             "length_bp": len(seq), "allele_resolvable": resolvable, "duplicate_sequence": int(repeated),
+            "homology_tier": homology_tier,
         })
 
     out_dir = Path(out_dir)
@@ -291,13 +405,42 @@ def build(m82_cds: Path, la_cds: Path, ortho: Path, out_dir: Path, sly_map: Path
         writer.writeheader()
         writer.writerows(rows)
 
+    homolog_groups_without_coordinates = sum(
+        1 for m82_id in link_by_m82
+        if (strict_by_m82[m82_id]["coords"] if m82_id in strict_by_m82
+            else m82_coords.get(m82_id)) is None
+    )
+    homology_tier_counts = {
+        ORTHO_TIER: sum(1 for row in rows if row["homology_tier"] == ORTHO_TIER),
+        HOMOLOG_TIER: sum(1 for row in rows if row["homology_tier"] == HOMOLOG_TIER),
+        TRUE_PAV_TIER: sum(1 for row in rows if row["homology_tier"] == TRUE_PAV_TIER),
+    }
     summary = {
         "m82_genes": len(m82_records), "la0716_genes": len(la_records),
         "orthogroup_pairs": len(pairs),
         "pairs_by_tier": {tier: sum(1 for pair in pairs if pair["tier"] == tier) for tier in sorted(tiers)},
         "m82_pav": len(pav_m82), "la0716_pav": len(pav_la),
-        "transcripts_in_index": len(rows), "genes_in_index": len(pairs) + len(pav_m82) + len(pav_la),
+        "transcripts_in_index": len(rows),
+        "genes_in_index": len(pairs) + len(link_only_groups) + len(pav_m82) + len(pav_la),
+        "non_pav_groups": len(pairs) + len(link_only_groups),
+        "ortholog_1to1_pairs": len(pairs),
+        "ortholog_1to1_groups": len(pairs) - len(mixed_ogs),
+        "homolog_linked_groups": len(link_by_m82),
+        "homolog_linked_m82_genes": len(homolog_linked_m82),
+        "homolog_linked_la_genes": len(homolog_linked_la),
+        "true_pav_groups": len(pav_m82) + len(pav_la),
+        "true_pav_m82": len(pav_m82), "true_pav_la0716": len(pav_la),
+        "homology_tier_counts": homology_tier_counts,
+        "homology_tier_group_counts": {
+            ORTHO_TIER: len(pairs) - len(mixed_ogs),
+            HOMOLOG_TIER: len(link_by_m82),
+            TRUE_PAV_TIER: len(pav_m82) + len(pav_la),
+        },
+        "homolog_links_read": links_read,
+        "homolog_links_skipped_missing": links_skipped_missing,
+        "homolog_links_redundant": links_redundant,
         "pairs_without_coordinates": no_coords,
+        "homolog_groups_without_coordinates": homolog_groups_without_coordinates,
         "pairs_unresolvable_for_allelic_ratio": len({row["orthogroup_id"] for row in rows
                                                      if row["allele_resolvable"] == 0}),
         "transcripts_with_duplicated_sequence": sum(row["duplicate_sequence"] for row in rows),
@@ -307,9 +450,11 @@ def build(m82_cds: Path, la_cds: Path, ortho: Path, out_dir: Path, sly_map: Path
         "pairs_skipped_by_tier": skipped_tier, "pairs_reduced_to_pav": reduced,
         "cds_below_min_length": len(short),
         "parameters": {"tiers": list(tiers), "min_cds_bp": min_cds_bp, "id_regex": id_regex,
-                       "skip_missing": skip_missing, "drop_short": drop_short},
+                       "skip_missing": skip_missing, "drop_short": drop_short,
+                       "homolog_links": homolog_links.name if homolog_links is not None else ""},
         "inputs": {"m82_cds": Path(m82_cds).name, "la_cds": Path(la_cds).name, "ortho": Path(ortho).name,
-                   "sly_map": Path(sly_map).name if sly_map is not None else ""},
+                   "sly_map": Path(sly_map).name if sly_map is not None else "",
+                   "homolog_links": homolog_links.name if homolog_links is not None else ""},
         "outputs": {"fasta": {"path": FASTA_NAME, "sha256": _sha256(fasta_path)},
                     "map": {"path": MAP_NAME, "sha256": _sha256(map_path)}},
     }
@@ -323,7 +468,9 @@ def build(m82_cds: Path, la_cds: Path, ortho: Path, out_dir: Path, sly_map: Path
         log(f"WARNING: {summary['transcripts_with_duplicated_sequence']} transcripts share their exact CDS with "
             "another transcript; those orthologs are not used for allelic ratios")
     log(f"{len(pairs)} 1:1 ortholog pairs ({', '.join(f'{k} {v}' for k, v in summary['pairs_by_tier'].items())}), "
-        f"{len(pav_m82)} M82-only and {len(pav_la)} LA0716-only genes -> {len(rows)} transcripts in {fasta_path.name}")
+        f"{len(link_by_m82)} homolog-linked groups, "
+        f"{len(pav_m82)} true M82-only and {len(pav_la)} true LA0716-only genes "
+        f"-> {len(rows)} transcripts in {fasta_path.name}")
     return summary
 
 
@@ -334,6 +481,8 @@ def main(argv=None) -> int:
     parser.add_argument("--ortho", required=True, type=Path,
                         help="table with m82_id, la_id, chr, start, end, tier")
     parser.add_argument("--sly-map", type=Path, help="table with m82_id, sly_id (M82 T2T -> Solyc)")
+    parser.add_argument("--homolog-links", type=Path,
+                        help="optional la_id/m82_id/ident/cov table for non-1:1 homolog groups")
     parser.add_argument("--out-dir", required=True, type=Path)
     parser.add_argument("--tiers", default=",".join(DEFAULT_TIERS),
                         help="ortholog tiers treated as 1:1 pairs (default HIGH,MEDIUM)")
@@ -347,6 +496,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     try:
         build(args.m82_cds, args.la_cds, args.ortho, args.out_dir, sly_map=args.sly_map,
+              homolog_links=args.homolog_links,
               tiers=tuple(tier.strip().upper() for tier in args.tiers.split(",") if tier.strip()),
               min_cds_bp=args.min_cds_bp, id_regex=args.id_regex, skip_missing=args.skip_missing,
               drop_short=args.drop_short, line_width=args.line_width)
