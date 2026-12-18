@@ -1,0 +1,3 @@
+# caches and raw API responses (evidence copies live in ../evidence)
+_work/
+__pycache__/

@@ -1,0 +1,379 @@
+{
+ "EMASE": {
+  "repo_search": {
+   "query": "EMASE allelic imbalance expectation maximization RNA-seq",
+   "status": "200",
+   "hits": []
+  }
+ },
+ "Terminus": {
+  "repo_search": {
+   "query": "terminus RNA-seq transcript groups robust",
+   "status": "200",
+   "hits": []
+  }
+ },
+ "Swish": {
+  "repo_search": {
+   "query": "fishpond swish inferential replicates",
+   "status": "200",
+   "hits": []
+  }
+ },
+ "sleuth": {
+  "repo_search": {
+   "query": "sleuth RNA-seq noise Pimentel Pachter",
+   "status": "200",
+   "hits": []
+  }
+ },
+ "MMSEQ": {
+  "repo_search": {
+   "query": "MMSEQ eQTL template length bias",
+   "status": "200",
+   "hits": []
+  }
+ },
+ "WASP": {
+  "repo_search": {
+   "query": "WASP allele-specific mapping bias",
+   "status": "200",
+   "hits": [
+    {
+     "full_name": "rasiimwe/STAR-WASP-reduces-reference-bias-in-the-allele-specific-mapping-of-RNA-seq-reads",
+     "stars": 2,
+     "archived": false,
+     "pushed_at": "2024-03-10",
+     "license": null,
+     "description": "STAR+WASP reduces reference bias in the allele-specific mapping of RNA-seq reads"
+    },
+    {
+     "full_name": "chae-jh/wasp-qtl-pipeline",
+     "stars": 1,
+     "archived": false,
+     "pushed_at": "2025-11-12",
+     "license": null,
+     "description": "A reproducible Snakemake pipeline for WASP (allele-specific read mapping) to eliminate mapping bias through au"
+    }
+   ]
+  }
+ },
+ "vg": {
+  "repo_search": {
+   "query": "variation graph toolkit vg",
+   "status": "200",
+   "hits": [
+    {
+     "full_name": "kmertide/vg-jargon",
+     "stars": 0,
+     "archived": false,
+     "pushed_at": "2026-09-19",
+     "license": null,
+     "description": "Flashcards for learning vg (variation graph toolkit) internals, with an Aider+Ollama sandbox for keeping the d"
+    }
+   ]
+  }
+ },
+ "rpvg": {
+  "repo_search": {
+   "query": "rpvg haplotype-aware pan-transcriptome",
+   "status": "200",
+   "hits": []
+  }
+ },
+ "ASEP": {
+  "repo_search": {
+   "query": "ASEP gene-based detection allele-specific expression population RNA sequencing",
+   "status": "200",
+   "hits": []
+  }
+ },
+ "MBASED": {
+  "repo_search": {
+   "query": "MBASED allele-specific expression overdispersion",
+   "status": "200",
+   "hits": []
+  }
+ },
+ "g2gtools": {
+  "repo_search": {
+   "query": "g2gtools",
+   "status": "200",
+   "hits": [
+    {
+     "full_name": "churchill-lab/g2gtools",
+     "stars": 33,
+     "archived": false,
+     "pushed_at": "2025-04-01",
+     "license": null,
+     "description": "Personal diploid genome creation and coordinate conversion"
+    },
+    {
+     "full_name": "narayananr/diploid_txome",
+     "stars": 1,
+     "archived": false,
+     "pushed_at": "2018-02-22",
+     "license": "GPL-3.0",
+     "description": "Create Diploid Transcriptome with g2gtools and emase"
+    },
+    {
+     "full_name": "shanejorr/g2gtools",
+     "stars": 0,
+     "archived": false,
+     "pushed_at": "2025-06-09",
+     "license": "NOASSERTION",
+     "description": "Analyze and plot data from the Good to Great common data tools"
+    }
+   ]
+  }
+ },
+ "Salmon": {
+  "repo_search": {
+   "query": "salmon transcript quantification selective alignment",
+   "status": "200",
+   "hits": [
+    {
+     "full_name": "COMBINE-lab/salmon",
+     "stars": 950,
+     "archived": false,
+     "pushed_at": "2026-12-14",
+     "license": "BSD-3-Clause",
+     "description": "🐟 🍣 🍱 Highly-accurate & wicked fast transcript-level quantification from RNA-seq reads using selective alignme"
+    },
+    {
+     "full_name": "pscedu/singularity-salmon",
+     "stars": 0,
+     "archived": false,
+     "pushed_at": "2025-08-13",
+     "license": "Apache-2.0",
+     "description": "🐟 🍣 🍱 Highly-accurate & wicked fast transcript-level quantification from RNA-seq reads using selective alignme"
+    }
+   ]
+  }
+ },
+ "EMASE-repo": {
+  "repo": {
+   "full_name": "churchill-lab/emase",
+   "html_url": "https://github.com/churchill-lab/emase",
+   "homepage": "http://churchill-lab.github.io/emase/",
+   "description": "Expectation-Maximization algorithm for Allele-Specific Expression",
+   "license": "GPL-3.0",
+   "created_at": "2015-02-01",
+   "pushed_at": "2023-05-09",
+   "archived": false,
+   "stars": 22,
+   "open_issues": 7,
+   "language": "Python",
+   "latest_release": {
+    "tag": "v0.10.16",
+    "published": "2017-02-14"
+   },
+   "latest_tag": "vv0.10.1",
+   "http": "200"
+  }
+ },
+ "Terminus-repo": {
+  "repo": {
+   "full_name": "COMBINE-lab/terminus",
+   "html_url": "https://github.com/COMBINE-lab/terminus",
+   "homepage": null,
+   "description": "",
+   "license": "BSD-3-Clause",
+   "created_at": "2020-01-30",
+   "pushed_at": "2022-08-11",
+   "archived": false,
+   "stars": 58,
+   "open_issues": 2,
+   "language": "Rust",
+   "latest_release": {
+    "tag": "v0.1.0",
+    "published": "2020-04-08"
+   },
+   "latest_tag": "v0.1.0",
+   "http": "200"
+  }
+ },
+ "fishpond-repo": {
+  "repo": {
+   "full_name": "thelovelab/fishpond",
+   "html_url": "https://github.com/thelovelab/fishpond",
+   "homepage": "https://thelovelab.github.io/fishpond",
+   "description": "Differential expression and allelic analysis, nonparametric statistics",
+   "license": null,
+   "created_at": "2018-10-05",
+   "pushed_at": "2026-11-30",
+   "archived": false,
+   "stars": 33,
+   "open_issues": 0,
+   "language": "R",
+   "latest_release": {
+    "tag": "v1.0",
+    "published": "2019-05-06"
+   },
+   "latest_tag": "v1.0",
+   "http": "200"
+  }
+ },
+ "sleuth-repo": {
+  "repo": {
+   "full_name": "pachterlab/sleuth",
+   "html_url": "https://github.com/pachterlab/sleuth",
+   "homepage": "http://pachterlab.github.io/sleuth",
+   "description": "Differential analysis of RNA-Seq",
+   "license": "GPL-3.0",
+   "created_at": "2015-02-13",
+   "pushed_at": "2025-05-28",
+   "archived": false,
+   "stars": 319,
+   "open_issues": 111,
+   "language": "R",
+   "latest_release": {
+    "tag": "v0.30.2",
+    "published": "2025-05-28"
+   },
+   "latest_tag": "v0.30.2",
+   "http": "200"
+  }
+ },
+ "WASP-repo": {
+  "repo": {
+   "full_name": "bmvdgeijn/WASP",
+   "html_url": "https://github.com/bmvdgeijn/WASP",
+   "homepage": null,
+   "description": "WASP: allele-specific pipeline for unbiased read mapping and molecular QTL discovery",
+   "license": "Apache-2.0",
+   "created_at": "2014-06-05",
+   "pushed_at": "2021-04-23",
+   "archived": false,
+   "stars": 114,
+   "open_issues": 49,
+   "language": "Python",
+   "latest_release": {
+    "tag": "v0.3.4",
+    "published": "2019-04-30"
+   },
+   "latest_tag": "v0.3.4",
+   "http": "200"
+  }
+ },
+ "vg-repo": {
+  "repo": {
+   "full_name": "vgteam/vg",
+   "html_url": "https://github.com/vgteam/vg",
+   "homepage": "https://biostars.org/tag/vg/",
+   "description": "tools for working with genome variation graphs",
+   "license": "NOASSERTION",
+   "created_at": "2014-10-02",
+   "pushed_at": "2026-12-17",
+   "archived": false,
+   "stars": 1358,
+   "open_issues": 395,
+   "language": "C++",
+   "latest_release": {
+    "tag": "v1.79.0",
+    "published": "2026-12-01"
+   },
+   "latest_tag": "v1.79.0",
+   "http": "200"
+  }
+ },
+ "rpvg-repo": {
+  "repo": {
+   "full_name": "vgteam/rpvg",
+   "http": "404",
+   "not_found": true
+  }
+ },
+ "salmon-repo": {
+  "repo": {
+   "full_name": "COMBINE-lab/salmon",
+   "html_url": "https://github.com/COMBINE-lab/salmon",
+   "homepage": "https://combine-lab.github.io/salmon",
+   "description": "🐟 🍣 🍱 Highly-accurate & wicked fast transcript-level quantification from RNA-seq reads using selective alignment",
+   "license": "BSD-3-Clause",
+   "created_at": "2015-03-19",
+   "pushed_at": "2026-12-14",
+   "archived": false,
+   "stars": 950,
+   "open_issues": 403,
+   "language": "Rust",
+   "latest_release": {
+    "tag": "v2.13.0",
+    "published": "2026-12-09"
+   },
+   "latest_tag": "v2.13.0",
+   "http": "200"
+  }
+ },
+ "MBASED-search": {
+  "repo_search": {
+   "query": "MBASED allele-specific expression",
+   "status": "200",
+   "hits": [
+    {
+     "full_name": "shaan-arif/ASE-AnalysisPipeline",
+     "stars": 0,
+     "archived": false,
+     "pushed_at": "2025-11-27",
+     "license": null,
+     "description": "ASE-AnalysisPipeline is a Snakemake workflow for detecting allele-specific expression (ASE) from RNA-seq and W"
+    }
+   ]
+  }
+ },
+ "ASEP-search": {
+  "repo_search": {
+   "query": "ASEP allele-specific expression gene-based",
+   "status": "200",
+   "hits": []
+  }
+ },
+ "MMSEQ-search": {
+  "repo_search": {
+   "query": "mmseq haplotype isoform expression",
+   "status": "200",
+   "hits": [
+    {
+     "full_name": "eturro/mmseq",
+     "stars": 66,
+     "archived": false,
+     "pushed_at": "2024-03-14",
+     "license": "GPL-2.0",
+     "description": "Haplotype, isoform and gene level expression analysis using multi-mapping RNA-seq reads"
+    }
+   ]
+  }
+ },
+ "rpvg-search": {
+  "repo_search": {
+   "query": "rpvg haplotype-aware pantranscriptome",
+   "status": "200",
+   "hits": []
+  }
+ },
+ "mmseq-repo": {
+  "repo": {
+   "full_name": "eturro/mmseq",
+   "html_url": "https://github.com/eturro/mmseq",
+   "homepage": null,
+   "description": "Haplotype, isoform and gene level expression analysis using multi-mapping RNA-seq reads",
+   "license": "GPL-2.0",
+   "created_at": "2013-05-11",
+   "pushed_at": "2024-03-14",
+   "archived": false,
+   "stars": 66,
+   "open_issues": 19,
+   "language": "C++",
+   "latest_release": null,
+   "latest_tag": "latest",
+   "http": "200"
+  }
+ },
+ "ASEP-search2": {
+  "repo_search": {
+   "query": "ASEP allele specific expression across individuals RNA sequencing",
+   "status": "200",
+   "hits": []
+  }
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "10.1109/tit.1970.1054406": {
+  "no_hit": true
+ },
+ "10.48550/arxiv.1705.08500": {
+  "no_hit": true
+ },
+ "10.48550/arxiv.1901.09192": {
+  "no_hit": true
+ },
+ "10.48550/arxiv.1805.08206": {
+  "no_hit": true
+ },
+ "10.48550/arxiv.2211.15259": {
+  "no_hit": true
+ },
+ "10.1093/bioinformatics/bty078": {
+  "pmid": "29444201",
+  "pmcid": "PMC6022640",
+  "isOpenAccess": "N",
+  "inEPMC": "Y",
+  "citedByCount": 96,
+  "pubTypes": [
+   "research-article",
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ],
+  "firstPublicationDate": "2018-07-01",
+  "abstract": "Motivation Allele-specific expression (ASE) refers to the differential abundance of the allelic copies of a transcript. RNA sequencing (RNA-seq) can provide quantitative estimates of ASE for genes with transcribed polymorphisms. When short-read sequences are aligned to a diploid transcriptome, read-mapping ambiguities confound our ability to directly count reads. Multi-mapping reads aligning equally well to multiple genomic locations, isoforms or alleles can comprise the majority (>85%) of reads. Discarding them can result in biases and substantial loss of information. Methods have been developed that use weighted allocation of read counts but these methods treat the different types of multi-reads equivalently. We propose a hierarchical approach to allocation of read counts that first resolves ambiguities among genes, then among isoforms, and lastly between alleles. We have implemented our model in EMASE software (Expectation-Maximization for Allele Specific Expression) to estimate total gene expression, isoform usage and ASE based on this hierarchical allocation. Results Methods that align RNA-seq reads to a diploid transcriptome incorporating known genetic variants improve estimates of ASE and total gene expression compared to methods that use reference genome alignments. Weighted allocation methods outperform methods that discard multi-reads. Hierarchical allocation of reads improves estimation of ASE even when data are simulated from a non-hierarchical model. Analysis of RNA-seq data from F1 hybrid mice using EMASE reveals widespread ASE associated with cis-acting polymorphisms and a small number of parent-of-origin effects. Availability and implementation EMASE software is available at https://github.com/churchill-lab/emase. Supplementary information Supplementary data are available at Bioinformatics online."
+ },
+ "10.1093/bioinformatics/btaa448": {
+  "pmid": "32657377",
+  "pmcid": "PMC7355257",
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "citedByCount": 21,
+  "pubTypes": [
+   "research-article",
+   "Research Support, U.S. Gov't, Non-P.H.S.",
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ],
+  "firstPublicationDate": "2020-07-01",
+  "abstract": "Motivation Advances in sequencing technology, inference algorithms and differential testing methodology have enabled transcript-level analysis of RNA-seq data. Yet, the inherent inferential uncertainty in transcript-level abundance estimation, even among the most accurate approaches, means that robust transcript-level analysis often remains a challenge. Conversely, gene-level analysis remains a common and robust approach for understanding RNA-seq data, but it coarsens the resulting analysis to the level of genes, even if the data strongly support specific transcript-level effects. Results We introduce a new data-driven approach for grouping together transcripts in an experiment based on their inferential uncertainty. Transcripts that share large numbers of ambiguously-mapping fragments with other transcripts, in complex patterns, often cannot have their abundances confidently estimated. Yet, the total transcriptional output of that group of transcripts will have greatly reduced inferential uncertainty, thus allowing more robust and confident downstream analysis. Our approach, implemented in the tool terminus, groups together transcripts in a data-driven manner allowing transcript-level analysis where it can be confidently supported, and deriving transcriptional groups where the inferential uncertainty is too high to support a transcript-level result. Availability and implementation Terminus is implemented in Rust, and is freely available and open source. It can be obtained from https://github.com/COMBINE-lab/Terminus. Supplementary information Supplementary data are available at Bioinformatics online."
+ },
+ "10.1093/nar/gkz622": {
+  "pmid": "31372651",
+  "pmcid": "PMC6765120",
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "citedByCount": 107,
+  "pubTypes": [
+   "Research Support, Non-U.S. Gov't",
+   "research-article",
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ],
+  "firstPublicationDate": "2019-10-01",
+  "abstract": "A primary challenge in the analysis of RNA-seq data is to identify differentially expressed genes or transcripts while controlling for technical biases. Ideally, a statistical testing procedure should incorporate the inherent uncertainty of the abundance estimates arising from the quantification step. Most popular methods for RNA-seq differential expression analysis fit a parametric model to the counts for each gene or transcript, and a subset of methods can incorporate uncertainty. Previous work has shown that nonparametric models for RNA-seq differential expression may have better control of the false discovery rate, and adapt well to new data types without requiring reformulation of a parametric model. Existing nonparametric models do not take into account inferential uncertainty, leading to an inflated false discovery rate, in particular at the transcript level. We propose a nonparametric model for differential expression analysis using inferential replicate counts, extending the existing SAMseq method to account for inferential uncertainty. We compare our method, Swish, with popular differential expression analysis methods. Swish has improved control of the false discovery rate, in particular for transcripts with high inferential uncertainty. We apply Swish to a single-cell RNA-seq dataset, assessing differential expression between sub-populations of cells, and compare its performance to the Wilcoxon test."
+ },
+ "10.1038/nmeth.4324": {
+  "pmid": "28581496",
+  "pmcid": null,
+  "isOpenAccess": "N",
+  "inEPMC": "N",
+  "citedByCount": 1360,
+  "pubTypes": [
+   "Journal Article"
+  ],
+  "firstPublicationDate": "2017-06-05",
+  "abstract": "We describe sleuth (http://pachterlab.github.io/sleuth), a method for the differential analysis of gene expression data that utilizes bootstrapping in conjunction with response error linear modeling to decouple biological variance from inferential variance. sleuth is implemented in an interactive shiny app that utilizes kallisto quantifications and bootstraps for fast and accurate analysis of data from RNA-seq experiments."
+ },
+ "10.1186/gb-2011-12-2-r13": {
+  "pmid": "21310039",
+  "pmcid": "PMC3188795",
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "citedByCount": 210,
+  "pubTypes": [
+   "Research Support, Non-U.S. Gov't",
+   "research-article",
+   "Journal Article"
+  ],
+  "firstPublicationDate": "2011-02-10",
+  "abstract": "We present a novel pipeline and methodology for simultaneously estimating isoform expression and allelic imbalance in diploid organisms using RNA-seq data. We achieve this by modeling the expression of haplotype-specific isoforms. If unknown, the two parental isoform sequences can be individually reconstructed. A new statistical method, MMSEQ, deconvolves the mapping of reads to multiple transcripts (isoforms or haplotype-specific isoforms). Our software can take into account non-uniform read generation and works with paired-end reads."
+ },
+ "10.1038/nmeth.3582": {
+  "pmid": "26366987",
+  "pmcid": "PMC4626402",
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "citedByCount": 594,
+  "pubTypes": [
+   "Research Support, Non-U.S. Gov't",
+   "research-article",
+   "Research Support, U.S. Gov't, Non-P.H.S.",
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ],
+  "firstPublicationDate": "2015-09-14",
+  "abstract": "Allele-specific sequencing reads provide a powerful signal for identifying molecular quantitative trait loci (QTLs), but they are challenging to analyze and are prone to technical artifacts. Here we describe WASP, a suite of tools for unbiased allele-specific read mapping and discovery of molecular QTLs. Using simulated reads, RNA-seq reads and chromatin immunoprecipitation sequencing (ChIP-seq) reads, we demonstrate that WASP has a low error rate and is far more powerful than existing QTL-mapping approaches."
+ },
+ "10.1038/nbt.4227": {
+  "pmid": "30125266",
+  "pmcid": "PMC6126949",
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "citedByCount": 699,
+  "pubTypes": [
+   "Letter",
+   "Research Support, Non-U.S. Gov't",
+   "research-article",
+   "Research Support, N.I.H., Extramural"
+  ],
+  "firstPublicationDate": "2018-08-20",
+  "abstract": "Reference genomes guide our interpretation of DNA sequence data. However, conventional linear references represent only one version of each locus, ignoring variation in the population. Poor representation of an individual's genome sequence impacts read mapping and introduces bias. Variation graphs are bidirected DNA sequence graphs that compactly represent genetic variation across a population, including large-scale structural variation such as inversions and duplications. Previous graph genome software implementations have been limited by scalability or topological constraints. Here we present vg, a toolkit of computational methods for creating, manipulating, and using these structures as references at the scale of the human genome. vg provides an efficient approach to mapping reads onto arbitrary variation graphs using generalized compressed suffix arrays, with improved accuracy over alignment to a linear reference, and effectively removing reference bias. These capabilities make using variation graphs as references for DNA sequencing practical at a gigabase scale, or at the topological complexity of de novo assemblies."
+ },
+ "10.1038/s41592-022-01731-9": {
+  "pmid": "36646895",
+  "pmcid": null,
+  "isOpenAccess": "N",
+  "inEPMC": "N",
+  "citedByCount": 74,
+  "pubTypes": [
+   "Research Support, Non-U.S. Gov't",
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ],
+  "firstPublicationDate": "2023-01-16",
+  "abstract": "Pangenomics is emerging as a powerful computational paradigm in bioinformatics. This field uses population-level genome reference structures, typically consisting of a sequence graph, to mitigate reference bias and facilitate analyses that were challenging with previous reference-based methods. In this work, we extend these methods into transcriptomics to analyze sequencing data using the pantranscriptome: a population-level transcriptomic reference. Our toolchain, which consists of additions to the VG toolkit and a standalone tool, RPVG, can construct spliced pangenome graphs, map RNA sequencing data to these graphs, and perform haplotype-aware expression quantification of transcripts in a pantranscriptome. We show that this workflow improves accuracy over state-of-the-art RNA sequencing mapping methods, and that it can efficiently quantify haplotype-specific transcript expression without needing to characterize the haplotypes of a sample beforehand."
+ },
+ "10.1371/journal.pgen.1008786": {
+  "pmid": "32392242",
+  "pmcid": "PMC7241832",
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "citedByCount": 72,
+  "pubTypes": [
+   "research-article",
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ],
+  "firstPublicationDate": "2020-05-11",
+  "abstract": "Allele-specific expression (ASE) analysis, which quantifies the relative expression of two alleles in a diploid individual, is a powerful tool for identifying cis-regulated gene expression variations that underlie phenotypic differences among individuals. Existing methods for gene-level ASE detection analyze one individual at a time, therefore failing to account for shared information across individuals. Failure to accommodate such shared information not only reduces power, but also makes it difficult to interpret results across individuals. However, when only RNA sequencing (RNA-seq) data are available, ASE detection across individuals is challenging because the data often include individuals that are either heterozygous or homozygous for the unobserved cis-regulatory SNP, leading to sample heterogeneity as only those heterozygous individuals are informative for ASE, whereas those homozygous individuals have balanced expression. To simultaneously model multi-individual information and account for such heterogeneity, we developed ASEP, a mixture model with subject-specific random effect to account for multi-SNP correlations within the same gene. ASEP only requires RNA-seq data, and is able to detect gene-level ASE under one condition and differential ASE between two conditions (e.g., pre- versus post-treatment). Extensive simulations demonstrated the convincing performance of ASEP under a wide range of scenarios. We applied ASEP to a human kidney RNA-seq dataset, identified ASE genes and validated our results with two published eQTL studies. We further applied ASEP to a human macrophage RNA-seq dataset, identified genes showing evidence of differential ASE between M0 and M1 macrophages, and confirmed our findings by results from cardiometabolic trait-relevant genome-wide association studies. To the best of our knowledge, ASEP is the first method for gene-level ASE detection at the population level that only requires the use of RNA-seq data. With the growing adoption of RNA-seq, we believe ASEP will be well-suited for various ASE studies for human diseases."
+ },
+ "10.1186/s13059-014-0405-3": {
+  "pmid": "25315065",
+  "pmcid": "PMC4165366",
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "citedByCount": 120,
+  "pubTypes": [
+   "research-article",
+   "Journal Article"
+  ],
+  "firstPublicationDate": "2014-08-07",
+  "abstract": "Allele-specific gene expression, ASE, is an important aspect of gene regulation. We developed a novel method MBASED, meta-analysis based allele-specific expression detection for ASE detection using RNA-seq data that aggregates information across multiple single nucleotide variation loci to obtain a gene-level measure of ASE, even when prior phasing information is unavailable. MBASED is capable of one-sample and two-sample analyses and performs well in simulations. We applied MBASED to a panel of cancer cell lines and paired tumor-normal tissue samples, and observed extensive ASE in cancer, but not normal, samples, mainly driven by genomic copy number alterations."
+ },
+ "10.1038/nmeth.4197": {
+  "pmid": "28263959",
+  "pmcid": "PMC5600148",
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "citedByCount": 11813,
+  "pubTypes": [
+   "research-article",
+   "Journal Article"
+  ],
+  "firstPublicationDate": "2017-03-06",
+  "abstract": "We introduce Salmon, a lightweight method for quantifying transcript abundance from RNA-seq reads. Salmon combines a new dual-phase parallel inference algorithm and feature-rich bias models with an ultra-fast read mapping procedure. It is the first transcriptome-wide quantifier to correct for fragment GC-content bias, which, as we demonstrate here, substantially improves the accuracy of abundance estimates and the sensitivity of subsequent differential expression analysis."
+ },
+ "10.1038/nbt.3519": {
+  "pmid": "27043002",
+  "pmcid": null,
+  "isOpenAccess": "N",
+  "inEPMC": "N",
+  "citedByCount": 8566,
+  "pubTypes": [
+   "Research Support, Non-U.S. Gov't",
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ],
+  "firstPublicationDate": "2016-04-04",
+  "abstract": "We present kallisto, an RNA-seq quantification program that is two orders of magnitude faster than previous approaches and achieves similar accuracy. Kallisto pseudoaligns reads to a reference, producing a list of transcripts that are compatible with each read while avoiding alignment of individual bases. We use kallisto to analyze 30 million unaligned paired-end RNA-seq reads in <10 min on a standard laptop computer. This removes a major computational bottleneck in RNA-seq analysis."
+ },
+ "10.1186/s12915-024-01853-w": {
+  "pmid": "38454464",
+  "pmcid": "PMC10921782",
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "citedByCount": 16,
+  "pubTypes": [
+   "Research Support, Non-U.S. Gov't",
+   "research-article",
+   "Journal Article"
+  ],
+  "firstPublicationDate": "2024-03-07",
+  "abstract": "Background RNA-seq is a fundamental technique in genomics, yet reference bias, where transcripts derived from non-reference alleles are quantified less accurately, can undermine the accuracy of RNA-seq quantification and thus the conclusions made downstream. Reference bias in RNA-seq analysis has yet to be explored in complex polyploid genomes despite evidence that they are often a complex mosaic of wild relative introgressions, which introduce blocks of highly divergent genes. Results Here we use hexaploid wheat as a model complex polyploid, using both simulated and experimental data to show that RNA-seq alignment in wheat suffers from widespread reference bias which is largely driven by divergent introgressed genes. This leads to underestimation of gene expression and incorrect assessment of homoeologue expression balance. By incorporating gene models from ten wheat genome assemblies into a pantranscriptome reference, we present a novel method to reduce reference bias, which can be readily scaled to capture more variation as new genome and transcriptome data becomes available. Conclusions This study shows that the presence of introgressions can lead to reference bias in wheat RNA-seq analysis. Caution should be exercised by researchers using non-sample reference genomes for RNA-seq alignment and novel methods, such as the one presented here, should be considered."
+ },
+ "10.1093/plcell/koae039": {
+  "pmid": "38345423",
+  "pmcid": null,
+  "isOpenAccess": "N",
+  "inEPMC": "N",
+  "citedByCount": 54,
+  "pubTypes": [
+   "Research Support, Non-U.S. Gov't",
+   "Journal Article"
+  ],
+  "firstPublicationDate": "2024-05-01",
+  "abstract": "Plants have evolved complex mechanisms to adapt to harsh environmental conditions. Rice (Oryza sativa) is a staple food crop that is sensitive to low temperatures. However, its cold stress responses remain poorly understood, thus limiting possibilities for crop engineering to achieve greater cold tolerance. In this study, we constructed a rice pan-transcriptome and characterized its transcriptional regulatory landscape in response to cold stress. We performed Iso-Seq and RNA-Seq of 11 rice cultivars subjected to a time-course cold treatment. Our analyses revealed that alternative splicing-regulated gene expression plays a significant role in the cold stress response. Moreover, we identified CATALASE C (OsCATC) and Os03g0701200 as candidate genes for engineering enhanced cold tolerance. Importantly, we uncovered central roles for the 2 serine-arginine-rich proteins OsRS33 and OsRS2Z38 in cold tolerance. Our analysis of cold tolerance and resequencing data from a diverse collection of 165 rice cultivars suggested that OsRS2Z38 may be a key selection gene in japonica domestication for cold adaptation, associated with the adaptive evolution of rice. This study systematically investigated the distribution, dynamic changes, and regulatory mechanisms of alternative splicing in rice under cold stress. Overall, our work generates a rich resource with broad implications for understanding the genetic basis of cold response mechanisms in plants."
+ },
+ "10.1038/s41588-024-02069-y": {
+  "pmid": "39901014",
+  "pmcid": "PMC11821519",
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "citedByCount": 52,
+  "pubTypes": [
+   "research-article",
+   "Journal Article"
+  ],
+  "firstPublicationDate": "2025-02-03",
+  "abstract": "A pan-transcriptome describes the transcriptional and post-transcriptional consequences of genome diversity from multiple individuals within a species. We developed a barley pan-transcriptome using 20 inbred genotypes representing domesticated barley diversity by generating and analyzing short- and long-read RNA-sequencing datasets from multiple tissues. To overcome single reference bias in transcript quantification, we constructed genotype-specific reference transcript datasets (RTDs) and integrated these into a linear pan-genome framework to create a pan-RTD, allowing transcript categorization as core, shell or cloud. Focusing on the core (expressed in all genotypes), we observed significant transcript abundance variation among tissues and between genotypes driven partly by RNA processing, gene copy number, structural rearrangements and conservation of promotor motifs. Network analyses revealed conserved co-expression module::tissue correlations and frequent functional diversification. To complement the pan-transcriptome, we constructed a comprehensive cultivar (cv.) Morex gene-expression atlas and illustrate how these combined datasets can be used to guide biological inquiry."
+ },
+ "10.1186/s13059-026-04279-5": {
+  "pmid": "43127497",
+  "pmcid": "PMC13832059",
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "citedByCount": 2,
+  "pubTypes": [
+   "research-article",
+   "Journal Article"
+  ],
+  "firstPublicationDate": "2026-09-12",
+  "abstract": "Background Tomato (Solanum lycopersicum) is one of the most important agricultural crops and serves as a model system for fleshy fruit biology. However, domestication bottlenecks have led to limited genetic diversity for further crop improvement. Wild relatives represent a rich reservoir of phenotypic diversity, yet the molecular basis underlying such phenotypic diversity remains largely unknown. Results As gene expression variation is a major driver of phenotypic diversity, we perform genome-wide allele-specific expression analyses in F 1 hybrids between cultivated tomato and three wild relatives spanning a range of evolutionary distances, across three fruit tissues and multiple developmental stages. Our analysis generates a multi-species map of cis- and trans-regulatory variation, revealing a predominant role of cis-regulatory effects in expression divergence across species, tissues, and stages. The majority of cis effects are tissue- and/or stage-specific, underscoring the importance of tissue context in regulatory variation. Regulatory mechanisms and inheritance patterns shift with evolutionary distance, with more distantly related species showing increased cis-regulatory contributions. Finally, we identify extensive regulatory divergence in biosynthetic pathways related to fruit nutritional value and flavor quality, including carotenoids, flavonoids, alkaloids, sugars, and volatiles. Conclusions This study presents a high-resolution map of regulatory variation underlying tomato fruit development and provides evolutionary insights into the regulation of fruit nutrition and flavor traits."
+ },
+ "10.1093/plphys/kiae078": {
+  "pmid": "38412470",
+  "pmcid": "PMC11060683",
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "citedByCount": 38,
+  "pubTypes": [
+   "Research Support, Non-U.S. Gov't",
+   "research-article",
+   "Journal Article"
+  ],
+  "firstPublicationDate": "2024-04-01",
+  "abstract": "Poplar (Populus) is a well-established model system for tree genomics and molecular breeding, and hybrid poplar is widely used in forest plantations. However, distinguishing its diploid homologous chromosomes is difficult, complicating advanced functional studies on specific alleles. In this study, we applied a trio-binning design and PacBio high-fidelity long-read sequencing to obtain haplotype-phased telomere-to-telomere genome assemblies for the 2 parents of the well-studied F1 hybrid \"84K\" (Populus alba × Populus tremula var. glandulosa). Almost all chromosomes, including the telomeres and centromeres, were completely assembled for each haplotype subgenome apart from 2 small gaps on one chromosome. By incorporating information from these haplotype assemblies and extensive RNA-seq data, we analyzed gene expression patterns between the 2 subgenomes and alleles. Transcription bias at the subgenome level was not uncovered, but extensive-expression differences were detected between alleles. We developed machine-learning (ML) models to predict allele-specific expression (ASE) with high accuracy and identified underlying genome features most highly influencing ASE. One of our models with 15 predictor variables achieved 77% accuracy on the training set and 74% accuracy on the testing set. ML models identified gene body CHG methylation, sequence divergence, and transposon occupancy both upstream and downstream of alleles as important factors for ASE. Our haplotype-phased genome assemblies and ML strategy highlight an avenue for functional studies in Populus and provide additional tools for studying ASE and heterosis in hybrids."
+ },
+ "10.1101/gr.279143.124": {
+  "pmid": "39013594",
+  "pmcid": "PMC11529843",
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "citedByCount": 20,
+  "pubTypes": [
+   "Research Support, Non-U.S. Gov't",
+   "research-article",
+   "Journal Article"
+  ],
+  "firstPublicationDate": "2024-10-11",
+  "abstract": "Modern pangenome graphs are built using haplotype-resolved genome assemblies. When mapping reads to a pangenome graph, prioritizing alignments that are consistent with the known haplotypes improves genotyping accuracy. However, the existing rigorous formulations for colinear chaining and alignment problems do not consider the haplotype paths in a pangenome graph. This often leads to spurious read alignments to those paths that are unlikely recombinations of the known haplotypes. In this paper, we develop novel formulations and algorithms for sequence-to-graph alignment and chaining problems. Inspired by the genotype imputation models, we assume that a query sequence is an imperfect mosaic of reference haplotypes. Accordingly, we introduce a recombination penalty in the scoring functions for each haplotype switch. First, we solve haplotype-aware sequence-to-graph alignment in [Formula: see text] time, where Q is the query sequence, E is the set of edges, and H is the set of haplotypes represented in the graph. To complement our solution, we prove that an algorithm significantly faster than [Formula: see text] is impossible under the strong exponential time hypothesis (SETH). Second, we propose a haplotype-aware chaining algorithm that runs in [Formula: see text] time after graph preprocessing, where N is the count of input anchors. We then establish that a chaining algorithm significantly faster than [Formula: see text] is impossible under SETH. As a proof-of-concept, we implemented our chaining algorithm in the Minichain aligner. By aligning sequences sampled from the human major histocompatibility complex (MHC) to a pangenome graph of 60 MHC haplotypes, we demonstrate that our algorithm achieves better consistency with ground-truth recombinations compared with a haplotype-agnostic algorithm."
+ },
+ "10.1038/s41467-025-64046-1": {
+  "pmid": "41053037",
+  "pmcid": "PMC12501010",
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "citedByCount": 24,
+  "pubTypes": [
+   "research-article",
+   "Journal Article"
+  ],
+  "firstPublicationDate": "2025-10-06",
+  "abstract": "Wheat is the most widely cultivated crop in the world, with over 215 million hectares grown annually. The 10+ Wheat Genomes Project recently sequenced and assembled to chromosome-level the genomes of nine wheat cultivars, uncovering genetic diversity and selection within the pan-genome of wheat. Here, we provide a wheat pan-transcriptome with de novo annotation and differential expression analysis for these wheat cultivars across multiple tissues. Using the de novo annotations we identify cultivar-specific genes and define the core and dispensable genomes. Expression analysis across cultivars and tissues reveals conservation in expression between a large core set of homeologous genes, in addition to widespread changes in subgenome homeolog expression bias between cultivars and cultivar-specific expression profiles. We utilise both the newly constructed gene-based wheat pan-genome and pan-transcriptome, demonstrating variation in the prolamin superfamily and immune-reactive proteins across cultivars."
+ },
+ "10.1101/gr.280989.125": {
+  "pmid": "41786604",
+  "pmcid": "PMC13138014",
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "citedByCount": 3,
+  "pubTypes": [
+   "research-article",
+   "Research Support, U.S. Gov't, Non-P.H.S.",
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ],
+  "firstPublicationDate": "2026-04-07",
+  "abstract": "Pangenome indexes reduce reference bias in sequencing data analysis. However, bias can be reduced further by using a personalized reference, for example, a diploid human reference constructed to match a donor individual's alleles. Here, we present a new impute-first alignment framework that combines elements of genotype imputation and read alignment. We first genotype the individual using a subsample of the input reads. Using a reference panel and an efficient imputation algorithm, we impute a personalized diploid reference. Finally, we index the personalized reference and apply a read aligner (either linear or graph) to align the full read set to the personalized reference. On the HG002 sample, this framework achieves a higher variant-calling F1-score (99.77%) compared with the traditional linear aligner (99.62%), graph pangenome aligner (99.72%), and graph personalized-pangenome aligner (99.75%), with substantial reduction in the number of errors (38.73% vs. a linear aligner, 14.97% vs. a graph aligner, and 6.05% vs. a personalized graph). An imputed reference can have comparable efficiency to a pangenome reference, making it an overall advantageous choice for whole-genome DNA sequencing experiments. Advantages of our impute-first approach include that (1) it fully considers linkage disequilibrium and produces a phased diploid reference as an output; (2) it produces accurate personalized references even from low-coverage data; and (3) it is compatible with both graph and linear reference representations, achieving its highest variant-calling F1 accuracy using a standard linear aligner (BWA-MEM)."
+ }
+}
