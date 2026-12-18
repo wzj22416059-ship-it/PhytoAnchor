@@ -1,0 +1,82 @@
+{
+  "task": "T24 T09b study-level exact permutation (no RNG)",
+  "inputs": {
+    "qc_path": "tasks\\inbox\\T09_real_snp_16\\real_16_qc_fingerprints.csv",
+    "qc_sha256": "1af61dea2006dfdec8fd7d5595d2bf846f4413302daf76856142f3c4e0331583",
+    "distance_path": "tasks\\inbox\\T09b_forensic_snp\\t09b_r2_ibs_distance.csv",
+    "distance_sha256": "e53c14285ab0a0fcde7075bdcf2bee114e9a2570af5f60e00e60258fdc82aec8",
+    "one_nn_path": "tasks\\inbox\\T09b_forensic_snp\\t09b_r2_cross_study_1nn.csv",
+    "one_nn_sha256": "cc49b426c894c5065dd85c8c0e26e2fd158de0bd5fe6ff5ccf111fdd82f6c1cc"
+  },
+  "filter": "salmon_percent_mapped >= 10.0",
+  "clean": {
+    "n_samples": 14,
+    "n_studies": 7,
+    "n_cultivars": 4,
+    "studies": [
+      "GSE165807",
+      "GSE174607",
+      "GSE196887",
+      "GSE235023",
+      "GSE264066",
+      "GSE294808",
+      "GSE64087"
+    ],
+    "study_sizes": {
+      "GSE165807": 2,
+      "GSE174607": 2,
+      "GSE196887": 2,
+      "GSE235023": 2,
+      "GSE264066": 2,
+      "GSE294808": 2,
+      "GSE64087": 2
+    },
+    "cultivar_multiplicities": {
+      "Ailsa Craig": 4,
+      "M82": 4,
+      "Micro-Tom": 2,
+      "Moneymaker": 4
+    }
+  },
+  "cross_study_pairs": {
+    "n_total": 84,
+    "n_same_cultivar": 12,
+    "n_different_cultivar": 72
+  },
+  "statistic": {
+    "name": "U_good",
+    "definition": "number of same-cultivar cross-study pairs with IBS lower than a different-cultivar pair, ties 0.5; divided by n_same*n_diff for AUROC",
+    "tie_credit": 0.5,
+    "denominator": 864,
+    "observed_u_good": 812,
+    "observed_auroc": 0.9398148148148148
+  },
+  "permutation": {
+    "unit": "whole study (preserve study size; each study has 2 samples)",
+    "assignment_rule": "assign observed cultivar multiplicities to whole studies: Ailsa Craig x2, M82 x2, Moneymaker x2, Micro-Tom x1",
+    "n_assignments": 630,
+    "n_tail_ge_observed": 12,
+    "n_strictly_greater": 6,
+    "n_tied_observed": 6,
+    "one_sided_exact_p": 0.01904761904761905,
+    "fraction": "12/630",
+    "rng_used": false,
+    "tail_definition": "U_good >= observed U_good",
+    "near_boundary_note": "12 assignments (6 strictly greater + 6 tied with the observed U_good); conservative exact enumeration includes ties."
+  },
+  "one_nn_metadata": {
+    "available": true,
+    "path": "tasks\\inbox\\T09b_forensic_snp\\t09b_r2_cross_study_1nn.csv",
+    "rows_total": 16,
+    "rows_in_clean_14": 14,
+    "metadata_consistent_rows": 14,
+    "metadata_consistent": true,
+    "n_evaluable_clean": 12,
+    "n_correct_evaluable": 8,
+    "note": "Micro-Tom has only one clean study, so its rows are not evaluable; they are not counted as failures."
+  },
+  "outputs": {
+    "assignments_csv": "tasks\\inbox\\T24_m1_fixes\\t09b_exact_permutation_630.csv"
+  },
+  "interpretation": "Reproduces the T09b descriptive paired AUROC/U and the study-level exact permutation p=12/630. This is permutation of cultivar labels among the seven observed study blocks, not a claim about arbitrary relabeling of individual samples."
+}

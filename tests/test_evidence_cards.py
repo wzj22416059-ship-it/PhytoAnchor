@@ -58,6 +58,31 @@ class TestCanonicalStudyDedup:
         assert full["canonical_study"].nunique() == 64
         assert set(full["n_gse"].unique()) == {1, 2}
 
+    def test_single_gsm_bridge_and_unassigned_warnings_are_exposed(self):
+        sets = {
+            "g1": ["GSE1", "GSE2"],
+            "g2": ["GSE1"],
+            "g3": ["GSE2"],
+            "g4": [],
+        }
+        comps = sd.canonical_study_gse_map(sets)
+        # IDs are unchanged: the broad component is still named GSE1 by
+        # lexicographic tie-break / broad-series rule.
+        assert set(comps) == {"GSE1"}
+        comp = comps["GSE1"]
+        assert comp["bridge_gsm_count"] == 1
+        assert any("single bridge GSM" in w for w in comp["warnings"])
+        report = sd.study_boundary_report(sets)
+        assert any("UNASSIGNED_g4" in w for w in report["warnings"])
+        assert report["unassigned_gsms"] == ["g4"]
+
+    def test_multi_gsm_bridge_does_not_get_single_bridge_warning(self):
+        sets = {"g1": ["GSE1", "GSE2"], "g2": ["GSE1", "GSE2"], "g3": ["GSE1"]}
+        comps = sd.canonical_study_gse_map(sets)
+        comp = next(iter(comps.values()))
+        assert comp["bridge_gsm_count"] == 2
+        assert comp["warnings"] == []
+
 
 class TestEffectiveStudyCount:
     def test_specified_example_is_approximately_1_23(self):
@@ -130,6 +155,19 @@ class TestDrop1Stability:
         # an extra "drop" equal to the full estimate.
         assert res["n_drop1_valid"] == 3
         assert res["sign_stable_drop1"] is False
+
+    def test_no_valid_drop_is_unknown_not_stable(self):
+        # Two studies give a finite full estimate, but asking for two
+        # remaining studies after deletion leaves zero valid drops.  The old
+        # code called this sign-stable (True); it must now be unknown (None).
+        res = ec.drop1_stability([0.8, 0.7], [1.0, 1.0],
+                                 min_remaining_studies=2)
+        assert np.isfinite(ec._drop1_matrix(np.array([[0.8], [0.7]]),
+                                            [1.0, 1.0], 2)["full"][0])
+        assert res["n_drop1_valid"] == 0
+        assert res["sign_stable_drop1"] is None
+        assert np.isnan(res["r_within_min_drop1"])
+        assert np.isnan(res["r_within_max_drop1"])
 
 
 class TestMultiManifestMembership:

@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -41,13 +42,14 @@ DIST_CONSISTENT_THRESHOLD = 0.90
 def find_rscript(explicit: str | None = None) -> str:
     if explicit:
         return explicit
+    env_script = os.environ.get("RSCRIPT")
+    if env_script:
+        return env_script
     found = shutil.which("Rscript")
     if found:
         return found
-    for cand in (r"D:\R\R-4.6.2\bin\Rscript.exe", r"C:\Program Files\R\R-4.6.2\bin\Rscript.exe"):
-        if Path(cand).exists():
-            return cand
-    raise FileNotFoundError("Rscript not found; pass --rscript")
+    raise FileNotFoundError(
+        "Rscript not found; pass --rscript or set RSCRIPT / add Rscript to PATH")
 
 
 def dist_matrix(a: np.ndarray) -> np.ndarray:

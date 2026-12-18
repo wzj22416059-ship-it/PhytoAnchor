@@ -1,0 +1,2 @@
+windows_drive_absolute_hits=0
+home_or_mnt_absolute_hits=0

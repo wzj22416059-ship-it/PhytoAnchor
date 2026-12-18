@@ -13,12 +13,15 @@ from __future__ import annotations
 
 import pytest
 
+from scripts.sandbox.qc import preflight_selfaudit as ps
 from scripts.sandbox.qc.preflight_selfaudit import (
     MIN_FOLDS,
     SELF_DERIVED_RATIO,
     check_fold_power,
     check_panel_provenance,
+    check_claim_reproducible,
     check_report_text,
+    check_retraction_guard,
     parse_claim,
 )
 
@@ -103,3 +106,49 @@ class TestReportText:
 
     def test_prose_without_metrics_is_clean(self):
         assert check_report_text("just prose, no numbers")["ok"]
+
+    @pytest.mark.parametrize("text", [
+        "AUROC 0.9398 across 17 折",
+        "LOSO 0.434 across 23 样本",
+        "AUROC 0.9398 across 4 例",
+        "AUROC 0.9398 across 7 研究",
+        "AUROC 0.9398 across 28 对",
+        "AUROC 0.9398 with n＝23",
+    ])
+    def test_chinese_and_fullwidth_fold_hints_pass(self, text):
+        assert check_report_text(text)["ok"]
+
+
+class TestClaimReproducible:
+    @staticmethod
+    def _stub(monkeypatch, **overrides):
+        actual = {"passed": 273, "skipped": 11, "failed": 0, "errors": 0,
+                  "returncode": 0}
+        actual.update(overrides)
+        monkeypatch.setattr(ps, "run_pytest_at", lambda commit: dict(actual))
+
+    def test_clean_matching_run_is_ok(self, monkeypatch):
+        self._stub(monkeypatch)
+        result = check_claim_reproducible("abc", "273 passed / 11 skipped")
+        assert result["ok"] is True
+        assert result["actual"]["failed"] == 0 and result["actual"]["errors"] == 0
+
+    def test_failed_count_makes_claim_not_ok(self, monkeypatch):
+        self._stub(monkeypatch, failed=1, returncode=1)
+        assert check_claim_reproducible("abc", "273 passed / 11 skipped")["ok"] is False
+
+    def test_errors_count_makes_claim_not_ok(self, monkeypatch):
+        self._stub(monkeypatch, errors=1, returncode=1)
+        assert check_claim_reproducible("abc", "273 passed / 11 skipped")["ok"] is False
+
+    def test_nonzero_returncode_makes_claim_not_ok(self, monkeypatch):
+        self._stub(monkeypatch, returncode=1)
+        assert check_claim_reproducible("abc", "273 passed / 11 skipped")["ok"] is False
+
+
+class TestRetractionGuardMarkdown:
+    def test_backticked_negation_is_accepted(self):
+        assert check_retraction_guard("`Solyc12g006820` 非 `SlASAT1`")["ok"]
+
+    def test_unnegated_claim_is_still_rejected(self):
+        assert not check_retraction_guard("`Solyc12g006820` is a `SlASAT1` candidate")["ok"]

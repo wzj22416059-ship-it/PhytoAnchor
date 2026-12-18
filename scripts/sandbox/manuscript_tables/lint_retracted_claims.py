@@ -15,6 +15,15 @@ Three gates; any hit makes the process exit with code 1.
 CLI
 ---
     python scripts/sandbox/manuscript_tables/lint_retracted_claims.py [--kit DIR]
+    python scripts/sandbox/manuscript_tables/lint_retracted_claims.py \
+        --files README.md PROJECT_STATE.md REPORT.md --allow-retraction-context
+
+``--files`` runs Gate 1 (withdrawn-claim patterns) + Gate 2 (DOI provenance)
+without requiring a manuscript kit or ``number_registry.json``.  With
+``--allow-retraction-context`` a hit on a line that explicitly says
+``已撤回``/``正式撤回``/``withdrawn``/``retracted`` is downgraded to a WARNING
+instead of failing (historical ledgers often quote a withdrawn number only
+to record that it was withdrawn).
 """
 
 from __future__ import annotations
@@ -50,6 +59,8 @@ RETRACTED = [
      r"(?<![\d.])54\s*(?:%|％)\s*(?:real|genuine|true|真实)\s*(?:het|杂合)"),
 ]
 
+RETRACTION_CONTEXT_RE = re.compile(r"(?:已撤回|正式撤回|withdrawn|retracted)", re.I)
+
 DOI = re.compile(r"10\.\d{4,9}/[^\s\"'<>|)\]}，。；,]+", re.I)
 NUMBER = re.compile(r"(?<![\w.])(\d+(?:,\d{3})*(?:\.\d+)?(?:[eE][-+]?\d+)?)(?![\w])")
 PLACEHOLDER = "[PLACEHOLDER: AWS_272_PILOT]"
@@ -72,15 +83,32 @@ def _scan(root: Path) -> list[Path]:
                   and p.name != "number_registry.json")
 
 
-def gate_retracted(files: list[Path]) -> list[str]:
-    hits = []
+def gate_retracted_with_context(files: list[Path],
+                                allow_retraction_context: bool = False
+                                ) -> tuple[list[str], list[str]]:
+    """Return (failures, warnings) for Gate 1.
+
+    The legacy ``gate_retracted`` returns just failures and never downgrades;
+    CLI callers may pass ``allow_retraction_context`` to turn hits on explicit
+    withdrawal sentences into warnings.
+    """
+    hits, warnings = [], []
     for path in files:
         for no, line in enumerate(path.read_text(encoding="utf-8", errors="replace")
                                   .splitlines(), 1):
             for name, pattern in RETRACTED:
                 if re.search(pattern, line, flags=re.I):
-                    hits.append(f"{_rel(path)}:{no}: {name}")
-    return hits
+                    message = f"{_rel(path)}:{no}: {name}"
+                    if allow_retraction_context and RETRACTION_CONTEXT_RE.search(line):
+                        warnings.append(message + " [withdrawal context; warning only]")
+                    else:
+                        hits.append(message)
+    return hits, warnings
+
+
+def gate_retracted(files: list[Path]) -> list[str]:
+    """Backward-compatible Gate 1 wrapper (no context downgrade)."""
+    return gate_retracted_with_context(files, allow_retraction_context=False)[0]
 
 
 def gate_dois(files: list[Path]) -> tuple[list[str], int]:
@@ -142,31 +170,64 @@ def gate_numbers(kit: Path) -> list[str]:
     return problems
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--kit", default=str(DEFAULT_KIT))
-    args = ap.parse_args()
-    kit = Path(args.kit)
-    files = _scan(kit)
-    if not files:
-        print(f"LINTER FAIL: nothing to scan under {kit}")
-        return 1
+    ap.add_argument("--kit", default=None,
+                    help="T13 manuscript kit directory (Gate 1+2+3, legacy mode)")
+    ap.add_argument("--files", nargs="+", default=None,
+                    help="explicit files; run Gate 1 + Gate 2 only, no kit needed")
+    ap.add_argument("--allow-retraction-context", action="store_true",
+                    help="downgrade Gate-1 hits on explicit withdrawal sentences to WARNING")
+    args = ap.parse_args(argv)
+    explicit_files = args.files is not None
+    if explicit_files:
+        files = [Path(name) for name in args.files]
+        missing = [name for name in files if not name.is_file()]
+        if missing:
+            print("LINTER FAIL: missing input file(s):")
+            for name in missing:
+                print(f"  - {name}")
+            return 1
+        if not files:
+            print("LINTER FAIL: nothing to scan")
+            return 1
+        print(f"scanning {len(files)} explicit file(s) (Gate 1 + Gate 2 only)")
+    else:
+        kit = Path(args.kit) if args.kit else DEFAULT_KIT
+        files = _scan(kit)
+        if not files:
+            print(f"LINTER FAIL: nothing to scan under {kit}")
+            return 1
+        print(f"scanning {len(files)} text files under {_rel(kit)}")
 
-    print(f"scanning {len(files)} text files under {_rel(kit)}")
-    hits = gate_retracted(files)
-    print(f"gate 1: {len(RETRACTED)} withdrawn-claim patterns -> {len(hits)} hit(s)")
+    hits, warnings = gate_retracted_with_context(
+        files, allow_retraction_context=bool(args.allow_retraction_context))
+    print(f"gate 1: {len(RETRACTED)} withdrawn-claim patterns -> {len(hits)} hit(s), "
+          f"{len(warnings)} warning(s)")
+    for warning in warnings:
+        print(f"  WARNING: {warning}")
     doi_problems, n_doi = gate_dois(files)
     print(f"gate 2: {n_doi} DOI occurrence(s) checked against verified_papers.json "
           f"-> {len(doi_problems)} problem(s)")
-    problems = hits + doi_problems + gate_numbers(kit)
-
+    problems = hits + doi_problems
+    if explicit_files:
+        print("gate 3: skipped (explicit --files mode has no manuscript number kit)")
+        if problems:
+            print("\nLINTER FAIL:")
+            for problem in problems:
+                print(f"  - {problem}")
+            return 1
+        print(f"\nLINTER OK: 0 failures, {len(warnings)} warning(s)"
+              + (" (withdrawals downgraded)" if args.allow_retraction_context else ""))
+        return 0
+    problems = problems + gate_numbers(kit)
     if problems:
         print("\nLINTER FAIL:")
-        for p in problems:
-            print(f"  - {p}")
+        for problem in problems:
+            print(f"  - {problem}")
         return 1
-    print("\nLINTER OK: 0 warnings")
+    print(f"\nLINTER OK: 0 warnings ({len(warnings)} withdrawal-context warning(s))")
     return 0
 
 

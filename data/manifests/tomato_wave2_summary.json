@@ -12,5 +12,16 @@
   "total_fastq_gb": 935.99,
   "est_c6i_8xlarge_8w_hours": 7.68,
   "est_spot_usd": 4.22,
-  "est_ondemand_usd": 10.44
+  "est_ondemand_usd": 10.44,
+  "excluded_external_replication_studies": [
+    "GSE151451"
+  ],
+  "excluded_external_replication_study_count": 1,
+  "excluded_external_replication_gsms": 40,
+  "eligible_resolved_gsms": 369,
+  "eligible_resolved_gsms_by_category": {
+    "il_bil": 70,
+    "pericarp_ripening": 265,
+    "trichome": 34
+  }
 }

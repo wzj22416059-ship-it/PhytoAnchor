@@ -30,3 +30,8 @@ __pycache__/
 work/
 tmp/
 logs_*.txt
+
+# Local/unpublished deliverables and private dataset key (T24).
+# Historical tracked deliverables remain tracked; do not add new local files.
+deliverables/
+PRIVATE_DATASET_KEY.md

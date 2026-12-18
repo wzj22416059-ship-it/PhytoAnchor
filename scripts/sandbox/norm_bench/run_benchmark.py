@@ -12,7 +12,7 @@ Outputs
 Usage (from the repo root)::
 
     python scripts/sandbox/norm_bench/run_benchmark.py
-    python scripts/sandbox/norm_bench/run_benchmark.py --out-dir D:\\tmp --seed 7
+    python scripts/sandbox/norm_bench/run_benchmark.py --out-dir ./tmp/norm_bench --seed 7
 """
 
 from __future__ import annotations

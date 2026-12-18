@@ -16,7 +16,7 @@
 #     bash run_il_pan_salmon.sh --samplesheet samplesheet.csv \
 #         --pantranscriptome m82_la0716_pantranscriptome.fa \
 #         --map pantranscriptome_index_map.tsv --out-dir il_pan_out \
-#         [--threads 8] [--kmer 31] [--force] [--libtype A] \
+#         [--threads 8] [--kmer 31] [--force] [--rebuild-index] [--libtype A] \
 #         [--subsample-reads 0 --subsample-seed 42 --two-pass] \
 #         [--min-reads 10 --min-genes 5 --aa-max 0.15 --bb-min 0.85 \
 #          --switch-rate 0.01 --emission-error 0.05]

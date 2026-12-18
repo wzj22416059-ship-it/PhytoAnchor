@@ -14,7 +14,10 @@
 # expression relative to true uniform random subsampling (`seqtk sample`)?
 #
 # Usage:
-#   head_vs_seqtk_ablation.sh <SRR> <REF_DIR> <OUT_DIR> [N_READS]
+#   head_vs_seqtk_ablation.sh <SRR> <REF_DIR> <OUT_DIR> [N_READS] [SRA_FILE]
+#
+# The input SRA is the 5th positional argument, or ${SRA_DIR}/${SRR}.sra
+# when SRA_DIR is set.  There is no machine-specific default path.
 #
 # Writes:
 #   <OUT_DIR>/seqtk/salmon/quant.sf
@@ -30,7 +33,14 @@ N=${4:-5000000}
 SEED=42
 THREADS=${WORKER_THREADS:-8}
 
-SRA="/mnt/d/tmp/minipilot/sra/${SRR}.sra"
+if [ -n "${5:-}" ]; then
+  SRA="$5"
+elif [ -n "${SRA_DIR:-}" ]; then
+  SRA="${SRA_DIR}/${SRR}.sra"
+else
+  echo "missing SRA path: pass it as the 5th argument or set SRA_DIR" >&2
+  exit 1
+fi
 [ -f "$SRA" ] || { echo "missing $SRA" >&2; exit 1; }
 
 mkdir -p "$OUT_DIR"/{raw,seqtk,head}

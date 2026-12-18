@@ -40,7 +40,7 @@ R CMD INSTALL .
 Rscript scripts/sandbox/pxn_verify/run_pxn_verify.R
 
 # 或指定输出位置
-Rscript scripts/sandbox/pxn_verify/run_pxn_verify.R --out D:\tmp\summary.json
+Rscript scripts/sandbox/pxn_verify/run_pxn_verify.R --out ./tmp/summary.json
 ```
 
 预计耗时 **约 18 秒**（16 核；CV 占 13 秒）。

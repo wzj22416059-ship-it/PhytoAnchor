@@ -313,10 +313,16 @@ def cramers_v(pairs: list[tuple[str, str]]) -> float:
     c = len(col_counts)
     if min(r, c) <= 1:
         return 0.0
+    # Sum over the full r x c contingency table, including zero-observed
+    # cells.  Iterating only cell_counts omitted every empty cell's
+    # (0 - expected)^2 / expected contribution and produced 0.822 instead of
+    # the scipy.stats.chi2_contingency-compatible 0.847 for the Task-4 table.
     chi2 = 0.0
-    for (a, b), obs in cell_counts.items():
-        exp = row_counts[a] * col_counts[b] / n
-        chi2 += (obs - exp) ** 2 / exp
+    for a, row_n in row_counts.items():
+        for b, col_n in col_counts.items():
+            exp = row_n * col_n / n
+            obs = cell_counts.get((a, b), 0)
+            chi2 += (obs - exp) ** 2 / exp
     return math.sqrt(chi2 / (n * (min(r, c) - 1)))
 
 

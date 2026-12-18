@@ -1,7 +1,8 @@
 # PhytoAnchor pinned runtime dependencies.
 #
-# Verified against the environment the committed results were produced in:
-#   Python 3.12.10 on Windows 10, CPU only, venv at D:\plantbio-venv
+# Verified against a Python 3.12.10 environment on Windows 10 (CPU only);
+# any Python 3.11-3.12 virtual environment with these pins is supported (see
+# HANDOFF_ENV_SETUP.md; on Windows put Git Bash before the WSL bash launcher).
 #
 # The audit of 8227cb0 found this file was 0 bytes, so the environment behind
 # every committed number was undeclared and unreproducible. Pinned to the exact
@@ -15,6 +16,7 @@ scipy==1.18.1
 scikit-learn==1.9.1
 pytest==9.2.0
 
-# Optional: only the T10 neural prototypes (scripts/sandbox/nn_models/) need
-# torch. The CPU build is sufficient and the tests skip cleanly without it.
-# torch==2.15.0+cpu   # pip install torch --index-url https://download.pytorch.org/whl/cpu
+# Optional extras (plotting/ingest APIs and the T10 neural prototypes) are in
+# requirements-optional.txt.  Without torch the 17 tests in
+# tests/test_nn_no_leakage.py skip cleanly; matplotlib/Pillow/requests are only
+# needed by the optional visualization/fetch scripts.

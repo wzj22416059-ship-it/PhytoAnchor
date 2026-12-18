@@ -10,8 +10,14 @@ Usage (real Wave-2 directory):
       --out-dir tasks/inbox/T20_evidence_cards_v2/wave2_merged
 
 The merger enforces an identical transcript axis and ``salmon_percent_mapped >=
-10.0``, deduplicates overlapping GSMs deterministically (pilot wins; TPM
-difference > 1e-3 is recorded as a warning), writes ``joint_tpm_matrix.tsv.gz``
+10.0``.  Before any sample enters the pool, GSMs belonging to excluded studies
+(default ``--exclude-studies GSE151451``; lookup unions all manifests and
+clean_meta) or ``--exclude-gsms`` are hard-excluded and written to
+``excluded_studies_ledger.tsv``.  Manifest rows without an SRR run_accession are
+counted and not eligible.  Duplicate raw matrix headers and conflicting
+duplicate-GSM mapping rates fail loudly.  QC gates BOTH wave copies first;
+then passing pilot columns are preferred, with a passing wave2 copy replacing
+a failed pilot overlap (TPM difference > 1e-3 is a warning).  It writes ``joint_tpm_matrix.tsv.gz``
 and ``joint_qc_fingerprints.csv``, rebuilds canonical study ids from BOTH
 manifests + canonical metadata, computes before-vs-after coverage and ASAT
 support gains (``wave2_gain_audit.json``), and runs the v2 evidence-card export
@@ -22,11 +28,15 @@ overwrites the same outputs.
 from __future__ import annotations
 
 import argparse
+import csv
+import gzip
 import json
+import re
 import sys
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
+from typing import Iterable
 
 import numpy as np
 import pandas as pd
@@ -51,6 +61,25 @@ DEFAULT_OUT = REPO_ROOT / "tasks" / "inbox" / "T20_evidence_cards_v2" / "wave2_m
 
 
 def _read_matrix(path: Path) -> pd.DataFrame:
+    """Read a TPM matrix and reject duplicate raw sample headers first.
+
+    ``pandas.read_csv`` silently renames a duplicate column (``GSM1.1``),
+    which would hide an upstream merge bug.  Inspect the raw first line with
+    the standard ``csv`` reader *before* pandas gets a chance to do that.
+    """
+    path = Path(path)
+    opener = gzip.open if path.suffix.lower() == ".gz" else open
+    try:
+        with opener(path, "rt", encoding="utf-8-sig", newline="") as handle:
+            header = next(csv.reader(handle, delimiter="\t"))
+    except StopIteration as exc:
+        raise ValueError(f"matrix has no header: {path}") from exc
+    sample_columns = [name.strip() for name in header[1:]]
+    counts = Counter(sample_columns)
+    duplicates = sorted(name for name, n in counts.items() if n > 1)
+    if duplicates:
+        raise ValueError(
+            f"{path}: duplicate raw matrix column name(s): {duplicates}")
     df = pd.read_csv(path, sep="\t", index_col=0)
     df.index = df.index.astype(str)
     df.columns = df.columns.astype(str)
@@ -58,11 +87,195 @@ def _read_matrix(path: Path) -> pd.DataFrame:
 
 
 def _read_qc(path: Path) -> pd.DataFrame:
+    """Read QC rows, validating/ collapsing duplicate GSM rows deterministically.
+
+    A duplicate GSM with a mapping-rate difference larger than 1e-6 is a
+    conflict and must fail loudly.  Identical (or otherwise compatible)
+    duplicates are collapsed in a row-order-independent way and recorded in
+    ``df.attrs['warnings']``.
+    """
     df = pd.read_csv(path, low_memory=False)
     if "gsm" not in df.columns:
         raise ValueError(f"QC table has no gsm column: {path}")
     df["gsm"] = df["gsm"].astype(str)
+    warnings: list[str] = []
+    if df["gsm"].duplicated().any():
+        mapping_col = next(
+            (c for c in ("salmon_percent_mapped", "percent_mapped", "mapping_rate")
+             if c in df.columns), None)
+        chosen = []
+        for gsm, group in df.groupby("gsm", sort=True):
+            if len(group) == 1:
+                chosen.append(group)
+                continue
+            if mapping_col is not None:
+                vals = pd.to_numeric(group[mapping_col], errors="coerce").to_numpy(
+                    dtype=float)
+                finite = np.isfinite(vals)
+                if finite.any() and (~finite).any():
+                    raise ValueError(
+                        f"{path}: duplicate gsm {gsm!r} has conflicting missing "
+                        f"{mapping_col}")
+                if finite.any():
+                    delta = float(np.nanmax(vals) - np.nanmin(vals))
+                    if delta > 1e-6:
+                        raise ValueError(
+                            f"{path}: duplicate gsm {gsm!r} has conflicting "
+                            f"{mapping_col} values (max difference {delta:.6g} > 1e-6)")
+            record_cols = [c for c in group.columns if c != "gsm"]
+            if record_cols:
+                keys = group[record_cols].astype(str).agg("\x1f".join, axis=1)
+                rep_index = keys.sort_values(kind="mergesort").index[0]
+                distinct_other = len(group[record_cols].astype(str).drop_duplicates())
+                if distinct_other > 1:
+                    warnings.append(
+                        f"duplicate QC rows for {gsm}: {mapping_col} is identical "
+                        "but other fields differ; kept deterministic lexicographic row")
+                else:
+                    warnings.append(f"duplicate QC rows for {gsm} collapsed deterministically")
+                chosen.append(group.loc[[rep_index]])
+            else:
+                chosen.append(group.iloc[[0]])
+        df = (pd.concat(chosen, ignore_index=True)
+              .sort_values("gsm", kind="mergesort").reset_index(drop=True))
+    df.attrs["warnings"] = warnings
     return df
+
+
+def _csv_tokens(value: str | Iterable[str] | None, default: str = "") -> tuple[str, ...]:
+    """Normalise a comma-separated CLI value or an iterable to a sorted tuple."""
+    if value is None:
+        value = default
+    parts = value.split(",") if isinstance(value, str) else list(value)
+    return tuple(sorted({str(part).strip() for part in parts
+                         if part is not None and str(part).strip()}))
+
+
+def _gse_tokens(value) -> set[str]:
+    """Split a GSE cell (single id or a ;/,/whitespace-separated list)."""
+    if value is None or (not isinstance(value, str) and pd.isna(value)):
+        return set()
+    return {token for token in re.split(r"[;,|\s]+", str(value).strip())
+            if token and token.lower() not in {"nan", "none", "na"}}
+
+
+def _read_manifest_frame(path: Path) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """Read a manifest, returning (SRR-resolved frame, all rows, resolution info).
+
+    Rows without a run_accession or with a non-SRR accession are not eligible
+    for quantification.  They are reported, never deleted from the source
+    manifest.  A manifest without a run_accession column (legacy synthetic
+    fixtures) is treated as all-resolved so existing API tests remain valid.
+    """
+    df = pd.read_csv(path, low_memory=False)
+    if "gsm" not in df.columns or "gse" not in df.columns:
+        raise ValueError(f"manifest lacks gsm/gse columns: {path}")
+    df["gsm"] = df["gsm"].astype(str)
+    info = {
+        "path": str(path),
+        "manifest": Path(path).name,
+        "rows": int(len(df)),
+        "has_run_accession": "run_accession" in df.columns,
+        "n_blank_run_rows": 0,
+        "n_non_srr_run_rows": 0,
+        "n_resolved_rows": int(len(df)),
+        "n_resolved_gsms": int(df["gsm"].nunique()),
+    }
+    if "run_accession" not in df.columns:
+        return df.copy(), df, info
+    runs = df["run_accession"].fillna("").astype(str).str.strip()
+    blank = runs.eq("")
+    is_srr = runs.str.match(r"^SRR\d+$", case=False)
+    info["n_blank_run_rows"] = int(blank.sum())
+    info["n_non_srr_run_rows"] = int(((~blank) & (~is_srr)).sum())
+    resolved = df.loc[is_srr].copy()
+    resolved["run_accession"] = runs.loc[is_srr].to_numpy()
+    info["n_resolved_rows"] = int(len(resolved))
+    info["n_resolved_gsms"] = int(resolved["gsm"].nunique())
+    return resolved, df, info
+
+
+def _build_exclusions(manifest_frames_all: list[pd.DataFrame],
+                      canonical: pd.DataFrame,
+                      exclude_studies: tuple[str, ...],
+                      exclude_gsms: tuple[str, ...],
+                      out_dir: Path) -> tuple[set[str], dict]:
+    """Find hard-excluded GSMs before any matrix sample enters the pool.
+
+    Study membership is unioned over ALL supplied manifests (including
+    GSMs absent from pilot and clean_meta) and clean_meta's gse column.
+    """
+    excluded_studies = set(exclude_studies)
+    explicit_gsms = set(exclude_gsms)
+    gsm_gse: dict[str, set[str]] = defaultdict(set)
+    gsm_waves: dict[str, set[str]] = defaultdict(set)
+    gsm_categories: dict[str, set[str]] = defaultdict(set)
+    gsm_lines: dict[str, set[str]] = defaultdict(set)
+    for frame in manifest_frames_all:
+        wave = "wave2" if "wave2_category" in frame.columns else "pilot"
+        has_category = "wave2_category" in frame.columns
+        has_line = "line_name" in frame.columns
+        for row in frame.itertuples(index=False):
+            gsm = str(row.gsm)
+            gsm_waves[gsm].add(wave)
+            gsm_gse[gsm].update(_gse_tokens(getattr(row, "gse", "")))
+            if has_category:
+                value = getattr(row, "wave2_category")
+                if pd.notna(value) and str(value).strip():
+                    gsm_categories[gsm].add(str(value).strip())
+            if has_line:
+                value = getattr(row, "line_name")
+                if pd.notna(value) and str(value).strip():
+                    gsm_lines[gsm].add(str(value).strip())
+    for row in canonical.itertuples(index=False):
+        gsm = str(row.gsm)
+        gsm_gse[gsm].update(_gse_tokens(getattr(row, "gse", "")))
+        if gsm not in gsm_waves:
+            gsm_waves[gsm].add("clean_meta")
+    for gsm in explicit_gsms:
+        gsm_waves[gsm].add("exclude_gsms")
+        gsm_gse.setdefault(gsm, set())
+
+    candidates = set(explicit_gsms)
+    for gsm, gses in gsm_gse.items():
+        if gses & excluded_studies:
+            candidates.add(gsm)
+    ledger_rows = []
+    for gsm in sorted(candidates):
+        matched = sorted(gsm_gse.get(gsm, set()) & excluded_studies)
+        if not matched and gsm not in explicit_gsms:
+            continue
+        reasons = []
+        if matched:
+            reasons.append("excluded_study:" + "|".join(matched))
+        if gsm in explicit_gsms:
+            reasons.append("excluded_gsm")
+        ledger_rows.append({
+            "gsm": gsm,
+            "wave": ";".join(sorted(gsm_waves.get(gsm, {"unknown"}))),
+            "matched_study": ";".join(matched),
+            "wave2_category": ";".join(sorted(gsm_categories.get(gsm, set()))),
+            "line_name": ";".join(sorted(gsm_lines.get(gsm, set()))),
+            "reason": ";".join(reasons),
+        })
+    ledger_path = out_dir / "excluded_studies_ledger.tsv"
+    with ledger_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(
+            handle, fieldnames=["gsm", "wave", "matched_study", "wave2_category",
+                                "line_name", "reason"],
+            delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(ledger_rows)
+    summary = {
+        "studies": sorted(excluded_studies),
+        "gsms_explicit": sorted(explicit_gsms),
+        "n_excluded_studies": len(excluded_studies),
+        "n_excluded_gsms": len(ledger_rows),
+        "n_excluded_pilot": sum(1 for row in ledger_rows if "pilot" in row["wave"]),
+        "n_excluded_wave2": sum(1 for row in ledger_rows if "wave2" in row["wave"]),
+        "ledger_path": str(ledger_path),
+    }
+    return {row["gsm"] for row in ledger_rows}, summary
 
 
 def _mapping_value(qc_index: pd.DataFrame, gsm: str) -> float:
@@ -241,7 +454,9 @@ def _file_signature(path: str | Path) -> dict:
 
 def _input_signature(pilot_dir: Path, wave2_dir: Path,
                      manifest_paths: list[Path], clean_meta: str | Path,
-                     min_mapped: float) -> dict:
+                     min_mapped: float,
+                     exclude_studies: Iterable[str] = (),
+                     exclude_gsms: Iterable[str] = ()) -> dict:
     files = [
         pilot_dir / "tomato_full_tpm_matrix.tsv.gz",
         pilot_dir / "tomato_full_qc_fingerprints.csv",
@@ -250,6 +465,8 @@ def _input_signature(pilot_dir: Path, wave2_dir: Path,
         *manifest_paths, Path(clean_meta),
     ]
     return {"min_mapped": float(min_mapped),
+            "exclude_studies": sorted(str(x) for x in exclude_studies),
+            "exclude_gsms": sorted(str(x) for x in exclude_gsms),
             "files": [_file_signature(p) for p in files]}
 
 
@@ -267,6 +484,8 @@ def run_merge(
     gse_path: str | Path | None = GSE151451,
     do_cards: bool = True,
     force: bool = False,
+    exclude_studies: str | Iterable[str] | None = "GSE151451",
+    exclude_gsms: str | Iterable[str] | None = None,
 ) -> dict:
     t0 = time.time()
     pilot_dir = Path(pilot_dir)
@@ -274,12 +493,39 @@ def run_merge(
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     manifest_paths = [Path(p) for p in manifests]
+    exclude_study_set = _csv_tokens(exclude_studies, "GSE151451")
+    exclude_gsm_set = _csv_tokens(exclude_gsms, "")
+    manifest_frames: list[pd.DataFrame] = []
+    manifest_frames_all: list[pd.DataFrame] = []
+    manifest_resolution: list[dict] = []
+    for manifest_path in manifest_paths:
+        resolved_frame, all_frame, resolution = _read_manifest_frame(manifest_path)
+        manifest_frames.append(resolved_frame)
+        manifest_frames_all.append(all_frame)
+        manifest_resolution.append(resolution)
+    canonical = pd.read_csv(clean_meta, low_memory=False)
+    if "gsm" not in canonical.columns:
+        raise ValueError(f"canonical metadata lacks gsm column: {clean_meta}")
+    canonical["gsm"] = canonical["gsm"].astype(str)
+    excluded_gsms, exclusions = _build_exclusions(
+        manifest_frames_all, canonical, exclude_study_set, exclude_gsm_set, out)
+    wave2_idx = [i for i, df in enumerate(manifest_frames)
+                 if "wave2_category" in df.columns]
+    if wave2_idx:
+        pilot_idx = [i for i in range(len(manifest_paths)) if i not in wave2_idx]
+        if not pilot_idx:
+            pilot_idx = [0]
+    else:
+        pilot_idx = [0]
+        wave2_idx = list(range(1, len(manifest_paths)))
+    pilot_manifests = [manifest_paths[i] for i in pilot_idx]
 
     checkpoint_path = out / "merge_checkpoint.json"
     joint_tpm_path = out / "joint_tpm_matrix.tsv.gz"
     joint_qc_path = out / "joint_qc_fingerprints.csv"
     signature = _input_signature(pilot_dir, wave2_dir, manifest_paths,
-                                 clean_meta, min_mapped)
+                                 clean_meta, min_mapped,
+                                 exclude_study_set, exclude_gsm_set)
     merge_info = None
     resumed = False
     if (not force and checkpoint_path.is_file()
@@ -301,42 +547,60 @@ def run_merge(
         pilot_qc = _read_qc(pilot_dir / "tomato_full_qc_fingerprints.csv")
         wave_qc = _read_qc(wave2_dir / "tomato_full_qc_fingerprints.csv")
 
-        pilot_dups = [str(c) for c in
-                      pilot_tpm.columns[pilot_tpm.columns.duplicated()]]
-        wave_dups = [str(c) for c in
-                     wave_tpm.columns[wave_tpm.columns.duplicated()]]
-        if pilot_dups:
-            pilot_tpm = pilot_tpm.loc[:, ~pilot_tpm.columns.duplicated()]
-        if wave_dups:
-            wave_tpm = wave_tpm.loc[:, ~wave_tpm.columns.duplicated()]
-        pilot_qc = pilot_qc.drop_duplicates("gsm", keep="first")
-        wave_qc = wave_qc.drop_duplicates("gsm", keep="first")
+        # _read_matrix rejected duplicate raw headers, and _read_qc either
+        # rejected conflicting mapping values or collapsed identical copies.
+        pilot_dups: list[str] = []
+        wave_dups: list[str] = []
+        warnings: list[str] = []
+        warnings.extend(str(w) for w in pilot_qc.attrs.get("warnings", []))
+        warnings.extend(str(w) for w in wave_qc.attrs.get("warnings", []))
         pilot_qc_idx = pilot_qc.set_index("gsm")
         wave_qc_idx = wave_qc.set_index("gsm")
 
-        pilot_cols = [str(c) for c in pilot_tpm.columns]
-        wave_cols = [str(c) for c in wave_tpm.columns]
+        pilot_cols = [str(c) for c in pilot_tpm.columns if str(c) not in excluded_gsms]
+        wave_cols = [str(c) for c in wave_tpm.columns if str(c) not in excluded_gsms]
         overlap = [g for g in pilot_cols if g in set(wave_cols)]
         overlap_records = []
-        warnings = []
+        passed_pilot_all, rejected_pilot = _gate_samples(
+            pilot_cols, pilot_qc_idx, "pilot", min_mapped)
+        passed_wave2_all, rejected_wave2 = _gate_samples(
+            wave_cols, wave_qc_idx, "wave2", min_mapped)
+        pilot_pass_set = set(passed_pilot_all)
+        wave_pass_set = set(passed_wave2_all)
+        pilot_reject_reason = {r["gsm"]: r["reason"] for r in rejected_pilot}
+        wave_reject_reason = {r["gsm"]: r["reason"] for r in rejected_wave2}
         for gsm in overlap:
             diff = float(np.max(np.abs(
                 pilot_tpm[gsm].to_numpy(dtype=float)
                 - wave_tpm[gsm].to_numpy(dtype=float))))
-            rec = {"gsm": gsm, "wave": "pilot+wave2", "chosen": "pilot",
+            pilot_ok = gsm in pilot_pass_set
+            wave_ok = gsm in wave_pass_set
+            if pilot_ok and wave_ok:
+                chosen = "pilot"
+            elif (not pilot_ok) and wave_ok:
+                chosen = "wave2_replacement_for_failed_pilot"
+                warnings.append(
+                    f"overlapping GSM {gsm}: pilot rejected "
+                    f"({pilot_reject_reason.get(gsm, 'unknown')}); wave2 copy retained")
+            elif pilot_ok and not wave_ok:
+                chosen = "pilot"
+            else:
+                chosen = "neither_failed_qc"
+            rec = {"gsm": gsm, "wave": "pilot+wave2", "chosen": chosen,
+                   "pilot_qc_ok": pilot_ok, "wave2_qc_ok": wave_ok,
+                   "pilot_rejected_reason": pilot_reject_reason.get(gsm),
+                   "wave2_rejected_reason": wave_reject_reason.get(gsm),
                    "max_abs_tpm_diff": round(diff, 8),
                    "exceeds_1e-3": bool(diff > 1e-3)}
             overlap_records.append(rec)
-            if diff > 1e-3:
+            if diff > 1e-3 and chosen in {"pilot", "wave2_replacement_for_failed_pilot"}:
                 warnings.append(
-                    f"overlapping GSM {gsm} has pilot-vs-wave2 max |TPM diff|={diff:.6g} > 1e-3; pilot retained")
+                    f"overlapping GSM {gsm} has pilot-vs-wave2 max |TPM diff|={diff:.6g} > 1e-3; {chosen} retained")
         overlap_set = set(overlap)
         new_wave_cols = [g for g in wave_cols if g not in overlap_set]
-
-        kept_pilot, rejected_pilot = _gate_samples(
-            pilot_cols, pilot_qc_idx, "pilot", min_mapped)
-        kept_wave2, rejected_wave2 = _gate_samples(
-            new_wave_cols, wave_qc_idx, "wave2", min_mapped)
+        # Gate BOTH copies first; only then prefer the passing pilot copy.
+        kept_pilot = passed_pilot_all
+        kept_wave2 = [g for g in passed_wave2_all if g not in pilot_pass_set]
         kept_samples = kept_pilot + kept_wave2
 
         joint = pd.concat([pilot_tpm[kept_pilot], wave_tpm[kept_wave2]], axis=1)
@@ -374,6 +638,10 @@ def run_merge(
                 "kept_pilot": len(kept_pilot),
                 "kept_wave2": len(kept_wave2),
                 "kept_total": len(kept_samples),
+                "wave2_replacements": sum(
+                    1 for rec in overlap_records
+                    if rec["chosen"] == "wave2_replacement_for_failed_pilot"),
+                "excluded_gsms": len(excluded_gsms),
             },
             "duplicate_columns": {"pilot": pilot_dups, "wave2": wave_dups},
             "overlaps": overlap_records,
@@ -394,28 +662,6 @@ def run_merge(
 
     kept_pilot = [str(g) for g in merge_info.get("kept_pilot", [])]
     kept_wave2 = [str(g) for g in merge_info.get("kept_wave2", [])]
-
-    # Manifests + canonical metadata for cross-wave study dedup and labels.
-    manifest_frames = []
-    for p in manifest_paths:
-        df = pd.read_csv(p, low_memory=False)
-        if "gsm" not in df.columns or "gse" not in df.columns:
-            raise ValueError(f"manifest lacks gsm/gse columns: {p}")
-        df["gsm"] = df["gsm"].astype(str)
-        manifest_frames.append(df)
-    canonical = pd.read_csv(clean_meta, low_memory=False)
-    if "gsm" in canonical.columns:
-        canonical["gsm"] = canonical["gsm"].astype(str)
-    wave2_idx = [i for i, df in enumerate(manifest_frames)
-                 if "wave2_category" in df.columns]
-    if wave2_idx:
-        pilot_idx = [i for i in range(len(manifest_paths)) if i not in wave2_idx]
-        if not pilot_idx:
-            pilot_idx = [0]
-    else:
-        pilot_idx = [0]
-        wave2_idx = list(range(1, len(manifest_paths)))
-    pilot_manifests = [manifest_paths[i] for i in pilot_idx]
 
     asat_baits = [g for _, g in MODULES["acylsugar_ASAT"]]
     all_baits = [g for baits in MODULES.values() for _, g in baits]
@@ -490,6 +736,13 @@ def run_merge(
         "task": "T20 Wave-2 merge gain audit",
         "composition": "pilot gated samples + fresh wave2 samples",
         "min_mapped_percent": float(min_mapped),
+        "manifest_resolution": {
+            "per_manifest": manifest_resolution,
+            "n_blank_run_rows": sum(int(x["n_blank_run_rows"]) for x in manifest_resolution),
+            "n_non_srr_run_rows": sum(int(x["n_non_srr_run_rows"]) for x in manifest_resolution),
+            "n_resolved_gsms": sum(int(x["n_resolved_gsms"]) for x in manifest_resolution),
+        },
+        "exclusions": exclusions,
         "transcript_axis": merge_info["transcript_axis"],
         "samples": merge_info["samples"],
         "duplicate_columns": merge_info["duplicate_columns"],
@@ -512,6 +765,7 @@ def run_merge(
             "joint_qc_fingerprints": str(out / "joint_qc_fingerprints.csv"),
             "joint_sample_metadata": str(out / "joint_sample_metadata.csv"),
             "merge_checkpoint": str(checkpoint_path),
+            "excluded_studies_ledger": str(out / "excluded_studies_ledger.tsv"),
             "cards": cards_result["files"] if cards_result else {},
         },
         "resumed_from_checkpoint": bool(resumed),
@@ -539,6 +793,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--shrink-k", type=float, default=SHRINK_K_DEFAULT)
     ap.add_argument("--gmt", default=str(GMT))
     ap.add_argument("--gse", default=str(GSE151451))
+    ap.add_argument("--exclude-studies", default="GSE151451",
+                    help="comma-separated study IDs to hard-exclude before matrix QC")
+    ap.add_argument("--exclude-gsms", default="",
+                    help="optional comma-separated GSM IDs to hard-exclude")
     ap.add_argument("--no-cards", action="store_true")
     ap.add_argument("--force", action="store_true",
                     help="ignore merge_checkpoint.json and rebuild the joint matrix")
@@ -549,7 +807,8 @@ def main(argv: list[str] | None = None) -> int:
         out_dir=args.out_dir, min_mapped=args.min_mapped, top=args.top,
         rank_by=args.rank_by, shrink_k=args.shrink_k,
         gmt_path=args.gmt, gse_path=args.gse, do_cards=not args.no_cards,
-        force=args.force,
+        force=args.force, exclude_studies=args.exclude_studies,
+        exclude_gsms=args.exclude_gsms,
     )
     for warning in audit.get("warnings", []):
         print(f"[WARN] {warning}", file=sys.stderr)

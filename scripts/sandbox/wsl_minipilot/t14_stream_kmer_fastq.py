@@ -1,24 +1,26 @@
 """T14.2 driver -- fetch -> extract 1M reads -> delete, one sample at a time.
 
-Disk hygiene is the hard constraint. The extraction itself is done by
-``D:\\tmp\\t14_extract.sh`` (the same fasterq-dump + seqtk pattern that worked for
+The extraction itself is done by the guest script named by
+``PHYTOANCHOR_T14_EXTRACT_SH`` (the same fasterq-dump + seqtk pattern that worked for
 T12); this driver only orchestrates fetch/delete so that at most one raw .sra and
 one full FASTQ exist at any moment.
 """
 
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from pathlib import Path
 
-REPO = Path(r"C:\Users\Administrator\Documents\deepseek-harness\default-workspace\PhytoAnchor")
+REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 
 from scripts.sandbox.wsl_minipilot.fetch_sra_minipilot import fetch_one  # noqa: E402
 
-SRA_DIR = Path(r"D:\tmp\t14_work\sra")
-EXTRACT_SH = "/mnt/d/tmp/t14_extract.sh"
+SRA_DIR = Path(os.environ.get(
+    "PHYTOANCHOR_T14_SRA_DIR", REPO / "tmp" / "t14_work" / "sra"))
+EXTRACT_SH = os.environ.get("PHYTOANCHOR_T14_EXTRACT_SH", "/tmp/t14_extract.sh")
 READS = 1_000_000
 
 # 2 cultivars x 2 studies x 2 samples
@@ -37,6 +39,17 @@ SAMPLES = [
 def wsl(cmd: str) -> subprocess.CompletedProcess:
     return subprocess.run(["wsl", "-d", "Ubuntu", "-u", "root", "--", "bash", "-c", cmd],
                           capture_output=True, text=True)
+
+
+def _wsl_path(path: Path) -> str:
+    """Map a host path to its WSL /mnt/<drive>/... spelling without hardcoding D:."""
+    resolved = Path(path).resolve()
+    if os.name == "nt" and resolved.drive:
+        drive = resolved.drive.rstrip(":").lower()
+        rest = "/".join(part for part in resolved.parts[1:]
+                        if part not in ("\\", "/"))
+        return f"/mnt/{drive}/{rest}"
+    return resolved.as_posix()
 
 
 def free_gb() -> float:
@@ -59,7 +72,7 @@ def main() -> int:
         if not sra.exists():
             print("    FETCH FAILED, skipping", flush=True)
             continue
-        src = "/mnt/d/tmp/t14_work/sra/" + sra.name
+        src = _wsl_path(sra)
         r = wsl(f"bash {EXTRACT_SH} {gsm} {src} {READS}")
         print("    " + (r.stdout.strip() or r.stderr.strip()[:200]), flush=True)
         sra.unlink(missing_ok=True)

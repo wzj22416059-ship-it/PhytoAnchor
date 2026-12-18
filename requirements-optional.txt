@@ -1,0 +1,11 @@
+# Optional PhytoAnchor extras (not installed by requirements.txt).
+# Verified versions in the project Python 3.12.10 environment (T24):
+matplotlib==3.11.2      # scripts/sandbox/viz/* figure exports
+Pillow==13.0.0          # image handling in the visualization scripts (PIL)
+requests==2.34.2        # scripts/sandbox/real_geo/fetch_geo_tomato_matrices.py
+
+# T10 neural prototypes (scripts/sandbox/nn_models/).  CPU build is enough.
+# torch is intentionally commented so the three plotting/fetch extras install
+# without a CUDA download.  If you need the T10 prototypes, install separately:
+#   pip install torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
+# WITHOUT torch, pytest skips the 17 tests in tests/test_nn_no_leakage.py.

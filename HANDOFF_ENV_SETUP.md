@@ -1,6 +1,7 @@
 # PhytoAnchor 项目 · 新电脑环境配置与任务交接书
 
 > **交接日期**：2026-12-07
+> **环境说明更新**：2026-12-19（T24：Python 3.11–3.12；Windows 复核需 Git Bash 前置；核心/可选依赖与外部二进制分列）
 > **目标读者**：另一台电脑上的开发者 / 本地 AI 编程助手（如 Antigravity / Zcode / DeepSeek Harness 等）
 > **核心指令**：请先按本文档 **§2–§4** 在当前电脑上完成开发与运行环境配置并通过全部自检；完成后，再阅读 `PROJECT_STATE.md` 与 `docs/ARCHITECTURE_COLLAB.md`，无缝接手 **§5** 的本周冲刺任务。
 
@@ -19,7 +20,7 @@
 4. **归一化与校正路线**：主攻 **路线 A**（冻结参考映射 / Rank-In / 基因对相对排序 TSP / TDM）+ **路线 B**（`fastp` 技术指纹协变量 + 稳定 mRNA 面板 RUVg）；同步在独立沙盒中验证 **PXN**（2026 预印本）的真实可用性。
 5. **计算分工**：
    - **本机（当前正在配置的电脑）负责**：数据清洗、元数据 LLM 批量抽取（调 API）、文献/数据库官方 API 检索、归一化方法 R/Python 基准沙盒、跨研究 LOSO 建模与画图、云端脚本编写与结果汇总；
-   - **AWS `us-east-1` 云端 Spot 实例负责**（待老板审批后启用）：就近零流量费拉取 `s3://sra-pub-run-odp` 完整 `.sra` → `fasterq-dump` → `seqtk` 真随机抽稀 → `fastp` → `Salmon` 定量 → 轻量 RNA-SNP 提取，仅回传 MB 级矩阵到本机。**因此本机不需要安装重型生信比对工具，也不需要下载几百 GB 的 FASTQ！**
+   - **AWS `us-east-1` 云端 Spot 实例负责**（待老板审批后启用）：就近零流量费拉取 `s3://sra-pub-run-odp` 完整 `.sra` → `fasterq-dump` → `seqtk` 真随机抽稀 → `fastp` → `Salmon` 定量 → 轻量 RNA-SNP 提取，仅回传 MB 级矩阵到本机。**本机做单元测试/core 分析不需要重型生信工具；但当前仓库的 `scripts/sandbox/il_pan/run_il_pan_salmon.sh` 及部分复算脚本会直接调用 salmon、bash/seqtk 等外部程序，若要在本机重跑这些路径需按 §3.2 安装相应二进制（或只在云端/WSL 运行）。**
 6. **多模型协同模式**：通过 `phytoanchor/` 目录下的“文件系统黑板（`tasks/outbox/` → `tasks/inbox/` → `scripts/verify/` → `data/canonical/`）”拉通总控 AI、DeepSeek API/Harness、Zcode（GLM）等工具。
 
 ---
@@ -52,7 +53,8 @@ phytoanchor/
 - **Git**：用于工作区版本控制与多机同步。
 - **Python 3.11 或 3.12**：强烈推荐使用 **`uv`** 或 **`Miniconda` / `Miniforge`（mamba）** 创建独立虚拟环境 `phytoanchor`（避免裸用系统 Python）。
 - **SSH 客户端 + AWS CLI v2**：用于后续连接 AWS `us-east-1` 实例和拉回结果矩阵（暂不需要配置正式 AWS 密钥，先装好 CLI 即可）。
-- *(Windows 可选项)*：若本机支持 WSL2，可开启 Ubuntu WSL2 备用；但本机全部 Python/R 任务均支持原生 Windows 或 Linux/macOS 运行。
+- **Windows 必装：Git Bash**（Git for Windows 自带的 `C:\Users\<user>\AppData\Local\Programs\Git\bin\bash.exe` 或 `C:\Program Files\Git\bin\bash.exe`）。先执行 `where bash` 确认 `windows\system32\bash.exe`（WSL 启动器）**不是唯一** bash；若存在 WSL2 仅可作备用，不能把 `C:/...` 路径传给它。`tests/test_il_pan.py` 会优先找 Git Bash，找不到时明确 skip。
+- *(Linux/macOS)*：系统 `bash` 即可；若需 WSL2 请在 WSL 内另建 Python 环境运行 shell runner。
 
 ### 3.2 Python 环境安装（必装）
 创建并激活虚拟环境后，在 `phytoanchor/` 目录下直接安装 `requirements.txt`：
@@ -69,11 +71,16 @@ uv venv --python 3.11
 uv pip install -r requirements.txt
 ```
 
-`requirements.txt` 已覆盖四类核心能力：
-1. **数据分析与机器学习**：`pandas`, `numpy`, `scipy`, `scikit-learn`, `statsmodels`, `matplotlib`, `seaborn`, `pyarrow`
-2. **多模型统一 API 调度（OpenAI-Compatible）**：`openai`, `httpx`, `requests`, `tenacity`, `pydantic`, `python-dotenv`, `tqdm`
-3. **代码质检与防泄漏单元测试**：`pytest`, `ruff`
-4. **公共数据库/文献 API 检索**：走 `httpx`/`requests` 调 NCBI E-utilities、ENA Portal、Europe PMC、OpenAlex（零额外重依赖）
+`requirements.txt`（T24 核实）**只** pin 当前测试/核心分析实际需要的五个包：`numpy==2.5.5`, `pandas==3.1.2`, `scipy==1.18.1`, `scikit-learn==1.9.1`, `pytest==9.2.0`。旧版文档所说 statsmodels/httpx/pydantic 等并非当前 requirements 内容；不要再把旧清单当作已安装。
+
+可选 Python extras 单独列在 `requirements-optional.txt`：`matplotlib==3.11.2`、`Pillow==13.0.0`（import 名 `PIL`）、`requests==2.34.2`、`torch==2.15.0+cpu`。**不安装 torch 时，`tests/test_nn_no_leakage.py` 的 17 条测试会跳过**（不是失败）；缺 matplotlib/Pillow/requests 只影响可视化/部分 fetch 脚本，不影响核心 pytest。
+
+**外部二进制依赖（按用途，T24）**：
+- **核心 pytest / 轻量分析**：Git、Python 3.11–3.12；Windows 另需 Git Bash（见 §3.1）。
+- **raw RNA-seq 定量 / IL pan**：`salmon`（必需；云脚本还会用 `fastp`, `seqtk`, `fasterq-dump`/sra-tools, `minimap2`, `bcftools`, `samtools`；`seqtk` 缺失时 il_pan 有 Python Algorithm-R fallback）。
+- **可重复性/系统工具**：`bash`、`curl`（云 worker）、`tar`/`gzip`（Python 标准库 gzip 为主）；AWS CLI 仅云路径需要。
+- **R 可选**：`Rscript` + R 4.3+ 仅用于 `scripts/sandbox/norm_bench/run_r_crosscheck.py` 和 `scripts/sandbox/pxn_verify/` 的独立 R 交叉核验；找不到时 Python 主线不受影响，相关脚本会报明确错误。R 包见 §3.3。
+- 当前仓库没有 `environment.yml`/`pyproject.toml`/`setup.py`；`requirements.txt` + `requirements-optional.txt` 是唯一声明清单，外部二进制需按上面清单自行提供。
 
 ### 3.3 R 沙盒环境安装（用于 `T03` 归一化与跨研究校正对比）
 为了跑通 `Rank-In`、`TDM`、`RUVg`（RUVSeq）、`ComBat / ComBat-seq`（sva）、`Quantile / FSQN` 以及核验 2026 预印本 **`PXN`**，请安装 **R 4.3+ 或 4.4+**（推荐用 conda 安装 `r-base` 或官网安装包；Windows 下如装源码包建议配好 Rtools）：
@@ -113,14 +120,16 @@ python --version
 aws --version
 Rscript --version
 
-# 2. 检查 Python 核心依赖与工作区数据完整性
+# 2. 检查 Python 核心依赖与工作区数据完整性（requirements.txt）
 python -c "
-import pathlib, pandas, numpy, scipy, sklearn, statsmodels, matplotlib, openai, httpx, pydantic, pytest, dotenv
+import pathlib, pandas, numpy, scipy, sklearn, pytest
 p = pathlib.Path('data/raw/audit/tomato_samples_audit_ext.csv')
 assert p.exists(), f'Missing {p}'
 df = pandas.read_csv(p)
 print('Python env OK! Tomato audit rows:', len(df))
 "
+# 可选 extras（不装 torch 时仅 test_nn_no_leakage.py 的 17 条 skip）:
+# python -c "import matplotlib, PIL, requests; print('optional viz/fetch OK')"
 
 # 3. 检查 R 核心生信包
 Rscript -e "pkgs <- c('sva', 'RUVSeq', 'preprocessCore', 'edgeR', 'limma', 'data.table'); print(sapply(pkgs, requireNamespace, quietly=TRUE))"

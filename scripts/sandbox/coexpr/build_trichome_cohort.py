@@ -28,6 +28,7 @@ CLI
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
@@ -39,9 +40,12 @@ QC = REPO_ROOT / "data" / "pilot_260" / "tomato_full_qc_fingerprints.csv"
 OUT = REPO_ROOT / "data" / "manifests" / "tomato_trichome_il_coexpr_v1.csv"
 SUMMARY = REPO_ROOT / "tasks" / "inbox" / "T17_coexpr_m4_and_cohort" / "cohort_manifest_summary.json"
 
-#: DAT01 metadata lives in the separate .zcode workspace on this machine.
-DAT01_DIR = Path(r"C:\Users\Administrator\.zcode\workspace\default\PhytoAnchor"
-                 r"\tasks\inbox\DAT01_m82_la0716_rnaseq_metadata")
+#: DAT01 metadata is external to this clone.  Point to it with the environment
+#: variable PHYTOANCHOR_DAT01_DIR; the fallback is the repository-relative
+#: tasks/inbox/DAT01_m82_la0716_rnaseq_metadata import path.
+DAT01_DIR = Path(os.environ.get(
+    "PHYTOANCHOR_DAT01_DIR",
+    REPO_ROOT / "tasks" / "inbox" / "DAT01_m82_la0716_rnaseq_metadata"))
 
 TXT_COLS = ["title", "source", "chars", "tissue_raw", "tissue_v2",
             "label", "treatment", "stage"]

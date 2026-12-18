@@ -149,12 +149,23 @@ def _canonical_components(
         max_n = max(counts.values()) if counts else 0
         candidates = sorted([g for g, n in counts.items() if n == max_n])
         canonical_id = candidates[0]
+        component_gsms = [gsm for gsm, gses in memberships.items()
+                          if any(g in comp for g in gses)]
+        bridge_gsms = [gsm for gsm in component_gsms if len(memberships[gsm]) > 1]
+        warnings = []
+        if len(comp) > 1 and len(bridge_gsms) == 1:
+            warnings.append(
+                f"component {canonical_id}: {len(comp)} GSEs are linked by a single "
+                f"bridge GSM ({bridge_gsms[0]}); review whether this is a true "
+                "SuperSeries or a cross-listing error")
         out.append({
             "canonical_study": canonical_id,
             "gses": sorted(comp),
             "gse_gsm_counts": {g: counts[g] for g in sorted(counts)},
             "n_gsm": sum(1 for gsm, gses in memberships.items()
-                        if any(g in comp for g in gses)),
+                         if any(g in comp for g in gses)),
+            "bridge_gsm_count": len(bridge_gsms),
+            "warnings": warnings,
         })
     out.sort(key=lambda x: (x["canonical_study"], x["gses"]))
     return out
@@ -169,8 +180,42 @@ def canonical_study_gse_map(
             "gses": rec["gses"],
             "gse_gsm_counts": rec["gse_gsm_counts"],
             "n_gsm": rec["n_gsm"],
+            "bridge_gsm_count": rec["bridge_gsm_count"],
+            "warnings": rec["warnings"],
         }
         for rec in _canonical_components(gsm_gse_sets)
+    }
+
+
+def study_boundary_report(gsm_gse_sets: Mapping[str, Iterable[str]]) -> dict:
+    """Audit bridge strength and unassigned labels without changing study IDs.
+
+    ``bridge_gsm_count`` is the number of GSMs in a component that belong to
+    more than one GSE.  Components whose multiple GSEs are linked by only one
+    such GSM get an explicit warning (a single metadata cross-list can join
+    whole study groups).  GSMs with no GSE membership also get a warning: they
+    are not evidence of independent biological studies.
+    """
+    components = _canonical_components(gsm_gse_sets)
+    warnings = [warning for rec in components for warning in rec["warnings"]]
+    unassigned = sorted(str(gsm) for gsm, gses in gsm_gse_sets.items()
+                        if not _clean_gse_set(gses))
+    for gsm in unassigned:
+        warnings.append(
+            f"UNASSIGNED_{gsm}: no GSE membership; do not count it as an "
+            "independent canonical study without review")
+    return {
+        "components": {
+            rec["canonical_study"]: {
+                "gses": rec["gses"],
+                "n_gsm": rec["n_gsm"],
+                "bridge_gsm_count": rec["bridge_gsm_count"],
+                "warnings": rec["warnings"],
+            }
+            for rec in components
+        },
+        "unassigned_gsms": unassigned,
+        "warnings": warnings,
     }
 
 
@@ -309,6 +354,8 @@ def audit_multi_gse_260(
             "canonical_study_gses": ";".join(comp["gses"]),
             "canonical_study_n_gse": len(comp["gses"]),
             "canonical_study_n_gsm": comp["n_gsm"],
+            "canonical_study_bridge_gsm_count": comp.get("bridge_gsm_count", 0),
+            "canonical_study_warnings": ";".join(comp.get("warnings", [])),
             "canonical_first_row_gse": (
                 first["gse"].get(gsm) if gsm in first.index else ""),
             "canonical_last_row_gse": (
@@ -399,6 +446,7 @@ def row_shuffle_invariance(
         "identical_mapping": bool(identical),
         "identical_study_count": bool(counts_equal),
         "identical_partition": bool(partitions_equal),
+        "boundary_warnings": study_boundary_report(base_sets)["warnings"],
         "per_shuffle": per_shuffle,
     }
 

@@ -1,0 +1,4 @@
+scripts/sandbox/il_pan/run_il_pan_salmon.sh	bash -n exit=0
+scripts/cloud/00_setup_aws_tomato_env.sh	bash -n exit=0
+scripts/cloud/01_run_sample_worker.sh	bash -n exit=0
+scripts/cloud/02_run_pilot_batch.sh	bash -n exit=0

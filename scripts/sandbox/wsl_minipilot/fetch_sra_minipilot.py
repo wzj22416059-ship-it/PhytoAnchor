@@ -13,7 +13,8 @@ The object layout has **no file extension**::
 
     https://sra-pub-run-odp.s3.amazonaws.com/sra/<ACC>/<ACC>
 
-Everything lands outside Git (``D:\\tmp`` by default).
+Everything lands outside Git in the directory given by ``--dest`` or
+``PHYTOANCHOR_SRA_DEST`` (default: ``<repo>/tmp/minipilot/sra``).
 
 CLI
 ---
@@ -25,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -98,10 +100,14 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--manifest", default=str(MANIFEST))
-    ap.add_argument("--dest", default=r"D:\tmp\minipilot\sra")
+    ap.add_argument("--dest", default=None,
+                    help="download directory (default: PHYTOANCHOR_SRA_DEST or <repo>/tmp/minipilot/sra)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--max-attempts", type=int, default=4)
     args = ap.parse_args()
+    if not args.dest:
+        args.dest = os.environ.get(
+            "PHYTOANCHOR_SRA_DEST", str(REPO_ROOT / "tmp" / "minipilot" / "sra"))
 
     man = pd.read_csv(args.manifest)
     runs = [r for r in man["run_accession"].astype(str) if r and r != "nan"]

@@ -76,16 +76,16 @@
 | `whole_plant/seedling` | 0 | 50 | +50 |
 | `other/unknown` | 677 | 47 | -630 |
 | `callus/cell` | 0 | 12 | +12 |
+| `seedling` | 72 | 0 | -72 |
 | `seed/kernel` | 284 | 0 | -284 |
 | `inflorescence/tassel` | 14 | 0 | -14 |
 | `callus/protoplast` | 12 | 0 | -12 |
-| `seedling` | 72 | 0 | -72 |
 
 ## 4. 番茄 53 个原始品种标签规范化与 Task 4 共线性重算
 
 - 映射字典已输出至 `data/canonical/tomato_label_map.tsv`（全部 53 个原始强标签 100% 显式归类，未映射强标签数 = **0**）。
 - **新发现（高危陷阱）**：在原始 1,216 条强标签番茄样本中，有大量样本在 `cultivar` 字段写了自然品种名（如 `Ailsa Craig` / `cv. Moneymaker background`），但 `genotype` 字段实际是**单基因突变体 / RNAi / 转基因过表达株系**（如 `dml2-3 mutant`, `rin/tdr4-1`, `RNAi knock-down`）。本脚本新增 `is_engineered_or_mutant` 标记，严格区分 **自然野生型品种 (`include_for_task4=True`)** 与 **工程改造株系**。
-- 规范化后 **自然野生型品种 × 研究 Cramér's V = `0.822`**（N = 1,126，含工程改造株系全集 Cramér's V = `0.822`，N = 1,250）。证实番茄同样存在严重品种×研究共线（>0.80），**必须采用 RNA-SNP + 严格跨研究 LOSO 评测**。
+- 规范化后 **自然野生型品种 × 研究 Cramér's V = `0.847`**（N = 1,126，含工程改造株系全集 Cramér's V = `0.848`，N = 1,250）。证实番茄同样存在严重品种×研究共线（>0.80），**必须采用 RNA-SNP + 严格跨研究 LOSO 评测**。
 
 ### 四大核心番茄品种分布（Bulk 洁净样本）
 

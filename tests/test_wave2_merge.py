@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import json
+import gzip
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from scripts.sandbox.coexpr import merge_wave2_and_run_cards as merge
 
@@ -236,3 +238,153 @@ def test_wave2_merge_end_to_end(tmp_path):
     audit2 = json.loads((out / "wave2_gain_audit.json").read_text(encoding="utf-8"))
     assert audit2["resumed_from_checkpoint"] is True
     assert audit2["samples"] == audit["samples"]
+
+
+def test_wave2_merge_excludes_gse151451_even_without_pilot_or_clean_meta(tmp_path):
+    """P0 T22-01: a GSE151451-only GSM must be hard-excluded before QC."""
+    fx = _fixture(tmp_path)
+    gsm = "GSM_GSE151451_LEAK"
+    wave_dir = fx["wave2_dir"]
+    wave = pd.read_csv(wave_dir / "tomato_full_tpm_matrix.tsv.gz", sep="\t",
+                       index_col=0)
+    rng = np.random.default_rng(101)
+    wave[gsm] = rng.lognormal(mean=4.0, sigma=0.8, size=len(GENES))
+    wave.to_csv(wave_dir / "tomato_full_tpm_matrix.tsv.gz", sep="\t",
+                compression="gzip")
+    qc = pd.read_csv(wave_dir / "tomato_full_qc_fingerprints.csv")
+    extra = qc.iloc[[0]].copy()
+    extra["gsm"] = gsm
+    pd.concat([qc, extra], ignore_index=True).to_csv(
+        wave_dir / "tomato_full_qc_fingerprints.csv", index=False)
+    manifest = pd.read_csv(fx["wave2_manifest"])
+    manifest = pd.concat([
+        manifest,
+        pd.DataFrame([{"gsm": gsm, "gse": "GSE151451",
+                       "tissue_v2": "leaf", "wave2_category": "il_bil",
+                       "line_name": "IL_EXTERNAL_REPLICATION_TEST"}]),
+    ], ignore_index=True)
+    manifest.to_csv(fx["wave2_manifest"], index=False)
+    pilot_manifest = pd.read_csv(fx["pilot_manifest"])
+    canonical = pd.read_csv(fx["canonical"])
+    assert gsm not in set(pilot_manifest["gsm"])
+    assert gsm not in set(canonical["gsm"])
+
+    argv = [
+        "--pilot-dir", str(fx["pilot_dir"]),
+        "--wave2-dir", str(wave_dir),
+        "--manifests", str(fx["pilot_manifest"]), str(fx["wave2_manifest"]),
+        "--clean-meta", str(fx["canonical"]),
+        "--out-dir", str(fx["out_dir"]),
+        "--min-mapped", "10", "--top", "10",
+        "--gmt", str(fx["gmt"]), "--gse", str(fx["gse"]),
+    ]
+    assert merge.main(argv) == 0
+    out = fx["out_dir"]
+    joint = pd.read_csv(out / "joint_tpm_matrix.tsv.gz", sep="\t", index_col=0)
+    assert gsm not in joint.columns
+    audit = json.loads((out / "wave2_gain_audit.json").read_text(encoding="utf-8"))
+    assert audit["exclusions"]["n_excluded_gsms"] == 1
+    assert audit["exclusions"]["n_excluded_wave2"] == 1
+    assert audit["exclusions"]["n_excluded_pilot"] == 0
+    ledger = pd.read_csv(out / "excluded_studies_ledger.tsv", sep="\t")
+    assert list(ledger.columns) == ["gsm", "wave", "matched_study",
+                                    "wave2_category", "line_name", "reason"]
+    row = ledger.loc[ledger["gsm"].eq(gsm)].iloc[0]
+    assert row["matched_study"] == "GSE151451"
+    assert row["wave2_category"] == "il_bil"
+    assert row["line_name"] == "IL_EXTERNAL_REPLICATION_TEST"
+    assert "excluded_study:GSE151451" in row["reason"]
+    assert audit["samples"]["kept_total"] == 66
+
+
+def test_read_matrix_rejects_duplicate_raw_header(tmp_path):
+    """P1 T22-07: detect duplicate raw headers before pandas renames them."""
+    path = tmp_path / "dup_header.tsv.gz"
+    with gzip.open(path, "wt", encoding="utf-8", newline="") as handle:
+        handle.write("gene\tGSM1\tGSM1\nG1\t1\t2\n")
+    with pytest.raises(ValueError, match="duplicate raw matrix column"):
+        merge._read_matrix(path)
+
+
+def test_read_qc_rejects_mapping_conflict_and_is_order_invariant(tmp_path):
+    """P1 T22-07: mapping conflicts fail; compatible duplicate rows collapse."""
+    cols = ["gsm", "salmon_percent_mapped", "note"]
+    conflict = pd.DataFrame([
+        ["GSM1", 95.0, "a"], ["GSM1", 95.0001, "a"], ["GSM2", 90.0, "b"],
+    ], columns=cols)
+    path = tmp_path / "qc_conflict.csv"
+    conflict.to_csv(path, index=False)
+    with pytest.raises(ValueError, match="conflicting salmon_percent_mapped"):
+        merge._read_qc(path)
+
+    rows_a = pd.DataFrame([
+        ["GSM1", 95.0, "same"], ["GSM1", 95.0, "same"], ["GSM2", 90.0, "x"],
+    ], columns=cols)
+    rows_b = rows_a.iloc[[1, 0, 2]].reset_index(drop=True)
+    path_a, path_b = tmp_path / "qc_a.csv", tmp_path / "qc_b.csv"
+    rows_a.to_csv(path_a, index=False)
+    rows_b.to_csv(path_b, index=False)
+    qc_a, qc_b = merge._read_qc(path_a), merge._read_qc(path_b)
+    assert qc_a.equals(qc_b)
+    assert len(qc_a) == 2
+    assert any("duplicate QC rows for GSM1" in w for w in qc_a.attrs["warnings"])
+
+    # Same mapping but different non-mapping fields: deterministic representative.
+    rows_c = pd.DataFrame([
+        ["GSM1", 95.0, "z"], ["GSM1", 95.0, "a"], ["GSM2", 90.0, "x"],
+    ], columns=cols)
+    rows_d = rows_c.iloc[[1, 0, 2]].reset_index(drop=True)
+    path_c, path_d = tmp_path / "qc_c.csv", tmp_path / "qc_d.csv"
+    rows_c.to_csv(path_c, index=False)
+    rows_d.to_csv(path_d, index=False)
+    qc_c, qc_d = merge._read_qc(path_c), merge._read_qc(path_d)
+    assert qc_c.equals(qc_d)
+    assert qc_c.loc[qc_c["gsm"].eq("GSM1"), "note"].iloc[0] == "a"
+
+
+def test_overlap_pilot_failure_keeps_passing_wave2_copy(tmp_path):
+    """P1 T22-07: a failed pilot overlap must not delete a passing wave2 copy."""
+    fx = _fixture(tmp_path)
+    qc_path = fx["pilot_dir"] / "tomato_full_qc_fingerprints.csv"
+    qc = pd.read_csv(qc_path)
+    qc.loc[qc["gsm"].eq("GSM_P1_1"), "salmon_percent_mapped"] = 5.0
+    qc.to_csv(qc_path, index=False)
+    argv = [
+        "--pilot-dir", str(fx["pilot_dir"]),
+        "--wave2-dir", str(fx["wave2_dir"]),
+        "--manifests", str(fx["pilot_manifest"]), str(fx["wave2_manifest"]),
+        "--clean-meta", str(fx["canonical"]),
+        "--out-dir", str(fx["out_dir"]),
+        "--min-mapped", "10", "--top", "10",
+        "--gmt", str(fx["gmt"]), "--gse", str(fx["gse"]),
+    ]
+    assert merge.main(argv) == 0
+    out = fx["out_dir"]
+    joint = pd.read_csv(out / "joint_tpm_matrix.tsv.gz", sep="\t", index_col=0)
+    assert joint.columns.is_unique
+    assert "GSM_P1_1" in joint.columns
+    audit = json.loads((out / "wave2_gain_audit.json").read_text(encoding="utf-8"))
+    assert audit["samples"]["kept_pilot"] == 11
+    assert audit["samples"]["kept_wave2"] == 55
+    assert audit["samples"]["kept_total"] == 66
+    assert audit["samples"]["wave2_replacements"] == 1
+    rec = next(x for x in audit["overlaps"] if x["gsm"] == "GSM_P1_1")
+    assert rec["chosen"] == "wave2_replacement_for_failed_pilot"
+    assert rec["pilot_qc_ok"] is False and rec["wave2_qc_ok"] is True
+    assert any("wave2 copy retained" in w for w in audit["warnings"])
+
+
+def test_manifest_blank_and_non_srr_run_rows_are_filtered_and_counted(tmp_path):
+    path = tmp_path / "manifest.csv"
+    pd.DataFrame([
+        {"gsm": "GSM1", "gse": "GSE1", "run_accession": "SRR100"},
+        {"gsm": "GSM2", "gse": "GSE2", "run_accession": ""},
+        {"gsm": "GSM3", "gse": "GSE3", "run_accession": "ERR100"},
+        {"gsm": "GSM4", "gse": "GSE4", "run_accession": "SRR400"},
+    ]).to_csv(path, index=False)
+    resolved, all_rows, info = merge._read_manifest_frame(path)
+    assert set(resolved["gsm"]) == {"GSM1", "GSM4"}
+    assert len(all_rows) == 4 and info["rows"] == 4
+    assert info["n_blank_run_rows"] == 1
+    assert info["n_non_srr_run_rows"] == 1
+    assert info["n_resolved_rows"] == 2 and info["n_resolved_gsms"] == 2

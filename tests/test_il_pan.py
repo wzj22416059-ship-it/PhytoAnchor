@@ -514,8 +514,37 @@ def test_strandedness_check(tmp_path):
 # ---------------------------------------------------------------------------
 # the shell runner
 # ---------------------------------------------------------------------------
-BASH = shutil.which("bash")
-requires_bash = pytest.mark.skipif(BASH is None, reason="bash is not installed")
+def _find_bash() -> tuple[str | None, str]:
+    """Prefer Git Bash on Windows; do not feed C:/ paths to the WSL launcher."""
+    if os.name != "nt":
+        found = shutil.which("bash")
+        return found, "bash is not installed"
+    candidates = []
+    local = os.environ.get("LOCALAPPDATA")
+    for base in (os.environ.get("ProgramFiles"), os.environ.get("ProgramFiles(x86)"),
+                 os.environ.get("ProgramW6432")):
+        if base:
+            candidates.extend([Path(base) / "Git" / "bin" / "bash.exe",
+                               Path(base) / "Git" / "usr" / "bin" / "bash.exe"])
+    if local:
+        candidates.extend([Path(local) / "Programs" / "Git" / "bin" / "bash.exe",
+                           Path(local) / "Programs" / "Git" / "usr" / "bin" / "bash.exe"])
+    for candidate in candidates:
+        if candidate.is_file():
+            return str(candidate), ""
+    found = shutil.which("bash")
+    if found:
+        normalized = str(Path(found)).replace("/", "\\").lower()
+        if not normalized.endswith("windows\\system32\\bash.exe"):
+            return found, ""
+        return None, ("only the WSL system32 bash launcher was found; it rejects "
+                      "the C:/ paths used by these tests. Install Git Bash or put "
+                      "Git\\bin on PATH.")
+    return None, "bash is not installed (on Windows this suite needs Git Bash)"
+
+
+BASH, _BASH_SKIP_REASON = _find_bash()
+requires_bash = pytest.mark.skipif(BASH is None, reason=_BASH_SKIP_REASON)
 
 
 def _portable(path: Path) -> str:

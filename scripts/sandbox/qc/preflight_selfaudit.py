@@ -118,8 +118,29 @@ def parse_claim(text: str) -> tuple[int, int] | None:
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 
-def run_pytest_at(commit: str, timeout: int = 600) -> tuple[int, int] | None:
-    """Check the commit out into a throwaway worktree and run the suite there."""
+def _parse_pytest_counts(text: str) -> dict:
+    """Parse the pytest summary line (passed/failed/errors/skipped)."""
+    flat = text.replace("\n", " ")
+
+    def count(pattern: str) -> int:
+        hit = re.search(pattern, flat, flags=re.I)
+        return int(hit.group(1)) if hit else 0
+
+    return {
+        "passed": count(r"(\d+)\s+passed\b"),
+        "failed": count(r"(\d+)\s+failed\b"),
+        "errors": count(r"(\d+)\s+errors?\b"),
+        "skipped": count(r"(\d+)\s+skipped\b"),
+    }
+
+
+def run_pytest_at(commit: str, timeout: int = 600) -> dict | None:
+    """Check the commit out into a throwaway worktree and run the suite there.
+
+    The return value carries pytest's return code plus all four result
+    counts.  A numeric count claim is not reproducible merely because the
+    passed/skipped pair matches if the run also had failures/errors.
+    """
     with tempfile.TemporaryDirectory() as tmp:
         wt = Path(tmp) / "wt"
         add = subprocess.run(["git", "worktree", "add", str(wt), commit],
@@ -133,7 +154,8 @@ def run_pytest_at(commit: str, timeout: int = 600) -> tuple[int, int] | None:
         finally:
             subprocess.run(["git", "worktree", "remove", str(wt), "--force"],
                            cwd=REPO_ROOT, capture_output=True, text=True)
-        parsed = parse_claim(run.stdout.replace("\n", " "))
+        parsed = _parse_pytest_counts(run.stdout)
+        parsed["returncode"] = int(run.returncode)
         return parsed
 
 
@@ -146,14 +168,27 @@ def check_claim_reproducible(commit: str, claimed: str) -> dict:
     if actual is None:
         return {"check": "claim_reproducible", "ok": False,
                 "reason": f"could not run pytest at {commit}"}
-    ok = actual == parsed_claim
+    counts_match = (actual["passed"], actual["skipped"]) == parsed_claim
+    clean_run = (actual["returncode"] == 0 and actual["failed"] == 0
+                 and actual["errors"] == 0)
+    ok = bool(counts_match and clean_run)
+    if not clean_run:
+        reason = (f"pytest at {commit} was not clean: returncode="
+                  f"{actual['returncode']}, failed={actual['failed']}, "
+                  f"errors={actual['errors']}")
+    elif not counts_match:
+        reason = "claimed counts do not reproduce at this commit"
+    else:
+        reason = None
     return {
         "check": "claim_reproducible",
         "commit": commit,
         "claimed": {"passed": parsed_claim[0], "skipped": parsed_claim[1]},
-        "actual": {"passed": actual[0], "skipped": actual[1]},
+        "actual": {"passed": actual["passed"], "skipped": actual["skipped"],
+                   "failed": actual["failed"], "errors": actual["errors"],
+                   "returncode": actual["returncode"]},
         "ok": ok,
-        "reason": None if ok else "claimed counts do not reproduce at this commit",
+        "reason": reason,
     }
 
 
@@ -161,7 +196,8 @@ def check_claim_reproducible(commit: str, claimed: str) -> dict:
 # report-level scan
 # ---------------------------------------------------------------------------
 MEAN_RE = re.compile(r"(LOSO|AUROC|macro[- ]F1)[^\n]{0,60}?(\d\.\d+)", re.I)
-FOLD_HINT_RE = re.compile(r"(folds?|scorable|n\s*=\s*\d+)", re.I)
+FOLD_HINT_RE = re.compile(
+    r"(folds?|scorable|n\s*[=＝]\s*\d+|折|样本|例|研究|对)", re.I)
 RETRACTED_GENE = "solyc12g006820"
 RETRACTED_TARGET_RE = re.compile(r"\b(?:Sl)?ASAT1\b", re.I)
 # Negation cues that make a statement an explicit retraction, not a claim.
@@ -189,10 +225,13 @@ def check_retraction_guard(text: str) -> dict:
     """
     problems = []
     for i, line in enumerate(text.splitlines(), 1):
-        low = line.lower()
-        if RETRACTED_GENE not in low or not RETRACTED_TARGET_RE.search(line):
+        # Markdown formatting (inline code/emphasis) must not hide either the
+        # retracted id or a negation such as `非 `SlASAT1``.
+        probe = line.replace("`", "").replace("*", "")
+        low = probe.lower()
+        if RETRACTED_GENE not in low or not RETRACTED_TARGET_RE.search(probe):
             continue
-        if RETRACTION_NEGATION_RE.search(line):
+        if RETRACTION_NEGATION_RE.search(probe):
             continue
         problems.append({
             "line": i,

@@ -15,11 +15,13 @@ set -uo pipefail
 
 SRR=${1:?usage: t11_depth_ladder.sh <SRR> <OUT_DIR> [REF_DIR]}
 OUT=${2:?output dir}
-REF=${3:-/scratch/phytoanchor_ref}
+REF=${3:-${REF_DIR:-}}
+[ -n "$REF" ] || { echo "pass REF_DIR as the 3rd argument or set REF_DIR" >&2; exit 1; }
 DEPTHS=${DEPTHS:-"250000 500000 1000000 2000000 5000000"}
-WORK_ROOT=${WORK_ROOT:-/scratch/t11_work}
-SRA_DIRS=${SRA_DIRS:-"/mnt/d/tmp/t11_work/sra /mnt/d/tmp/t09_work/sra /mnt/d/tmp/t14_work/sra"}
-export PATH="/scratch/bin:/scratch/micromamba/envs/phyto/bin:$PATH"
+WORK_ROOT=${WORK_ROOT:-"$OUT/work"}
+SRA_DIRS=${SRA_DIRS:-}
+[ -n "$SRA_DIRS" ] || { echo "set SRA_DIRS to one or more directories containing <SRR>.sra" >&2; exit 1; }
+if [ -n "${EXTRA_PATH:-}" ]; then export PATH="$EXTRA_PATH:$PATH"; fi
 
 mkdir -p "$OUT" "$WORK_ROOT"
 FQ="$OUT/${SRR}_1.fastq"

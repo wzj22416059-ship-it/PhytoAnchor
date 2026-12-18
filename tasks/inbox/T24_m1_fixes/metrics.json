@@ -1,0 +1,157 @@
+{
+  "task": "T24_m1_fixes",
+  "generated_at": "2026-12-19T01:36:11+08:00",
+  "base_commit": "0d6b2adf7982daabb0f1e00cc18143a9559889ef",
+  "status": "INBOX_AUDITED_PENDING_VERIFIED",
+  "scope": {
+    "codex_19045_report_present_in_checkout": false,
+    "explicit_t24_fix_items": 10,
+    "m2_comparability_thresholds_set": false,
+    "private_or_unpublished_data_read": false,
+    "frozen_il_pan_files_modified": false,
+    "tracked_deliverables_deleted": false,
+    "lcb90_numeric_formula_changed": false,
+    "pilot_64_canonical_ids_changed": false
+  },
+  "pytest": {
+    "default_windows_path": {
+      "passed": 298,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 11,
+      "exit_code": 0
+    },
+    "git_bash_first": {
+      "passed": 298,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 11,
+      "exit_code": 0
+    },
+    "previous_total_tests": 284,
+    "new_total_tests": 298,
+    "failures": [],
+    "skip_count": 11
+  },
+  "preflight_report": {
+    "README.md": {
+      "ok": true,
+      "problems": 0,
+      "retraction_guard_ok": true
+    },
+    "PROJECT_STATE.md": {
+      "ok": true,
+      "problems": 0,
+      "retraction_guard_ok": true
+    },
+    "REPORT_T24_M1_FIXES.md": {
+      "ok": true,
+      "problems": 0,
+      "retraction_guard_ok": true
+    }
+  },
+  "lint_retracted_claims": {
+    "mode": "--files README.md PROJECT_STATE.md REPORT_T24_M1_FIXES.md --allow-retraction-context",
+    "exit_code": 0,
+    "gate1_failures": 0,
+    "gate1_warnings": 3,
+    "warnings_source": "PROJECT_STATE.md:69 (explicit 已撤回/正式撤回 historical sentence)",
+    "gate2_doi_problems": 0,
+    "gate3": "skipped in --files mode"
+  },
+  "bash_syntax": {
+    "scripts/sandbox/il_pan/run_il_pan_salmon.sh": 0,
+    "scripts/cloud/00_setup_aws_tomato_env.sh": 0,
+    "scripts/cloud/01_run_sample_worker.sh": 0,
+    "scripts/cloud/02_run_pilot_batch.sh": 0
+  },
+  "script_path_hygiene": {
+    "windows_drive_absolute_hits_in_scripts": 0,
+    "home_or_mnt_absolute_hits_in_scripts": 0,
+    "historical_docs_inbox_not_modified": true
+  },
+  "t09b_exact_permutation": {
+    "clean_samples": 14,
+    "studies": 7,
+    "cross_study_pairs": {
+      "n_total": 84,
+      "n_same_cultivar": 12,
+      "n_different_cultivar": 72
+    },
+    "observed_u_good": 812,
+    "denominator": 864,
+    "observed_auroc": 0.9398148148148148,
+    "n_assignments": 630,
+    "n_tail_ge_observed": 12,
+    "n_strictly_greater": 6,
+    "n_tied_observed": 6,
+    "one_sided_exact_p": 0.01904761904761905,
+    "fraction": "12/630",
+    "rng_used": false,
+    "one_nn_correct_evaluable": 8,
+    "one_nn_evaluable": 12
+  },
+  "wave2_manifest": {
+    "summary": {
+      "total_selected_gsms": 417,
+      "resolved_gsms": 409,
+      "unresolved_gsms": 8,
+      "resolved_gsms_by_category": {
+        "trichome": 34,
+        "pericarp_ripening": 265,
+        "il_bil": 110
+      },
+      "total_runs": 608,
+      "total_sra_gb_est": 608.39,
+      "total_fastq_gb": 935.99,
+      "est_c6i_8xlarge_8w_hours": 7.68,
+      "est_spot_usd": 4.22,
+      "est_ondemand_usd": 10.44,
+      "excluded_external_replication_studies": [
+        "GSE151451"
+      ],
+      "excluded_external_replication_study_count": 1,
+      "excluded_external_replication_gsms": 40,
+      "eligible_resolved_gsms": 369,
+      "eligible_resolved_gsms_by_category": {
+        "il_bil": 70,
+        "pericarp_ripening": 265,
+        "trichome": 34
+      }
+    },
+    "actual_rows": 616,
+    "actual_unique_gsm": 417,
+    "actual_blank_run_rows": 8,
+    "actual_non_srr_run_rows": 0,
+    "actual_unique_nonblank_srr_runs": 608,
+    "pilot_blank_run_rows": 12,
+    "gse151451_rows": 40,
+    "gse151451_gsms": 40,
+    "gse151451_in_clean_meta": 0,
+    "eligible_resolved_gsms": 369,
+    "eligible_resolved_gsms_by_category": {
+      "il_bil": 70,
+      "pericarp_ripening": 265,
+      "trichome": 34
+    }
+  },
+  "deepseek_t22_defect_mapping": {
+    "total": 24,
+    "FIXED": 19,
+    "DEFERRED_TO_T25": 5
+  },
+  "codex_prompt_ids_mapped": 11,
+  "t01_cramers_v": {
+    "n_task4_wt": 1126,
+    "before": 0.822,
+    "after": 0.847,
+    "scipy_recomputed": 0.84695719369676,
+    "t01_report_regenerated": true
+  },
+  "status_ledger": {
+    "T20": "INBOX_AUDITED_PENDING_VERIFIED",
+    "T21": "INBOX_AUDITED_PENDING_VERIFIED",
+    "T22": "INBOX_AUDITED_PENDING_VERIFIED",
+    "T24": "INBOX_AUDITED_PENDING_VERIFIED"
+  }
+}

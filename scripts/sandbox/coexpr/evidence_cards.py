@@ -13,8 +13,9 @@ card reports every component separately:
 * leave-one-study-out stability,
 * nested technical sensitivity deltas (protocol+rRNA+map vs +chloroplast).
 
-T20 adds a support-aware score (``r_within_shrunk``), a conservative
-lower-magnitude bound (``r_within_lcb90``), explicit
+T20 adds a support-aware score (``r_within_shrunk``), a heuristic conservative
+lower-magnitude bound (``r_within_lcb90``; this is NOT a coverage-calibrated
+DL 90% CI), explicit
 GOLD/SILVER/BRONZE/LOW_SUPPORT/CONFLICT tiers, ITAG4.0 GO annotation, and an
 independent GSE151451 fruit-pericarp replication column.  The study labels are
 the canonical connected-component studies from ``study_dedup.py``.  Top-N cards
@@ -140,6 +141,12 @@ def shrunk_score(r_within, neff_value, k: float = SHRINK_K_DEFAULT):
 
 def within_study_lcb90(r_within, weight_sum, neff_value, tau2, z90: float = Z90):
     """Conservative lower-magnitude confidence bound at 90% (Fisher-z based).
+
+    Heuristic conservative magnitude bound, NOT a coverage-calibrated
+    DerSimonian-Laird 90% confidence interval.  The point estimate is the
+    fixed-effect Fisher-z pool while the standard-error term below is an
+    approximation; use this column for ranking/transparency, not as a formal
+    significance test.  The numeric formula is intentionally frozen in T24.
 
     The random-effects standard error is
     ``sqrt(1 / sum(w_s) + tau2 / N_eff)``.  The function returns the non-negative
@@ -366,7 +373,7 @@ def _drop1_matrix(rs: np.ndarray, weights,
     any_drop = n_drop > 0
     mn = np.where(any_drop, mn, np.nan)
     mx = np.where(any_drop, mx, np.nan)
-    stable = np.where(np.isfinite(full), ~flip, np.nan)
+    stable = np.where(np.isfinite(full) & any_drop, ~flip, np.nan)
     return {"min": mn, "max": mx, "stable": stable, "n": n_drop,
             "full": full}
 

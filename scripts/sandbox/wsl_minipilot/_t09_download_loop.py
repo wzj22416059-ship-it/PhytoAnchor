@@ -10,6 +10,7 @@ Run in the background; it deliberately does not touch Git.
 
 from __future__ import annotations
 
+import os
 import sys
 import time
 from pathlib import Path
@@ -25,8 +26,10 @@ from scripts.sandbox.wsl_minipilot.fetch_sra_minipilot import (  # noqa: E402
 )
 
 MANIFEST = REPO / "data" / "manifests" / "tomato_snp_proof_16.csv"
-DEST = Path(r"D:\tmp\t09_work\sra")
-WSL_OUT = Path(r"\\wsl.localhost\Ubuntu\scratch\out")
+DEST = Path(os.environ.get(
+    "PHYTOANCHOR_T09_SRA_DIR", REPO / "tmp" / "t09_work" / "sra"))
+WSL_OUT = Path(os.environ.get(
+    "PHYTOANCHOR_T09_WSL_OUT", REPO / "tmp" / "t09_work" / "wsl_out"))
 HOURS = 4.0
 
 
