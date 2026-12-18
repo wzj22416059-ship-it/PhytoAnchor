@@ -1,0 +1,385 @@
+{
+  "audit_id": "T22_m1_repo_audit",
+  "generated_at": "2026-12-19T00:30:21+08:00",
+  "base_commit": "0dc1d9d58b352ed8ccb94166bf410fefcbc9a585",
+  "head_verified": true,
+  "scope": "M1 independent read-only repository audit; no thresholds for M2 comparability were set; no private/unpublished data inspected",
+  "versions": {
+    "python": "3.12.10",
+    "python_executable": "D:\\plantbio-venv\\Scripts\\python.exe",
+    "os": "Windows 10 10.0.19044 (Windows-10-10.0.19044-SP0)",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pytest": "9.2.0",
+    "git_bash": "GNU bash 5.3.15(2)-release (x86_64-pc-cygwin)",
+    "default_bash_on_PATH": "C:\\Windows\\system32\\bash.exe (WSL bash; fails C:/ paths)"
+  },
+  "pytest": {
+    "claimed": {
+      "passed": 273,
+      "skipped": 11
+    },
+    "clean_worktree_default_path": {
+      "total": 284,
+      "passed": 268,
+      "failed": 5,
+      "skipped": 11,
+      "exit_code": 1
+    },
+    "preflight_default_path": {
+      "actual_passed": 268,
+      "actual_skipped": 11,
+      "ok": false
+    },
+    "clean_worktree_git_bash_first": {
+      "total": 284,
+      "passed": 273,
+      "failed": 0,
+      "skipped": 11,
+      "exit_code": 0
+    },
+    "preflight_git_bash_first": {
+      "actual_passed": 273,
+      "actual_skipped": 11,
+      "ok": true
+    },
+    "failed_default_path": [
+      "tests/test_il_pan.py::test_runner_passes_the_syntax_check_and_uses_lf",
+      "tests/test_il_pan.py::test_runner_quantifies_an_explicit_samplesheet_end_to_end",
+      "tests/test_il_pan.py::test_runner_subsample_reads_falls_back_to_algorithm_r_and_keeps_pairs_synced",
+      "tests/test_il_pan.py::test_runner_subsample_prefers_seqtk_and_passes_the_configured_seed",
+      "tests/test_il_pan.py::test_runner_two_pass_writes_two_pass_counts_and_tpm"
+    ],
+    "skipped": [
+      {
+        "nodeid": "tests.test_methods_v2.TestGroupBLogScale::test_b_group_fits_on_log_scale[pxn_nopair]",
+        "reason": "pxn_nopair is unavailable by construction"
+      },
+      {
+        "nodeid": "tests.test_methods_v2.TestGroupBLogScale::test_b_group_fits_on_log_scale[pxn_paired]",
+        "reason": "pxn_paired is unavailable by construction"
+      },
+      {
+        "nodeid": "tests.test_no_leakage.TestFlagHonesty::test_batch_methods_really_use_the_batch[pxn_nopair]",
+        "reason": "pxn_nopair does not claim requires_test_batch"
+      },
+      {
+        "nodeid": "tests.test_no_leakage.TestFlagHonesty::test_batch_methods_really_use_the_batch[pxn_paired]",
+        "reason": "pxn_paired does not claim requires_test_batch"
+      },
+      {
+        "nodeid": "tests.test_no_leakage.TestFlagHonesty::test_batch_methods_really_use_the_batch[qn_target]",
+        "reason": "qn_target does not claim requires_test_batch"
+      },
+      {
+        "nodeid": "tests.test_no_leakage.TestFlagHonesty::test_batch_methods_really_use_the_batch[ruvg_seg]",
+        "reason": "ruvg_seg does not claim requires_test_batch"
+      },
+      {
+        "nodeid": "tests.test_no_leakage.TestFlagHonesty::test_pairing_methods_refuse_zero_overlap[combat_addon]",
+        "reason": "combat_addon does not claim requires_pairing"
+      },
+      {
+        "nodeid": "tests.test_no_leakage.TestFlagHonesty::test_pairing_methods_refuse_zero_overlap[fsqn]",
+        "reason": "fsqn does not claim requires_pairing"
+      },
+      {
+        "nodeid": "tests.test_no_leakage.TestFlagHonesty::test_pairing_methods_refuse_zero_overlap[qn_target]",
+        "reason": "qn_target does not claim requires_pairing"
+      },
+      {
+        "nodeid": "tests.test_no_leakage.TestFlagHonesty::test_pairing_methods_refuse_zero_overlap[ruvg_seg]",
+        "reason": "ruvg_seg does not claim requires_pairing"
+      },
+      {
+        "nodeid": "tests.test_no_leakage.TestFlagHonesty::test_pairing_methods_refuse_zero_overlap[tdm]",
+        "reason": "tdm does not claim requires_pairing"
+      }
+    ],
+    "skipped_count": 11,
+    "untracked_test_files": [],
+    "ignored_untracked_tests_note": "git status --ignored --untracked-files=all tests shows only tests/__pycache__/*.pyc; no untracked test .py. Main worktree and clean HEAD collect 284 tests; 273+11=284. A local 277 passed count is NOT reproducible and cannot be attributed to untracked test files in this checkout.",
+    "b7f05ae_clean_worktree_git_bash_first": {
+      "passed": 264,
+      "skipped": 11,
+      "failed": 0
+    },
+    "targeted_0dc1d9d": {
+      "T21_test_il_pan": {
+        "passed": 30,
+        "failed": 0
+      },
+      "T20_wave2_and_evidence_cards": {
+        "passed": 23,
+        "failed": 0
+      }
+    }
+  },
+  "manifest_reconciliation": {
+    "wave2_rows": 616,
+    "wave2_unique_gsm": 417,
+    "wave2_unique_nonblank_run_accession": 608,
+    "wave2_blank_run_rows": 8,
+    "wave2_unique_run_accession_incl_blank_sentinel": 609,
+    "wave2_by_category": {
+      "il_bil": {
+        "rows": 268,
+        "unique_gsm": 118,
+        "blank_run_rows": 8
+      },
+      "pericarp_ripening": {
+        "rows": 314,
+        "unique_gsm": 265,
+        "blank_run_rows": 0
+      },
+      "trichome": {
+        "rows": 34,
+        "unique_gsm": 34,
+        "blank_run_rows": 0
+      }
+    },
+    "pilot_rows": 360,
+    "pilot_unique_gsm": 284,
+    "pilot_unique_nonblank_run_accession": 348,
+    "pilot_blank_run_rows": 12,
+    "exact_gsm_overlap_wave2_vs_pilot": 0,
+    "exact_run_overlap_nonblank_wave2_vs_pilot": 0,
+    "summary_json": {
+      "total_selected_gsms": 417,
+      "resolved_gsms": 409,
+      "unresolved_gsms": 8,
+      "resolved_gsms_by_category": {
+        "trichome": 34,
+        "pericarp_ripening": 265,
+        "il_bil": 110
+      },
+      "total_runs": 608,
+      "total_sra_gb_est": 608.39,
+      "total_fastq_gb": 935.99,
+      "est_c6i_8xlarge_8w_hours": 7.68,
+      "est_spot_usd": 4.22,
+      "est_ondemand_usd": 10.44
+    },
+    "consistency_verdict": "Summary counts (409 resolved / 8 unresolved / 608 runs) are internally consistent only after excluding 8 blank-run rows; the file named *_resolved.csv includes those 8 unresolved rows (417 unique GSM, 616 rows)."
+  },
+  "linters": {
+    "preflight_report": {
+      "README.md": {
+        "ok": false,
+        "n_problems": 1,
+        "retraction_guard_ok": true,
+        "flagged_lines": [
+          6
+        ]
+      },
+      "PROJECT_STATE.md": {
+        "ok": false,
+        "n_problems": 9,
+        "retraction_guard_ok": false,
+        "flagged_lines": [
+          3,
+          53,
+          69,
+          74,
+          77,
+          79,
+          85,
+          86,
+          88
+        ]
+      },
+      "tasks/inbox/T20_evidence_cards_v2/REPORT_T20_EVIDENCE_CARDS_V2.md": {
+        "ok": true,
+        "n_problems": 0,
+        "retraction_guard_ok": true
+      },
+      "tasks/inbox/T21_il_pan_v2/REPORT_T21_IL_PAN_V2.md": {
+        "ok": true,
+        "n_problems": 0,
+        "retraction_guard_ok": true
+      }
+    },
+    "lint_retracted_claims_cli": {
+      "README.md": "LINTER FAIL: nothing to scan under README.md (—kit expects directory/kit)",
+      "PROJECT_STATE.md": "LINTER FAIL: nothing to scan (—kit expects directory/kit)",
+      "T20_dir": "gate1 0 hits, gate2 0, then FileNotFoundError MANUSCRIPT_METHODS_RESULTS_DRAFT.md / tables/number_registry.json missing",
+      "T21_dir": "gate1 0 hits, gate2 0, then FileNotFoundError MANUSCRIPT_METHODS_RESULTS_DRAFT.md / tables/number_registry.json missing"
+    },
+    "lint_retracted_claims_direct_module_gates_1_2": {
+      "README.md": {
+        "retracted_hits": 0,
+        "n_doi": 0,
+        "doi_problems": 0
+      },
+      "PROJECT_STATE.md": {
+        "retracted_hits": 3,
+        "n_doi": 0,
+        "doi_problems": 0,
+        "hit_lines": [
+          69
+        ]
+      },
+      "T20_report": {
+        "retracted_hits": 0,
+        "n_doi": 0,
+        "doi_problems": 0
+      },
+      "T21_report": {
+        "retracted_hits": 0,
+        "n_doi": 0,
+        "doi_problems": 0
+      }
+    },
+    "preflight_claim_repro": {
+      "default_path": {
+        "passed": 268,
+        "skipped": 11,
+        "ok": false
+      },
+      "git_bash_first": {
+        "passed": 273,
+        "skipped": 11,
+        "ok": true
+      }
+    }
+  },
+  "claims": {
+    "rows": 34,
+    "status_counts": {
+      "VERIFIED": 21,
+      "PARTIAL": 8,
+      "MISSING_RECEIPT": 5
+    },
+    "statuses": [
+      "VERIFIED",
+      "PARTIAL",
+      "MISSING_RECEIPT"
+    ]
+  },
+  "defects": {
+    "total": 24,
+    "severity_counts": {
+      "P0-Blocker": 1,
+      "P1-High": 9,
+      "P2-Medium": 10,
+      "P3-Low": 4
+    },
+    "ids": [
+      "D-P0-01",
+      "D-P1-01",
+      "D-P1-02",
+      "D-P1-03",
+      "D-P1-04",
+      "D-P1-05",
+      "D-P1-06",
+      "D-P1-07",
+      "D-P1-08",
+      "D-P1-09",
+      "D-P2-01",
+      "D-P2-02",
+      "D-P2-03",
+      "D-P2-04",
+      "D-P2-05",
+      "D-P2-06",
+      "D-P2-07",
+      "D-P2-08",
+      "D-P2-09",
+      "D-P2-10",
+      "D-P3-01",
+      "D-P3-02",
+      "D-P3-03",
+      "D-P3-04"
+    ]
+  },
+  "red_team_hazards": {
+    "count": 8,
+    "ids": [
+      "RT-01",
+      "RT-02",
+      "RT-03",
+      "RT-04",
+      "RT-05",
+      "RT-06",
+      "RT-07",
+      "RT-08"
+    ]
+  },
+  "bash_syntax": {
+    "run_il_pan_salmon.sh": 0,
+    "scripts/cloud/00_setup_aws_tomato_env.sh": 0,
+    "scripts/cloud/01_run_sample_worker.sh": 0,
+    "scripts/cloud/02_run_pilot_batch.sh": 0
+  },
+  "imports": {
+    "python_scripts_scanned": 80,
+    "third_party_imports": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "sklearn",
+      "PIL",
+      "matplotlib",
+      "torch",
+      "requests",
+      "gh_checkpoint(local)"
+    ],
+    "declared_requirements": [
+      "numpy==2.5.5",
+      "pandas==3.1.2",
+      "scipy==1.18.1",
+      "scikit-learn==1.9.1",
+      "pytest==9.2.0"
+    ],
+    "missing_from_requirements_used_by_scripts": [
+      "Pillow (PIL)",
+      "matplotlib",
+      "requests"
+    ],
+    "optional_not_installed": [
+      "torch (tests skip cleanly)"
+    ],
+    "environment_files_present": [
+      "requirements.txt"
+    ],
+    "environment_files_absent": [
+      "environment.yml",
+      "pyproject.toml",
+      "setup.cfg",
+      "setup.py",
+      "Pipfile",
+      "uv.lock"
+    ]
+  },
+  "privacy_scan": {
+    "tracked_files_with_windows_abs_paths": 30,
+    "tracked_files_with_home_or_mnt_paths": 6,
+    "private_ipv4_literals_found": 0,
+    "key_like_secret_patterns_found": 0,
+    "tracked_deliverables_files": 9,
+    "gitignore_ignores_deliverables": false,
+    "note": "No live secret or private IP found in tracked 0dc1d9d files. Hardcoded absolute paths are privacy/portability leaks, not credentials. .env.example contains only empty key names."
+  },
+  "two_pass_probe": {
+    "LA_PAV_no_coords": true,
+    "LA_PAV_interval_in_AA": true,
+    "M82_PAV_interval_in_BB": false,
+    "M82_PAV_no_coords": true,
+    "M82_strict_in_AA": true,
+    "LA_strict_in_AA": false,
+    "AB_M82": true,
+    "AB_LA": true
+  },
+  "self_report_preflight": {
+    "path": "REPORT_T22_M1_AUDIT.md",
+    "ok": true,
+    "problems": [],
+    "retraction_guard_ok": true
+  },
+  "key_limitations": [
+    "T21 claims are synthetic-fixture only; no real IL12-2 libraries/quant outputs in repo.",
+    "T20 Wave-2 merge is synthetic-only; real wave2 TPM/QC not in repo.",
+    "Private deliverables not inspected per T22 instruction."
+  ]
+}

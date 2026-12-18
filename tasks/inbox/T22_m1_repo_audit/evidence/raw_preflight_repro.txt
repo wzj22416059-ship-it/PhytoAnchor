@@ -1,0 +1,14 @@
+{
+  "check": "claim_reproducible",
+  "commit": "0dc1d9d",
+  "claimed": {
+    "passed": 273,
+    "skipped": 11
+  },
+  "actual": {
+    "passed": 268,
+    "skipped": 11
+  },
+  "ok": false,
+  "reason": "claimed counts do not reproduce at this commit"
+}

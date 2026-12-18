@@ -1,0 +1,80 @@
+=== README.md
+{
+  "check": "report_text",
+  "problems": [
+    {
+      "line": 6,
+      "text": "> 1. **Phase 1–2A/2B（质量与身份底座）**：统一重定量（5M `seqtk` 均匀抽稀）+ 建库/低比对硬门禁（`MIN_SALMON_MAP_PCT=10%`）+ **Tier-1 编码区 RNA-SNP 遗传身份锚定",
+      "reason": "metric stated without a fold count or n"
+    }
+  ],
+  "ok": false,
+  "retraction_guard_ok": true
+}
+=== PROJECT_STATE.md
+{
+  "check": "report_text",
+  "problems": [
+    {
+      "line": 53,
+      "text": "- [x] **M4. 外部算法探路回收（PXN + 标准化沙箱 v2）**：**Part A（PXN）与 Part B v2（11 方法标准化沙箱 + 44 项 `pytest`，commit `08b01f9`）已全部验收闭环**。在公",
+      "reason": "metric stated without a fold count or n"
+    },
+    {
+      "line": 69,
+      "text": "| `T07a_real_geo_expr` | **Phase 2A+**：真实番茄 GEO 补充矩阵审计（57/71 快照仅 8 匹配且混杂 CPM/FPKM；**已撤回 84.5% 误算**）+ 23 样本品种 LOSO（0.95→0",
+      "reason": "metric stated without a fold count or n"
+    },
+    {
+      "line": 74,
+      "text": "| `T09b_forensic_snp_rescue` | **Phase 2A+ 里程碑**：修复 `vcf_fingerprint.py` 双 P0 Bug（29,310 纯合位点）+ Task 1 质控（`mapped >= 10%",
+      "reason": "metric stated without a fold count or n"
+    },
+    {
+      "line": 77,
+      "text": "| `T12_real_h2_isogenic_and_kmer_tier2` | **Phase 2A+**：`GSE49289` 1,231 位点 0 差异证实 H2 序列通道；单研究无参 21-mer 300k/2.1s 达 `AUR",
+      "reason": "metric stated without a fold count or n"
+    },
+    {
+      "line": 79,
+      "text": "| `T14_cross_study_kmer_msh1_and_maize` | **Phase 2A+**：纠偏 `GSE65242` 为中性面板 `0.0205 WARN_BORDERLINE` + 固化 `isogenic_guar",
+      "reason": "metric stated without a fold count or n"
+    },
+    {
+      "line": 86,
+      "text": "| `T18_joint_767_m4_coexpression` | **审计修复 v2**：修复 `M3` 零方差 `NaN` 重归一化；同边数三轴评测 + `GSE151451`（~4% 共享读段果皮子集）独立外部复现（方向一致率 `",
+      "reason": "metric stated without a fold count or n"
+    },
+    {
+      "line": 88,
+      "text": "| `T19_evidence_cards_gse_dedup_and_asat1` | **Phase 3B 里程碑**：`35 GSM` 确定性连通分量去重 → **64 canonical studies**（10 次乱序 100% ",
+      "reason": "metric stated without a fold count or n"
+    },
+    {
+      "line": 3,
+      "text": "> **最后更新**：2026-12-16 16:15（验收归档 `T19`：`35 GSM` 确定性去重 64 canonical studies、结构化共表达证据卡落地、实锤 `SlASAT1` 缺失于 ITAG4.0 且 `Solyc12g006820` 非 `SlASAT1`；本地 Track A 全量 30 ",
+      "reason": "retracted gene Solyc12g006820 is called SlASAT1/ASAT1 without a negation or retraction cue"
+    },
+    {
+      "line": 85,
+      "text": "| `T17_m4_coexpr_asat1_and_trichome_cohort` | **Co-expression 探索 #2**：`M4` 帕累托测试（`M4b w50` GO 中位 `0.6427` vs `M2 0.6400`，`p=0.185` 不显著，暂作候选默认）+ `SlASAT1` 邻域候选 `",
+      "reason": "retracted gene Solyc12g006820 is called SlASAT1/ASAT1 without a negation or retraction cue"
+    }
+  ],
+  "ok": false,
+  "retraction_guard_ok": false
+}
+=== tasks/inbox/T20_evidence_cards_v2/REPORT_T20_EVIDENCE_CARDS_V2.md
+{
+  "check": "report_text",
+  "problems": [],
+  "ok": true,
+  "retraction_guard_ok": true
+}
+=== tasks/inbox/T21_il_pan_v2/REPORT_T21_IL_PAN_V2.md
+{
+  "check": "report_text",
+  "problems": [],
+  "ok": true,
+  "retraction_guard_ok": true
+}

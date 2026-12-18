@@ -1,0 +1,298 @@
+........................................................................ [ 25%]
+....................................................................FF.. [ 50%]
+........FFF......ss...............................................ssss.s [ 76%]
+s..sss..............................................................     [100%]
+================================== FAILURES ===================================
+_______________ test_runner_passes_the_syntax_check_and_uses_lf _______________
+
+    @requires_bash
+    def test_runner_passes_the_syntax_check_and_uses_lf():
+        script = IL_PAN_DIR / "run_il_pan_salmon.sh"
+        assert b"\r" not in script.read_bytes()
+>       subprocess.run([BASH, "-n", _portable(script)], check=True)
+
+tests\test_il_pan.py:530: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['C:\\Windows\\system32\\bash.EXE', '-n', 'C:/Users/Administrator/AppData/Local/Temp/pa_t22_clean_wt/scripts/sandbox/il_pan/run_il_pan_salmon.sh'],)
+kwargs = {}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['C:\\Windows\\system32\\bash.EXE', '-n', 'C:/Users/Administrator/AppData/Local/Temp/pa_t22_clean_wt/scripts/sandbox/il_pan/run_il_pan_salmon.sh']' returned non-zero exit status 127.
+
+..\..\Programs\Python\Python312\Lib\subprocess.py:571: CalledProcessError
+---------------------------- Captured stderr call -----------------------------
+/bin/bash: C:/Users/Administrator/AppData/Local/Temp/pa_t22_clean_wt/scripts/sandbox/il_pan/run_il_pan_salmon.sh: No such file or directory
+__________ test_runner_quantifies_an_explicit_samplesheet_end_to_end __________
+
+built = {'m82_records': [('M82_chr01_00', 'CGGATATTACTGCGGTAATCGGTTATTGCCGATGTAGACATTTCAATATTTTGAAGCTTCGCTCTATGCATCGCGATGTACAT...C:/Users/Administrator/AppData/Local/Temp/pytest-of-Administrator/pytest-99/test_runner_quantifies_an_expl0/pan'), ...}
+tmp_path = WindowsPath('C:/Users/Administrator/AppData/Local/Temp/pytest-of-Administrator/pytest-99/test_runner_quantifies_an_expl0')
+
+    @requires_bash
+    def test_runner_quantifies_an_explicit_samplesheet_end_to_end(built, tmp_path):
+        bin_dir = tmp_path / "bin"
+        bin_dir.mkdir()
+        stub = bin_dir / "salmon"
+        stub.write_text(STUB_SALMON, encoding="utf-8", newline="\n")
+        stub.chmod(0o755)
+        paired = ("S26F2148_rep1_1_URNA.R1.fq.gz", "S26F2148_rep1_2_URNA.R2.fq.gz")
+        single = "IL4-1, leaf a.fq.gz"
+        for name in paired + (single,):
+            (tmp_path / name).write_text("", encoding="utf-8")
+        sheet = tmp_path / "samplesheet.csv"
+        sheet.write_text(
+            "sample_id,r1,r2,group,replicate\n"
+            f"S26F2148_rep1,{_portable(tmp_path / paired[0])},{_portable(tmp_path / paired[1])},M82,1\n"
+            f'IL4-1_leaf_a,"{_portable(tmp_path / single)}",,IL,1\n', encoding="utf-8")
+        log = tmp_path / "stub.log"
+        log.write_text("", encoding="utf-8")
+        env = dict(os.environ, PATH=str(bin_dir) + os.pathsep + os.environ.get("PATH", ""),
+                   STUB_LOG=_portable(log), IL_PAN_PYTHON=_portable(sys.executable),
+                   PYTHONDONTWRITEBYTECODE="1")
+        out = tmp_path / "run"
+        command = [BASH, _portable(IL_PAN_DIR / "run_il_pan_salmon.sh"), "--samplesheet", _portable(sheet),
+                   "--pantranscriptome", _portable(built["pan"] / builder.FASTA_NAME),
+                   "--map", _portable(built["pan"] / builder.MAP_NAME), "--out-dir", _portable(out),
+                   "--threads", "2", "--min-genes", "5"]
+    
+        def run_runner() -> None:
+            done = subprocess.run(command, capture_output=True, text=True, env=env)
+            assert done.returncode == 0, f"runner failed:\n{done.stdout}\n{done.stderr}"
+    
+>       run_runner()
+
+tests\test_il_pan.py:564: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def run_runner() -> None:
+        done = subprocess.run(command, capture_output=True, text=True, env=env)
+>       assert done.returncode == 0, f"runner failed:\n{done.stdout}\n{done.stderr}"
+E       AssertionError: runner failed:
+E         
+E         /bin/bash: C:/Users/Administrator/AppData/Local/Temp/pa_t22_clean_wt/scripts/sandbox/il_pan/run_il_pan_salmon.sh: No such file or directory
+E         
+E       assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['C:\\Windows\\system32\\bash.EXE', 'C:/Users/Administrator/AppData/Local/Temp/pa_t22_clean_wt/s...nistrator/AppData/Local/Temp/pa_t22_clean_wt/scripts/sandbox/il_pan/run_il_pan_salmon.sh: No such file or directory\n').returncode
+
+tests\test_il_pan.py:562: AssertionError
+_ test_runner_subsample_reads_falls_back_to_algorithm_r_and_keeps_pairs_synced _
+
+built = {'m82_records': [('M82_chr01_00', 'CGGATATTACTGCGGTAATCGGTTATTGCCGATGTAGACATTTCAATATTTTGAAGCTTCGCTCTATGCATCGCGATGTACAT...C:/Users/Administrator/AppData/Local/Temp/pytest-of-Administrator/pytest-99/test_runner_subsample_reads_fa0/pan'), ...}
+tmp_path = WindowsPath('C:/Users/Administrator/AppData/Local/Temp/pytest-of-Administrator/pytest-99/test_runner_subsample_reads_fa0')
+
+    @requires_bash
+    def test_runner_subsample_reads_falls_back_to_algorithm_r_and_keeps_pairs_synced(built, tmp_path):
+        bin_dir = tmp_path / "bin"
+        bin_dir.mkdir()
+        stub = bin_dir / "salmon"
+        stub.write_text(STUB_SALMON, encoding="utf-8", newline="\n")
+        stub.chmod(0o755)
+        paired_ids = [f"pair{number:02d}" for number in range(12)]
+        single_ids = [f"single{number:02d}" for number in range(8)]
+        r1, r2, single = tmp_path / "paired.R1.fq", tmp_path / "paired.R2.fq", tmp_path / "single.fq"
+        _write_fastq(r1, paired_ids)
+        _write_fastq(r2, paired_ids)
+        _write_fastq(single, single_ids)
+        sheet = tmp_path / "samplesheet.csv"
+        sheet.write_text(
+            "sample_id,r1,r2,group,replicate\n"
+            f"S26F2148_rep1,{_portable(r1)},{_portable(r2)},M82,1\n"
+            f'IL4-1_leaf_a,"{_portable(single)}",,IL,1\n', encoding="utf-8")
+        log = tmp_path / "stub.log"
+        log.write_text("", encoding="utf-8")
+        env = dict(os.environ,
+                   PATH=str(bin_dir) + os.pathsep + os.environ.get("PATH", ""),
+                   STUB_LOG=_portable(log), IL_PAN_PYTHON=_portable(sys.executable),
+                   PYTHONDONTWRITEBYTECODE="1", SEQTK_BIN="")
+        out = tmp_path / "run"
+        command = [BASH, _portable(IL_PAN_DIR / "run_il_pan_salmon.sh"),
+                   "--samplesheet", _portable(sheet),
+                   "--pantranscriptome", _portable(built["pan"] / builder.FASTA_NAME),
+                   "--map", _portable(built["pan"] / builder.MAP_NAME),
+                   "--out-dir", _portable(out), "--threads", "2", "--min-genes", "5",
+                   "--subsample-reads", "5"]
+        done = subprocess.run(command, capture_output=True, text=True, env=env)
+>       assert done.returncode == 0, f"runner failed:\n{done.stdout}\n{done.stderr}"
+E       AssertionError: runner failed:
+E         
+E         /bin/bash: C:/Users/Administrator/AppData/Local/Temp/pa_t22_clean_wt/scripts/sandbox/il_pan/run_il_pan_salmon.sh: No such file or directory
+E         
+E       assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['C:\\Windows\\system32\\bash.EXE', 'C:/Users/Administrator/AppData/Local/Temp/pa_t22_clean_wt/s...nistrator/AppData/Local/Temp/pa_t22_clean_wt/scripts/sandbox/il_pan/run_il_pan_salmon.sh: No such file or directory\n').returncode
+
+tests\test_il_pan.py:933: AssertionError
+_____ test_runner_subsample_prefers_seqtk_and_passes_the_configured_seed ______
+
+built = {'m82_records': [('M82_chr01_00', 'CGGATATTACTGCGGTAATCGGTTATTGCCGATGTAGACATTTCAATATTTTGAAGCTTCGCTCTATGCATCGCGATGTACAT...C:/Users/Administrator/AppData/Local/Temp/pytest-of-Administrator/pytest-99/test_runner_subsample_prefers_0/pan'), ...}
+tmp_path = WindowsPath('C:/Users/Administrator/AppData/Local/Temp/pytest-of-Administrator/pytest-99/test_runner_subsample_prefers_0')
+
+    @requires_bash
+    def test_runner_subsample_prefers_seqtk_and_passes_the_configured_seed(built, tmp_path):
+        bin_dir = tmp_path / "bin"
+        bin_dir.mkdir()
+        stub = bin_dir / "salmon"
+        stub.write_text(STUB_SALMON, encoding="utf-8", newline="\n")
+        stub.chmod(0o755)
+        seqtk = tmp_path / "fake_seqtk"
+        seqtk.write_text(
+            "#!/usr/bin/env bash\n"
+            "printf '%s\\n' \"$@\" >> \"$SEQTK_LOG\"\n"
+            "echo '--' >> \"$SEQTK_LOG\"\n"
+            "cat \"$3\"\n", encoding="utf-8", newline="\n")
+        seqtk.chmod(0o755)
+        ids = [f"m{number}" for number in range(6)]
+        r1, r2 = tmp_path / "p.R1.fq", tmp_path / "p.R2.fq"
+        _write_fastq(r1, ids)
+        _write_fastq(r2, ids)
+        sheet = tmp_path / "sheet.csv"
+        sheet.write_text(
+            "sample_id,r1,r2,group,replicate\n"
+            f"S26F2148_rep1,{_portable(r1)},{_portable(r2)},M82,1\n", encoding="utf-8")
+        seqtk_log = tmp_path / "seqtk.log"
+        seqtk_log.write_text("", encoding="utf-8")
+        salmon_log = tmp_path / "salmon.log"
+        salmon_log.write_text("", encoding="utf-8")
+        env = dict(os.environ,
+                   PATH=str(bin_dir) + os.pathsep + os.environ.get("PATH", ""),
+                   STUB_LOG=_portable(salmon_log), IL_PAN_PYTHON=_portable(sys.executable),
+                   PYTHONDONTWRITEBYTECODE="1", SEQTK_BIN=_portable(seqtk),
+                   SEQTK_LOG=_portable(seqtk_log))
+        out = tmp_path / "run"
+        command = [BASH, _portable(IL_PAN_DIR / "run_il_pan_salmon.sh"),
+                   "--samplesheet", _portable(sheet),
+                   "--pantranscriptome", _portable(built["pan"] / builder.FASTA_NAME),
+                   "--map", _portable(built["pan"] / builder.MAP_NAME),
+                   "--out-dir", _portable(out), "--threads", "2", "--min-genes", "5",
+                   "--subsample-reads", "3", "--subsample-seed", "77"]
+        done = subprocess.run(command, capture_output=True, text=True, env=env)
+>       assert done.returncode == 0, f"runner failed:\n{done.stdout}\n{done.stderr}"
+E       AssertionError: runner failed:
+E         
+E         /bin/bash: C:/Users/Administrator/AppData/Local/Temp/pa_t22_clean_wt/scripts/sandbox/il_pan/run_il_pan_salmon.sh: No such file or directory
+E         
+E       assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['C:\\Windows\\system32\\bash.EXE', 'C:/Users/Administrator/AppData/Local/Temp/pa_t22_clean_wt/s...nistrator/AppData/Local/Temp/pa_t22_clean_wt/scripts/sandbox/il_pan/run_il_pan_salmon.sh: No such file or directory\n').returncode
+
+tests\test_il_pan.py:986: AssertionError
+_____________ test_runner_two_pass_writes_two_pass_counts_and_tpm _____________
+
+built = {'m82_records': [('M82_chr01_00', 'CGGATATTACTGCGGTAATCGGTTATTGCCGATGTAGACATTTCAATATTTTGAAGCTTCGCTCTATGCATCGCGATGTACAT...C:/Users/Administrator/AppData/Local/Temp/pytest-of-Administrator/pytest-99/test_runner_two_pass_writes_tw0/pan'), ...}
+tmp_path = WindowsPath('C:/Users/Administrator/AppData/Local/Temp/pytest-of-Administrator/pytest-99/test_runner_two_pass_writes_tw0')
+
+    @requires_bash
+    def test_runner_two_pass_writes_two_pass_counts_and_tpm(built, tmp_path):
+        bin_dir = tmp_path / "bin"
+        bin_dir.mkdir()
+        stub = bin_dir / "salmon"
+        stub.write_text(STUB_SALMON, encoding="utf-8", newline="\n")
+        stub.chmod(0o755)
+        r1, r2 = tmp_path / "p.R1.fq", tmp_path / "p.R2.fq"
+        r1.write_text("", encoding="utf-8")
+        r2.write_text("", encoding="utf-8")
+        sheet = tmp_path / "sheet.csv"
+        sheet.write_text(
+            "sample_id,r1,r2,group,replicate\n"
+            f"S26F2148_rep1,{_portable(r1)},{_portable(r2)},M82,1\n", encoding="utf-8")
+        log = tmp_path / "salmon.log"
+        log.write_text("", encoding="utf-8")
+        env = dict(os.environ,
+                   PATH=str(bin_dir) + os.pathsep + os.environ.get("PATH", ""),
+                   STUB_LOG=_portable(log), IL_PAN_PYTHON=_portable(sys.executable),
+                   PYTHONDONTWRITEBYTECODE="1")
+        out = tmp_path / "run"
+        command = [BASH, _portable(IL_PAN_DIR / "run_il_pan_salmon.sh"),
+                   "--samplesheet", _portable(sheet),
+                   "--pantranscriptome", _portable(built["pan"] / builder.FASTA_NAME),
+                   "--map", _portable(built["pan"] / builder.MAP_NAME),
+                   "--out-dir", _portable(out), "--threads", "2", "--min-genes", "5",
+                   "--two-pass"]
+        done = subprocess.run(command, capture_output=True, text=True, env=env)
+>       assert done.returncode == 0, f"runner failed:\n{done.stdout}\n{done.stderr}"
+E       AssertionError: runner failed:
+E         
+E         /bin/bash: C:/Users/Administrator/AppData/Local/Temp/pa_t22_clean_wt/scripts/sandbox/il_pan/run_il_pan_salmon.sh: No such file or directory
+E         
+E       assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['C:\\Windows\\system32\\bash.EXE', 'C:/Users/Administrator/AppData/Local/Temp/pa_t22_clean_wt/s...nistrator/AppData/Local/Temp/pa_t22_clean_wt/scripts/sandbox/il_pan/run_il_pan_salmon.sh: No such file or directory\n').returncode
+
+tests\test_il_pan.py:1026: AssertionError
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_methods_v2.py:78: pxn_nopair is unavailable by construction
+SKIPPED [1] tests\test_methods_v2.py:78: pxn_paired is unavailable by construction
+SKIPPED [1] tests\test_no_leakage.py:202: pxn_nopair does not claim requires_test_batch
+SKIPPED [1] tests\test_no_leakage.py:202: pxn_paired does not claim requires_test_batch
+SKIPPED [1] tests\test_no_leakage.py:202: qn_target does not claim requires_test_batch
+SKIPPED [1] tests\test_no_leakage.py:202: ruvg_seg does not claim requires_test_batch
+SKIPPED [1] tests\test_no_leakage.py:217: combat_addon does not claim requires_pairing
+SKIPPED [1] tests\test_no_leakage.py:217: fsqn does not claim requires_pairing
+SKIPPED [1] tests\test_no_leakage.py:217: qn_target does not claim requires_pairing
+SKIPPED [1] tests\test_no_leakage.py:217: ruvg_seg does not claim requires_pairing
+SKIPPED [1] tests\test_no_leakage.py:217: tdm does not claim requires_pairing
+5 failed, 268 passed, 11 skipped in 20.37s

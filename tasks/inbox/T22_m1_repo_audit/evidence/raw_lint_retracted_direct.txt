@@ -1,0 +1,5 @@
+{"_note": "direct module gate_retracted + gate_dois only; gate_numbers requires a T13 manuscript kit"}
+{"file": "README.md", "retracted_hits": [], "n_doi": 0, "doi_problems": []}
+{"file": "PROJECT_STATE.md", "retracted_hits": ["PROJECT_STATE.md:69: withdrawn GEO availability percentage", "PROJECT_STATE.md:69: withdrawn LOSO value of the tissue cohort", "PROJECT_STATE.md:69: withdrawn fold ratio between methods (latin)"], "n_doi": 0, "doi_problems": []}
+{"file": "tasks\\inbox\\T20_evidence_cards_v2\\REPORT_T20_EVIDENCE_CARDS_V2.md", "retracted_hits": [], "n_doi": 0, "doi_problems": []}
+{"file": "tasks\\inbox\\T21_il_pan_v2\\REPORT_T21_IL_PAN_V2.md", "retracted_hits": [], "n_doi": 0, "doi_problems": []}

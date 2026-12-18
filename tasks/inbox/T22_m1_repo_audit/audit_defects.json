@@ -1,0 +1,270 @@
+{
+  "audit": "T22-M1",
+  "base_commit": "0dc1d9d58b352ed8ccb94166bf410fefcbc9a585",
+  "severity_legend": {
+    "P0-Blocker": "must fix before verified/acceptance",
+    "P1-High": "invalidates or risks a core claim/reproducibility",
+    "P2-Medium": "material documentation/tool/logic risk",
+    "P3-Low": "cleanup/terminology/input hardening"
+  },
+  "defects": [
+    {
+      "id": "D-P0-01",
+      "severity": "P0-Blocker",
+      "area": "state-ledger/retraction",
+      "title": "PROJECT_STATE 仍将已撤销的 Solyc12g006820 写成 SlASAT1 邻域候选，官方 preflight 报 retraction guard 失败",
+      "evidence": "PROJECT_STATE.md:85 的 T17 行写“`SlASAT1` 邻域候选 `Solyc12g006820` + ...”；同文件 line3/T19 已说它不是 SlASAT1。evidence/raw_preflight_reports.txt：PROJECT_STATE ok=false, retraction_guard_ok=false，line85 与 line3 两项。",
+      "impact": "单一真相源会继续向新 Agent 传播已撤销靶点，T20/T21 不能以当前状态接受 verified；T19 的撤回并未回写 T17 行。",
+      "minimal_fix": "只改文档：把 T17 行的候选改为“已撤销候选（T19 序列核验 0/419，8-mer，非 SlASAT1）”，或删除该候选并指向 T19；修后重跑 preflight --report PROJECT_STATE.md；验收前保留失败日志。"
+    },
+    {
+      "id": "D-P1-01",
+      "severity": "P1-High",
+      "area": "T21/two-pass/science",
+      "title": "two-pass selector 对所有 LA0716 is_pav 无条件保留（包括 AA/AB），且有 M82 区间的 M82 is_pav 在 BB 被删；与“AA只留M82”表述冲突",
+      "evidence": "scripts/sandbox/il_pan/parse_il_pan_quant.py:770-802（lines 790-792 先于 state 分支）；build_dual_parent_pantranscriptome.py:368-370（LA PAV 坐标恒为空）；tests/test_il_pan.py:865-898 只断言 LA PAV 被保留；自测 evidence/raw_two_pass_probe.txt：LA_PAV_interval_in_AA=True，M82_PAV_interval_in_BB=False，M82_PAV_no_coords=True。",
+      "impact": "Pass2 并非严格 genotype-matched：AA 样本的参考仍包含全部 LA-only PAV，可能捕获错配/共享读段并改变 TPM 分母；BB 中无 LA 同源的 M82 PAV 会被删（若有坐标），两类 PAV 处理不对称，报告 headline 不成立。",
+      "minimal_fix": "明确并测试语义：对有 M82 区间的 LA is_pav 按其区间 state 处理（AA/AB 不保留、仅 BB 保留）；无区间者在 summary 标记 unassignable 并报告其分母影响。若确需始终保留，删去“AA只留M82”并量化保留的全部 LA PAV 数及其对 TPM/mapping 的影响；补测 LA PAV@AA、M82 PAV@BB。"
+    },
+    {
+      "id": "D-P1-02",
+      "severity": "P1-High",
+      "area": "T21/two-pass/science",
+      "title": "逐样本裁剪参考导致 Pass2 TPM 分母漂移：程序只检查列和≈1e6，不报错但跨样本 TPM 不再同分母可比",
+      "evidence": "scripts/sandbox/il_pan/parse_il_pan_quant.py:318-345（allow_missing 时缺失转录本为0，TPM按每次quant的1e6加总）；501-530/606 只记录 max_abs_column_sum_deviation_from_1e6；run_il_pan_salmon.sh:273-323 每个样本用独立 index 跑 Pass2，再合并为 two_pass/il_unified_gene_tpm.tsv。",
+      "impact": "不同基因型的样本删掉的转录本集合不同，删后的 TPM 做的是不同的组成性归一化；列和仍≈1e6 会让 QC“通过”。AA/BB/AB、不同 IL 之间的 Pass2 TPM 差异可能只是分母（有效转录组长度）差异，直接比较会误导生物学结论。",
+      "minimal_fix": "把 Pass2 TPM 明确标为 within-sample composition；跨样本比较改用 counts（做 size factor/公共参考归一化）或对共同特征集重算分母。输出每个样本 kept/removed transcript 数、removed TPM 比例和参考总长度；诊断不能只查列和为 1e6，需并列 common-denominator 对照。"
+    },
+    {
+      "id": "D-P1-03",
+      "severity": "P1-High",
+      "area": "T20/wave2-logic",
+      "title": "Wave-2 合并在 QC 门禁前选定 overlap；pilot 重叠样本若 mapping 失败，合格 wave2 副本也被无条件删掉",
+      "evidence": "scripts/sandbox/coexpr/merge_wave2_and_run_cards.py:319-340：先算 overlap，new_wave_cols 排除全部 overlap，再分别对 pilot_cols 和 new_wave_cols 做 _gate_samples；报告 line126 写“一律保留 pilot 列/pilot QC”；tests/test_wave2_merge.py 的低 mapping 样本不与 overlap 相交。",
+      "impact": "合法的 Wave-2 列会被静默丢失：overlap GSM 的 pilot 列 mapping<10 被拒后，该 GSM 不在 kept_samples；两个副本都不在 joint matrix，损失样本并低估 Wave-2 增益。",
+      "minimal_fix": "先分别对 pilot 与 wave2 的所有列做 QC 门禁，再对同时通过者按 pilot 优先去重；若 pilot 不通过而 wave2 通过，保留 wave2 并记录 replacement。补一条 overlap×低 mapping 的回归测试，并要求 audit 列出被替换 GSM。"
+    },
+    {
+      "id": "D-P1-04",
+      "severity": "P1-High",
+      "area": "T09b/stat-receipt",
+      "title": "正式主显著性研究级精确置换 p=0.01905（12/630）没有提交脚本或逐次置换 receipt，无法重算",
+      "evidence": "PROJECT_STATE.md:74 与 tasks/verified/T09b_forensic_snp_verified.md:4 只文字给出 12/630；git grep 全库仅在该验收单命中 0.01905/12/630；T09b inbox 无 permutation 结果文件/脚本；t09b_r2_ibs_distance.csv 与 QC 只能复算配对 AUROC/U/IBS。",
+      "impact": "核心“研究级显著性”不可复现；旧 p=1.19e-6 被描述为不独立配对，但替代它的 0.01905 也无 receipt。据此升级为 primary significance 证据不足。",
+      "minimal_fix": "提交研究级标签置换脚本：RNG/种子、630 个可区分析配的生成规则、逐次 AUROC/统计量 CSV、单侧 p 的定义；至少一个锁定提交与输出 SHA。若无法重跑，正式降级为 report-only pending，不再作为 verified primary。"
+    },
+    {
+      "id": "D-P1-05",
+      "severity": "P1-High",
+      "area": "ledger/archive",
+      "title": "PROJECT_STATE 未回写 T20 完成/T21 开始或任何 T21 行；tasks/verified 无 T20/T21 receipt，账本仍称 T20 DISPATCHED",
+      "evidence": "PROJECT_STATE.md:3 最后更新 2026-12-16 16:15（早于 b7f05ae/0dc1d9d）；line90 T20 状态 DISPATCHED、输出仅有 outbox；git ls-files tasks/verified 无 T20*/T21*；git grep -n T21 PROJECT_STATE.md 无结果。",
+      "impact": "后续 Agent 按单一真相源会重复派发/误判未完成；T20/T21 的已提交结果只存在于 inbox/commit，无正式验收路径，无法进入下游 verified 链。",
+      "minimal_fix": "在 T20/T21 通过验收后更新 PROJECT_STATE 行与实际状态、补 tasks/verified 验收单与提交 hash；在此之前把 0dc1d9d/T20 标 UNVERIFIED-INBOX 而非 DISPATCHED/DONE，避免状态账本漂移。"
+    },
+    {
+      "id": "D-P1-06",
+      "severity": "P1-High",
+      "area": "reproducibility/windows",
+      "title": "默认 PATH 下干净 worktree 的 pytest 为 268 passed/5 failed/11 skipped；只有把 Git Bash 放到 Windows system32 的 WSL bash 之前才得到声称的 273/11；HANDOFF 未写此前提",
+      "evidence": "自测 evidence/raw_preflight_repro.txt：preflight --repro-commit 0dc1d9d --claimed '273 passed / 11 skipped' -> actual passed 268, skipped11, ok false；evidence/raw_clean_pytest.txt -> 5 failed,268 passed,11 skipped；5 个失败均为 tests/test_il_pan.py 的 requires_bash runner（为 C:/ 路径调用 C:\\Windows\\system32\\bash.exe）。Git Bash 5.3.15 在前时 evidence/raw_preflight_repro_gitbash.txt ok true，raw_clean_pytest_gitbash.txt 273/11；T20/T21 报告 line177/130 的 PATH 命令可修复但 HANDOFF_ENV_SETUP.md 未规定。",
+      "impact": "陌生人照 HANDOFF/requirements 在 Windows 原生运行会在验收命令上得到失败，而非 273/11；preflight 只解析 pass/skip 不报告 failed，可能把环境失败误读成数字 claim 错误。",
+      "minimal_fix": "把 Git Bash 前置步骤及最低版本写入 HANDOFF 的 Windows 配置节，并在 pytest 前校验 `bash --version`/路径；或改 tests 的 requires_bash 选择器（只用 Git Bash/确认 POSIX path），对系统 WSL bash 明确 skip；preflight 输出应包含 failed 数并在 actual passed/skipped 不符时也报告 failures。"
+    },
+    {
+      "id": "D-P1-07",
+      "severity": "P1-High",
+      "area": "environment/reproducibility",
+      "title": "requirements.txt 只声明 5 个包，多个实际 import/外部二进制未声明；HANDOFF 关于 requirements 的覆盖声明已过时",
+      "evidence": "requirements.txt:12-20 只有 numpy/pandas/scipy/scikit-learn/pytest（torch 注释）。evidence/raw_import_scan.txt 在 80 个 scripts 中检出第三包 PIL（2 files）、matplotlib（2）、requests（1）；torch 可选但非安装。外部命令 grep 命中 salmon/fastq/seqtk/bcftools/samtools/fasterq-dump/minimap2/Rscript/aws/curl/tabix/tar 等，仓库无 environment.yml/pyproject.toml/环境锁；HANDOFF_ENV_SETUP.md:72-76 宣称 requirements 覆盖 statsmodels/matplotlib/seaborn/pyarrow/openai/httpx/requests/tenacity/pydantic/python-dotenv/tqdm/pytest/ruff，与实际不一致；HANDOFF:22 还说本机不需要重型生信工具，但 il_pan runner 直接依赖 salmon/bash。",
+      "impact": "从 requirements 新建 venv 不能保证 plots/公共数据抓取/旧分析可跑；陌生人无法从声明判断需哪些系统二进制/版本，测试通过只覆盖可导入的子集。",
+      "minimal_fix": "把实际 import 全量映射到 dependencies，补 Pillow/matplotlib/requests（并明确 torch 可选），生成环境锁（environment.yml 或等价）；列出脚本需要的系统二进制及最低版本/安装来源（salmon、fastq、seqtk、bcftools、samtools、minimap2、Rscript、AWS CLI 等）并把 HANDOFF 更新到当前 474 文件/Phase3 架构。"
+    },
+    {
+      "id": "D-P1-08",
+      "severity": "P1-High",
+      "area": "manifest/data",
+      "title": "名为 *_srr_resolved.csv 的 Wave-2 清单实际含 8 个无 run_accession 的未解析 GSM，汇总和按组计数与 CSV 的自然读取不一致",
+      "evidence": "data/manifests/tomato_wave2_trichome_pericarp_il_srr_resolved.csv: 616 rows, unique GSM 417, nonblank unique run_accession 608, blank run_accession rows 8 (GSM9877424–9877431, il_bil); summary JSON: total_selected_gsms417/resolved409/unresolved8/resolved_by_cat il_bil110/total_runs608; CSV groupby category gives il_bil unique GSM 118 =110 resolved+8 unresolved。pilot CSV 也 360 rows/284 GSM/12 blank run rows; exact GSM overlap Wave2 vs pilot=0。evidence/raw_manifest_check.txt。",
+      "impact": "若下游直接读文件的一行一样本，Wave2 会得 417 而非 409，合计 260+417=677 而非账本/T20 的 669；il_bil 118 vs 110 的差异会被误当数据新增。空 run_accession 还可能被当成一个重复 run 计数。",
+      "minimal_fix": "在 resolved 文件只保留有非空 run_accession 的 409 GSM（或增加 explicit is_resolved 列并改名）；summary 由同一文件过滤生成并加断言；所有读取器必须校验 unique (gsm,run_accession) 与空 run 计数；文档标注 pilot 同样有 12 个 unresolved rows。"
+    },
+    {
+      "id": "D-P1-09",
+      "severity": "P1-High",
+      "area": "privacy/portability",
+      "title": "已跟踪文件含大量硬编码绝对路径（含 C:\\Users\\Administrator、/home/hp、/mnt/d/...），其中部分是可直接执行脚本",
+      "evidence": "git grep -lIP 检出 30 个 Windows-absolute 文件（含 requirements.txt:4、scripts/sandbox/coexpr/build_trichome_cohort.py:43、scripts/sandbox/wsl_minipilot/t14_stream_kmer_fastq.py:15,20-21、fetch_sra_minipilot.py:101、norm_bench/run_r_crosscheck.py:47）；6 个文件含 /home/ 或 /mnt/（含 tracked deliverables/20261216_trackA_real_il_pan/run_trackA_real_il_pan.sh:4,7-9；scripts/sandbox/wsl_minipilot/head_vs_seqtk_ablation.sh:33；t11_depth_ladder.sh:21）。",
+      "impact": "陌生人不能原样运行这些脚本；路径泄露用户名/目录布局（不是 API secret，但属于隐私卫生问题），且说明输出不可由提交内容精确重建。",
+      "minimal_fix": "用环境变量/参数/仓库相对路径替换；将 personal path 模板移入 .env.example 或 config；CI 加绝对路径扫描（允许 docs 示例除外）；尤其修复 run_trackA 与 t14/t09 的入口路径。"
+    },
+    {
+      "id": "D-P2-01",
+      "severity": "P2-Medium",
+      "area": "T21/documentation",
+      "title": "根 README 与 scripts/sandbox/il_pan/README.md 未收录 T21 新参数/输出：homolog-links、homology_tier、counts、subsample、two-pass",
+      "evidence": "README.md:7 只给 Phase 3A 概念总结（无 T21 参数/输出）；scripts/sandbox/il_pan/README.md:1-61 是 v1 用法：只列 build 的 --m82-cds/--la-cds/--ortho/--sly-map、runner 的 --samplesheet/--pantranscriptome/--map/--out-dir/--threads，输出仅 8 个 v1 文件。git grep 在 README 中检索 --homolog-links/--subsample-reads/--two-pass/il_unified_gene_counts/two_pass 结果为空；新参数只在 runner header/代码和 T21 REPORT 中出现。",
+      "impact": "陌生人看 README 会以为只支持 v1、不会用 new flags，也看不到 counts/two-pass 输出；文档与 report/代码漂移，影响 verified 文档质量。",
+      "minimal_fix": "更新 il_pan README 的 Usage：列全 --homolog-links、--subsample-reads/--subsample-seed、--two-pass、--rebuild-index/SEQTK_BIN/SALMON_INDEX 等环境与输出表（counts 三视图、homology_tier、two_pass/）；根 README Phase 3A 段增加 T21 变更和限制；补 smoke example（synthetic）。"
+    },
+    {
+      "id": "D-P2-02",
+      "severity": "P2-Medium",
+      "area": "T01/report-code",
+      "title": "Cramér's V 已宣布修正为 0.847，但 T01 脚本仍算 0.822 且 T01 报告仍是 0.822；修正只活在 T13 产物",
+      "evidence": "scripts/verify/run_T01_clean_audit.py:526-527 用自写 cramers_v (line305 起, 只求和 observed cells) 算 v_wt/v_all 并写报告 line622 的 0.822；reports/T01_cleaning_and_tomato_audit_report.md:88 仍 0.822；PROJECT_STATE.md:37 写已修正 0.847；tasks/inbox/T13_manuscript_kit/REPORT_T13.md:60 与 Table1.tsv:158 才写 0.847（scipy 全列联表）。",
+      "impact": "重跑 T01 会覆盖/再次生成旧数字，T01 → T13 之间的数值不一致；用户若以 T01 报告为 receipt 会读到被取代的 0.822。",
+      "minimal_fix": "修正 T01 的 cramers_v，将空单元格计入期望表（用 scipy.stats.chi2_contingency 或正确公式），重生成 T01 报告与 canonical 输出；在 T01 报告加 T13 correction cross-ref；加一个 regression test 固定 0.847 vs 0.822。"
+    },
+    {
+      "id": "D-P2-03",
+      "severity": "P2-Medium",
+      "area": "T01/counts",
+      "title": "多组织桥接研究 20 个的声明与当前 canonical 按脚本自身定义得到的 21 个不一致",
+      "evidence": "PROJECT_STATE.md:36 写 16→20；T01 report line 62/70 写 16→20；scripts/verify/run_T01_clean_audit.py:507-516 定义使用非 EXCLUDE、tissue_v2 != other/unknown 的 >=2 类；对 data/canonical/tomato_samples_clean.csv 直接执行同一逻辑得到 21（21 个 GSE；callus/cell 含 GSE117185,GSE109772；排除 callus 或 other 之一才 20，两者都排除 19）。",
+      "impact": "核心审计数字不具可重算性（差 1），多组织桥接样本选择会影响下游 Task2/表达 benchmark。",
+      "minimal_fix": "统一 tissue_v2 组织集定义（是否含 callus/cell），由 canonical 生成并写入一个 receipt（研究列表 + count），然后同时更新报告/PROJECT_STATE；测试断言 20/21 的预期定义。"
+    },
+    {
+      "id": "D-P2-04",
+      "severity": "P2-Medium",
+      "area": "preflight/false-positive",
+      "title": "preflight retraction guard 认不出 Markdown 反引号中的否定“非 `SlASAT1`”，对 PROJECT_STATE:3 的正确撤回句误报",
+      "evidence": "scripts/sandbox/qc/preflight_selfaudit.py:168-176 的否定 regex 有 `非\\s*(?:Sl)?ASAT1`，但 PROJECT_STATE.md:3 是 `Solyc12g006820` 非 `SlASAT1`（反引号插入）；evidence/raw_preflight_reports.txt 将 line3 与 line85 都列为 retracted gene problem；line85 是真实 stale claim，line3 是 false positive。",
+      "impact": "官方 preflight 对唯一真相源报 2 个 retraction 错误，掩盖真正的 line85；修文时若只把“非”改成英文 not 才能通过，工具不公平。",
+      "minimal_fix": "在 guard 前先剥离 Markdown inline code（反引号）或把否定 pattern 容许 `\\s*` 与 `[`*]`；加入 line3 通过、line85 不通过的双测例；保留对未否定句的拦截。"
+    },
+    {
+      "id": "D-P2-05",
+      "severity": "P2-Medium",
+      "area": "preflight/false-positive",
+      "title": "report_text 的 fold hint 只认英文 folds/scorable/n=，对中文“17 折/23 样本/76 样本”误报“metric without fold count or n”",
+      "evidence": "preflight_selfaudit.py:163-164 FOLD_HINT_RE = (folds?|scorable|n\\s*=\\s*\\d+) 仅英文；README.md:6 同句有“17 折 tissue_v2...”和 AUROC=0.9398，却被 raw_preflight_reports.txt 标 problem；PROJECT_STATE 7 行（53,69,74,77,79,86,88）因中文样本数/折数同样被标。",
+      "impact": "官方报告扫描对项目主要语言产生 8 个误报，导致 README/PROJECT_STATE 无法通过报告门禁而真正的缺 n 声明被淹没。",
+      "minimal_fix": "扩展 FOLD_HINT_RE 匹配 `折`、`样本`、`研究`、`n＝` 等中文/全角写法，并允许结果词与数字间出现 Markdown/单位；加入中文正反例测试；扫描失败分类区分 missing_n 与 no_match。"
+    },
+    {
+      "id": "D-P2-06",
+      "severity": "P2-Medium",
+      "area": "linter/tooling",
+      "title": "lint_retracted_claims.py 只接受 T13 manuscript kit：对 README/PROJECT_STATE 不能运行，对 T20/T21 目录会因缺 MANUSCRIPT... 抛 FileNotFoundError；gate1 不区分“正式撤回”句而误报 PROJECT_STATE:69",
+      "evidence": "CLI 代码 lines 27-37: DEFAULT_KIT=T13..., _scan(root.rglob), gate_numbers 读 kit/MANUSCRIPT_METHODS_RESULTS_DRAFT.md 与 tables/number_registry.json；自测 evidence/raw_lint_retracted_cli.txt: README/PROJECT_STATE 'nothing to scan', T20/T21 traceback FileNotFoundError；直接调用 gates 的 evidence/raw_lint_retracted_direct.txt gate_retracted PROJECT_STATE 命中3条，均在 line69（“已撤回 84.5%”、“正式撤回 0.434 与 13×”），是撤回叙述而非新主张；README/T20/T21 0 hits。",
+      "impact": "任务要求的多文件 lint 实际无法运行；若强行跑会崩溃或对撤回说明误报，给验收产生假阳性/无法追溯。",
+      "minimal_fix": "把 linter 拆出 `--file`/`--files` 模式只做 gate1/gate2，或让 kit 参数可在没有 manuscript 时跳过 gate3；gate1 支持“撤回/withdrawn”上下文但在项目 ledgers 中默认 report warning；专门扫描这些文档并保存输出；不要用否定措辞掩盖撤回记录。"
+    },
+    {
+      "id": "D-P2-07",
+      "severity": "P2-Medium",
+      "area": "study_dedup/logic",
+      "title": "study_dedup 以单 GSM 共享 GSE 的全连通分量强合并研究且无桥接强度阈值；无 GSE 的每个 GSM 被标成独立 UNASSIGNED_<gsm> 可虚增研究数",
+      "evidence": "scripts/sandbox/coexpr/study_dedup.py:117-159 把任意一条 gsm 同属多 GSE 做成无向图的连通分量，canonical id 取请求 GSM 数最大的 GSE（并列取字典序）；line186-200 无 GSE 时给 UNASSIGNED_<gsm>。未输出 bridge 的共享 GSM 数/阈值；任何元数据错误或 1 个 cross-listed GSM 会把两个独立大研究并成一个 canonical study。",
+      "impact": "程序不报错，但 N_studies、N_eff、LOSO fold 边界可能被元数据噪声主导；未匹配 GSE 的样本若存在，每例都成为独立 study，会虚增 replicability 而不是被排除。",
+      "minimal_fix": "在 canonical study receipt 里输出每个连通分量的 bridge GSM 人数、最小 overlap、最大研究对；对单 GSM 桥接加 quarantine/人工复核阈值（或至少敏感度分析）；UNASSIGNED 不能作为独立 study 计数，应归到 missing-study 或整体排除；加 2 个合成边界测试（单个桥 GSM、未分配多个 GSM）。"
+    },
+    {
+      "id": "D-P2-08",
+      "severity": "P2-Medium",
+      "area": "T20/statistics",
+      "title": "r_within_lcb90 把 fixed-effect Fisher-z 加权均值当中心，却用 1/sum(w)+tau2/N_eff 的近似随机效应 SE，并作为 GOLD 门禁；缺少覆盖校准",
+      "evidence": "scripts/sandbox/coexpr/evidence_cards.py:122-159：r_within 来自 fisher_aggregate 的 w=df 固定权重点估计，within_study_lcb90 的 se 用 1/sum(w)+tau2/N_eff（不是 DL 的 1/sum(1/(v+tau2))）；GOLD 门禁 line201-202 要求 lcb>=.25；测试只核公式形状，无模拟覆盖验证。",
+      "impact": "“随机效应90%下界/GOLD” 的置信区间覆盖率未被校准；异质性大/权重不均时 SE 可偏小，把不稳定关联标成 GOLD。名称会诱导过度解读。",
+      "minimal_fix": "实现真正的 DL 随机效应权重：zbar*=sum(z/(v+tau2))/sum(1/(v+tau2))，SE*=sqrt(1/sum(w*))；或在报告中改称 heuristic shrinkage 指标，不叫 90% CI。加零/高异质及权重不均模拟，报告经验覆盖；GOLD 门禁另做 false-positive/FDR 校准。"
+    },
+    {
+      "id": "D-P2-09",
+      "severity": "P2-Medium",
+      "area": "T21/two-pass/science",
+      "title": "Pass2 的参考裁剪用同一批 reads 的 Pass1 AA/AB/BB 调用，再拿裁剪结果评估基因型/表达；循环论证且无独立基因型验证",
+      "evidence": "scripts/sandbox/il_pan/run_il_pan_salmon.sh:270-286：Pass1（lines 266-268）先写 il_segments.tsv，Pass2 对每个样本用同一 il_segments.tsv + same reads 裁剪，无外部 genotype/bridge marker 验证；parse_il_pan_quant.py 的 segments 依赖 la_frac/min_genes/viterbi 参数。",
+      "impact": "若 Pass1 因错配/低深度把区域误判为 BB/AA，Pass2 删掉另一亲本等位参考后该错误被强化（winner's curse），自检报告会显示更高 allele consistency/更多零；程序无报错但科学结论“genotype-matched 更无偏”未证。",
+      "minimal_fix": "用独立正交信息（外部 DNA genotype、父本特异 k-mer、或 held-out SNPs）验证 Pass1 segment；对疑似/低信息样本保留双亲或做误判敏感性；Pass2 不应用同一 reads/同一 threshold 的 segment 自证；报告误判率和 confidence。"
+    },
+    {
+      "id": "D-P2-10",
+      "severity": "P2-Medium",
+      "area": "privacy/gitignore",
+      "title": ".gitignore 不忽略 deliverables/；仓库已跟踪 9 个 deliverables 文件，PROJECT_STATE 也写明有本地未推公库的 deliverables",
+      "evidence": ".gitignore:1-34 无 deliverables/ 条目；git check-ignore -v deliverables 无输出；git ls-files deliverables 有 9 个 tracked files（run_trackA_real_il_pan/...）；PROJECT_STATE.md:89 称 20261216_mgi30_full_il_pan 本地未推公库（当前 clone 无该目录）。",
+      "impact": "后续本地/未发表交付物若放 deliverables/ 会被 git add 默认纳入；一旦提交到公库不可逆。即使现在 trackA 目录是公库内容，规则层面与“本地数据不推公库”冲突。",
+      "minimal_fix": "在 .gitignore 加 `deliverables/` 并只对明确公开白名单使用 ! 例外（或把 public deliverables 改放 docs/reports）；加 board_sync/CI 检查 `git ls-files deliverables` 与敏感文件名；对已跟踪文件逐一确认公开授权。"
+    },
+    {
+      "id": "D-P3-01",
+      "severity": "P3-Low",
+      "area": "T21/documentation",
+      "title": "run_il_pan_salmon.sh usage header 未列 --rebuild-index（实际支持且会删索引），help 与实现不一致",
+      "evidence": "scripts/sandbox/il_pan/run_il_pan_salmon.sh:15-23 usage options 无 --rebuild-index；line79 解析 --rebuild-index；line86,209-213 初始化/删除 index；SALMON_INDEX 冲突在 210 检查。",
+      "impact": "用户不能从 --help 发现强制重建索引开关，保留旧索引时可能复用与当前 reads/参考不匹配的缓存。",
+      "minimal_fix": "把 --rebuild-index、环境变量 SALMON_INDEX/REBUILD_INDEX 的互斥语义加进 usage 注释/README 并加 --help 断言测试。"
+    },
+    {
+      "id": "D-P3-02",
+      "severity": "P3-Low",
+      "area": "T21/input-validation",
+      "title": "select_transcripts_for_two_pass 对 is_pav 的非整数字符串静默当0（非PAV），会漏掉格式坏的 PAV 行而不报错",
+      "evidence": "scripts/sandbox/il_pan/parse_il_pan_quant.py:786-789 try int(row.get('is_pav') or 0) except (TypeError,ValueError): is_pav=0；map reader read_map 似乎验证 0/1? 若已有验证则降级；直接调用 selector / 手改 map 可绕过。",
+      "impact": "手改/第三方 map 的 '?'/1.0 在 selector 会被当非 PAV；程序无报错，可能保留错误 allele 或影响 AA/BB 过滤。",
+      "minimal_fix": "在 read_map 验证 is_pav ∈ {0,1}（或严格 int）；selector 对有值非法应 raise QuantError 而非 fallback 0；加单元测试。"
+    },
+    {
+      "id": "D-P3-03",
+      "severity": "P3-Low",
+      "area": "T21/subsampling",
+      "title": "seqtk 路径用同一 seed/N 分别抽 R1/R2，默认两 mate 文件记录数/顺序完全同步；无 read count 或 header 一致性检查",
+      "evidence": "scripts/sandbox/il_pan/run_il_pan_salmon.sh:177-181 seqtk sample -s<seed> R1 N > out1; 同样 R2；只有文件存在/非空检查，无 read 数/ID 对齐验证；Python fallback 则按同一 indices 同步。",
+      "impact": "若 R2 少 records/顺序损坏/上传截断，seqtk 会各自抽同索引而配对错位，salmon 仍可能运行并产出看似正常 abundance；程序不报错。",
+      "minimal_fix": "在 seqtk 分支前检查 R1/R2 记录数相等（fastq 计数/seqkit stats）并抽样 header 配对；或统一使用已实现 pair-synced 的 Algorithm R fallback；在 strandedness/summary 记录 reads_in/out 与 pair 检查结果。"
+    },
+    {
+      "id": "D-P3-04",
+      "severity": "P3-Low",
+      "area": "T21/terminology",
+      "title": "所谓“原生 counts”是 Salmon NumReads 的期望计数（可分数），不是整数 raw reads；不能直接作负二项/DESeq2 的整数输入解释",
+      "evidence": "scripts/sandbox/il_pan/parse_il_pan_quant.py:60/342-345 汇总 salmon quant NumReads；REPORT_T21 line15/60 称“原生写出 counts/原生 counts”；salmon quant 的 NumReads 是 EM expected counts (float)。",
+      "impact": "下游若把 counts 当 raw integer 并在没有 rounding/offset 的情况下做需整数的检验，会得到 warning或结果不可比；统计功效/方差模型需考虑 EM fractional counts。",
+      "minimal_fix": "文档改称 'Salmon estimated counts (NumReads, fractional)'；输出 ready-for-DE rounding/offset 建议；加测试/说明不能与 DNA read counts 混同。"
+    }
+  ],
+  "red_team_hazards": [
+    {
+      "id": "RT-01",
+      "linked_defect": "D-P1-02",
+      "hazard": "逐样本 two-pass TPM 分母漂移：列和仍约为1e6且程序不报错，但去掉不同等位后每个样本的组成性归一化不同；跨样本 TPM 比较可能把有效转录组大小差异误读为表达差异。"
+    },
+    {
+      "id": "RT-02",
+      "linked_defect": "D-P1-01",
+      "hazard": "true LA0716 is_pav 无条件留作所有样本的参考（包括 AA/AB），无坐标的 M82 PAV 也保留；看似保留 PAV，实际可能把错配 reads 留在非 BB 样本，并让 AA 的 TPM 分母含 LA-only 转录本。"
+    },
+    {
+      "id": "RT-03",
+      "linked_defect": "D-P2-09",
+      "hazard": "Pass1 的 same-reads segment 推断用于 Pass2 参考裁剪，再评估 allele/expression；误判会被后续筛选强化（winner's curse），没有独立 genotype 校准。"
+    },
+    {
+      "id": "RT-04",
+      "linked_defect": "D-P1-03",
+      "hazard": "Wave-2 重复 GSM 在 QC 前就按 pilot 优先删掉 wave 副本；若 pilot 副本低 mapping 失败，合格 wave 副本被静默丢失，样本量/覆盖增益被低估。"
+    },
+    {
+      "id": "RT-05",
+      "linked_defect": "D-P2-07",
+      "hazard": "study_dedup 的无阈值连通分量：一个 cross-listed GSM 可把多个独立研究并成一个 canonical study，减少 N_eff/fold 独立性；无 GSE 的每 GSM 标成独立 UNASSIGNED study，反向可虚增研究数。"
+    },
+    {
+      "id": "RT-06",
+      "linked_defect": "D-P2-08",
+      "hazard": "evidence card 的 GOLD/SILVER 名称与 r_within_lcb90 的“90% 下界”并非经覆盖校准的假设检验；固定效应点估计配近似随机效应 SE，异质性/权重不均时可能过乐观，且没有 multiple-testing/FDR。"
+    },
+    {
+      "id": "RT-07",
+      "linked_defect": "D-P3-03",
+      "hazard": "seqtk 同 seed 同 N 的 paired sampling 暗含 R1/R2 records 数量与顺序完全同步；记录数不等或截断时不会报错，配对脱节会进入 Salmon 产出貌似正常的表达。"
+    },
+    {
+      "id": "RT-08",
+      "linked_defect": null,
+      "hazard": "T20 的 GSE151451 只作外部复现列是正确隔离，但 sign concordance 可很高而 effect-size replication 几乎为零（T18：sign 66.38%，|r|≥0.3 replication 0.385%）。把“sign agree”写成“外部复现支持”会高估证据强度；这也是为什么不能把它拼入 M2/M3 矩阵。"
+    }
+  ]
+}

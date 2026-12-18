@@ -1,0 +1,13 @@
+wave2_rows 616
+wave2_unique_gsm 417
+wave2_unique_run_accession_incl_blank_sentinel 609
+wave2_blank_run_rows 8
+wave2_unique_nonblank_runs 608
+wave2_by_category {'il_bil': {'rows': 268, 'unique_gsm': 118, 'blank_run_rows': 8}, 'pericarp_ripening': {'rows': 314, 'unique_gsm': 265, 'blank_run_rows': 0}, 'trichome': {'rows': 34, 'unique_gsm': 34, 'blank_run_rows': 0}}
+pilot_rows 360
+pilot_unique_gsm 284
+pilot_unique_nonblank_runs 348
+pilot_blank_run_rows 12
+exact_gsm_overlap 0
+exact_nonblank_run_overlap 0
+summary {"est_c6i_8xlarge_8w_hours": 7.68, "est_ondemand_usd": 10.44, "est_spot_usd": 4.22, "resolved_gsms": 409, "resolved_gsms_by_category": {"il_bil": 110, "pericarp_ripening": 265, "trichome": 34}, "total_fastq_gb": 935.99, "total_runs": 608, "total_selected_gsms": 417, "total_sra_gb_est": 608.39, "unresolved_gsms": 8}

@@ -1,0 +1,50 @@
+=== --kit README.md
+LINTER FAIL: nothing to scan under README.md
+exit=1
+=== --kit PROJECT_STATE.md
+LINTER FAIL: nothing to scan under PROJECT_STATE.md
+exit=1
+=== --kit tasks/inbox/T20_evidence_cards_v2
+scanning 2 text files under tasks\inbox\T20_evidence_cards_v2
+gate 1: 8 withdrawn-claim patterns -> 0 hit(s)
+gate 2: 0 DOI occurrence(s) checked against verified_papers.json -> 0 problem(s)
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Documents\deepseek-harness\default-workspace\PhytoAnchor\scripts\sandbox\manuscript_tables\lint_retracted_claims.py", line 174, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\Administrator\Documents\deepseek-harness\default-workspace\PhytoAnchor\scripts\sandbox\manuscript_tables\lint_retracted_claims.py", line 162, in main
+    problems = hits + doi_problems + gate_numbers(kit)
+                                     ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Documents\deepseek-harness\default-workspace\PhytoAnchor\scripts\sandbox\manuscript_tables\lint_retracted_claims.py", line 114, in gate_numbers
+    text = manuscript.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'tasks\\inbox\\T20_evidence_cards_v2\\MANUSCRIPT_METHODS_RESULTS_DRAFT.md'
+exit=1
+=== --kit tasks/inbox/T21_il_pan_v2
+scanning 1 text files under tasks\inbox\T21_il_pan_v2
+Traceback (most recent call last):
+gate 1: 8 withdrawn-claim patterns -> 0 hit(s)
+gate 2: 0 DOI occurrence(s) checked against verified_papers.json -> 0 problem(s)
+  File "C:\Users\Administrator\Documents\deepseek-harness\default-workspace\PhytoAnchor\scripts\sandbox\manuscript_tables\lint_retracted_claims.py", line 174, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\Administrator\Documents\deepseek-harness\default-workspace\PhytoAnchor\scripts\sandbox\manuscript_tables\lint_retracted_claims.py", line 162, in main
+    problems = hits + doi_problems + gate_numbers(kit)
+                                     ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Documents\deepseek-harness\default-workspace\PhytoAnchor\scripts\sandbox\manuscript_tables\lint_retracted_claims.py", line 114, in gate_numbers
+    text = manuscript.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'tasks\\inbox\\T21_il_pan_v2\\MANUSCRIPT_METHODS_RESULTS_DRAFT.md'
+exit=1
