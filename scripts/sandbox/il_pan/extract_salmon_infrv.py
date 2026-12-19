@@ -8,7 +8,8 @@ one row per ``(sample_id, gene_id)``:
     sample_id, gene_id, NumReads, TPM, InfRV_mean, InfRV_var, InfRV, boot_cv
 
 - ``InfRV = max(0, (var - mean) / (mean + 5)) + 0.01``, the canonical Swish definition, with
-  ``mean`` and ``var`` taken over the bootstrap abundances (population variance, as in Swish);
+  ``mean`` and ``var`` taken over the bootstrap abundances (unbiased sample variance, ``ddof=1``,
+  as in ``fishpond::computeInfRV``); at least two bootstraps are required;
 - ``boot_cv = sd / (mean + 1)`` (secondary);
 - ``NumReads`` and ``TPM`` come from ``quant.sf``.
 
@@ -74,16 +75,17 @@ def write_bootstraps(path: Path, matrix: np.ndarray, dtype=np.float32) -> None:
 
 
 def read_tx_map(path: Path) -> pd.Series:
-    """tx_id -> gene_id; a transcript named twice must map to the same gene."""
-    table = pd.read_csv(path, sep="\t", dtype=str).fillna("")
+    """tx_id -> gene_id; a repeated identical row is one row, a conflicting one is an error."""
+    table = pd.read_csv(path, sep="	", dtype=str).fillna("")
     if len(table.columns) < 2:
         raise InfrvError(f"{path}: --tx-map needs two columns tx_id and gene_id")
-    mapping = table.iloc[:, 1]
-    mapping.index = table.iloc[:, 0]
-    if (mapping == "").any() or (table.iloc[:, 0] == "").any():
+    table = table.iloc[:, :2].drop_duplicates()
+    if (table.iloc[:, 0] == "").any() or (table.iloc[:, 1] == "").any():
         raise InfrvError(f"{path}: empty tx_id or gene_id")
-    if mapping.groupby(level=0).nunique().max() > 1:
-        raise InfrvError(f"{path}: a transcript is mapped to more than one gene")
+    mapping = pd.Series(table.iloc[:, 1].values, index=table.iloc[:, 0].values)
+    if mapping.index.duplicated().any():
+        bad = mapping.index[mapping.index.duplicated()][0]
+        raise InfrvError(f"{path}: transcript {bad} is mapped to more than one gene")
     return mapping
 
 
@@ -103,8 +105,9 @@ def quant_table(quant_dir: Path, sample_id: str, tx_map: pd.Series | None = None
     except (OSError, ValueError) as exc:
         raise InfrvError(f"{meta_json}: cannot read meta_info.json ({exc})") from None
     n_bootstraps = meta.get("num_bootstraps")
-    if not isinstance(n_bootstraps, int) or n_bootstraps <= 0:
-        raise InfrvError(f"{quant_dir}: num_bootstraps is {n_bootstraps!r}; rerun Salmon with --numBootstraps")
+    if not isinstance(n_bootstraps, int) or n_bootstraps < 2:
+        raise InfrvError(f"{quant_dir}: num_bootstraps is {n_bootstraps!r}; the sample variance needs at least 2, "
+                         "rerun Salmon with --numBootstraps")
     if not boot_gz.exists():
         raise InfrvError(f"{quant_dir}: {boot_gz} is missing although num_bootstraps = {n_bootstraps}")
     boots = read_bootstraps(boot_gz, n_bootstraps, len(quant))
@@ -131,7 +134,7 @@ def quant_table(quant_dir: Path, sample_id: str, tx_map: pd.Series | None = None
         counts = np.zeros((n_bootstraps, len(out)))
         np.add.at(counts.T, member, boots.T)
     mean = counts.mean(axis=0)
-    var = counts.var(axis=0)                                  # population variance, as in Swish
+    var = counts.var(axis=0, ddof=1)                           # unbiased sample variance, as fishpond::computeInfRV
     sd = np.sqrt(var)
     out.insert(0, "sample_id", sample_id)
     out["InfRV_mean"] = mean

@@ -64,8 +64,11 @@ def test_quant_table_values_and_long_table_schema(tmp_path):
     directory = quant_dir(tmp_path / "s1", [30.0, 5.0], boots, tpm=[3.0, 0.5])
     table = infrv.extract({"s1": directory})
     assert list(table.columns) == list(infrv.COLUMNS)
-    mean, var = np.array(boots).mean(axis=0), np.array(boots).var(axis=0)
-    assert np.allclose(table["InfRV_mean"], mean) and np.allclose(table["InfRV_var"], var)
+    mean, var = np.array(boots).mean(axis=0), np.array(boots).var(axis=0, ddof=1)
+    assert not np.allclose(var, np.array(boots).var(axis=0))            # not the population variance
+    manual = np.array([np.mean(b) for b in np.array(boots).T]), np.array(
+        [sum((x - np.mean(b)) ** 2 for x in b) / (len(b) - 1) for b in np.array(boots).T])
+    assert np.allclose((table["InfRV_mean"].values, table["InfRV_var"].values), manual)
     assert np.allclose(table["InfRV"], np.maximum(0, (var - mean) / (mean + 5)) + 0.01)
     assert np.allclose(table["boot_cv"], np.sqrt(var) / (mean + 1))
     assert list(table["NumReads"]) == [30.0, 5.0] and list(table["TPM"]) == [3.0, 0.5]
@@ -83,10 +86,25 @@ def test_tx_map_sums_transcripts_before_computing(tmp_path):
     assert table.loc["G1", "NumReads"] == 22.5 and table.loc["G1", "TPM"] == 22.5
     g1 = np.array([10.0, 30.0, 50.0, 0.0])                          # tx1 + tx2 in every bootstrap
     assert table.loc["G1", "InfRV_mean"] == pytest.approx(g1.mean())
-    assert table.loc["G1", "InfRV_var"] == pytest.approx(g1.var())
-    assert table.loc["G1", "InfRV"] == pytest.approx(float(infrv.inf_rv(g1.mean(), g1.var())))
+    assert table.loc["G1", "InfRV_var"] == pytest.approx(g1.var(ddof=1))   # sample variance, ddof=1
+    assert table.loc["G1", "InfRV_var"] != pytest.approx(g1.var(ddof=0))
+    assert table.loc["G1", "InfRV"] == pytest.approx(float(infrv.inf_rv(g1.mean(), g1.var(ddof=1))))
     g2 = np.array([100.0, 80.0, 100.0, 120.0])
-    assert table.loc["G2", "boot_cv"] == pytest.approx(np.sqrt(g2.var()) / (g2.mean() + 1))
+    assert table.loc["G2", "boot_cv"] == pytest.approx(np.sqrt(g2.var(ddof=1)) / (g2.mean() + 1))
+
+
+def test_single_bootstrap_is_refused(tmp_path):
+    directory = quant_dir(tmp_path / "s1", [10.0, 20.0], [[1.0, 2.0]])
+    with pytest.raises(infrv.InfrvError, match="at least 2"):
+        infrv.extract({"s1": directory})
+
+
+def test_tx_map_identical_duplicates_are_deduplicated(tmp_path):
+    directory = quant_dir(tmp_path / "s1", [10.0, 20.0], [[1.0, 2.0], [3.0, 4.0]])
+    tx_map = tmp_path / "tx2gene.tsv"
+    tx_map.write_text("tx_id\tgene_id\ntx1\tG1\ntx1\tG1\ntx2\tG2\ntx2\tG2\n", encoding="utf-8")   # each row twice
+    table = infrv.extract({"s1": directory}, tx_map)
+    assert list(table["gene_id"]) == ["G1", "G2"] and list(table["NumReads"]) == [10.0, 20.0]
 
 
 @pytest.mark.parametrize("breaks", ["num_bootstraps_zero", "num_bootstraps_missing", "bootstraps_missing",
@@ -207,3 +225,54 @@ def test_short_cds_are_dropped_to_match_track_a(tmp_path):
     summary = ortho.build(cds_a, cds_b, tmp_path / "o.tsv", "A", "B")
     assert summary["genes_dropped_shorter_than_min_cds_bp"]["parent_b"] == 1 and summary["parent_b_only_genes"] == 0
     assert all(int(row["CDS_length_bp"]) >= 90 for row in pd.read_csv(tmp_path / "o.tsv", sep="\t").to_dict("records"))
+
+
+# --------------------------------------------------------------------- T28b: whole-record best hit and CDS lengths
+
+def hit(a, b, ident, acov, bcov, alen):
+    """One PAF record as the parser hands it over; matching bases follow from identity and length."""
+    return (a, b, ident, acov, bcov, round(ident * alen), alen)
+
+
+def test_best_hit_is_one_whole_paf_record_in_either_order():
+    weak = hit("A", "B", 0.80, 0.56, 0.56, 100)       # matches = 80
+    strong = hit("A", "B", 0.99, 0.99, 0.99, 300)     # matches = 297
+    forward = [weak, hit("B", "A", 0.99, 0.99, 0.99, 300), strong]
+    reverse = [strong, hit("B", "A", 0.99, 0.99, 0.99, 300), weak]
+    best_forward, best_reverse = ortho.reciprocal_best(forward), ortho.reciprocal_best(reverse)
+    assert best_forward["A"] == best_reverse["A"] == ("B", 0.99, 0.99, 0.99, round(0.99 * 300), 300)
+    winner = best_forward["A"]
+    assert winner[1:4] == (strong[2], strong[3], strong[4])            # identity and coverages of one record
+    assert winner[1:] != (strong[2], weak[3], weak[4], weak[5], weak[6])   # never a mixture of the two
+    # the example of the audit: a longer alignment wins even when its identity is the same
+    short, long_ = hit("A", "B", 0.90, 0.30, 0.30, 150), hit("A", "B", 0.90, 0.95, 0.95, 900)
+    for order in ([short, long_], [long_, short]):
+        assert ortho.reciprocal_best([*order, hit("B", "A", 0.90, 0.95, 0.95, 900)])["A"][5] == 900
+
+
+def test_table_carries_both_parent_cds_lengths(tmp_path):
+    cds_a, cds_b = tmp_path / "a.fna", tmp_path / "b.fna"
+    seq = "ACGT" * 100
+    cds_a.write_text(f">g1|1|10|409|+|400\n{seq}\n>g2|1|900|1299|+|400\n{seq}\n", encoding="utf-8")
+    cds_b.write_text(f">b1|1|10|409|+|400\n{seq}\n>b2|2|10|649|+|640\n{'ACGT' * 160}\n", encoding="utf-8")
+    out = tmp_path / "o.tsv"
+    summary = ortho.build(cds_a, cds_b, out, "A", "B")
+    rows = {r["m82_id"]: r for r in pd.read_csv(out, sep="\t").to_dict("records")}
+    assert "cds_length_a_bp" in rows["g1"] and "cds_length_b_bp" in rows["g1"]
+    assert rows["g1"]["cds_length_a_bp"] == rows["g1"]["CDS_length_bp"] == 400 and rows["g1"]["cds_length_b_bp"] == 400
+    assert rows["g1"]["is_pav"] == 0 and rows["g2"]["is_pav"] == 1
+    assert pd.isna(rows["g2"]["cds_length_b_bp"]) and rows["g2"]["cds_length_a_bp"] == 400
+    assert summary["cds_length_asymmetry"]["pairs_abs_log2_len_b_over_len_a_ge_0.5"] == 0
+    assert summary["collapsed_cds"]["isoform_collapse_needed"] is False
+    for name in ("o_parent_a.cds.fa", "o_parent_b.cds.fa"):              # filtered CDS also without isoforms
+        assert (tmp_path / name).exists()
+    assert {l[1:].strip() for l in open(tmp_path / "o_parent_b.cds.fa") if l.startswith(">")} == {"b1", "b2"}
+
+
+def test_cross_parent_cds_length_asymmetry_is_counted(tmp_path):
+    cds_a, cds_b = tmp_path / "a.fna", tmp_path / "b.fna"
+    cds_a.write_text(">g1|1|10|409|+|400\n" + "ACGT" * 100 + "\n", encoding="utf-8")
+    cds_b.write_text(">b1|1|10|849|+|580\n" + "ACGT" * 100 + "ACGT" * 45 + "\n", encoding="utf-8")   # 580 / 400
+    summary = ortho.build(cds_a, cds_b, tmp_path / "o.tsv", "A", "B")
+    assert summary["cds_length_asymmetry"]["pairs_abs_log2_len_b_over_len_a_ge_0.5"] == 1
+    assert summary["pairs_1to1"] == 1

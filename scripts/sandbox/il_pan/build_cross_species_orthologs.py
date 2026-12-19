@@ -29,7 +29,9 @@ table for a synthetic mini-FASTA pair and prints the schema.
 Columns after the six Track-A columns:
 
     orthogroup_id     OG000001 ... for 1:1 pairs, PAVA_000001 ... for parent-A-only genes
-    CDS_length_bp     length of the parent-A CDS
+    CDS_length_bp     length of the parent-A CDS (alias of cds_length_a_bp)
+    cds_length_a_bp    length of the parent-A CDS
+    cds_length_b_bp    length of the parent-B CDS, empty for parent-A-only genes
     is_pav            1 when the row has no parent-B partner, else 0
     la_chr, la_start, la_end   parent-B coordinates (empty when the header has none)
     same_chromosome   1 / 0 synteny flag used by the HIGH tier, empty when unknown
@@ -64,6 +66,7 @@ import csv
 import gzip
 import hashlib
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -91,8 +94,8 @@ OFFICIAL_CDS = {
     },
 }
 TRACK_A_COLUMNS = ("m82_id", "la_id", "chr", "start", "end", "tier")
-COLUMNS = TRACK_A_COLUMNS + ("orthogroup_id", "CDS_length_bp", "is_pav", "la_chr", "la_start", "la_end",
-                             "same_chromosome", "a_multiplicity", "b_multiplicity",
+COLUMNS = TRACK_A_COLUMNS + ("orthogroup_id", "CDS_length_bp", "cds_length_a_bp", "cds_length_b_bp", "is_pav",
+                             "la_chr", "la_start", "la_end", "same_chromosome", "a_multiplicity", "b_multiplicity",
                              "identity", "a_coverage", "b_coverage")
 PARENT_B_ONLY_COLUMNS = ("la_id", "la_chr", "la_start", "la_end", "CDS_length_bp", "b_multiplicity")
 ID_FIELDS = ("locus_tag", "gene", "protein_id")
@@ -279,12 +282,12 @@ def builtin_hits(records_a: list[dict], records_b: list[dict], k: int) -> list[t
             if shared:
                 identity = (shared / min(len(ka), len(kb))) ** (1.0 / k)
                 aligned = min(rec["len"], len_b)
-                out.append((rec["id"], b_id, identity, aligned / rec["len"], aligned / len_b, identity * aligned))
+                out.append((rec["id"], b_id, identity, aligned / rec["len"], aligned / len_b, identity * aligned, aligned))
     return out
 
 
 def minimap2_hits(minimap2: str, flags: list[str], query: Path, target: Path, min_align_len: int) -> list[tuple]:
-    """Parse a minimap2 PAF into (query, target, identity, query coverage, target coverage, matching bases)."""
+    """Parse a minimap2 PAF into (query, target, identity, query coverage, target coverage, matching bases, aligned length)."""
     command = [minimap2, *flags, str(target), str(query)]
     try:
         proc = subprocess.run(command, capture_output=True, text=True, check=False)
@@ -302,29 +305,34 @@ def minimap2_hits(minimap2: str, flags: list[str], query: Path, target: Path, mi
         qlen, tlen, matches, alen = int(f[1]), int(f[6]), int(f[9]), int(f[10])
         if alen < min_align_len or qlen == 0 or tlen == 0:
             continue
-        out.append((f[0], f[5], matches / alen, (int(f[3]) - int(f[2])) / qlen, (int(f[8]) - int(f[7])) / tlen, matches))
+        out.append((f[0], f[5], matches / alen, (int(f[3]) - int(f[2])) / qlen, (int(f[8]) - int(f[7])) / tlen,
+                    matches, alen))
     return out
 
 
 def reciprocal_best(hits: list[tuple]) -> dict[str, tuple]:
-    """a_id -> (b_id, identity, a_coverage, b_coverage, matching_bases) for reciprocal best hits.
+    """a_id -> the whole PAF record (b_id, identity, a_coverage, b_coverage, matching_bases, aligned_len).
 
-    The best hit of a query is the one with the most matching bases weighted by the smaller
-    coverage (the Track-A score); ties are broken by identity and then by id so the result
-    does not depend on input order.
+    A hit is one PAF record and is ranked as a whole by (aligned_len, identity, min coverage).
+    The same pair can be reported more than once; the winning record keeps all of its own
+    fields, so identity and coverage can never come from two different alignments.  Ties on
+    the full key keep the first record seen.
     """
+    def key(hit: tuple) -> tuple:
+        _, _, ident, acov, bcov, _, alen = hit
+        return (alen, ident, min(acov, bcov))
+
     best_a, best_b = {}, {}
-    for a_id, b_id, ident, acov, bcov, matches in hits:
-        key = (matches * min(acov, bcov), ident)
-        if a_id not in best_a or (key, b_id) > (best_a[a_id][0], best_a[a_id][1]):
-            best_a[a_id] = (key, b_id)
-        if b_id not in best_b or (key, a_id) > (best_b[b_id][0], best_b[b_id][1]):
-            best_b[b_id] = (key, a_id)
+    for hit in hits:
+        a_id, b_id = hit[0], hit[1]
+        if a_id not in best_a or key(hit) > key(best_a[a_id]):
+            best_a[a_id] = hit
+        if b_id not in best_b or key(hit) > key(best_b[b_id]):
+            best_b[b_id] = hit
     pairs = {}
-    for a_id, ((_, ident), b_id) in best_a.items():
-        if best_b[b_id][1] == a_id:
-            hit = next(h for h in hits if h[0] == a_id and h[1] == b_id)
-            pairs[a_id] = (b_id, ident, hit[3], hit[4], hit[5])
+    for a_id, hit in best_a.items():
+        if best_b[hit[1]][0] == a_id:
+            pairs[a_id] = (hit[1], hit[2], hit[3], hit[4], hit[5], hit[6])
     return pairs
 
 
@@ -361,30 +369,29 @@ def build(cds_a: Path, cds_b: Path, out: Path, parent_a: str, parent_b: str, id_
     # Track A refuses a CDS shorter than its --min-cds-bp (90): drop them here, before pairing
     records_a = [rec for rec in records_a if rec["len"] >= min_cds_bp]
     records_b = [rec for rec in records_b if rec["len"] >= min_cds_bp]
-    work_a, work_b = cds_a, cds_b
+    work_a, work_b = out.with_name(out.stem + "_parent_a.cds.fa"), out.with_name(out.stem + "_parent_b.cds.fa")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    write_fasta(work_a, records_a)      # always: the filtered CDS, plain gene ids for Track A's default regex
+    write_fasta(work_b, records_b)
     by_a, by_b = {rec["id"]: rec for rec in records_a}, {rec["id"]: rec for rec in records_b}
     clash = sorted(set(by_a) & set(by_b))
     if clash:
         raise OrthologError(f"{len(clash)} gene ids occur in both parents (e.g. {clash[:3]}); "
                             "gene ids must be unique across the two CDS files")
-    if multi:   # the collapsed CDS: plain gene ids, what Track A reads with its default regex
-        work_a, work_b = out.with_name(out.stem + "_parent_a.cds.fa"), out.with_name(out.stem + "_parent_b.cds.fa")
-        write_fasta(work_a, records_a)
-        write_fasta(work_b, records_b)
     if minimap2:
         flags = minimap2_flags if minimap2_flags is not None else DEFAULT_MINIMAP2_FLAGS.split()
         if shutil.which(minimap2) is None:
             raise OrthologError(f"{minimap2!r} is not on PATH; install minimap2 or omit --minimap2 for the built-in scorer")
         forward = minimap2_hits(minimap2, flags, work_a, work_b, min_align_len)
         backward = minimap2_hits(minimap2, flags, work_b, work_a, min_align_len)
-        hits = forward + [(a, b, i, bc, ac, m) for b, a, i, ac, bc, m in backward]
+        hits = forward + [(a, b, i, bc, ac, m, al) for b, a, i, ac, bc, m, al in backward]
         aligner = {"name": "minimap2", "flags": flags, "min_align_len": min_align_len}
     else:
         hits = builtin_hits(records_a, records_b, builtin_k)
         aligner = {"name": "builtin-kmer", "k": builtin_k}
     # multiplicity counts every partner above the MEDIUM floor, reciprocal or not
     partners_a, partners_b = defaultdict(set), defaultdict(set)
-    for a_id, b_id, ident, acov, bcov, _ in hits:
+    for a_id, b_id, ident, acov, bcov, *_ in hits:
         if ident >= min_identity and min(acov, bcov) >= min_coverage:
             partners_a[a_id].add(b_id)
             partners_b[b_id].add(a_id)
@@ -396,7 +403,7 @@ def build(cds_a: Path, cds_b: Path, out: Path, parent_a: str, parent_b: str, id_
 
     rows, kept_pairs = [], {}
     for a_id in sorted(pairs, key=order_a):
-        b_id, ident, acov, bcov, matches = pairs[a_id]
+        b_id, ident, acov, bcov, _, _ = pairs[a_id]
         rec_a, rec_b = by_a[a_id], by_b[b_id]
         same = ""
         if rec_a["chrom"] and rec_b["chrom"]:
@@ -406,7 +413,8 @@ def build(cds_a: Path, cds_b: Path, out: Path, parent_a: str, parent_b: str, id_
             continue
         kept_pairs[a_id] = b_id
         rows.append({"m82_id": a_id, "la_id": b_id, "chr": rec_a["chrom"], "start": rec_a["start"], "end": rec_a["end"],
-                     "tier": tier, "CDS_length_bp": rec_a["len"], "is_pav": "0", "la_chr": rec_b["chrom"],
+                     "tier": tier, "CDS_length_bp": rec_a["len"], "cds_length_a_bp": rec_a["len"],
+                     "cds_length_b_bp": rec_b["len"], "is_pav": "0", "la_chr": rec_b["chrom"],
                      "la_start": rec_b["start"], "la_end": rec_b["end"], "same_chromosome": same,
                      "a_multiplicity": len(partners_a[a_id]), "b_multiplicity": len(partners_b[b_id]),
                      "identity": f"{ident:.4f}", "a_coverage": f"{acov:.4f}", "b_coverage": f"{bcov:.4f}"})
@@ -416,7 +424,8 @@ def build(cds_a: Path, cds_b: Path, out: Path, parent_a: str, parent_b: str, id_
     for n, a_id in enumerate(a_only, 1):
         rec = by_a[a_id]
         rows.append({"m82_id": a_id, "la_id": "", "chr": rec["chrom"], "start": rec["start"], "end": rec["end"],
-                     "tier": "", "orthogroup_id": f"PAVA{n:06d}", "CDS_length_bp": rec["len"], "is_pav": "1",
+                     "tier": "", "orthogroup_id": f"PAVA{n:06d}", "CDS_length_bp": rec["len"],
+                     "cds_length_a_bp": rec["len"], "cds_length_b_bp": "", "is_pav": "1",
                      "la_chr": "", "la_start": "", "la_end": "", "same_chromosome": "",
                      "a_multiplicity": len(partners_a[a_id]), "b_multiplicity": "",
                      "identity": "", "a_coverage": "", "b_coverage": ""})
@@ -450,7 +459,8 @@ def build(cds_a: Path, cds_b: Path, out: Path, parent_a: str, parent_b: str, id_
             "m82_id": f"gene id of {parent_a} (parent A)", "la_id": f"gene id of {parent_b} (parent B); empty = parent-A-only gene",
             "chr": "parent-A chromosome (block membership is decided on these coordinates)",
             "orthogroup_id": "OG###### for 1:1 pairs, PAVA_###### for parent-A-only genes",
-            "CDS_length_bp": "parent-A CDS length", "is_pav": "1 when the row has no parent-B partner, else 0",
+            "CDS_length_bp": "parent-A CDS length (alias of cds_length_a_bp)",
+            "cds_length_a_bp": "parent-A CDS length", "cds_length_b_bp": "parent-B CDS length; empty for parent-A-only genes",
             "same_chromosome": "1 / 0 when both parents carry a chromosome, else empty (required for HIGH)",
             "a_multiplicity": "parent-B genes aligned to the parent-A gene above the MEDIUM floor",
             "b_multiplicity": "parent-A genes aligned to the parent-B gene above the MEDIUM floor",
@@ -464,7 +474,12 @@ def build(cds_a: Path, cds_b: Path, out: Path, parent_a: str, parent_b: str, id_
         "genes_used": {"parent_a": len(records_a), "parent_b": len(records_b)},
         "records_without_chromosome": {"parent_a": sum(1 for r in records_a if not r["chrom"]),
                                        "parent_b": sum(1 for r in records_b if not r["chrom"])},
-        "collapsed_cds": {"parent_a": work_a.name if multi else None, "parent_b": work_b.name if multi else None},
+        "collapsed_cds": {"parent_a": work_a.name, "parent_b": work_b.name, "isoform_collapse_needed": multi},
+        "cds_length_asymmetry": {
+            "pairs_abs_log2_len_b_over_len_a_ge_0.5": sum(1 for r in pair_rows if abs(math.log2(int(r["cds_length_b_bp"]) / int(r["cds_length_a_bp"]))) >= 0.5),
+            "pairs_abs_log2_len_b_over_len_a_ge_1": sum(1 for r in pair_rows if abs(math.log2(int(r["cds_length_b_bp"]) / int(r["cds_length_a_bp"]))) >= 1.0)},
+        "chromosome_classes": {"pairs_on_organelle_or_unplaced_parent_a": sum(1 for r in pair_rows if not chrom_number(r["chr"])),
+                               "parent_a_only_organelle_or_unplaced": sum(1 for r in rows if r["la_id"] == "" and not chrom_number(r["chr"]))},
         "thresholds": {"min_identity": min_identity, "min_coverage": min_coverage, "high_identity": high_identity,
                        "high_coverage": high_coverage, "high_requires_same_chromosome": True},
         "pairs_1to1": len(pair_rows),

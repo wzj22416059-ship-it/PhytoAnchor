@@ -43,69 +43,77 @@
   "records_without_chromosome": {
    "parent_a": 0,
    "parent_b": 0
+  },
+  "collapsed_cds": {
+   "parent_a": "rice_nipponbare_9311_orthologs_parent_a.cds.fa",
+   "parent_b": "rice_nipponbare_9311_orthologs_parent_b.cds.fa",
+   "isoform_collapse_needed": true
   }
  },
  "table": {
   "rows": 29412,
-  "pairs_1to1": 22880,
+  "pairs_1to1": 22176,
   "pairs_by_tier": {
-   "HIGH": 20202,
-   "MEDIUM": 2678
+   "HIGH": 19743,
+   "MEDIUM": 2433
   },
-  "pairs_cross_chromosome": 656,
-  "pairs_with_paralog_multiplicity_gt1": 1484,
+  "pairs_cross_chromosome": 647,
+  "parent_a_only_rows": 7236,
+  "parent_b_only_genes": 15182,
   "is_pav": {
-   "0": 22880,
-   "1": 6532
+   "0": 22176,
+   "1": 7236
   },
-  "parent_a_only_rows": 6532,
-  "parent_a_only_without_any_hit": 5900,
-  "parent_b_only_genes": 14478,
+  "pairs_with_paralog_multiplicity_gt1": 1338,
   "rows_with_coordinates": 29412,
-  "pairs_per_parent_a_chromosome": {
-   "1": 3303,
-   "2": 2624,
-   "3": 3012,
-   "4": 2049,
-   "5": 1891,
-   "6": 1847,
-   "7": 1799,
-   "8": 1479,
-   "9": 1274,
-   "10": 1195,
-   "11": 1224,
-   "12": 1177,
-   "Pltd": 6
-  }
+  "columns": [
+   "m82_id",
+   "la_id",
+   "chr",
+   "start",
+   "end",
+   "tier",
+   "orthogroup_id",
+   "CDS_length_bp",
+   "cds_length_a_bp",
+   "cds_length_b_bp",
+   "is_pav",
+   "la_chr",
+   "la_start",
+   "la_end",
+   "same_chromosome",
+   "a_multiplicity",
+   "b_multiplicity",
+   "identity",
+   "a_coverage",
+   "b_coverage"
+  ]
  },
  "files": {
   "rice_nipponbare_9311_orthologs.tsv.gz": {
-   "sha256": "391ad5f9a6a6f3c65d471b3ec7ccea816cb5ef23ccfc58062001e712160a1d1c",
-   "bytes": 946371
+   "sha256": "5c54a96300c075bc1f96631703a533e4a2a76733354b11e09a66e55322f31d71",
+   "bytes": 995505
   },
   "rice_nipponbare_9311_orthologs.tsv": {
-   "sha256": "117eb8bcf264c2c39be6176e73e59abef12a42e99a86afc4b3382097779cfd76"
+   "sha256": "72679c857e04818c9e619215705ad84372826fb760aa2644088242a0a40cc98a"
   },
   "rice_nipponbare_9311_orthologs_parent_b_only.tsv.gz": {
-   "sha256": "305e68625f3b45e3b8255b0d7f03e3683dc2f91330740350f9393c7b6969fbc1"
+   "sha256": "cb86e272b12c833ae89f94221d5c27a3c0efa375e7db980ef4ce1d555a2ebfc9"
   },
   "93-11_accession_map.tsv": {
    "sha256": "cd98375b0fda51619a947c82f0950f96aa4d9c5aad0b4b18c855d5de78760afd"
   }
  },
  "track_a_smoke": {
-  "command": "build_dual_parent_pantranscriptome.py --parent-a Nipponbare --parent-b 93-11 with the collapsed CDS and this table",
+  "command": "build_dual_parent_pantranscriptome.py --parent-a Nipponbare --parent-b 93-11 with the filtered CDS and this table",
   "exit": 0,
-  "errors": 0,
-  "fastq": 0,
   "transcripts_in_index": 66770,
-  "genes_in_index": 43890,
-  "ortholog_1to1_pairs": 22880,
-  "true_pav_a": 6532,
-  "true_pav_b": 14478,
+  "ortholog_1to1_pairs": 22176,
+  "true_pav_a": 7236,
+  "true_pav_b": 15182,
   "pairs_without_coordinates": 0,
-  "pairs_unresolvable_for_allelic_ratio": 3261,
-  "transcripts_with_duplicated_sequence": 6818
+  "errors": 0,
+  "fastq": 0
  },
  "build": {
   "minimap2": "2.28-r1209 (bioconda linux-64 build, run under WSL)",
@@ -122,5 +130,54 @@
   "min_align_len": 120,
   "tier_rule": "HIGH identity>=0.85 coverage>=0.70 same chromosome; MEDIUM >=0.75 / >=0.55",
   "seconds": 40
+ },
+ "revision": "T28b (2026-12-19): P1-07 whole-PAF-record best hit, P1-06 both parent CDS lengths; supersedes the T26b table",
+ "t26b_files_superseded": {
+  "rice_nipponbare_9311_orthologs.tsv.gz": {
+   "sha256": "391ad5f9a6a6f3c65d471b3ec7ccea816cb5ef23ccfc58062001e712160a1d1c",
+   "bytes": 946371
+  },
+  "rice_nipponbare_9311_orthologs.tsv": {
+   "sha256": "117eb8bcf264c2c39be6176e73e59abef12a42e99a86afc4b3382097779cfd76"
+  },
+  "rice_nipponbare_9311_orthologs_parent_b_only.tsv.gz": {
+   "sha256": "305e68625f3b45e3b8255b0d7f03e3683dc2f91330740350f9393c7b6969fbc1"
+  },
+  "93-11_accession_map.tsv": {
+   "sha256": "cd98375b0fda51619a947c82f0950f96aa4d9c5aad0b4b18c855d5de78760afd"
+  }
+ },
+ "t28b": {
+  "p1_07_whole_record_fix": {
+   "old_rule": "best per query by matching_bases x min(coverage); identity and coverage then read from the first PAF record of the pair",
+   "new_rule": "one whole PAF record per pair, ranked by (aligned_len, identity, min_coverage)",
+   "pairs_before": 22880,
+   "pairs_after": 22176,
+   "pairs_lost": 813,
+   "pairs_gained": 109,
+   "pairs_with_other_partner": 156,
+   "pairs_common": 22067,
+   "pairs_common_with_any_changed_field": 164,
+   "pairs_common_changed_by_field": {
+    "identity": 137,
+    "a_coverage": 79,
+    "b_coverage": 131,
+    "tier": 74
+   },
+   "old_pairs_now_parent_a_only": 813,
+   "old_pairs_lost_because": "the whole-record rule keeps a shorter high-identity alignment over a longer low-coverage one, so a few pairs fall below the MEDIUM coverage floor or lose reciprocity"
+  },
+  "cds_length_asymmetry": {
+   "pairs_abs_log2_len_b_over_len_a_ge_0.5": 725,
+   "pairs_abs_log2_len_b_over_len_a_ge_1": 2,
+   "median_abs_log2_len_b_over_len_a": 0.0028,
+   "max_abs_log2_len_b_over_len_a": 1.069,
+   "n_pairs": 22176
+  },
+  "organelle_or_unplaced": {
+   "pairs_on_organelle_or_unplaced_parent_a": 6,
+   "parent_a_only_organelle_or_unplaced": 138
+  },
+  "best_hit_rule": "one whole PAF record per pair, ranked by (aligned_len, identity, min_coverage)"
  }
 }

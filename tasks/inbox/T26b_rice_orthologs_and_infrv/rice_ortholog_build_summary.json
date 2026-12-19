@@ -26,6 +26,8 @@
   "tier",
   "orthogroup_id",
   "CDS_length_bp",
+  "cds_length_a_bp",
+  "cds_length_b_bp",
   "is_pav",
   "la_chr",
   "la_start",
@@ -50,8 +52,9 @@
   "la_id": "gene id of 93-11 (parent B); empty = parent-A-only gene",
   "chr": "parent-A chromosome (block membership is decided on these coordinates)",
   "orthogroup_id": "OG###### for 1:1 pairs, PAVA_###### for parent-A-only genes",
-  "CDS_length_bp": "parent-A CDS length",
-  "is_pav": "1 when the row has no parent-B partner, else 0",
+  "CDS_length_bp": "parent-A CDS length (alias of cds_length_a_bp)",
+  "cds_length_a_bp": "parent-A CDS length",
+  "cds_length_b_bp": "parent-B CDS length; empty for parent-A-only genes",
   "same_chromosome": "1 / 0 when both parents carry a chromosome, else empty (required for HIGH)",
   "a_multiplicity": "parent-B genes aligned to the parent-A gene above the MEDIUM floor",
   "b_multiplicity": "parent-A genes aligned to the parent-B gene above the MEDIUM floor"
@@ -93,7 +96,16 @@
  },
  "collapsed_cds": {
   "parent_a": "rice_nipponbare_9311_orthologs_parent_a.cds.fa",
-  "parent_b": "rice_nipponbare_9311_orthologs_parent_b.cds.fa"
+  "parent_b": "rice_nipponbare_9311_orthologs_parent_b.cds.fa",
+  "isoform_collapse_needed": true
+ },
+ "cds_length_asymmetry": {
+  "pairs_abs_log2_len_b_over_len_a_ge_0.5": 725,
+  "pairs_abs_log2_len_b_over_len_a_ge_1": 2
+ },
+ "chromosome_classes": {
+  "pairs_on_organelle_or_unplaced_parent_a": 6,
+  "parent_a_only_organelle_or_unplaced": 138
  },
  "thresholds": {
   "min_identity": 0.75,
@@ -102,21 +114,21 @@
   "high_coverage": 0.7,
   "high_requires_same_chromosome": true
  },
- "pairs_1to1": 22880,
+ "pairs_1to1": 22176,
  "pairs_by_tier": {
-  "HIGH": 20202,
-  "MEDIUM": 2678
+  "HIGH": 19743,
+  "MEDIUM": 2433
  },
- "pairs_cross_chromosome": 656,
- "pairs_with_paralog_multiplicity": 1484,
- "parent_a_only_rows": 6532,
+ "pairs_cross_chromosome": 647,
+ "pairs_with_paralog_multiplicity": 1338,
+ "parent_a_only_rows": 7236,
  "parent_a_only_without_any_hit": 5900,
- "parent_b_only_genes": 14478,
+ "parent_b_only_genes": 15182,
  "parent_b_only_table": "rice_nipponbare_9311_orthologs_parent_b_only.tsv",
  "rows_with_coordinates": 29412,
  "input_sha256": {
   "GCF_034140825.1_ASM3414082v1_cds_from_genomic.fna.gz": "4611b066ef9ef8684393d6848f8652efb227006bed2e4b0ca2ece122659691cc",
   "GCA_000004655.2_ASM465v1_cds_from_genomic.fna.gz": "808c927208b65e93d644b1d9f11f04c44598b0d088eaac095573c37044519c5c"
  },
- "output_sha256": "117eb8bcf264c2c39be6176e73e59abef12a42e99a86afc4b3382097779cfd76"
+ "output_sha256": "72679c857e04818c9e619215705ad84372826fb760aa2644088242a0a40cc98a"
 }

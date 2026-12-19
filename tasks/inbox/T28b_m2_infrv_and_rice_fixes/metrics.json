@@ -1,0 +1,68 @@
+{
+ "task": "T28b",
+ "builder": "pc-zcode",
+ "date": "2026-12-19",
+ "tests": {
+  "tests/test_extract_salmon_infrv.py": "21 passed",
+  "full_pytest": {
+   "passed": 380,
+   "skipped": 11,
+   "failed": 0
+  }
+ },
+ "p0_05": {
+  "variance": "ddof=1 (fishpond::computeInfRV)",
+  "min_bootstraps": 2,
+  "tx_map": "identical rows deduplicated, conflicting mapping refused"
+ },
+ "p1_07": {
+  "old_rule": "best per query by matching_bases x min(coverage); identity and coverage then read from the first PAF record of the pair",
+  "new_rule": "one whole PAF record per pair, ranked by (aligned_len, identity, min_coverage)",
+  "pairs_before": 22880,
+  "pairs_after": 22176,
+  "pairs_lost": 813,
+  "pairs_gained": 109,
+  "pairs_with_other_partner": 156,
+  "pairs_common": 22067,
+  "pairs_common_with_any_changed_field": 164,
+  "pairs_common_changed_by_field": {
+   "identity": 137,
+   "a_coverage": 79,
+   "b_coverage": 131,
+   "tier": 74
+  },
+  "old_pairs_now_parent_a_only": 813,
+  "old_pairs_lost_because": "the whole-record rule keeps a shorter high-identity alignment over a longer low-coverage one, so a few pairs fall below the MEDIUM coverage floor or lose reciprocity"
+ },
+ "p1_06": {
+  "columns": [
+   "CDS_length_bp",
+   "cds_length_a_bp",
+   "cds_length_b_bp"
+  ],
+  "filtered_cds_always_written": true,
+  "cds_length_asymmetry": {
+   "pairs_abs_log2_len_b_over_len_a_ge_0.5": 725,
+   "pairs_abs_log2_len_b_over_len_a_ge_1": 2,
+   "median_abs_log2_len_b_over_len_a": 0.0028,
+   "max_abs_log2_len_b_over_len_a": 1.069,
+   "n_pairs": 22176
+  }
+ },
+ "rice_table": {
+  "pairs_1to1": 22176,
+  "pairs_by_tier": {
+   "HIGH": 19743,
+   "MEDIUM": 2433
+  },
+  "pav_a": 7236,
+  "pav_b": 15182,
+  "cross_chromosome": 647,
+  "track_a_exit": 0
+ },
+ "rice_orthologs_tsv_gz_sha256": "5c54a96300c075bc1f96631703a533e4a2a76733354b11e09a66e55322f31d71",
+ "redlines": {
+  "prjdb14723_touched": false,
+  "raw_cds_committed": false
+ }
+}
