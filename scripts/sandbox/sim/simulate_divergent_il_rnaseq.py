@@ -461,7 +461,8 @@ def synthetic_loci(config: dict) -> list[dict]:
 
 
 def parent_cds_loci(config: dict, cds_a: Path, cds_b: Path, orthologs: Path,
-                    homolog_links: Path | None) -> tuple[list[dict], list[dict], list[dict]]:
+                    homolog_links: Path | None, meta_a: Path | None = None,
+                    meta_b: Path | None = None) -> tuple[list[dict], list[dict], list[dict]]:
     """Loci of one side of the family split, from the real parent CDS and the Track-A table."""
     split = config["gene_families"]["split"]
     recs_a, recs_b = read_cds(cds_a), read_cds(cds_b)
@@ -469,7 +470,13 @@ def parent_cds_loci(config: dict, cds_a: Path, cds_b: Path, orthologs: Path,
     if set(by_a) & set(by_b):
         raise SimError(f"{cds_a.name} / {cds_b.name}: gene ids occur in both parents")
     rows = read_table(orthologs, ("m82_id", "la_id", "chr", "start", "end", "tier"))
-    pairs, a_coords = [], {}
+    pairs, a_coords, b_coords = [], {}, {}
+    if meta_a:
+        for mrow in read_table(meta_a, ("gene_id", "chr", "start", "end")):
+            a_coords[mrow["gene_id"].strip()] = (mrow["chr"].strip(), mrow["start"].strip(), mrow["end"].strip())
+    if meta_b:
+        for mrow in read_table(meta_b, ("gene_id", "chr", "start", "end")):
+            b_coords[mrow["gene_id"].strip()] = (mrow["chr"].strip(), mrow["start"].strip(), mrow["end"].strip())
     for row in rows:
         m82_id, la_id = row["m82_id"].strip(), row["la_id"].strip()
         if m82_id and m82_id not in by_a:
@@ -478,7 +485,7 @@ def parent_cds_loci(config: dict, cds_a: Path, cds_b: Path, orthologs: Path,
             raise SimError(f"{orthologs.name}: {la_id} is not in {cds_b.name}")
         if m82_id and la_id:
             pairs.append((m82_id, la_id))
-        elif m82_id:
+        if m82_id and row["chr"].strip() and row["start"].strip().isdigit() and row["end"].strip().isdigit():
             a_coords[m82_id] = (row["chr"].strip(), row["start"].strip(), row["end"].strip())
     if not pairs:
         raise SimError(f"{orthologs.name}: no 1:1 ortholog pairs")
@@ -496,14 +503,14 @@ def parent_cds_loci(config: dict, cds_a: Path, cds_b: Path, orthologs: Path,
         else:
             chrom, start, end = rec["chrom"], rec["start"], rec["end"]
         if not chrom or not isinstance(start, int) or not isinstance(end, int):
-            raise SimError(f"{rec['id']}: no chromosome coordinates (ortholog table or CDS header)")
+            raise SimError(f"{rec['id']}: no chromosome coordinates (ortholog table, --meta-a/--meta-b, or CDS header)")
         return chrom, start, end
 
     candidates = []
     for m82_id, la_id in pairs:
         chrom, start, end = located(by_a[m82_id], a_coords.get(m82_id, ("", "", "")))
         locus = new_locus(m82_id, "shared", m82_id, la_id, by_a[m82_id]["seq"], by_b[la_id]["seq"], chrom, start, end)
-        locus["la_chrom"] = by_b[la_id]["chrom"]
+        locus["la_chrom"] = by_b[la_id]["chrom"] or b_coords.get(la_id, ("", "", ""))[0]
         candidates.append(locus)
     for rec in recs_a:
         if rec["id"] not in paired_a:
@@ -512,7 +519,7 @@ def parent_cds_loci(config: dict, cds_a: Path, cds_b: Path, orthologs: Path,
     for rec in recs_b:
         if rec["id"] not in paired_b:
             kind = "linked_b" if links.get(rec["id"]) in by_a else "pav_b"
-            chrom, start, end = located(rec, ("", "", ""))
+            chrom, start, end = located(rec, b_coords.get(rec["id"], ("", "", "")))
             candidates.append(new_locus(rec["id"], kind, None, rec["id"], None, rec["seq"], chrom, start, end))
     for locus in candidates:
         locus["family"] = links[locus["id"]] if locus["kind"] == "linked_b" else locus["id"]
@@ -783,7 +790,8 @@ def reference_models(loci: list[dict]) -> list[tuple[str, str, str, str, str, st
 # --------------------------------------------------------------------- world
 
 def build_world(config: dict, config_path: Path, cds_a: Path | None = None, cds_b: Path | None = None,
-                orthologs: Path | None = None, homolog_links: Path | None = None) -> dict:
+                orthologs: Path | None = None, homolog_links: Path | None = None,
+                meta_a: Path | None = None, meta_b: Path | None = None) -> dict:
     """Everything a run needs except reads: loci, lines, strata and the truth counts."""
     records, orthologs_input = None, None
     if config["gene_families"]["source"] == "synthetic":
@@ -791,7 +799,7 @@ def build_world(config: dict, config_path: Path, cds_a: Path | None = None, cds_
     else:
         if not (cds_a and cds_b and orthologs):
             raise SimError("a parent_cds config needs --cds-a, --cds-b and --orthologs")
-        loci, recs_a, recs_b = parent_cds_loci(config, cds_a, cds_b, orthologs, homolog_links)
+        loci, recs_a, recs_b = parent_cds_loci(config, cds_a, cds_b, orthologs, homolog_links, meta_a, meta_b)
         records, orthologs_input = {"a": recs_a, "b": recs_b}, orthologs
     finish_loci(loci)
     lines = build_lines(config, loci)
@@ -876,9 +884,34 @@ def draw_fragment(seq: str, rng: random.Random, three_prime_to_five_prime_ratio:
     return seq[start:start + flen]
 
 
+def _draw_binomial(rng: random.Random, n: int, p: float) -> int:
+    """Python 3.11+ deterministic binomial draw (uses native 3.12+ binomialvariate when available)."""
+    if n <= 0 or p <= 0.0:
+        return 0
+    if p >= 1.0:
+        return n
+    if hasattr(rng, "binomialvariate"):
+        return rng.binomialvariate(n, p)
+    if n <= 64:
+        return sum(1 for _ in range(n) if rng.random() < p)
+    mu = n * p
+    if mu < 10.0 or n * (1.0 - p) < 10.0:
+        flip = p > 0.5
+        lam = n * (1.0 - p) if flip else mu
+        L = math.exp(-lam)
+        k, prod = 0, 1.0
+        while prod > L:
+            k += 1
+            prod *= rng.random()
+        val = min(n, k - 1)
+        return n - val if flip else val
+    sd = math.sqrt(mu * (1.0 - p))
+    return max(0, min(n, int(round(rng.gauss(mu, sd)))))
+
+
 def with_errors(seq: str, rng: random.Random) -> str:
     """Every base wrong with probability 0.002 (a different base each time)."""
-    n_errors = rng.binomialvariate(len(seq), LOCKED_READS["error_rate"])
+    n_errors = _draw_binomial(rng, len(seq), LOCKED_READS["error_rate"])
     if not n_errors:
         return seq
     chars = list(seq)
@@ -921,21 +954,21 @@ def simulate_library(world: dict, sample: dict, fastq_dir: Path, m5_state: str) 
         for locus, (e_a, e_b), (w_a, w_b), weight in zip(loci, truth, allele_weights, weights):
             if weight <= 0.0 or not remaining:
                 continue
-            n_gene = rng.binomialvariate(remaining, unit_interval(weight / weight_left))
+            n_gene = _draw_binomial(rng, remaining, unit_interval(weight / weight_left))
             remaining -= n_gene
             weight_left -= weight
             if not n_gene:
                 continue
             biased_a = e_a * w_a
-            n_a = rng.binomialvariate(n_gene, unit_interval(biased_a / (biased_a + e_b * w_b))) if e_a > 0 and e_b > 0 \
+            n_a = _draw_binomial(rng, n_gene, unit_interval(biased_a / (biased_a + e_b * w_b))) if e_a > 0 and e_b > 0 \
                 else (n_gene if e_a > 0 else 0)
             for allele, n_allele in (("a", n_a), ("b", n_gene - n_a)):
                 if not n_allele:
                     continue
                 tx = locus["tx"][allele]
-                n_hidden = rng.binomialvariate(n_allele, unit_interval(locus["hidden_share"])) if tx["hidden"] else 0
+                n_hidden = _draw_binomial(rng, n_allele, unit_interval(locus["hidden_share"])) if tx["hidden"] else 0
                 n_annotated = n_allele - n_hidden
-                n_alt = rng.binomialvariate(n_annotated, unit_interval(locus["alt_share"])) if tx["alt"] else 0
+                n_alt = _draw_binomial(rng, n_annotated, unit_interval(locus["alt_share"])) if tx["alt"] else 0
                 for seq, count in ((tx["main"], n_annotated - n_alt), (tx["alt"], n_alt), (tx["hidden"], n_hidden)):
                     for _ in range(count):
                         fragment = draw_fragment(seq, rng, ratio)
@@ -1101,7 +1134,7 @@ def summarize(world: dict) -> dict:
 def run(config_path: Path, out_dir: Path, smoke_pairs: int | None = None, m5: str | None = None,
         plan_only: bool = False, sim_receipt: Path | None = None, rules_receipt: Path | None = None,
         cds_a: Path | None = None, cds_b: Path | None = None, orthologs: Path | None = None,
-        homolog_links: Path | None = None) -> dict:
+        homolog_links: Path | None = None, meta_a: Path | None = None, meta_b: Path | None = None) -> dict:
     config_path, out_dir = Path(config_path), Path(out_dir)
     base = validate_config(load_config(config_path), config_path)
     m5_state = resolve_m5(base, m5)
@@ -1121,7 +1154,7 @@ def run(config_path: Path, out_dir: Path, smoke_pairs: int | None = None, m5: st
         locks = {"mode": "plan"}
     else:
         locks = check_locks(config, config_path, smoke, sim_receipt, rules_receipt)
-    world = build_world(config, config_path, cds_a, cds_b, orthologs, homolog_links)
+    world = build_world(config, config_path, cds_a, cds_b, orthologs, homolog_links, meta_a, meta_b)
     out_dir.mkdir(parents=True, exist_ok=True)
     libraries = []
     if not plan_only:
@@ -1179,10 +1212,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cds-b", type=Path, default=None, help="parent-B CDS")
     ap.add_argument("--orthologs", type=Path, default=None, help="Track-A orthologs.tsv (m82_id, la_id, chr, start, end, tier)")
     ap.add_argument("--homolog-links", type=Path, default=None, help="optional la_id/m82_id table of paralog links")
+    ap.add_argument("--meta-a", type=Path, default=None, help="optional parent-A gene_meta.tsv (gene_id, chr, start, end)")
+    ap.add_argument("--meta-b", type=Path, default=None, help="optional parent-B gene_meta.tsv (gene_id, chr, start, end)")
     args = ap.parse_args(argv)
     try:
         manifest = run(args.config, args.out_dir, args.smoke_pairs, args.m5, args.plan_only, args.sim_lock_receipt,
-                        args.rules_lock_receipt, args.cds_a, args.cds_b, args.orthologs, args.homolog_links)
+                        args.rules_lock_receipt, args.cds_a, args.cds_b, args.orthologs, args.homolog_links,
+                        args.meta_a, args.meta_b)
     except SimError as exc:
         print(f"[ERROR] {exc}", file=sys.stderr)
         return 1
