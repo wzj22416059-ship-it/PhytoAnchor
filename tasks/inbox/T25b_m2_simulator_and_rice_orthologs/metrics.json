@@ -1,0 +1,111 @@
+{
+ "task": "T25b",
+ "role": "pc-zcode",
+ "date": "2026-12-19",
+ "protocol": {
+  "version": "v1.3-final",
+  "sha256": "7ff3d1e415c6fd3ce695d28f74e81e02e1d077013bec4d3b3bd10cc26fe0166d"
+ },
+ "files": {
+  "DEV-SIM-01": "e34c9e9e414825c1a868fed55c13012797ccee9b3c73a47d9ca4d46f1d5a1f1f",
+  "HELDOUT-SIM-01": "c567adbc362d518316bf9973eb684ac06d4533a1ad9ac3054227ff8c865c7e03",
+  "generator": "ab22ae09f83dbba4aa25b669491f61cc3597464aced251bbd8952b0b6e687766"
+ },
+ "lock_receipt": {
+  "status": "draft",
+  "locked": false,
+  "ready_to_lock": true,
+  "blocking": [],
+  "lock_digest": "15af47f6222a90e32ceed05a936d3ddfe2af8fe542f174a7c6a902c3fc28ea67",
+  "rules_true": 12,
+  "rules_total": 12
+ },
+ "tests": {
+  "tests/test_sim_generator.py": "35 passed",
+  "full_pytest": {
+   "passed": 348,
+   "skipped": 11,
+   "failed": 0,
+   "note": "on b818570 with T25a's 15 tests included; T25b alone adds 35 to the previous 298"
+  }
+ },
+ "preflight_selfaudit": {
+  "script": "scripts/sandbox/qc/preflight_selfaudit.py",
+  "ok": true,
+  "problems": 0,
+  "retraction_guard_ok": true
+ },
+ "lint_retracted_claims": {
+  "failures": 0,
+  "warnings": 0,
+  "doi_problems": 0
+ },
+ "generator": {
+  "reads_per_library_default": 5000000,
+  "read_length_bp": 150,
+  "fragment": "N(300,40) clamped [160,600]",
+  "error_rate": 0.002,
+  "libraries": 12,
+  "contrast": "6 vs 6",
+  "deg_fraction": 0.1,
+  "deg_fold": [
+   2,
+   8
+  ],
+  "bb_pav_zero_fraction": 0.5,
+  "strata": [
+   "M1",
+   "M2",
+   "M3",
+   "M4"
+  ],
+  "m5_toggle": [
+   "ON",
+   "OFF"
+  ],
+  "truth_tables": [
+   "ground_truth_counts.tsv",
+   "ground_truth_deg.tsv",
+   "ground_truth_segments.tsv",
+   "ground_truth_strata.tsv",
+   "manifest.tsv"
+  ]
+ },
+ "scale_check_stand_in_parents": {
+  "source": "public ITAG4.0 CDS, stand-in pair, not committed",
+  "dev_side_loci": 17913,
+  "shared": 16384,
+  "pav_a": 685,
+  "pav_b": 844,
+  "bb_wild_pav": 277,
+  "bb_wild_pav_true_zero": 138,
+  "deg": 1778,
+  "deg_bb": 889,
+  "deg_aa": 889,
+  "introgressed_fraction": {
+   "IL-A": 0.1855,
+   "IL-B": 0.1629,
+   "IL-C": 0.1313
+  },
+  "loci_E_count_ge_10_first_library": 15396,
+  "world_build_seconds": 6,
+  "one_5M_pair_library_seconds": 115
+ },
+ "empirical_fit": {
+  "base_tpm_log_mean": 1.831032,
+  "base_tpm_log_sd": 0.766497,
+  "nb_dispersion": 0.808861,
+  "expressed_fraction_per_library": 0.523077
+ },
+ "ortholog_builder": {
+  "columns": 17,
+  "dry_run_checks": 12,
+  "dry_run_ok": true,
+  "minimap2_branch": "tested against a PAF stub; real rice table not built (no minimap2 here)"
+ },
+ "zero_look": {
+  "heldout_reads_generated": false,
+  "prjdb14723_downloaded": false,
+  "heldout_refused_without_rules_lock": true
+ }
+}

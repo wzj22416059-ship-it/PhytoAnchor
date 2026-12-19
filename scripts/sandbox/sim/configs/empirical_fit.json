@@ -1,0 +1,37 @@
+{
+ "tpm_matrix": {
+  "file": "data/pilot_260/tomato_full_tpm_matrix.tsv.gz",
+  "sha256": "2a061c59279f7850ae3c6981086efaad20f82fa6caef253fa0f011130de959dd",
+  "genes": 33950,
+  "samples": 260
+ },
+ "count_matrix": {
+  "file": "data/pilot_260/GSE151451_processed_ind-count.tsv.gz",
+  "sha256": "3f2a2665c8f0d617d5c9d5be16545a0cd9f60f15d7810a7f0af1aa29ab43016c",
+  "genes_with_mean_count_ge_20": 2947,
+  "libraries": 523
+ },
+ "rule": {
+  "base_tpm_log_mean": "median over libraries of mean ln(TPM) among transcripts with TPM >= 1.0",
+  "base_tpm_log_sd": "median over libraries of the SD of the same values",
+  "nb_dispersion": "median over genes with mean count >= 20 of (Var - mean) / mean^2 across libraries"
+ },
+ "base_tpm_log_mean": 1.831032,
+ "base_tpm_log_sd": 0.766497,
+ "expressed_fraction_per_library": 0.523077,
+ "tpm_median_across_libraries_quartiles": {
+  "p25": 3.133154712486516,
+  "median": 6.240325339762023,
+  "p75": 14.062957930886727
+ },
+ "nb_dispersion": 0.808861,
+ "nb_dispersion_quartiles": {
+  "p25": 0.591715,
+  "median": 0.808861,
+  "p75": 1.298719
+ },
+ "count_log_mean": 2.180211,
+ "count_log_sd": 1.375628,
+ "n_genes_count_log_fit": 11260,
+ "note": "nb_dispersion here is the between-library variation of a genetically diverse BIL/IL cohort (it includes genotype effects) and is recorded for context only; the simulator uses it neither as replicate nor as technical noise"
+}
