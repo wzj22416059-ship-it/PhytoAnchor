@@ -13,10 +13,18 @@ This module consumes a tidy benchmark bundle, not a simulator-internal object:
 ``--arms`` TSV
     Long table with columns ``arm``, ``sample_id``, ``gene_id``, ``NumReads``,
     ``TPM`` and optionally ``InfRV_mean``, ``InfRV_var``, ``InfRV``,
-    ``multi_map_frac``, ``q_direct``, ``p_hat`` and ``availability_status``.
-    Missing gene rows are zero-imputed for end-to-end views, with structural /
-    unmeasurable status recorded explicitly in the output.  A separate
-    ``--q-direct`` TSV (sample_id, gene_id, q_direct) is also accepted.
+    ``multi_map_frac``, ``q_direct``, ``q_group``, ``p_hat``,
+    ``comparison_action``, ``prediction_scope``, ``reason_tags`` and
+    ``availability_status``.  Missing gene rows are zero-imputed for end-to-end
+    views, with structural / unmeasurable status recorded explicitly.
+``--q-direct`` TSV
+    Scorer output for the primary target arm.  Required: ``sample_id``,
+    ``gene_id``, ``q_direct``; optional and authoritative when present:
+    ``comparison_action``, ``prediction_scope``, ``reason_tags``.  Duplicate
+    ``(sample_id, gene_id)`` keys fail fast.  If an ``arm`` column exists only
+    rows matching ``--target-arm`` are applied; otherwise the table is scoped to
+    the target arm only.  External q-direct scores are never injected into the
+    paired M5-OFF arms (which use their own columns only).
 ``--m5-off-arms`` TSV (optional)
     Same schema as ``--arms`` for the paired M5-OFF run.  Its primary G3
     statistic is reported alongside M5-ON; it is never used to replace ON.
@@ -26,6 +34,14 @@ Important boundaries implemented here
 * ``q_direct`` is scored on individual-gene error.  We never sum counts over an
   orthogroup before computing it.  OG sums are only used to align coordinate
   spaces and define gene blocks; ``GROUP_ONLY`` is reported separately.
+* AURC and E-AURC use deterministic expected tie-group prefix risk
+  ``(e0 + j * (k/m)) / (n0 + j)`` for a tie group of size ``m`` with total loss
+  ``k`` after ``n0`` rows with cumulative loss ``e0``; point estimates and
+  every bootstrap replicate are therefore invariant to row order.
+* ``comparison_action`` supplied by the scorer is authoritative for G2/G4;
+  ``--abstain-threshold`` is used only when the column is absent (or blank) and
+  the fallback is explicitly logged.  GROUP_ONLY rows (by action or scope) are
+  excluded from individual-gene G2/G3/G4 regardless of input path.
 * Primary universe: ``U_ref_expr(s) = {g: E_count(g,s) >= 10}``.
 * Primary scale: ``log2(cgCPM + 1)`` with the exact common-gene formulas of
   protocol §6.0.  ``cgCPM_hat`` and ``cgCPM_true`` use the same universe.
@@ -49,6 +65,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -75,14 +92,48 @@ LOSS_THRESHOLD = 1.0
 def _read_table(path: Path, sep: str | None = None) -> pd.DataFrame:
     p = Path(path)
     if sep is None:
-        sep = "\t" if p.suffix.lower() in {".tsv", ".tsv.gz"} else ","
+        name = p.name.lower()
+        sep = "\t" if (name.endswith(".tsv") or name.endswith(".tsv.gz")
+                       or name.endswith(".txt") or name.endswith(".txt.gz")) else ","
     return pd.read_csv(p, sep=sep)
+
+
+def _text_value(value) -> str:
+    """Missing-value-safe scalar to stripped text (pandas 3.x compatible)."""
+    if value is None:
+        return ""
+    try:
+        if pd.isna(value):
+            return ""
+    except (TypeError, ValueError):
+        pass
+    text = str(value).strip()
+    return "" if text.lower() in {"nan", "none", "<na>"} else text
+
+
+def _clean_text(series) -> pd.Series:
+    return series.map(_text_value)
 
 
 def _truthy(value) -> bool:
     if isinstance(value, (bool, np.bool_)):
         return bool(value)
-    return str(value).strip().lower() in {"1", "true", "yes", "y", "t"}
+    if value is None:
+        return False
+    try:
+        if pd.isna(value):
+            return False
+    except (TypeError, ValueError):
+        pass
+    text = str(value).strip().lower()
+    if text in {"1", "true", "yes", "y", "t"}:
+        return True
+    if text in {"0", "false", "no", "n", "f", "", "nan", "none"}:
+        return False
+    try:
+        return float(text) != 0.0
+    except (TypeError, ValueError):
+        return False
 
 
 def _json_safe(value):
@@ -129,11 +180,11 @@ def _prepare_truth(truth: pd.DataFrame) -> pd.DataFrame:
     missing = required - set(df.columns)
     if missing:
         raise ValueError(f"truth table lacks columns: {sorted(missing)}")
-    df["sample_id"] = df["sample_id"].astype(str)
-    df["gene_id"] = df["gene_id"].astype(str)
+    df["sample_id"] = df["sample_id"].astype(str).str.strip()
+    df["gene_id"] = df["gene_id"].astype(str).str.strip()
     if "orthogroup_id" not in df.columns:
         df["orthogroup_id"] = df["gene_id"]
-    df["orthogroup_id"] = df["orthogroup_id"].astype(str)
+    df["orthogroup_id"] = df["orthogroup_id"].astype(str).str.strip()
     df["E_count"] = _numeric(df["E_count"])
     for col, default in (("chrom", ""), ("start", np.nan), ("end", np.nan),
                          ("CDS_length_bp", np.nan), ("homology_class", "ONE_TO_ONE"),
@@ -155,40 +206,100 @@ def _prepare_truth(truth: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def prepare_arm_frame(truth: pd.DataFrame, arms: pd.DataFrame, target_arm: str,
-                      q_direct: pd.DataFrame | None = None) -> pd.DataFrame:
-    """Merge truth with one arm and compute exact cgCPM, deltas and losses."""
+VALID_COMPARISON_ACTIONS = ("DIRECT", "GROUP_ONLY", "PRESENCE_ONLY", "ABSTAIN")
+
+
+def _normalise_action_series(series) -> pd.Series:
+    text = _clean_text(series).str.upper()
+    allowed = {"", *VALID_COMPARISON_ACTIONS}
+    bad = sorted(set(text[~text.isin(allowed)]))
+    if bad:
+        raise ValueError(f"unknown comparison_action value(s): {bad}")
+    return text
+
+
+def _normalise_scope_series(series) -> pd.Series:
+    return _clean_text(series).str.upper().replace({"NAN": "", "NONE": ""})
+
+
+def _prepare_q_direct(q_direct: pd.DataFrame, target_arm: str | None) -> pd.DataFrame:
+    """Validate and scope an external scorer table (never keep-last duplicates)."""
+    q = q_direct.copy()
+    for col in ("sample_id", "gene_id", "q_direct"):
+        if col not in q.columns:
+            raise ValueError(f"--q-direct table lacks required column {col!r}")
+    q["sample_id"] = _clean_text(q["sample_id"])
+    q["gene_id"] = _clean_text(q["gene_id"])
+    optional = [c for c in ("comparison_action", "prediction_scope", "reason_tags", "q_group")
+                if c in q.columns]
+    if "arm" in q.columns:
+        q["arm"] = _clean_text(q["arm"])
+        if target_arm is not None:
+            q = q.loc[q["arm"].eq(str(target_arm))].copy()
+            if q.empty:
+                raise ValueError(
+                    f"--q-direct table has an arm column but no rows for target arm {target_arm!r}")
+    if q.duplicated(["sample_id", "gene_id"]).any():
+        dup = q.loc[q.duplicated(["sample_id", "gene_id"], keep=False),
+                    ["sample_id", "gene_id"]].head(3).to_dict("records")
+        raise ValueError(f"--q-direct table has duplicated (sample_id, gene_id) keys, e.g. {dup}")
+    if "comparison_action" in q.columns:
+        q["comparison_action"] = _normalise_action_series(q["comparison_action"])
+    if "prediction_scope" in q.columns:
+        q["prediction_scope"] = _normalise_scope_series(q["prediction_scope"])
+    q = q[["sample_id", "gene_id", "q_direct"] + optional].copy()
+    q["q_direct"] = _numeric(q["q_direct"])
+    return q
+
+
+def _resolve_arm_frame(truth: pd.DataFrame, arms: pd.DataFrame, target_arm: str,
+                       q_direct: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Merge truth with one arm (all expected keys) and compute cgCPM/losses.
+
+    Returns the raw merged arm frame including GROUP_ONLY rows; callers use
+    ``_group_only_mask`` / ``prepare_arm_frame`` to exclude them from
+    individual-gene scoring.  External ``q_direct`` is applied only to this
+    target arm; M5-OFF arms are resolved without it.
+    """
     truth = _prepare_truth(truth)
-    arm = arms.loc[arms["arm"].astype(str) == str(target_arm)].copy()
+    if "arm" not in arms.columns:
+        raise ValueError("arms table lacks an 'arm' column")
+    arm = arms.loc[arms["arm"].astype(str).str.strip() == str(target_arm)].copy()
     if arm.empty:
         raise ValueError(f"arm {target_arm!r} is absent from the arms table")
-    arm["sample_id"] = arm["sample_id"].astype(str)
-    arm["gene_id"] = arm["gene_id"].astype(str)
+    arm["sample_id"] = _clean_text(arm["sample_id"])
+    arm["gene_id"] = _clean_text(arm["gene_id"])
     if arm.duplicated(["sample_id", "gene_id"]).any():
         raise ValueError(f"arm {target_arm!r} has duplicated (sample_id, gene_id) rows")
-    # GROUP_ONLY is a separate pre-fixed orthogroup-sum target and must never
-    # leak into q_direct individual-gene scoring.
-    if "prediction_scope" in arm.columns:
-        scope = arm["prediction_scope"].fillna("DIRECT").astype(str).str.upper()
-        arm = arm[scope.ne("GROUP_ONLY")].copy()
-        if arm.empty:
-            raise ValueError(f"arm {target_arm!r} has only GROUP_ONLY rows; use evaluate_group_only")
     if q_direct is not None:
-        q = q_direct.copy()
-        q["sample_id"] = q["sample_id"].astype(str)
-        q["gene_id"] = q["gene_id"].astype(str)
-        if "q_direct" not in q.columns:
-            raise ValueError("--q-direct table lacks q_direct column")
-        q = q[["sample_id", "gene_id", "q_direct"]].drop_duplicates(
-            ["sample_id", "gene_id"], keep="last")
-        drop = [c for c in ("q_direct", "q_direct_x", "q_direct_y") if c in arm.columns]
-        arm = arm.drop(columns=drop).merge(q, on=["sample_id", "gene_id"], how="left")
+        q = _prepare_q_direct(q_direct, target_arm)
+        # Scorer-supplied action/scope/tags are authoritative; drop arm copies
+        # only when q actually supplies that column, so a partial q table does
+        # not erase arm-side GROUP_ONLY scope metadata.
+        q_provides = [c for c in ("q_direct", "q_group", "comparison_action",
+                                  "prediction_scope", "reason_tags") if c in q.columns]
+        drop_cols = [c for c in q_provides if c in arm.columns]
+        arm = arm.drop(columns=drop_cols).merge(
+            q, on=["sample_id", "gene_id"], how="left", validate="many_to_one")
+    if "comparison_action" in arm.columns:
+        arm["comparison_action"] = _normalise_action_series(arm["comparison_action"])
+    if "prediction_scope" in arm.columns:
+        arm["prediction_scope"] = _normalise_scope_series(arm["prediction_scope"])
+    arm_all_group_only = bool(
+        len(arm) > 0
+        and ("prediction_scope" in arm.columns or "comparison_action" in arm.columns)
+        and _group_only_mask(arm).all())
     keep = [c for c in ("sample_id", "gene_id", "NumReads", "TPM", "InfRV_mean",
                         "InfRV_var", "InfRV", "multi_map_frac", "q_direct", "q_group",
-                        "p_hat", "prediction_scope",
+                        "p_hat", "prediction_scope", "comparison_action", "reason_tags",
                         "availability_status") if c in arm.columns]
     arm = arm[keep].copy()
     merged = truth.merge(arm, on=["sample_id", "gene_id"], how="left", validate="many_to_one")
+    if arm_all_group_only:
+        # A group-only arm has no individual-gene rows at all; unmatched truth
+        # keys are also covered by the group-only declaration, not UNMEASURABLE
+        # individual genes.
+        merged["prediction_scope"] = "GROUP_ONLY"
     merged["observed_in_arm"] = merged["NumReads"].notna()
     for col in ("NumReads", "TPM"):
         if col not in merged.columns:
@@ -199,11 +310,11 @@ def prepare_arm_frame(truth: pd.DataFrame, arms: pd.DataFrame, target_arm: str,
     # row exists and UNMEASURABLE when it is absent.
     if "availability_status" not in merged.columns:
         merged["availability_status"] = ""
-    status = merged["availability_status"].fillna("").astype(str)
+    status = _clean_text(merged["availability_status"]).str.upper()
     missing = status.eq("")
     arm_name = str(target_arm).lower()
-    is_pav = merged["homology_class"].astype(str).str.upper().str.startswith("PAV")
-    pav_parent = merged["pav_parent"].astype(str).str.upper()
+    is_pav = _clean_text(merged["homology_class"]).str.upper().str.startswith("PAV")
+    pav_parent = _clean_text(merged["pav_parent"]).str.upper()
     inferred_missing = np.where(
         ("single-parent a" in arm_name) & is_pav & pav_parent.eq("B"),
         "STRUCTURAL_ABSENCE",
@@ -213,14 +324,20 @@ def prepare_arm_frame(truth: pd.DataFrame, arms: pd.DataFrame, target_arm: str,
     derived = np.where(merged["observed_in_arm"].to_numpy(), present_status, inferred_missing)
     merged["availability_status"] = np.where(missing.to_numpy(), derived, status.to_numpy())
     merged["in_U_ref_expr"] = merged["E_count"] >= PRIMARY_UNIVERSE_MIN
-    # Exact common-gene CPM formulas (denominator is the same U_ref_expr for
-    # truth and prediction).
+    # Exact common-gene CPM formulas.  An all-zero expressed library has
+    # denominator 0 on U_ref_expr: cgCPM_hat is defined as 0 for every
+    # expressed gene and the loss is forced to the maximal severe category.
     per_sample_true = merged.loc[merged["in_U_ref_expr"]].groupby("sample_id")["E_count"].sum()
     per_sample_hat = merged.loc[merged["in_U_ref_expr"]].groupby("sample_id")["NumReads"].sum()
-    merged["cgCPM_true"] = (1e6 * merged["E_count"]
-                             / merged["sample_id"].map(per_sample_true))
-    merged["cgCPM_hat"] = (1e6 * merged["NumReads"]
-                            / merged["sample_id"].map(per_sample_hat))
+    denom_true = merged["sample_id"].map(per_sample_true)
+    denom_hat = merged["sample_id"].map(per_sample_hat)
+    merged["cgCPM_true"] = 1e6 * merged["E_count"] / denom_true
+    with np.errstate(divide="ignore", invalid="ignore"):
+        hat = 1e6 * merged["NumReads"] / denom_hat
+    zero_lib = merged["in_U_ref_expr"] & denom_hat.notna() & denom_hat.le(0.0)
+    merged["cgCPM_hat"] = hat.where(~zero_lib, 0.0)
+    zero_samples = set(merged.loc[zero_lib, "sample_id"].astype(str))
+    merged["all_zero_library"] = merged["sample_id"].astype(str).isin(zero_samples)
     merged["log2_cgcpm_true_p1"] = np.log2(merged["cgCPM_true"] + 1.0)
     merged["log2_cgcpm_hat_p1"] = np.log2(merged["cgCPM_hat"] + 1.0)
     merged["delta"] = merged["log2_cgcpm_hat_p1"] - merged["log2_cgcpm_true_p1"]
@@ -229,11 +346,18 @@ def prepare_arm_frame(truth: pd.DataFrame, arms: pd.DataFrame, target_arm: str,
     merged["loss_cat_1_5x"] = merged["delta"].abs().ge(0.585).astype(float)
     merged["loss_abs"] = merged["delta"].abs().astype(float)
     merged["loss_sq"] = merged["loss_abs"] ** 2
+    if zero_lib.any():
+        for col in ("loss_cat_2x", "loss_cat_4x", "loss_cat_1_5x"):
+            merged[col] = merged[col].mask(zero_lib, 1.0)
+        severe_abs = merged["delta"].abs().clip(lower=2.0)
+        merged["loss_abs"] = merged["loss_abs"].where(~zero_lib, severe_abs)
+        merged["loss_sq"] = merged["loss_sq"].where(~zero_lib, merged["loss_abs"] ** 2)
     merged["log2_numreads_hat_p1"] = np.log2(merged["NumReads"] + 1.0)
     merged["log2_tpm_hat_p1"] = np.log2(merged["TPM"] + 1.0)
-    merged["log2_full_cpm_hat_p1"] = (
-        np.log2(1e6 * merged["NumReads"]
-                / merged.groupby("sample_id")["NumReads"].transform("sum") + 1.0))
+    total_reads = merged.groupby("sample_id")["NumReads"].transform("sum")
+    with np.errstate(divide="ignore", invalid="ignore"):
+        full_cpm = np.where(total_reads > 0, 1e6 * merged["NumReads"] / total_reads, 0.0)
+    merged["log2_full_cpm_hat_p1"] = np.log2(full_cpm + 1.0)
     # InfRV: accept an explicit value, otherwise the Swish canonical formula.
     if "InfRV" in merged.columns:
         merged["InfRV_value"] = _numeric(merged["InfRV"])
@@ -248,10 +372,44 @@ def prepare_arm_frame(truth: pd.DataFrame, arms: pd.DataFrame, target_arm: str,
     merged["B2"] = merged["CDS_length_bp"]
     merged["B3"] = -merged["InfRV_value"]
     merged["B4"] = -merged["loss_cat_2x"]
-    for col in ("q_direct", "p_hat"):
+    if "q_direct" not in merged.columns:
+        merged["q_direct"] = np.nan
+    if "q_group" not in merged.columns:
+        merged["q_group"] = np.nan
+    for col in ("q_direct", "p_hat", "q_group"):
         if col in merged.columns:
             merged[col] = _numeric(merged[col])
     return merged
+
+
+def _group_only_mask(frame: pd.DataFrame) -> pd.Series:
+    scope = (_normalise_scope_series(frame["prediction_scope"])
+             if "prediction_scope" in frame.columns
+             else pd.Series([""] * len(frame), index=frame.index))
+    action = (_normalise_action_series(frame["comparison_action"])
+              if "comparison_action" in frame.columns
+              else pd.Series([""] * len(frame), index=frame.index))
+    return scope.eq("GROUP_ONLY") | action.eq("GROUP_ONLY")
+
+
+def _individual_frame(merged: pd.DataFrame, target_arm: str) -> pd.DataFrame:
+    group_only = _group_only_mask(merged)
+    arm = merged.loc[~group_only].copy().reset_index(drop=True)
+    if arm.empty:
+        raise ValueError(f"arm {target_arm!r} has only GROUP_ONLY rows; use evaluate_group_only")
+    return arm
+
+
+def prepare_arm_frame(truth: pd.DataFrame, arms: pd.DataFrame, target_arm: str,
+                      q_direct: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Merge truth with one arm and compute exact cgCPM, deltas and losses.
+
+    GROUP_ONLY rows (by ``prediction_scope`` or authoritative
+    ``comparison_action``) are excluded from the returned individual-gene
+    frame regardless of whether they arrived via the arm table or --q-direct.
+    """
+    merged = _resolve_arm_frame(truth, arms, target_arm, q_direct)
+    return _individual_frame(merged, target_arm)
 
 
 # ---------------------------------------------------------------------------
@@ -260,20 +418,40 @@ def prepare_arm_frame(truth: pd.DataFrame, arms: pd.DataFrame, target_arm: str,
 def aurc(losses, scores) -> float:
     """Area under the risk–coverage curve (lower is better).
 
-    Rows are ordered from highest reliability score to lowest; the curve value
-    at coverage k/n is the mean loss of the top-k rows.  This is the standard
-    prefix-risk average convention used consistently for every arm/baseline.
+    Rows are ordered from highest reliability score to lowest.  Ties are NOT
+    broken by input order: for a tie group of ``m`` rows with total loss ``k``
+    preceded by ``n0`` rows with cumulative loss ``e0``, the expected prefix
+    risk at the ``j``-th position inside the group (j = 1..m) is
+    ``(e0 + j * (k / m)) / (n0 + j)``.  AURC is the average expected prefix
+    risk.  The result is deterministic and invariant to row permutations for
+    all-tied, partially-tied and untied scores.
     """
     loss = np.asarray(losses, dtype=float)
     score = np.asarray(scores, dtype=float)
     ok = np.isfinite(loss) & np.isfinite(score)
     loss, score = loss[ok], score[ok]
-    if len(loss) == 0:
+    n = len(loss)
+    if n == 0:
         return float("nan")
-    order = np.argsort(-score, kind="stable")
+    # Primary: score descending.  Secondary: loss ascending makes the loss sum
+    # inside a tie group deterministic under any input permutation.
+    order = np.lexsort((loss, -score))
+    s = score[order]
     ordered_loss = loss[order]
-    risk = np.cumsum(ordered_loss) / np.arange(1, len(loss) + 1)
-    return float(np.mean(risk))
+    new_group = np.empty(n, dtype=bool)
+    new_group[0] = True
+    new_group[1:] = s[1:] != s[:-1]
+    group_id = np.cumsum(new_group) - 1
+    group_sizes = np.bincount(group_id).astype(float)
+    group_loss = np.bincount(group_id, weights=ordered_loss)
+    group_starts = np.cumsum(group_sizes) - group_sizes          # n0 for each row's group
+    group_loss_before = np.cumsum(group_loss) - group_loss       # e0 for each row's group
+    j = np.arange(1, n + 1, dtype=float) - group_starts[group_id]
+    n0 = group_starts[group_id]
+    m = group_sizes[group_id]
+    k = group_loss[group_id]
+    expected_prefix_risk = (group_loss_before[group_id] + j * (k / m)) / (n0 + j)
+    return float(np.mean(expected_prefix_risk))
 
 
 def oracle_aurc(losses) -> float:
@@ -508,21 +686,71 @@ def block_bootstrap_g3(scored: pd.DataFrame, cluster_map: pd.Series,
 # ---------------------------------------------------------------------------
 # Baselines and gates
 # ---------------------------------------------------------------------------
+def _resolve_actions(frame: pd.DataFrame, threshold: float) -> dict:
+    """Authoritative comparison_action resolution for G2/G4.
+
+    When the scorer's ``comparison_action`` column is present and non-blank it
+    is used verbatim (ABSTAIN vs DIRECT; PRESENCE_ONLY is neither and is
+    excluded from both risk groups).  Only absent/blank action entries fall
+    back to ``q_direct < --abstain-threshold`` and every fallback is counted
+    and logged through ``action_source`` / ``abstain_threshold_fallback``.
+    """
+    n = len(frame)
+    q = (_numeric(frame["q_direct"]).to_numpy(dtype=float)
+         if "q_direct" in frame.columns else np.full(n, np.nan))
+    fallback_abstain = ~(q >= threshold)
+    fallback = pd.Series(np.where(fallback_abstain, "ABSTAIN", "DIRECT"),
+                         index=frame.index, dtype=object)
+    if "comparison_action" in frame.columns:
+        raw = _normalise_action_series(frame["comparison_action"])
+        present = raw.ne("")
+        if present.any():
+            action = raw.where(present, fallback)
+            n_fallback = int((~present).sum())
+            source = ("comparison_action" if n_fallback == 0
+                      else "comparison_action_with_partial_threshold_fallback")
+        else:
+            action = fallback.copy()
+            n_fallback = int(n)
+            source = "abstain_threshold_fallback"
+    else:
+        action = fallback.copy()
+        n_fallback = int(n)
+        source = "abstain_threshold_fallback"
+    abstain = action.eq("ABSTAIN")
+    direct = action.eq("DIRECT")
+    other = ~(abstain | direct)
+    return {
+        "action": action, "abstain": abstain, "direct": direct, "other": other,
+        "action_source": source,
+        "abstain_threshold_fallback": bool(source != "comparison_action"),
+        "n_threshold_fallback_rows": n_fallback,
+        "n_direct": int(direct.sum()), "n_abstain": int(abstain.sum()),
+        "n_other_action": int(other.sum()), "threshold": float(threshold),
+    }
+
+
 def _risk_at_threshold(frame: pd.DataFrame, threshold: float) -> dict:
-    abstain = frame["q_direct"].lt(threshold)
-    direct = ~abstain
-    a = frame.loc[abstain, "loss_cat_2x"]
-    d = frame.loc[direct, "loss_cat_2x"]
-    risk_a = float(a.mean()) if len(a) else float("nan")
-    risk_d = float(d.mean()) if len(d) else float("nan")
+    resolved = _resolve_actions(frame, threshold)
+    abstain = resolved["abstain"].to_numpy(dtype=bool)
+    direct = resolved["direct"].to_numpy(dtype=bool)
+    loss = _numeric(frame["loss_cat_2x"]).to_numpy(dtype=float) if len(frame) else np.array([])
+    risk_a = float(np.mean(loss[abstain])) if abstain.any() else float("nan")
+    risk_d = float(np.mean(loss[direct])) if direct.any() else float("nan")
     diff = risk_a - risk_d if _finite(risk_a) and _finite(risk_d) else float("nan")
     ratio = (risk_a / risk_d) if _finite(risk_a) and _finite(risk_d) and risk_d > 0 else (
         float("inf") if _finite(risk_a) and risk_d == 0 and risk_a > 0 else float("nan"))
-    all_risk = float(frame["loss_cat_2x"].mean()) if len(frame) else float("nan")
+    finite_loss = loss[np.isfinite(loss)]
+    all_risk = float(np.mean(finite_loss)) if len(finite_loss) else float("nan")
     return {"risk_abstain": risk_a, "risk_direct": risk_d, "risk_diff": diff,
             "risk_ratio": ratio, "risk_all_100pct": all_risk,
-            "n_abstain": int(len(a)), "n_direct": int(len(d)),
-            "n_total": int(len(frame))}
+            "n_abstain": int(abstain.sum()), "n_direct": int(direct.sum()),
+            "n_other_action": int(resolved["other"].sum()),
+            "n_total": int(len(frame)),
+            "action_source": resolved["action_source"],
+            "abstain_threshold_fallback": resolved["abstain_threshold_fallback"],
+            "n_threshold_fallback_rows": resolved["n_threshold_fallback_rows"],
+            "threshold": float(threshold)}
 
 
 def _bootstrap_risk_g2(frame: pd.DataFrame, cluster_map: pd.Series,
@@ -530,17 +758,25 @@ def _bootstrap_risk_g2(frame: pd.DataFrame, cluster_map: pd.Series,
     """Gene-block bootstrap for pooled risk difference and ratio."""
     data = frame.copy()
     data["_cluster"] = data["gene_id"].astype(str).map(cluster_map)
-    data = data[data["_cluster"].notna()]
+    data = data[data["_cluster"].notna()].copy()
+    if data.empty:
+        point = _risk_at_threshold(data, threshold)
+        point["ci95_risk_diff"] = [float("nan"), float("nan")]
+        point["ci95_risk_ratio"] = [float("nan"), float("nan")]
+        point["bootstrap_B"] = int(B)
+        return point
     clusters = sorted(data["_cluster"].astype(str).unique())
     idx = {c: i for i, c in enumerate(clusters)}
     ci = data["_cluster"].astype(str).map(idx).to_numpy(dtype=int)
-    abstain = data["q_direct"].lt(threshold).to_numpy(dtype=bool)
-    loss = data["loss_cat_2x"].to_numpy(dtype=float)
+    resolved = _resolve_actions(data, threshold)
+    abstain = resolved["abstain"].to_numpy(dtype=bool)
+    direct = resolved["direct"].to_numpy(dtype=bool)
+    loss = _numeric(data["loss_cat_2x"]).to_numpy(dtype=float)
     nc = len(clusters)
     n_abs = np.bincount(ci, weights=abstain.astype(float), minlength=nc)
-    n_dir = np.bincount(ci, weights=(~abstain).astype(float), minlength=nc)
+    n_dir = np.bincount(ci, weights=direct.astype(float), minlength=nc)
     l_abs = np.bincount(ci, weights=loss * abstain, minlength=nc)
-    l_dir = np.bincount(ci, weights=loss * (~abstain), minlength=nc)
+    l_dir = np.bincount(ci, weights=loss * direct, minlength=nc)
     point = _risk_at_threshold(data, threshold)
     rng = np.random.default_rng(int(seed))
     diffs, ratios = [], []
@@ -575,9 +811,10 @@ def evaluate_g2(frame: pd.DataFrame, cluster_map: pd.Series,
     overall["status"] = "PASS" if passed else "FAIL"
     strata = {}
     if "mismatch_stratum" in scorable.columns:
-        for stratum in sorted(str(x) for x in scorable["mismatch_stratum"].dropna().unique()
+        stratum_text = _clean_text(scorable["mismatch_stratum"])
+        for stratum in sorted(str(x) for x in stratum_text.unique()
                               if str(x).upper() not in {"", "NONE", "NAN"}):
-            sub = scorable[scorable["mismatch_stratum"].astype(str) == stratum]
+            sub = scorable[stratum_text.eq(stratum)]
             if sub.empty:
                 continue
             sres = _bootstrap_risk_g2(sub, cluster_map, threshold, B, seed)
@@ -614,9 +851,10 @@ def evaluate_g3(scored: pd.DataFrame, genes: pd.DataFrame, cluster_map: pd.Serie
             }
     strata = {}
     if "mismatch_stratum" in scored.columns:
-        for stratum in sorted(str(x) for x in scored["mismatch_stratum"].dropna().unique()
+        stratum_text = _clean_text(scored["mismatch_stratum"])
+        for stratum in sorted(str(x) for x in stratum_text.unique()
                               if str(x).upper() not in {"", "NONE", "NAN"}):
-            sub = scored[scored["mismatch_stratum"].astype(str) == stratum]
+            sub = scored[stratum_text.eq(stratum)]
             if sub.empty:
                 continue
             sr = block_bootstrap_g3(sub, cluster_map, B, seed)
@@ -659,15 +897,21 @@ def evaluate_g3(scored: pd.DataFrame, genes: pd.DataFrame, cluster_map: pd.Serie
 
 def evaluate_g4(scored: pd.DataFrame, threshold: float = ABSTAIN_THRESHOLD) -> dict:
     frame = scored[scored["in_U_ref_expr"] & scored["q_direct"].notna()].copy()
-    direct = frame["q_direct"].ge(threshold)
-    abstain = ~direct
-    risk_direct = float(frame.loc[direct, "loss_cat_2x"].mean()) if direct.any() else float("nan")
-    risk_all = float(frame["loss_cat_2x"].mean()) if len(frame) else float("nan")
-    false_abstain = (float(frame.loc[abstain, "loss_abs"].lt(0.585).mean())
+    resolved = _resolve_actions(frame, threshold)
+    direct = resolved["direct"].to_numpy(dtype=bool)
+    abstain = resolved["abstain"].to_numpy(dtype=bool)
+    loss_cat = _numeric(frame["loss_cat_2x"]).to_numpy(dtype=float) if len(frame) else np.array([])
+    loss_abs = _numeric(frame["loss_abs"]).to_numpy(dtype=float) if len(frame) else np.array([])
+    risk_direct = float(np.mean(loss_cat[direct])) if direct.any() else float("nan")
+    finite_loss = loss_cat[np.isfinite(loss_cat)]
+    risk_all = float(np.mean(finite_loss)) if len(finite_loss) else float("nan")
+    false_abstain = (float(np.mean(loss_abs[abstain] < 0.585))
                      if abstain.any() else float("nan"))
     rrr = ((risk_all - risk_direct) / risk_all
            if _finite(risk_all) and risk_all > 0 and _finite(risk_direct) else float("nan"))
-    true_deg = frame["is_true_deg"].astype(bool) if "is_true_deg" in frame.columns else None
+    true_deg = None
+    if "is_true_deg" in frame.columns:
+        true_deg = frame["is_true_deg"].map(_truthy).to_numpy(dtype=bool)
     retention = None
     if true_deg is not None and true_deg.any():
         retention = float(direct[true_deg].mean())
@@ -679,6 +923,12 @@ def evaluate_g4(scored: pd.DataFrame, threshold: float = ABSTAIN_THRESHOLD) -> d
         "true_deg_retention": retention,
         "relative_risk_reduction": rrr,
         "risk_direct": risk_direct, "risk_all_100pct": risk_all,
+        "n_direct": int(direct.sum()), "n_abstain": int(abstain.sum()),
+        "n_other_action": int(resolved["other"].sum()),
+        "n_true_deg": int(true_deg.sum()) if true_deg is not None else 0,
+        "action_source": resolved["action_source"],
+        "abstain_threshold_fallback": resolved["abstain_threshold_fallback"],
+        "n_threshold_fallback_rows": resolved["n_threshold_fallback_rows"],
         "threshold": float(threshold),
         "pass": passed, "status": "PASS" if passed else "FAIL",
     }
@@ -745,46 +995,101 @@ def evaluate_g5_unavailable() -> dict:
 # ---------------------------------------------------------------------------
 # GROUP_ONLY: pre-fixed orthogroup-sum target, kept away from q_direct
 # ---------------------------------------------------------------------------
-def evaluate_group_only(truth: pd.DataFrame, arms: pd.DataFrame,
-                        arm_name: str | None = None,
-                        threshold: float = ABSTAIN_THRESHOLD) -> dict:
-    """Evaluate a group-sum target separately from individual-gene q_direct.
+def _group_scope_mask(df: pd.DataFrame) -> pd.Series:
+    mask = pd.Series([False] * len(df), index=df.index)
+    if "prediction_scope" in df.columns:
+        mask = mask | _normalise_scope_series(df["prediction_scope"]).eq("GROUP_ONLY")
+    if "comparison_action" in df.columns:
+        mask = mask | _normalise_action_series(df["comparison_action"]).eq("GROUP_ONLY")
+    return mask
 
-    Rows marked ``prediction_scope == GROUP_ONLY`` (or, when that column is
-    absent, an explicitly named group-only arm such as Terminus) are summed to
-    ``orthogroup_id`` per sample.  A q_group column, if supplied, is scored
-    only on this orthogroup-sum error; it is never included in q_direct.
+
+def _normalise_group_value_mode(value) -> str:
+    text = str(value if value is not None else "auto").strip().lower().replace("-", "_")
+    if text in {"", "auto"}:
+        return "auto"
+    if text in {"member_sum", "member_count", "member_counts", "counts", "sum"}:
+        return "member_sum"
+    if text in {"family_total", "preaggregated", "pre_aggregated", "total", "family"}:
+        return "family_total"
+    raise ValueError(f"unknown group_value_mode {value!r}; use auto, member_sum or family_total")
+
+
+def _aggregate_group_predictions(chosen: pd.DataFrame,
+                                 group_value_mode: str = "auto") -> pd.DataFrame:
+    """Aggregate one arm's GROUP_ONLY rows to family totals with explicit semantics.
+
+    * ``member_sum``: rows are member-gene counts (gene_id != orthogroup_id);
+      their NumReads are summed per (sample, orthogroup).
+    * ``family_total``: rows are pre-aggregated family totals (gene_id ==
+      orthogroup_id); identical repeated values are deduplicated, and
+      conflicting totals fail fast.
+    * ``auto`` picks per group: family_total when every row has
+      gene_id == orthogroup_id, otherwise member_sum.  An explicit per-row
+      ``group_value_mode`` column overrides auto when present.
     """
-    truth = _prepare_truth(truth)
-    arm = arms.copy()
-    scope_col = "prediction_scope" if "prediction_scope" in arm.columns else None
-    if arm_name is not None:
-        chosen = arm[arm["arm"].astype(str) == str(arm_name)].copy()
-        if scope_col is not None and chosen["prediction_scope"].astype(str).str.upper().eq("GROUP_ONLY").any():
-            chosen = chosen[chosen["prediction_scope"].astype(str).str.upper().eq("GROUP_ONLY")]
-    elif scope_col is not None:
-        chosen = arm[arm["prediction_scope"].fillna("").astype(str).str.upper().eq("GROUP_ONLY")].copy()
-        if chosen.empty:
-            return {"status": "NOT_EVALUABLE", "pass": None,
-                    "reason": "no prediction_scope=GROUP_ONLY rows supplied"}
-    else:
-        return {"status": "NOT_EVALUABLE", "pass": None,
-                "reason": "no prediction_scope=GROUP_ONLY rows or --group-only-arm supplied"}
+    mode = _normalise_group_value_mode(group_value_mode)
+    records = []
+    for (sid, og), grp in chosen.groupby(["sample_id", "orthogroup_id"], sort=True):
+        row_mode = mode
+        if "group_value_mode" in grp.columns:
+            col_modes = [_normalise_group_value_mode(x)
+                         for x in _clean_text(grp["group_value_mode"]) if _normalise_group_value_mode(x) != "auto"]
+            distinct = sorted(set(col_modes))
+            if len(distinct) > 1:
+                raise ValueError(f"conflicting group_value_mode values for {sid}/{og}: {distinct}")
+            if distinct and row_mode == "auto":
+                row_mode = distinct[0]
+            elif distinct and distinct[0] != row_mode:
+                raise ValueError(f"group_value_mode argument {row_mode!r} conflicts with column value {distinct[0]!r}")
+        if row_mode == "auto":
+            gids = (_clean_text(grp["gene_id"]) if "gene_id" in grp.columns
+                    else pd.Series([""] * len(grp), index=grp.index))
+            row_mode = "member_sum" if gids.ne(str(og)).any() else "family_total"
+        vals = _numeric(grp["NumReads"])
+        if row_mode == "member_sum":
+            value = float(vals.fillna(0.0).sum())
+        else:
+            finite = vals.dropna()
+            if len(finite) == 0:
+                value = float("nan")
+            else:
+                if finite.nunique() > 1:
+                    raise ValueError(
+                        f"conflicting pre-aggregated family totals for sample {sid!r}, orthogroup {og!r}")
+                value = float(finite.iloc[0])
+        q_group_value = float("nan")
+        if "q_group" in grp.columns:
+            qv = _numeric(grp["q_group"]).dropna()
+            if len(qv):
+                q_group_value = float(qv.mean())
+        records.append({"sample_id": sid, "orthogroup_id": og, "NumReads": value,
+                        "q_group": q_group_value, "group_value_mode": row_mode,
+                        "n_group_rows": int(len(grp))})
+    return pd.DataFrame(records, columns=["sample_id", "orthogroup_id", "NumReads",
+                                          "q_group", "group_value_mode", "n_group_rows"])
+
+
+def _evaluate_group_only_arm(truth: pd.DataFrame, chosen: pd.DataFrame,
+                             arm_label: str, group_value_mode: str = "auto") -> dict:
     if chosen.empty:
-        return {"status": "NOT_EVALUABLE", "pass": None,
-                "reason": f"arm {arm_name!r} has no GROUP_ONLY rows"}
-    chosen["sample_id"] = chosen["sample_id"].astype(str)
-    chosen["orthogroup_id"] = chosen["orthogroup_id"].astype(str)
-    # Collapse repeated per-gene copies of one orthogroup prediction.  A real
-    # group-level arm has one value per sample/orthogroup; mean is harmless for
-    # identical repeated copies and avoids double-counting.
-    agg_kwargs = {"NumReads": ("NumReads", lambda x: float(_numeric(x).mean()))}
-    if "q_group" in chosen.columns:
-        agg_kwargs["q_group"] = ("q_group", lambda x: float(_numeric(x).mean()))
-    gpred = chosen.groupby(["sample_id", "orthogroup_id"], sort=False).agg(**agg_kwargs).reset_index()
-    if "q_group" not in gpred.columns:
-        gpred["q_group"] = np.nan
-    gtruth = truth.groupby(["sample_id", "orthogroup_id"], sort=False).agg(
+        return {"status": "NOT_EVALUABLE", "pass": None, "arm": arm_label,
+                "reason": f"arm {arm_label!r} has no GROUP_ONLY rows"}
+    chosen = chosen.copy()
+    chosen["sample_id"] = _clean_text(chosen["sample_id"])
+    chosen["gene_id"] = _clean_text(chosen["gene_id"])
+    if "orthogroup_id" in chosen.columns:
+        chosen["orthogroup_id"] = _clean_text(chosen["orthogroup_id"])
+    else:
+        mapping = truth.drop_duplicates("gene_id").set_index("gene_id")["orthogroup_id"]
+        chosen["orthogroup_id"] = chosen["gene_id"].map(mapping).fillna(chosen["gene_id"])
+    blank = chosen["orthogroup_id"].eq("")
+    chosen.loc[blank, "orthogroup_id"] = chosen.loc[blank, "gene_id"]
+    if "NumReads" not in chosen.columns:
+        raise ValueError("GROUP_ONLY arms table needs a NumReads column")
+    chosen["NumReads"] = _numeric(chosen["NumReads"])
+    gpred = _aggregate_group_predictions(chosen, group_value_mode)
+    gtruth = truth.groupby(["sample_id", "orthogroup_id"], sort=True).agg(
         E_count=("E_count", "sum"),
         n_genes=("gene_id", "nunique"),
         any_gene_in_U=("E_count", lambda x: bool((_numeric(x) >= PRIMARY_UNIVERSE_MIN).any())),
@@ -792,19 +1097,27 @@ def evaluate_group_only(truth: pd.DataFrame, arms: pd.DataFrame,
     gtruth = gtruth[gtruth["any_gene_in_U"]].drop(columns="any_gene_in_U")
     df = gtruth.merge(gpred, on=["sample_id", "orthogroup_id"], how="left")
     df["NumReads"] = _numeric(df["NumReads"]).fillna(0.0)
-    sum_true = df.groupby("sample_id")["E_count"].sum()
-    sum_hat = df.groupby("sample_id")["NumReads"].sum()
-    df["cgCPM_true"] = 1e6 * df["E_count"] / df["sample_id"].map(sum_true)
-    df["cgCPM_hat"] = 1e6 * df["NumReads"] / df["sample_id"].map(sum_hat)
+    if "q_group" not in df.columns:
+        df["q_group"] = np.nan
+    sum_true = df.groupby("sample_id")["E_count"].transform("sum")
+    sum_hat = df.groupby("sample_id")["NumReads"].transform("sum")
+    df["cgCPM_true"] = 1e6 * df["E_count"] / sum_true
+    with np.errstate(divide="ignore", invalid="ignore"):
+        hat = 1e6 * df["NumReads"] / sum_hat
+    zero_lib = sum_hat.le(0.0) & df["E_count"].notna()
+    df["cgCPM_hat"] = hat.where(~zero_lib, 0.0)
     df["delta"] = np.log2(df["cgCPM_hat"] + 1.0) - np.log2(df["cgCPM_true"] + 1.0)
     df["loss_cat_2x"] = df["delta"].abs().ge(LOSS_THRESHOLD).astype(float)
     df["loss_abs"] = df["delta"].abs()
+    if zero_lib.any():
+        df.loc[zero_lib, "loss_cat_2x"] = 1.0
+        df.loc[zero_lib, "loss_abs"] = df.loc[zero_lib, "delta"].abs().clip(lower=2.0)
     per_sample = []
     for sample, g in df.groupby("sample_id", sort=True):
         loss = g["loss_cat_2x"].to_numpy(dtype=float)
         row = {"sample_id": sample, "n_groups": int(len(g)),
-               "pct_gt_2x": float(loss.mean()),
-               "median_abs_log2fc": float(g["loss_abs"].median())}
+               "pct_gt_2x": float(np.mean(loss)) if len(loss) else float("nan"),
+               "median_abs_log2fc": float(g["loss_abs"].median()) if len(g) else float("nan")}
         if "q_group" in g.columns and g["q_group"].notna().any():
             ok = g["q_group"].notna().to_numpy()
             q = g["q_group"].to_numpy(dtype=float)[ok]
@@ -814,19 +1127,138 @@ def evaluate_group_only(truth: pd.DataFrame, arms: pd.DataFrame,
             row.update({"aurc_q_group": aq, "eaurc_q_group": aq - orc,
                         "n_scored_q_group": int(ok.sum())})
         per_sample.append(row)
+    mode_counts = {str(k): int(v) for k, v in gpred["group_value_mode"].value_counts().items()}
     return {
-        "status": "EVALUATED", "pass": None,
+        "status": "EVALUATED", "pass": None, "arm": arm_label,
+        "group_value_mode": group_value_mode, "mode_counts": mode_counts,
         "note": "Separate GROUP_ONLY / orthogroup-sum target; never merged into q_direct.",
-        "n_groups": int(df.groupby(["sample_id", "orthogroup_id"]).ngroups),
+        "n_groups": int(len(df)),
         "pct_gt_2x": float(df["loss_cat_2x"].mean()) if len(df) else float("nan"),
         "median_abs_log2fc": float(df["loss_abs"].median()) if len(df) else float("nan"),
         "per_sample": per_sample,
     }
 
 
+def evaluate_group_only(truth: pd.DataFrame, arms: pd.DataFrame,
+                        arm_name: str | None = None,
+                        threshold: float = ABSTAIN_THRESHOLD,
+                        group_value_mode: str = "auto") -> dict:
+    """Evaluate GROUP_ONLY orthogroup-sum targets separately, strictly per arm.
+
+    Each arm is aggregated in isolation (never pooled across arms).  ``auto``
+    sums member-gene rows (gene_id != orthogroup_id) and deduplicates
+    pre-aggregated family-total rows (gene_id == orthogroup_id); explicit
+    ``member_sum`` / ``family_total`` or a per-row ``group_value_mode`` column
+    overrides auto.  Perfect predictions yield 0.0 error; adding a second arm
+    never perturbs an existing arm's metrics.
+    """
+    truth = _prepare_truth(truth)
+    arm = arms.copy()
+    if "arm" not in arm.columns:
+        raise ValueError("arms table lacks an 'arm' column")
+    for col in ("sample_id", "gene_id"):
+        if col not in arm.columns:
+            raise ValueError(f"arms table lacks required column {col!r}")
+    arm["arm"] = _clean_text(arm["arm"])
+    arm["sample_id"] = _clean_text(arm["sample_id"])
+    arm["gene_id"] = _clean_text(arm["gene_id"])
+    if "orthogroup_id" in arm.columns:
+        arm["orthogroup_id"] = _clean_text(arm["orthogroup_id"])
+    else:
+        mapping = truth.drop_duplicates("gene_id").set_index("gene_id")["orthogroup_id"]
+        arm["orthogroup_id"] = arm["gene_id"].map(mapping).fillna(arm["gene_id"])
+    has_group_col = ("prediction_scope" in arm.columns) or ("comparison_action" in arm.columns)
+    scope_group = _group_scope_mask(arm) if has_group_col else pd.Series(False, index=arm.index)
+    groups: dict[str, pd.DataFrame] = {}
+    if arm_name is not None:
+        sel = arm.loc[arm["arm"].eq(str(arm_name))].copy()
+        if sel.empty:
+            return {"status": "NOT_EVALUABLE", "pass": None, "arm": str(arm_name),
+                    "reason": f"arm {arm_name!r} is absent from the group-only arms table"}
+        if has_group_col:
+            sg = scope_group.loc[sel.index]
+            if sg.any():
+                sel = sel.loc[sg].copy()
+        groups[str(arm_name)] = sel
+    else:
+        if has_group_col:
+            sel = arm.loc[scope_group].copy()
+            if sel.empty:
+                return {"status": "NOT_EVALUABLE", "pass": None,
+                        "reason": "no GROUP_ONLY rows supplied (prediction_scope/comparison_action)"}
+        else:
+            sel = arm.copy()
+        for label, sub in sel.groupby("arm", sort=True):
+            groups[str(label)] = sub.copy()
+    if not groups:
+        return {"status": "NOT_EVALUABLE", "pass": None, "reason": "no GROUP_ONLY arms supplied"}
+    results = {label: _evaluate_group_only_arm(truth, sub, label, group_value_mode)
+               for label, sub in groups.items()}
+    if len(results) == 1:
+        return next(iter(results.values()))
+    return {"status": "EVALUATED", "pass": None, "arm": None,
+            "n_arms": int(len(results)), "arms": sorted(results),
+            "per_arm": results,
+            "note": "Separate GROUP_ONLY orthogroup-sum targets, evaluated per arm in isolation."}
+
+
 # ---------------------------------------------------------------------------
 # Arm-level descriptive metrics / structural absence views
 # ---------------------------------------------------------------------------
+def _finite_mask(series) -> pd.Series:
+    return pd.Series(np.isfinite(_numeric(series).to_numpy(dtype=float)), index=series.index)
+
+
+def _scored_mask(frame: pd.DataFrame) -> pd.Series:
+    """Primary individual-gene scored rows: U_ref_expr + finite q/B1/B2/B3."""
+    if "q_direct" not in frame.columns or "in_U_ref_expr" not in frame.columns:
+        return pd.Series([False] * len(frame), index=frame.index)
+    mask = frame["in_U_ref_expr"].astype(bool) & _finite_mask(frame["q_direct"])
+    for col in ("B1", "B2", "B3"):
+        if col not in frame.columns:
+            return pd.Series([False] * len(frame), index=frame.index)
+        mask = mask & _finite_mask(frame[col])
+    return mask
+
+
+def _arm_denominators(raw: pd.DataFrame) -> dict:
+    """Explicit per-arm row accounting (never silently drop rows)."""
+    n = len(raw)
+    group_only = _group_only_mask(raw)
+    expected_ind = ~group_only
+    in_u_flag = raw["in_U_ref_expr"].astype(bool) if "in_U_ref_expr" in raw.columns else pd.Series([False] * n, index=raw.index)
+    in_u = in_u_flag & expected_ind
+    q_ok = _finite_mask(raw["q_direct"]) if "q_direct" in raw.columns else pd.Series([False] * n, index=raw.index)
+    b3_ok = _finite_mask(raw["B3"]) if "B3" in raw.columns else pd.Series([False] * n, index=raw.index)
+    b1_ok = _finite_mask(raw["B1"]) if "B1" in raw.columns else pd.Series([False] * n, index=raw.index)
+    b2_ok = _finite_mask(raw["B2"]) if "B2" in raw.columns else pd.Series([False] * n, index=raw.index)
+    scored_mask = in_u & q_ok & b1_ok & b2_ok & b3_ok
+    n_scored = int(scored_mask.sum())
+    drop_q = int((in_u & ~q_ok).sum())
+    rem_q = in_u & q_ok
+    drop_infrv = int((rem_q & ~b3_ok).sum())
+    rem_infrv = rem_q & b3_ok
+    drop_other = int((rem_infrv & ~(b1_ok & b2_ok)).sum())
+    drop_non_u = int(((~in_u_flag) & expected_ind).sum())
+    n_group = int(group_only.sum())
+    accounted = n_scored + drop_q + drop_infrv + drop_other + drop_non_u + n_group
+    all_zero = (raw["all_zero_library"].astype(bool) & in_u_flag) if "all_zero_library" in raw.columns else pd.Series([False] * n, index=raw.index)
+    return {
+        "n_expected_rows": int(n),
+        "n_group_only_excluded_rows": n_group,
+        "n_in_U_ref_expr_rows": int(in_u.sum()),
+        "n_scored_rows": n_scored,
+        "n_dropped_missing_q": drop_q,
+        "n_dropped_missing_infrv": drop_infrv,
+        "n_dropped_missing_other_baseline": drop_other,
+        "n_dropped_not_in_U_ref_expr": drop_non_u,
+        "n_all_zero_library_rows": int(all_zero.sum()),
+        "n_all_zero_library_samples": int(raw.loc[all_zero, "sample_id"].nunique()) if len(raw) else 0,
+        "identity_ok": bool(accounted == n),
+        "definition": "n_expected_rows = n_group_only_excluded_rows + n_dropped_not_in_U_ref_expr + n_dropped_missing_q + n_dropped_missing_infrv + n_dropped_missing_other_baseline + n_scored_rows",
+    }
+
+
 def summarise_arms(truth: pd.DataFrame, arms: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for arm_name in sorted(arms["arm"].astype(str).unique()):
@@ -937,17 +1369,18 @@ def evaluate(truth: pd.DataFrame, arms: pd.DataFrame, target_arm: str = "Two-Pas
              zero_look_attested: bool = False,
              breakpoint_iou: float | None = None,
              pav_recall: float | None = None,
-             false_pav_rate: float | None = None) -> dict:
+             false_pav_rate: float | None = None,
+             group_value_mode: str = "auto") -> dict:
     truth = _prepare_truth(truth)
     genes = truth[["gene_id", "orthogroup_id", "chrom", "start", "homolog_link"]].drop_duplicates("gene_id")
     blocks = build_gene_blocks(genes, BLOCK_BP)
     bins = fixed_gene_bins(genes, BLOCK_BP)
-    target = prepare_arm_frame(truth, arms, target_arm, q_direct)
+    raw_on = _resolve_arm_frame(truth, arms, target_arm, q_direct)
+    target = _individual_frame(raw_on, target_arm)
+    acc_on = _arm_denominators(raw_on)
     # Primary scored frame requires q_direct and all four comparator scores
     # (B1/B2/B3) to be finite; otherwise that baseline is explicitly missing.
-    scored = target[target["in_U_ref_expr"] & target["q_direct"].notna()
-                    & target["B1"].notna() & target["B2"].notna()
-                    & target["B3"].notna()].copy()
+    scored = target.loc[_scored_mask(target)].copy()
     g2 = evaluate_g2(target, blocks, threshold, B, seed)
     g3 = evaluate_g3(scored, genes, blocks, bins, B, seed)
     g4 = evaluate_g4(scored, threshold)
@@ -974,16 +1407,51 @@ def evaluate(truth: pd.DataFrame, arms: pd.DataFrame, target_arm: str = "Two-Pas
                 ab = aurc(loss, scored[b].to_numpy(dtype=float))
             pooled[b] = aq - ab
     m5_off = None
+    acc_off = None
     if m5_off_arms is not None:
-        off = prepare_arm_frame(truth, m5_off_arms, target_arm, q_direct)
-        off_scored = off[off["in_U_ref_expr"] & off["q_direct"].notna()
-                         & off["B1"].notna() & off["B2"].notna() & off["B3"].notna()].copy()
+        # M5-OFF is a paired separate arm table: its own q_direct/action/scope
+        # columns are authoritative and external ON-run --q-direct scores are
+        # NEVER injected into or allowed to overwrite M5-OFF.
+        raw_off = _resolve_arm_frame(truth, m5_off_arms, target_arm, None)
+        off = _individual_frame(raw_off, target_arm)
+        acc_off = _arm_denominators(raw_off)
+        off_scored = off.loc[_scored_mask(off)].copy()
         m5_off = {"g3": evaluate_g3(off_scored, genes, blocks, bins, B, seed),
-                  "g2": evaluate_g2(off, blocks, threshold, B, seed)}
+                  "g2": evaluate_g2(off, blocks, threshold, B, seed),
+                  "g4": evaluate_g4(off_scored, threshold),
+                  "denominators": acc_off,
+                  "n_scored_individual_gene_rows": int(len(off_scored)),
+                  "score_source": "m5_off_arms_own_columns",
+                  "external_q_direct_applied": False}
+    go_source = group_only_arms if group_only_arms is not None else arms
+    go_arm = group_only_arm
+    if go_arm is None and "arm" in go_source.columns:
+        has_scope_cols = ("prediction_scope" in go_source.columns) or (
+            "comparison_action" in go_source.columns)
+        if has_scope_cols:
+            cand_mask = _group_scope_mask(go_source)
+            cand_arms = sorted(set(_clean_text(go_source.loc[cand_mask, "arm"])))
+            if target_arm in cand_arms:
+                go_arm = target_arm
+            elif cand_arms:
+                go_arm = cand_arms[0]
     group_only = evaluate_group_only(
-        truth, group_only_arms if group_only_arms is not None else arms,
-        arm_name=group_only_arm, threshold=threshold)
+        truth, go_source, arm_name=go_arm, threshold=threshold,
+        group_value_mode=group_value_mode)
     arm_metrics = summarise_arms(truth, arms)
+    arm_denominators = {str(target_arm): acc_on}
+    for arm_name in sorted(set(_clean_text(arms["arm"]))):
+        if arm_name == str(target_arm):
+            continue
+        try:
+            # Other arms are audited only on their own columns; external
+            # --q-direct is scoped exclusively to the primary target arm.
+            other_raw = _resolve_arm_frame(truth, arms, arm_name, None)
+            arm_denominators[arm_name] = _arm_denominators(other_raw)
+        except Exception as exc:  # noqa: BLE001
+            arm_denominators[arm_name] = {"error": str(exc)}
+    if m5_off_arms is not None and acc_off is not None:
+        arm_denominators[f"{target_arm}::M5-OFF"] = acc_off
     gates = {"G1": g1, "G2": g2, "G3": g3, "G4": g4, "G5": g5, "G6": g6}
     result = {
         "protocol": "BENCHMARK_PROTOCOL v1.3-final §6–§8",
@@ -996,6 +1464,18 @@ def evaluate(truth: pd.DataFrame, arms: pd.DataFrame, target_arm: str = "Two-Pas
         "primary_scale": "log2(cgCPM + 1) with exact cgCPM_true and cgCPM_hat over U_ref_expr",
         "q_direct_contract": "individual-gene error; OG sums are never substituted for individual-gene q_direct",
         "group_only": "Not merged into q_direct; GROUP_ONLY predictions are evaluated separately when supplied.",
+        "group_only_arm_evaluated": go_arm,
+        "action_contract": {
+            "g2_action_source": g2["overall"].get("action_source"),
+            "g2_abstain_threshold_fallback": g2["overall"].get("abstain_threshold_fallback"),
+            "g4_action_source": g4.get("action_source"),
+            "g4_abstain_threshold_fallback": g4.get("abstain_threshold_fallback"),
+            "group_only_excluded_from_individual_gates": True,
+            "external_q_direct_applied_to_target_arm_only": q_direct is not None,
+            "m5_off_external_q_direct_applied": False,
+        },
+        "denominators": {"primary": acc_on, "m5_off": acc_off,
+                         "arms": arm_denominators},
         "gates": gates,
         "g3_secondary_pooled": {"pooled_delta_eaurc": pooled,
                                 "median_of_per_sample_delta_eaurc": point_pool,
@@ -1003,7 +1483,7 @@ def evaluate(truth: pd.DataFrame, arms: pd.DataFrame, target_arm: str = "Two-Pas
         "per_sample": per_sample.to_dict("records"),
         "block_sizes": g3["block_size_distribution"],
         "m5_off": m5_off,
-        "m5_on_off": {"on": {"g3": g3, "g2": g2}, "off": m5_off},
+        "m5_on_off": {"on": {"g3": g3, "g2": g2, "g4": g4}, "off": m5_off},
         "group_only": group_only,
         "arm_metrics": arm_metrics.to_dict("records"),
     }
@@ -1019,6 +1499,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--m5-off-arms", type=Path, default=None)
     ap.add_argument("--group-only-arms", type=Path, default=None)
     ap.add_argument("--group-only-arm", default=None)
+    ap.add_argument("--group-value-mode", default="auto",
+                    choices=["auto", "member_sum", "family_total"],
+                    help="GROUP_ONLY NumReads semantics: auto/member_sum/family_total")
     ap.add_argument("--out-dir", required=True, type=Path)
     ap.add_argument("--target-arm", default="Two-Pass-b")
     ap.add_argument("--expected-arms", default=None,
@@ -1046,27 +1529,36 @@ def main(argv: list[str] | None = None) -> int:
     if args.bootstrap_B < 1:
         print("ERROR: --bootstrap-B must be positive")
         return 2
-    result = evaluate(truth, arms, target_arm=args.target_arm, q_direct=q,
-                      m5_off_arms=m5_off, expected_arms=expected,
-                      group_only_arms=group_only, group_only_arm=args.group_only_arm,
-                      B=args.bootstrap_B, seed=args.seed,
-                      threshold=args.abstain_threshold,
-                      zero_look_attested=args.zero_look_attested,
-                      breakpoint_iou=args.breakpoint_iou, pav_recall=args.pav_recall,
-                      false_pav_rate=args.false_pav_rate)
+    try:
+        result = evaluate(truth, arms, target_arm=args.target_arm, q_direct=q,
+                          m5_off_arms=m5_off, expected_arms=expected,
+                          group_only_arms=group_only, group_only_arm=args.group_only_arm,
+                          B=args.bootstrap_B, seed=args.seed,
+                          threshold=args.abstain_threshold,
+                          zero_look_attested=args.zero_look_attested,
+                          breakpoint_iou=args.breakpoint_iou, pav_recall=args.pav_recall,
+                          false_pav_rate=args.false_pav_rate,
+                          group_value_mode=args.group_value_mode)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     gates = result.pop("gates")
+    metadata_keys = ("protocol", "target_arm", "expected_arms", "observed_arms",
+                     "n_truth_rows", "n_target_rows", "n_scored_individual_gene_rows",
+                     "n_scored_samples", "primary_universe", "primary_scale",
+                     "q_direct_contract", "g3_secondary_pooled", "block_sizes",
+                     "denominators", "action_contract", "group_only_arm_evaluated")
     # Machine-readable gate + tidy summary outputs required by T25a.
     (out / "benchmark_gates.json").write_text(
         json.dumps(_json_safe({"gates": gates, "m5_off": result.get("m5_off"),
                                "m5_on_off": result.get("m5_on_off"),
                                "group_only": result.get("group_only"),
-                               "metadata": {k: result[k] for k in
-                                            ("protocol", "target_arm", "expected_arms",
-                                             "observed_arms", "n_truth_rows", "n_scored_individual_gene_rows",
-                                             "primary_universe", "primary_scale", "q_direct_contract",
-                                             "g3_secondary_pooled", "block_sizes")}}),
+                               "denominators": result.get("denominators"),
+                               "action_contract": result.get("action_contract"),
+                               "metadata": {k: result[k] for k in metadata_keys
+                                            if k in result}}),
                    ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     summary = pd.DataFrame(_gate_rows(gates["G1"], gates["G2"], gates["G3"],
                                       gates["G4"], gates["G5"], gates["G6"]))
@@ -1102,7 +1594,9 @@ def main(argv: list[str] | None = None) -> int:
                                ("protocol", "target_arm", "expected_arms", "observed_arms",
                                 "n_truth_rows", "n_target_rows", "n_scored_individual_gene_rows",
                                 "n_scored_samples", "primary_universe", "primary_scale",
-                                "q_direct_contract", "g3_secondary_pooled")}),
+                                "q_direct_contract", "g3_secondary_pooled", "denominators",
+                                "action_contract", "group_only_arm_evaluated")
+                               if k in result}),
                    ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out / "group_only_metrics.json").write_text(
         json.dumps(_json_safe(result.get("group_only")), ensure_ascii=False, indent=2) + "\n",

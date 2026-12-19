@@ -106,8 +106,15 @@ REASON_ORDER = (
     "INSUFFICIENT_COVERAGE",
     "GENOTYPE_UNCERTAIN",
     "TRANSCRIPT_STRUCTURE_DIFFERENCE",
+    "HIGH_INFERENTIAL_UNCERTAINTY",
 )
 VALID_GENOTYPE_STATES = {"AA", "AB", "BB", "A-", "-B", "--"}
+FORBIDDEN_TRUTH_COLUMNS = frozenset({
+    "e_count", "loss", "loss_cat_2x", "error", "abs_log2fc",
+    "is_true_deg", "mismatch_stratum", "stratum",
+    "loss_cat_4x", "loss_cat_1_5x", "loss_abs", "loss_sq", "is_true_zero",
+})
+PROBABILITY_TOLERANCE = 1.0005
 
 FULL_COLUMNS = (
     "sample_id", "gene_id", "orthogroup_id", "homology_class",
@@ -121,7 +128,7 @@ DIAGNOSTIC_COLUMNS = (
     "annotation_asymmetry_log2", "paralog_competition_risk",
     "genotype_confidence_value", "component_inference", "component_coverage",
     "component_annotation", "component_paralog", "component_divergence",
-    "component_genotype",
+    "component_genotype", "coverage_status",
 )
 
 
@@ -200,6 +207,10 @@ def validate_config(config: dict) -> dict:
     missing_thresholds = [key for key in required_thresholds if key not in cfg["thresholds"]]
     if missing_thresholds:
         raise ScorerError(f"config thresholds missing: {missing_thresholds}")
+    if cfg["thresholds"].get("extreme_infrv_threshold", None) is None:
+        raise ScorerError("config thresholds missing: extreme_infrv_threshold")
+    if float(cfg["thresholds"]["extreme_infrv_threshold"]) <= 0:
+        raise ScorerError("threshold extreme_infrv_threshold must be > 0")
     return cfg
 
 
@@ -250,23 +261,78 @@ def _truthy(values) -> pd.Series:
         def one(x):
             if isinstance(x, (bool, np.bool_)):
                 return bool(x)
+            if x is None:
+                return False
             try:
-                number = float(x)
+                if pd.isna(x):
+                    return False
+            except (TypeError, ValueError):
+                pass
+            text = str(x).strip().lower()
+            if text in {"1", "true", "yes", "y", "t"}:
+                return True
+            if text in {"0", "false", "no", "n", "f", "", "nan", "none", "<na>"}:
+                return False
+            try:
+                number = float(text)
                 if math.isfinite(number):
                     return number != 0.0
             except (TypeError, ValueError):
                 pass
-            return str(x).strip().lower() in {"true", "yes", "y", "t", "1"}
+            return False
         return values.map(one).astype(bool)
     return pd.Series([False] * len(values), index=getattr(values, "index", None))
 
 
-def _probability(values) -> pd.Series:
-    """Coerce 0-1 fractions (or 0-100 percentages when clearly > 1)."""
+def _clean_text(values) -> pd.Series:
+    """Missing-value-safe scalar/Series to stripped text (pandas 3.x safe)."""
+    if isinstance(values, pd.Series):
+        def one(x):
+            if x is None:
+                return ""
+            try:
+                if pd.isna(x):
+                    return ""
+            except (TypeError, ValueError):
+                pass
+            text = str(x).strip()
+            return "" if text.lower() in {"nan", "none", "<na>"} else text
+        return values.map(one)
+    return pd.Series([values]).map(lambda x: "" if x is None or str(x).strip().lower() in {"nan", "none", "<na>"} else str(x).strip())
+
+
+def _reject_truth_columns(df: pd.DataFrame, table_name: str) -> None:
+    hits = sorted({str(c) for c in df.columns
+                   if str(c).strip().lower() in FORBIDDEN_TRUTH_COLUMNS})
+    if hits:
+        raise ScorerError(
+            f"{table_name} contains forbidden ground-truth/error columns {hits}; "
+            "score_comparability.py accepts only allowed protocol features")
+
+
+def _probability(values, *, percent_scale: bool = False,
+                 column_name: str = "probability") -> pd.Series:
+    """Strict per-value [0, 1] validation; never batch-rescale across rows.
+
+    Values slightly above 1 (<= 1.0005 float tolerance) are clamped to 1.0
+    individually.  Percentage-scale inputs (e.g. 95) fail fast unless the
+    caller explicitly opts in with ``percent_scale=True`` (``--percent-scale``),
+    in which case values > 1 are divided by 100 individually before validation.
+    """
     series = _numeric(values)
+    if percent_scale:
+        series = series.where(series <= 1.0, series / 100.0)
     finite = series.dropna()
-    if len(finite) and float(finite.abs().max()) > 1.0 and float(finite.abs().max()) <= 100.0:
-        series = series / 100.0
+    if len(finite):
+        bad = finite[(finite < 0.0) | (finite > PROBABILITY_TOLERANCE)]
+        if len(bad):
+            example = float(bad.iloc[0])
+            hint = ("" if percent_scale else
+                    "; percentage-scale values are rejected unless --percent-scale is passed explicitly")
+            raise ScorerError(
+                f"{column_name}: values must be in [0,1] (tolerance {PROBABILITY_TOLERANCE}); "
+                f"got {example}{hint}")
+        series = series.where(~((series > 1.0) & (series <= PROBABILITY_TOLERANCE)), 1.0)
     return series.clip(0.0, 1.0)
 
 
@@ -274,8 +340,12 @@ def _read_table(path: str | Path) -> pd.DataFrame:
     p = Path(path)
     if not p.is_file():
         raise ScorerError(f"input table not found: {p}")
-    sep = "\t" if p.suffix.lower() in {".tsv", ".tsv.gz"} else ","
-    return pd.read_csv(p, sep=sep)
+    name = p.name.lower()
+    sep = "\t" if (name.endswith(".tsv") or name.endswith(".tsv.gz")
+                   or name.endswith(".txt") or name.endswith(".txt.gz")) else ","
+    table = pd.read_csv(p, sep=sep)
+    _reject_truth_columns(table, p.name)
+    return table
 
 
 # ---------------------------------------------------------------------------
@@ -302,7 +372,8 @@ def _homology_from_value(value: str) -> str:
     return mapping.get(text, "UNRESOLVED")
 
 
-def score_features(features: pd.DataFrame, config: str | Path | dict | None = None) -> pd.DataFrame:
+def score_features(features: pd.DataFrame, config: str | Path | dict | None = None,
+                   percent_scale: bool = False) -> pd.DataFrame:
     """Score a feature table into the three axes, reason_tags and q_direct/q_group.
 
     The function is pure and deterministic: same input rows + same external
@@ -314,13 +385,14 @@ def score_features(features: pd.DataFrame, config: str | Path | dict | None = No
     if not isinstance(features, pd.DataFrame):
         features = pd.DataFrame(features)
     df = features.copy()
+    _reject_truth_columns(df, "features")
     sample_col = _lookup(df, ("sample_id", "sample"))
     gene_col = _lookup(df, ("gene_id", "gene"))
     if sample_col is None or gene_col is None:
         raise ScorerError("observations need sample_id and gene_id columns")
     work = pd.DataFrame(index=df.index)
-    work["sample_id"] = sample_col.astype(str).str.strip()
-    work["gene_id"] = gene_col.astype(str).str.strip()
+    work["sample_id"] = _clean_text(sample_col)
+    work["gene_id"] = _clean_text(gene_col)
     if work["sample_id"].eq("").any() or work["gene_id"].eq("").any():
         raise ScorerError("sample_id and gene_id must be non-empty")
     if work.duplicated(["sample_id", "gene_id"]).any():
@@ -330,8 +402,8 @@ def score_features(features: pd.DataFrame, config: str | Path | dict | None = No
 
     # Identifiers / passthrough columns.
     og = _lookup(df, ("orthogroup_id", "orthogroup", "og_id"))
-    work["orthogroup_id"] = og.astype(str) if og is not None else work["gene_id"]
-    work["orthogroup_id"] = work["orthogroup_id"].fillna(work["gene_id"])
+    work["orthogroup_id"] = _clean_text(og) if og is not None else work["gene_id"].copy()
+    work["orthogroup_id"] = work["orthogroup_id"].where(work["orthogroup_id"].ne(""), work["gene_id"])
 
     # Feature extraction with explicit aliases.
     a_mult = _numeric(_column_series(df, ("a_multiplicity", "parent_a_multiplicity",
@@ -344,13 +416,27 @@ def score_features(features: pd.DataFrame, config: str | Path | dict | None = No
     kind = _lookup(df, ("kind", "locus_kind"))
     is_pav = _lookup(df, ("is_pav", "pav", "true_pav"))
     tiers = _lookup(df, ("homology_tier", "tier"))
+    # Missing-value-safe text forms (pandas 3.x StringDtype/NaN/None/pd.NA).
+    explicit_homology_text = _clean_text(explicit_homology) if explicit_homology is not None else pd.Series([""] * len(df), index=df.index)
+    kind_text = _clean_text(kind).str.lower() if kind is not None else pd.Series([""] * len(df), index=df.index)
+    og_upper_all = work["orthogroup_id"].astype(str).str.upper()
+    is_pav_flag = _truthy(is_pav) if is_pav is not None else pd.Series([False] * len(df), index=df.index)
+    explicit_homology_present = explicit_homology_text.ne("") & explicit_homology_text.str.lower().ne("nan") & explicit_homology_text.str.lower().ne("none")
+    explicit_hom_pav = explicit_homology_text.map(lambda x: _homology_from_value(x) == "PAV" if x else False).astype(bool)
+    pav_mask = (
+        is_pav_flag
+        | (explicit_homology_present & explicit_hom_pav)
+        | kind_text.isin({"pav_a", "pav_b"})
+        | og_upper_all.str.startswith("PAV_A:")
+        | og_upper_all.str.startswith("PAV_B:")
+    )
     homolog_link_col = _lookup(df, ("homolog_linked", "is_homolog_linked", "has_homolog_link"))
     if homolog_link_col is not None:
         homolog_linked = _truthy(homolog_link_col)
     else:
         homolog_linked = pd.Series([False] * len(df), index=df.index)
     if tiers is not None:
-        homolog_linked = homolog_linked | tiers.astype(str).str.upper().str.contains("HOMOLOG_LINKED", na=False)
+        homolog_linked = homolog_linked | _clean_text(tiers).str.upper().str.contains("HOMOLOG_LINKED", na=False)
     homolog_linked = homolog_linked | work["orthogroup_id"].str.upper().str.startswith("HOMOLOG_LINKED")
 
     # CDS lengths and asymmetry.
@@ -376,30 +462,41 @@ def score_features(features: pd.DataFrame, config: str | Path | dict | None = No
     annotation_available = asym.notna()
 
     # Parent identity / divergence and cross-chromosome status.
+    # Explicit parent identity aliases only: the broad ``identity`` alias is
+    # intentionally removed so simulator truth tables cannot be ingested.
     identity_col = _lookup(df, ("parent_sequence_identity", "parent_identity",
-                                "sequence_identity", "identity"))
+                                "parent_cds_identity"))
     if identity_col is None:
-        identity = pd.Series([cfg["scales"]["default_parent_identity"]] * len(df), index=df.index)
+        identity = pd.Series([cfg["scales"]["default_parent_identity"]] * len(df), index=df.index, dtype=float)
     else:
-        identity = _probability(identity_col).fillna(cfg["scales"]["default_parent_identity"])
+        identity = _probability(identity_col, percent_scale=percent_scale,
+                                column_name="parent_identity").fillna(cfg["scales"]["default_parent_identity"])
     cross_col = _lookup(df, ("cross_chromosome", "is_cross_chromosome"))
     same_col = _lookup(df, ("same_chromosome", "is_same_chromosome"))
     if cross_col is not None:
-        cross = _truthy(cross_col)
+        cross_raw = _truthy(cross_col)
     elif same_col is not None:
-        cross = ~_truthy(same_col)
+        # Only an explicit false/0 same_chromosome means cross-chromosome.
+        # Blank/NaN/absent linkage metadata is unknown, never "cross".
+        same_text = _clean_text(same_col).str.lower()
+        cross_raw = same_text.ne("") & same_text.isin({"0", "false", "no", "n", "f"})
     else:
-        cross = pd.Series([False] * len(df), index=df.index)
+        cross_raw = pd.Series([False] * len(df), index=df.index)
+    # A PAV has no paired parental chromosome locus: never infer cross-
+    # chromosome status / REFERENCE_BIAS penalty for it from lineage metadata.
+    cross = cross_raw & ~pav_mask
 
     # Paralog competition.
     paralog_identity = _probability(_column_series(df, ("paralog_max_identity", "paralog_identity_max",
                                                          "max_paralog_identity", "paralog_identity",
                                                          "high_identity_paralog_identity",
-                                                         "high_identity_paralogs")))
+                                                         "high_identity_paralogs")),
+                                    percent_scale=percent_scale, column_name="paralog_identity")
     paralog_kmer = _probability(_column_series(df, ("paralog_max_kmer_overlap", "paralog_kmer_overlap",
                                                      "max_paralog_kmer_overlap",
                                                      "kmer_overlap_with_paralogs", "paralog_kmer",
-                                                     "kmer_overlap")))
+                                                     "kmer_overlap")),
+                                percent_scale=percent_scale, column_name="paralog_kmer_overlap")
     paralog_identity = paralog_identity.fillna(0.0)
     paralog_kmer = paralog_kmer.fillna(0.0)
     competitors = _numeric(_column_series(df, ("high_identity_competitors", "high_identity_competitor_count",
@@ -420,6 +517,24 @@ def score_features(features: pd.DataFrame, config: str | Path | dict | None = No
     num_reads = _numeric(num_col)
     depth_col = _lookup(df, ("coverage_depth", "depth", "read_depth"))
     depth = _numeric(depth_col) if depth_col is not None else num_reads.copy()
+    # Explicit coverage status: true low coverage is distinguished from
+    # zero reads and from missing coverage metadata (NaN), and P1 guards use
+    # all three to forbid DIRECT.
+    reads_missing = num_reads.isna()
+    reads_nonpos = num_reads.notna() & num_reads.le(0.0)
+    depth_missing = depth.isna()
+    depth_nonpos = depth.notna() & depth.le(0.0)
+    coverage_min_reads = float(cfg["thresholds"]["insufficient_coverage_reads"])
+    zero_reads = reads_nonpos | depth_nonpos
+    low_coverage = (~zero_reads) & ((num_reads.notna() & num_reads.lt(coverage_min_reads) & ~reads_nonpos)
+                                     | (depth.notna() & depth.lt(coverage_min_reads) & ~depth_nonpos))
+    missing_coverage = reads_missing | depth_missing
+    coverage_status = pd.Series(
+        np.where(missing_coverage, "MISSING_COVERAGE_METADATA",
+                 np.where(zero_reads, "ZERO_READS",
+                          np.where(low_coverage, "LOW_COVERAGE", "OK"))),
+        index=df.index, dtype=object)
+    coverage_flag = coverage_status.ne("OK")
     tpm_col = _lookup(df, ("TPM", "tpm"))
     tpm = _numeric(tpm_col) if tpm_col is not None else pd.Series([np.nan] * len(df), index=df.index)
     infrv_col = _lookup(df, ("InfRV", "infrv"))
@@ -432,17 +547,26 @@ def score_features(features: pd.DataFrame, config: str | Path | dict | None = No
                                / (_numeric(mean_col) + 5.0)) + 0.01
     infrv = infrv.where(np.isfinite(infrv) & (infrv >= 0.0))
     infrv_available = infrv.notna()
+    extreme_infrv_threshold = float(cfg["thresholds"]["extreme_infrv_threshold"])
+    infrv_missing = ~infrv_available
+    infrv_extreme = infrv_available & infrv.ge(extreme_infrv_threshold)
+    high_infrv_flag = infrv_missing | infrv_extreme
 
     # Genotype state/posterior.
-    state_col = _lookup(df, ("genotype_state", "genotype", "state"))
-    genotype_state = (state_col.astype(str).str.strip().str.upper()
-                      if state_col is not None else pd.Series([""] * len(df), index=df.index))
+    # Require the explicit genotype_state column; broad ``state``/``genotype``
+    # aliases are intentionally removed.
+    state_col = _lookup(df, ("genotype_state",))
+    genotype_state = (_clean_text(state_col).str.upper()
+                      if state_col is not None else pd.Series([""] * len(df), index=df.index, dtype=object))
     genotype_state = genotype_state.replace({"NAN": "", "NONE": "", "UNKNOWN": ""})
     valid_state = genotype_state.isin(VALID_GENOTYPE_STATES)
     posterior_col = _lookup(df, ("genotype_posterior", "genotype_confidence",
                                  "posterior_confidence", "genotype_probability",
                                  "genotype_posterior_confidence"))
-    posterior_given = _probability(posterior_col) if posterior_col is not None else pd.Series([np.nan] * len(df), index=df.index)
+    posterior_given = (_probability(posterior_col, percent_scale=percent_scale,
+                                    column_name="genotype_posterior")
+                       if posterior_col is not None
+                       else pd.Series([np.nan] * len(df), index=df.index, dtype=float))
     genotype_conf = posterior_given.copy()
     default_conf = pd.Series(
         np.where(valid_state.to_numpy(), scales["default_genotype_confidence"],
@@ -499,21 +623,20 @@ def score_features(features: pd.DataFrame, config: str | Path | dict | None = No
     hom = pd.Series(["", ] * len(df), index=df.index, dtype=object)
     sources = pd.Series([""] * len(df), index=df.index, dtype=object)
     if explicit_homology is not None:
-        exp = explicit_homology.astype(str).str.strip()
-        exp_norm = exp.map(lambda x: _homology_from_value(x) if x and x.lower() != "nan" else "UNRESOLVED")
-        # Treat empty/missing explicit values as absent rather than UNRESOLVED.
-        present = exp.notna() & exp.ne("") & exp.str.lower().ne("nan")
+        exp_norm = explicit_homology_text.map(
+            lambda x: _homology_from_value(x) if x else "UNRESOLVED")
+        # Missing/blank explicit values are absent, not UNRESOLVED.
+        present = explicit_homology_present
         hom = hom.where(~present, exp_norm)
         sources = sources.where(~present, "explicit_homology_class")
     if kind is not None:
-        km = kind.astype(str).str.strip().str.lower()
         kind_map = {"shared": "ONE_TO_ONE", "pav_a": "PAV", "pav_b": "PAV", "linked_b": "ONE_TO_MANY"}
-        mapped = km.map(kind_map)
+        mapped = kind_text.map(kind_map)
         fill = hom.eq("") & mapped.notna()
         hom = hom.where(~fill, mapped)
         sources = sources.where(~fill, "kind")
     # Orthogroup naming convention fallback (metadata, not block lookup).
-    og_upper = work["orthogroup_id"].astype(str).str.upper()
+    og_upper = og_upper_all
     prefix_map = pd.Series("", index=df.index, dtype=object)
     prefix_map = prefix_map.mask(og_upper.str.startswith("PAV_A:"), "PAV")
     prefix_map = prefix_map.mask(og_upper.str.startswith("PAV_B:"), "PAV")
@@ -523,8 +646,7 @@ def score_features(features: pd.DataFrame, config: str | Path | dict | None = No
     hom = hom.where(~fill, prefix_map)
     sources = sources.where(~fill, "orthogroup_prefix")
     if is_pav is not None:
-        pav_bool = _truthy(is_pav)
-        fill = hom.eq("") & pav_bool
+        fill = hom.eq("") & is_pav_flag
         hom = hom.where(~fill, "PAV")
         sources = sources.where(~fill, "is_pav")
     # Multiplicity-derived class (only when still unset).
@@ -556,6 +678,16 @@ def score_features(features: pd.DataFrame, config: str | Path | dict | None = No
 
     # Decide action, quality and score scope.
     th = cfg["thresholds"]
+    status_col = _lookup(df, ("availability_status", "availability"))
+    status_text = (_clean_text(status_col).str.upper() if status_col is not None
+                   else pd.Series([""] * len(df), index=df.index, dtype=object))
+    status_text = status_text.replace({"NAN": "", "NONE": ""})
+    structural_absence = status_text.eq("STRUCTURAL_ABSENCE")
+    unmeasurable = status_text.eq("UNMEASURABLE")
+    availability_bad = structural_absence | unmeasurable
+    # Zero-read, missing/low coverage, structural absence / unmeasurable rows
+    # and extreme (or missing) InfRV are never allowed to be DIRECT.
+    direct_guard_ok = coverage_status.eq("OK") & ~high_infrv_flag & ~availability_bad
     action = pd.Series("ABSTAIN", index=df.index, dtype=object)
     # PAVs: presence-only.  Good-quality PAVs keep biological presence flags.
     pav_rows = hom.eq("PAV")
@@ -565,8 +697,9 @@ def score_features(features: pd.DataFrame, config: str | Path | dict | None = No
     action = action.mask(group_rows & (q_group >= th["group_only_min_quality"]), "GROUP_ONLY")
     # Clean single-copy orthologs: direct individual-gene target.
     direct_rows = ~pav_rows & ~group_rows & hom.ne("UNRESOLVED")
-    action = action.mask(direct_rows & (q_direct >= th["direct_min_quality"]), "DIRECT")
+    action = action.mask(direct_rows & (q_direct >= th["direct_min_quality"]) & direct_guard_ok, "DIRECT")
     action = action.where(hom.ne("UNRESOLVED"), "ABSTAIN")
+    action = action.mask((~direct_guard_ok) & action.eq("DIRECT"), "ABSTAIN")
 
     use_q = q_group.where(group_rows, q_direct)
     quality = pd.Series("LOW", index=df.index, dtype=object)
@@ -586,16 +719,18 @@ def score_features(features: pd.DataFrame, config: str | Path | dict | None = No
     if explicit_annotation is not None:
         annotation_flag = annotation_flag | _truthy(explicit_annotation)
     # PAV is an annotation/presence asymmetry by definition.
-    annotation_flag = annotation_flag | pav_rows
+    annotation_flag = annotation_flag | pav_rows | structural_absence
 
     paralog_flag = hom.isin(["ONE_TO_MANY", "MANY_TO_MANY"]) | (
-        paralog_risk >= th["paralog_ambiguity_risk"])
-    ref_bias = cross | divergence.ge(th["reference_bias_divergence"])
+        paralog_risk >= th["paralog_ambiguity_risk"]) | unmeasurable
+    # PAVs are not compared as paired parental chromosomes: no automatic
+    # cross/divergence REFERENCE_BIAS penalty (explicit flags still honoured).
+    ref_bias = (cross | divergence.ge(th["reference_bias_divergence"])) & ~pav_mask
     explicit_ref = _lookup(df, ("reference_bias", "reference_bias_flag"))
     if explicit_ref is not None:
         ref_bias = ref_bias | _truthy(explicit_ref)
 
-    coverage_flag = depth.isna() | depth.lt(th["insufficient_coverage_reads"])
+    coverage_flag = coverage_flag | unmeasurable | structural_absence
     genotype_flag = (~valid_state) | genotype_conf.lt(th["genotype_min_confidence"])
 
     ts_col = _lookup(df, ("transcript_structure_difference", "transcript_structure_diff",
@@ -604,7 +739,7 @@ def score_features(features: pd.DataFrame, config: str | Path | dict | None = No
     if ts_col is not None:
         ts_num = _numeric(ts_col)
         ts_flag = ts_num.ge(th["transcript_structure_risk"]).fillna(False)
-        ts_text = ts_col.astype(str).str.strip().str.lower()
+        ts_text = _clean_text(ts_col).str.lower()
         ts_flag = ts_flag | ts_text.isin({"true", "yes", "y", "t"})
     # A severe CDS asymmetry is also a transcript-structure risk flag when its
     # log2 asymmetry exceeds a configurable multiple of the annotation threshold.
@@ -626,6 +761,8 @@ def score_features(features: pd.DataFrame, config: str | Path | dict | None = No
             tags.add("GENOTYPE_UNCERTAIN")
         if bool(ts_flag.loc[i]):
             tags.add("TRANSCRIPT_STRUCTURE_DIFFERENCE")
+        if bool(high_infrv_flag.loc[i]):
+            tags.add("HIGH_INFERENTIAL_UNCERTAINTY")
         if not tags and action.loc[i] == "ABSTAIN":
             # An abstained row is always actionable in the flagged table; the
             # only remaining continuous driver is insufficient/ambiguous
@@ -635,12 +772,7 @@ def score_features(features: pd.DataFrame, config: str | Path | dict | None = No
     work["reason_tags"] = reason_sets
 
     # Output-level auxiliary fields.
-    status_col = _lookup(df, ("availability_status", "availability"))
-    if status_col is not None:
-        status = status_col.astype(str).replace({"nan": "", "None": ""})
-    else:
-        status = pd.Series([""] * len(df), index=df.index, dtype=object)
-    work["availability_status"] = status.mask(status.eq(""), "MEASURED")
+    work["availability_status"] = status_text.mask(status_text.eq(""), "MEASURED")
     work["genotype_state"] = genotype_state.replace({"": "UNKNOWN"})
     work["genotype_posterior"] = genotype_conf
     dist_col = _lookup(df, ("dist_to_breakpoint_bp", "distance_to_breakpoint_bp"))
@@ -663,6 +795,7 @@ def score_features(features: pd.DataFrame, config: str | Path | dict | None = No
     work["homology_source"] = sources
     work["infrv_value"] = infrv
     work["coverage_depth_value"] = depth
+    work["coverage_status"] = coverage_status
     work["annotation_asymmetry_log2"] = asym
     work["paralog_competition_risk"] = paralog_risk
     work["genotype_confidence_value"] = genotype_conf
@@ -682,8 +815,10 @@ def merge_feature_tables(observations: pd.DataFrame, features: pd.DataFrame | No
     ``gene_id`` only.  This supports T26b's tidy quant table plus a gene-level
     orthology/geometry table.
     """
+    _reject_truth_columns(observations, "observations")
     if features is None:
         return observations.copy()
+    _reject_truth_columns(features, "features")
     obs = observations.copy()
     feat = features.copy()
     gene_col_f = _lookup(feat, ("gene_id", "gene"))
@@ -699,11 +834,11 @@ def merge_feature_tables(observations: pd.DataFrame, features: pd.DataFrame | No
     # Normalize only the join keys in copies; other columns keep their names.
     obs = obs.copy()
     feat = feat.copy()
-    obs["__gene_key"] = gene_col_o.astype(str).str.strip()
-    feat["__gene_key"] = gene_col_f.astype(str).str.strip()
-    obs["__sample_key"] = (sample_col_o.astype(str).str.strip() if sample_col_o is not None
+    obs["__gene_key"] = _clean_text(gene_col_o)
+    feat["__gene_key"] = _clean_text(gene_col_f)
+    obs["__sample_key"] = (_clean_text(sample_col_o) if sample_col_o is not None
                            else pd.Series([""] * len(obs), index=obs.index))
-    feat["__sample_key"] = (sample_col_f.astype(str).str.strip() if sample_col_f is not None
+    feat["__sample_key"] = (_clean_text(sample_col_f) if sample_col_f is not None
                             else pd.Series([""] * len(feat), index=feat.index))
     keys = ["__sample_key", "__gene_key"] if "sample_id" in keys else ["__gene_key"]
     if feat.duplicated(keys).any():
@@ -726,7 +861,7 @@ def merge_feature_tables(observations: pd.DataFrame, features: pd.DataFrame | No
             left = merged[col]
             blank = left.isna()
             if left.dtype == object:
-                blank = blank | left.astype(str).str.strip().eq("")
+                blank = blank | _clean_text(left).eq("")
             merged[col] = left.where(~blank, merged[right])
             merged = merged.drop(columns=right)
     return merged.drop(columns=[c for c in ("__sample_key", "__gene_key") if c in merged.columns])
@@ -748,7 +883,10 @@ def write_outputs(scores: pd.DataFrame, out_dir: str | Path, *,
     direct.to_csv(out / "comparable_direct_genes.tsv", sep="\t", index=False,
                   lineterminator="\n")
     flagged_actions = {"GROUP_ONLY", "PRESENCE_ONLY", "ABSTAIN"}
-    flagged = full.loc[full["comparison_action"].isin(flagged_actions)].copy()
+    reason_text = _clean_text(full["reason_tags"]) if "reason_tags" in full.columns else pd.Series([""] * len(full), index=full.index)
+    direct_with_tags = full["comparison_action"].eq("DIRECT") & reason_text.ne("")
+    flagged_mask = full["comparison_action"].isin(flagged_actions) | direct_with_tags
+    flagged = full.loc[flagged_mask].copy()
     flagged.to_csv(out / "flagged_for_targeted_study.tsv", sep="\t", index=False,
                    lineterminator="\n")
     meta = {
@@ -760,6 +898,7 @@ def write_outputs(scores: pd.DataFrame, out_dir: str | Path, *,
         "quality_counts": {k: int(v) for k, v in full["measurement_quality"].value_counts().items()},
         "homology_counts": {k: int(v) for k, v in full["homology_class"].value_counts().items()},
         "n_direct": int(len(direct)), "n_flagged": int(len(flagged)),
+        "n_direct_with_reason_tags": int(direct_with_tags.sum()),
         "outputs": ["comparability_full_scores.tsv", "comparable_direct_genes.tsv",
                     "flagged_for_targeted_study.tsv"],
         "scope_note": "q_direct is for single-gene DIRECT evaluation; q_group is for GROUP_ONLY. "
@@ -772,13 +911,14 @@ def write_outputs(scores: pd.DataFrame, out_dir: str | Path, *,
 
 def run_scoring(observations_path: str | Path, out_dir: str | Path,
                 features_path: str | Path | None = None,
-                config_path: str | Path | None = None) -> dict:
+                config_path: str | Path | None = None,
+                percent_scale: bool = False) -> dict:
     """Read inputs, score deterministically, write the three tables and metadata."""
     obs = _read_table(observations_path)
     feats = _read_table(features_path) if features_path is not None else None
     merged = merge_feature_tables(obs, feats)
     cfg = load_config(config_path)
-    scores = score_features(merged, cfg)
+    scores = score_features(merged, cfg, percent_scale=percent_scale)
     config_file = Path(config_path) if config_path is not None else DEFAULT_CONFIG_PATH
     config_hash = hashlib.sha256(config_file.read_bytes()).hexdigest()
     meta = write_outputs(scores, out_dir, metadata={
@@ -801,11 +941,13 @@ def main(argv: list[str] | None = None) -> int:
                         help="optional static/sample-level features table to merge")
     parser.add_argument("--config", type=Path, default=None,
                         help="external weights/threshold JSON (default: packaged config)")
+    parser.add_argument("--percent-scale", action="store_true",
+                        help="explicitly treat probability/identity inputs >1 as 0-100 percentages")
     parser.add_argument("--out-dir", required=True, type=Path)
     args = parser.parse_args(argv)
     try:
         meta = run_scoring(args.observations, args.out_dir, features_path=args.features,
-                           config_path=args.config)
+                           config_path=args.config, percent_scale=args.percent_scale)
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

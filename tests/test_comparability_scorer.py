@@ -131,7 +131,7 @@ def test_four_axes_assignments_and_pipe_multilabel_all_six_reasons():
         "cds_length_a_bp": 200.0, "cds_length_b_bp": 1800.0,
         "parent_sequence_identity": 0.80, "cross_chromosome": True,
         "paralog_max_identity": 0.98, "paralog_max_kmer_overlap": 0.95,
-        "high_identity_competitors": 3, "NumReads": 2.0, "InfRV": 8.0,
+        "high_identity_competitors": 3, "NumReads": 2.0, "InfRV": 50.0,
         "genotype_state": "BB", "genotype_posterior": 0.2,
         "transcript_structure_risk": 0.9,
     })
@@ -274,3 +274,185 @@ def test_end_to_end_pipe_into_comparability_benchmark(tmp_path):
                          q_direct=scored[["sample_id", "gene_id", "q_direct"]],
                          expected_arms=["Two-Pass-b"], B=4)
     assert "G3" in result["gates"] and result["n_scored_individual_gene_rows"] > 0
+
+
+# ---------------------------------------------------------------------------
+# T28a P1 regressions
+# ---------------------------------------------------------------------------
+def _clean_template() -> dict:
+    return _base_rows().set_index("gene_id").loc["clean"].to_dict()
+
+
+def test_pav_blank_same_chromosome_not_cross_chromosome_or_reference_bias():
+    df = _base_rows().drop(columns=["cross_chromosome"]).copy()
+    # same_chromosome column with blank/NaN for PAV, explicit False for another
+    # non-PAV locus, True for clean, missing for asym/others.
+    df["same_chromosome"] = pd.Series([np.nan] * len(df), index=df.index, dtype="object")
+    df.loc[df["gene_id"] == "pav", "same_chromosome"] = np.nan
+    df.loc[df["gene_id"] == "clean", "same_chromosome"] = True
+    df.loc[df["gene_id"] == "asym", "same_chromosome"] = False
+    df.loc[df["gene_id"] == "tandem", "same_chromosome"] = True
+    scores = sc.score_features(df).set_index("gene_id")
+    pav_tags = scores.loc["pav", "reason_tags"].split("|")
+    assert "REFERENCE_BIAS" not in pav_tags
+    assert "ANNOTATION_ASYMMETRY" in pav_tags and scores.loc["pav", "comparison_action"] == "PRESENCE_ONLY"
+    assert "REFERENCE_BIAS" not in scores.loc["clean", "reason_tags"].split("|")
+    # Explicit same_chromosome False for a non-PAV row is still cross-chromosome.
+    assert "REFERENCE_BIAS" in scores.loc["asym", "reason_tags"].split("|")
+    # PAV with cross_chromosome explicitly True is still not cross-penalized.
+    df2 = _base_rows().copy()
+    df2.loc[df2["gene_id"] == "pav", "cross_chromosome"] = True
+    scores2 = sc.score_features(df2).set_index("gene_id")
+    assert "REFERENCE_BIAS" not in scores2.loc["pav", "reason_tags"].split("|")
+
+
+def test_probability_strict_validation_no_batch_contamination_and_percent_flag():
+    base = _base_rows()
+    baseline = base.copy()
+    baseline.loc[baseline["gene_id"] == "clean", "parent_sequence_identity"] = 1.0
+    modified = base.copy()
+    modified.loc[modified["gene_id"] == "clean", "parent_sequence_identity"] = 1.0004
+    # A single float-rounding value <=1.0005 is clamped individually and must
+    # not rescale any other row (old batch-wide /100 contamination).
+    pd.testing.assert_frame_equal(sc.score_features(baseline), sc.score_features(modified))
+    for bad in (1.01, 1.5, 2.0, 50.0, 95.0):
+        bad_df = base.copy()
+        bad_df.loc[bad_df["gene_id"] == "clean", "paralog_max_identity"] = bad
+        with pytest.raises(sc.ScorerError, match="percentage-scale|must be in"):
+            sc.score_features(bad_df)
+        bad_df2 = base.copy()
+        bad_df2.loc[bad_df2["gene_id"] == "clean", "parent_sequence_identity"] = bad
+        with pytest.raises(sc.ScorerError):
+            sc.score_features(bad_df2)
+    negative = base.copy()
+    negative.loc[negative["gene_id"] == "clean", "genotype_posterior"] = -0.1
+    with pytest.raises(sc.ScorerError, match="must be in"):
+        sc.score_features(negative)
+    # Explicit --percent-scale opt-in interprets >1 probability inputs as %.
+    pct = base.copy()
+    pct.loc[pct["gene_id"] == "clean", "parent_sequence_identity"] = 95.0
+    frac = base.copy()
+    frac.loc[frac["gene_id"] == "clean", "parent_sequence_identity"] = 0.95
+    pd.testing.assert_frame_equal(sc.score_features(pct, percent_scale=True),
+                                  sc.score_features(frac))
+
+
+@pytest.mark.parametrize("column", ["E_count", "loss", "loss_cat_2x", "error",
+                                    "abs_log2fc", "is_true_deg", "mismatch_stratum", "stratum"])
+def test_forbidden_truth_columns_rejected(column):
+    df = _base_rows()
+    df[column] = 0.0
+    with pytest.raises(sc.ScorerError, match="forbidden"):
+        sc.score_features(df)
+    feats = df.iloc[[0]].copy()
+    obs = _base_rows().iloc[[0]][["sample_id", "gene_id", "NumReads", "TPM", "InfRV"]].copy()
+    with pytest.raises(sc.ScorerError, match="forbidden"):
+        sc.merge_feature_tables(obs, feats)
+
+
+def test_removed_broad_aliases_state_and_bare_identity_and_explicit_paralog():
+    row = _base_rows().iloc[[0]].drop(columns=["genotype_state", "parent_sequence_identity"]).copy()
+    row["state"] = "AA"       # ignored broad alias
+    row["identity"] = 0.50    # ignored broad alias
+    scored = sc.score_features(row).iloc[0]
+    assert scored["genotype_state"] == "UNKNOWN"
+    assert "GENOTYPE_UNCERTAIN" in scored["reason_tags"].split("|")
+    assert "REFERENCE_BIAS" not in scored["reason_tags"].split("|")  # default identity 0.99
+    row_explicit = row.copy()
+    row_explicit["parent_identity"] = 0.50
+    scored_explicit = sc.score_features(row_explicit).iloc[0]
+    assert "REFERENCE_BIAS" in scored_explicit["reason_tags"].split("|")
+    # Explicit paralog_identity alias is accepted when no broad identity alias is used.
+    pd_df = _base_rows().iloc[[0]].drop(columns=["paralog_max_identity"]).copy()
+    pd_df["paralog_identity"] = 0.90
+    pd_df["paralog_max_kmer_overlap"] = 0.92
+    pd_df["high_identity_competitors"] = 2
+    out = sc.score_features(pd_df).iloc[0]
+    assert "PARALOG_AMBIGUITY" in out["reason_tags"].split("|")
+    assert out["comparison_action"] == "GROUP_ONLY"
+
+
+def test_high_infrv_zero_reads_coverage_and_structural_absence_never_direct():
+    t = _clean_template()
+
+    def variant(gid, **kw):
+        r = dict(t)
+        r.update(gene_id=gid, orthogroup_id="OG_" + gid)
+        r.update(kw)
+        return r
+
+    df = pd.DataFrame([
+        variant("clean"),
+        variant("hi_infrv", InfRV=50.0),
+        variant("missing_infrv", InfRV=np.nan),
+        variant("zero_reads", NumReads=0.0),
+        variant("low_cov", NumReads=2.0),
+        variant("missing_cov", NumReads=np.nan),
+        variant("unmeas", availability_status="UNMEASURABLE"),
+        variant("struct", availability_status="STRUCTURAL_ABSENCE"),
+    ])
+    scores = sc.score_features(df).set_index("gene_id")
+    assert scores.loc["clean", "comparison_action"] == "DIRECT"
+    for gid in ("hi_infrv", "missing_infrv", "zero_reads", "low_cov",
+                "missing_cov", "unmeas", "struct"):
+        assert scores.loc[gid, "comparison_action"] != "DIRECT", gid
+        assert scores.loc[gid, "reason_tags"] != "", gid
+    hi = scores.loc["hi_infrv"]
+    assert "HIGH_INFERENTIAL_UNCERTAINTY" in hi["reason_tags"].split("|")
+    assert hi["coverage_status"] == "OK"
+    assert "HIGH_INFERENTIAL_UNCERTAINTY" in scores.loc["missing_infrv", "reason_tags"].split("|")
+    assert scores.loc["zero_reads", "coverage_status"] == "ZERO_READS"
+    assert "INSUFFICIENT_COVERAGE" in scores.loc["zero_reads", "reason_tags"].split("|")
+    # True low coverage vs missing coverage metadata are distinguished.
+    assert scores.loc["low_cov", "coverage_status"] == "LOW_COVERAGE"
+    assert scores.loc["missing_cov", "coverage_status"] == "MISSING_COVERAGE_METADATA"
+    assert scores.loc["low_cov", "coverage_status"] != scores.loc["missing_cov", "coverage_status"]
+    for gid in ("low_cov", "missing_cov"):
+        assert "INSUFFICIENT_COVERAGE" in scores.loc[gid, "reason_tags"].split("|")
+    assert scores.loc["unmeas", "availability_status"] == "UNMEASURABLE"
+    assert {"INSUFFICIENT_COVERAGE", "PARALOG_AMBIGUITY"} <= set(
+        scores.loc["unmeas", "reason_tags"].split("|"))
+    assert scores.loc["struct", "availability_status"] == "STRUCTURAL_ABSENCE"
+    assert {"ANNOTATION_ASYMMETRY", "INSUFFICIENT_COVERAGE"} <= set(
+        scores.loc["struct", "reason_tags"].split("|"))
+
+
+def test_flagged_includes_direct_tagged_and_gzip_and_partial_missing_homology(tmp_path):
+    base = _base_rows()
+    mild = base.loc[base["gene_id"] == "clean"].iloc[0].to_dict()
+    mild.update(gene_id="mildref", orthogroup_id="OG_MILD", parent_sequence_identity=0.94)
+    df = pd.concat([base, pd.DataFrame([mild])], ignore_index=True)
+    # Partial missing homology_class with pandas 3.x string/NA semantics.
+    df["homology_class"] = df["homology_class"].astype("string")
+    df.loc[df["gene_id"] == "clean", "homology_class"] = pd.NA
+    scores = sc.score_features(df)
+    idx = scores.set_index("gene_id")
+    assert idx.loc["mildref", "comparison_action"] == "DIRECT"
+    assert "REFERENCE_BIAS" in idx.loc["mildref", "reason_tags"].split("|")
+    # Missing explicit class falls back to multiplicity-derived ONE_TO_ONE.
+    assert idx.loc["clean", "homology_class"] == "ONE_TO_ONE"
+    out = tmp_path / "out"
+    meta = sc.write_outputs(scores, out, metadata={"config_version": "test", "config_sha256": "x"})
+    flagged = pd.read_csv(out / "flagged_for_targeted_study.tsv", sep="\t", keep_default_na=False)
+    assert "mildref" in set(flagged["gene_id"])
+    mild_row = flagged.loc[flagged["gene_id"] == "mildref"].iloc[0]
+    assert mild_row["comparison_action"] == "DIRECT"
+    assert "REFERENCE_BIAS" in mild_row["reason_tags"].split("|")
+    direct = pd.read_csv(out / "comparable_direct_genes.tsv", sep="\t", keep_default_na=False)
+    assert "mildref" in set(direct["gene_id"])
+    assert meta["n_direct_with_reason_tags"] >= 1
+    # .tsv.gz inputs are read transparently by the CLI; outputs match uncompressed.
+    obs = df[["sample_id", "gene_id", "NumReads", "TPM", "InfRV"]].copy()
+    feats = df.drop(columns=["NumReads", "TPM", "InfRV"]).copy()
+    obs_gz, feats_gz = tmp_path / "obs.tsv.gz", tmp_path / "feats.tsv.gz"
+    obs.to_csv(obs_gz, sep="\t", index=False, compression="gzip")
+    feats.to_csv(feats_gz, sep="\t", index=False, compression="gzip")
+    out_gz = tmp_path / "out_gz"
+    rc = sc.main(["--observations", str(obs_gz), "--features", str(feats_gz),
+                  "--out-dir", str(out_gz)])
+    assert rc == 0
+    full1 = pd.read_csv(out / "comparability_full_scores.tsv", sep="\t", keep_default_na=False)
+    full2 = pd.read_csv(out_gz / "comparability_full_scores.tsv", sep="\t", keep_default_na=False)
+    assert len(full1) == len(full2) == len(df)
+    for col in ("sample_id", "gene_id", "comparison_action", "measurement_quality", "reason_tags"):
+        assert full1[col].tolist() == full2[col].tolist(), col

@@ -1,0 +1,102 @@
+{
+  "task": "T28a",
+  "date": "2026-12-19",
+  "base_commit": "c14b292",
+  "protocol": "BENCHMARK_PROTOCOL.md v1.3-final sections 3 and 6",
+  "write_scope_only": [
+    "scripts/sandbox/il_pan/evaluate_comparability_benchmark.py",
+    "scripts/sandbox/il_pan/score_comparability.py",
+    "scripts/sandbox/il_pan/configs/default_comparability_weights.json",
+    "tests/test_comparability_benchmark.py",
+    "tests/test_comparability_scorer.py",
+    "tasks/inbox/T28a_m2_p0_p1_fixes/"
+  ],
+  "untouched": [
+    "scripts/sandbox/il_pan/extract_salmon_infrv.py",
+    "scripts/sandbox/il_pan/build_cross_species_orthologs.py",
+    "scripts/sandbox/sim/",
+    "BENCHMARK_PROTOCOL.md",
+    "tasks/verified/",
+    "all held-out FASTQ/data"
+  ],
+  "config": {
+    "path": "scripts/sandbox/il_pan/configs/default_comparability_weights.json",
+    "version": "T28a-default-v1.1",
+    "sha256": "62d891cce1fa1d6ba4c56232af7af37fe7c2a3b792d010c7d6fba858262867e9",
+    "new_externalized_threshold": {"extreme_infrv_threshold": 10.0}
+  },
+  "fixes": {
+    "P0-01": {
+      "status": "FIXED",
+      "what": "AURC/E-AURC/G3 use deterministic expected tie-group prefix risk (e0 + j*(k/m))/(n0+j) in point estimates and every bootstrap replicate; order invariant for all-tied/partial-tied/untied inputs",
+      "tests": ["test_aurc_tie_prefix_risk_is_order_invariant", "test_g3_block_bootstrap_and_gate_are_permutation_invariant[all_tied|partial_tied|untied]"]
+    },
+    "P0-02": {
+      "status": "FIXED",
+      "what": "--q-direct preserves comparison_action/prediction_scope/reason_tags, fails fast on duplicate (sample_id,gene_id), G2/G4 use authoritative scorer action and only log threshold fallback when absent; GROUP_ONLY excluded from individual G2/G3/G4 on both --q-direct and --arms paths",
+      "tests": ["test_action_scope_contract_ce5_ce8_qdirect_vs_arms_identical"]
+    },
+    "P0-03": {
+      "status": "FIXED",
+      "what": "explicit per-arm denominators (n_expected_rows, n_scored_rows, n_dropped_missing_q, n_dropped_missing_infrv, ... ) in benchmark_gates.json and evaluator_metadata.json; all-zero U_ref_expr library -> cgCPM_hat=0 and forced loss_cat_2x=loss_cat_4x=1 with finite losses; M5-OFF uses own columns only and never external ON --q-direct",
+      "tests": ["test_missingness_accounting_duplicates_all_zero_library_and_m5_isolation"]
+    },
+    "P0-04": {
+      "status": "FIXED",
+      "what": "GROUP_ONLY separates member_sum (gene_id != orthogroup_id) from family_total (gene_id == orthogroup_id) with explicit group_value_mode override, dedupes/validates family totals, evaluates strictly per arm; perfect predictions yield 0.0 and adding another arm does not perturb metrics",
+      "tests": ["test_group_only_member_sum_and_family_total_exact_and_arm_isolated"]
+    },
+    "P1-PAV-cross-chromosome": {
+      "status": "FIXED",
+      "what": "PV/blank same_chromosome is never treated as cross-chromosome; PAV rows get no automatic cross/divergence REFERENCE_BIAS",
+      "tests": ["test_pav_blank_same_chromosome_not_cross_chromosome_or_reference_bias"]
+    },
+    "P1-probability-batch-contamination": {
+      "status": "FIXED",
+      "what": "_probability strict per-value [0,1] with <=1.0005 clamped individually; >1.0005 fails fast unless explicit --percent-scale",
+      "tests": ["test_probability_strict_validation_no_batch_contamination_and_percent_flag"]
+    },
+    "P1-truth-column-leakage": {
+      "status": "FIXED",
+      "what": "forbidden E_count/loss/loss_cat_2x/error/abs_log2fc/is_true_deg/mismatch_stratum/stratum columns rejected case-insensitively in _read_table, merge_feature_tables and score_features; broad state/identity aliases removed, explicit genotype_state/parent_identity/paralog_identity required",
+      "tests": ["test_forbidden_truth_columns_rejected", "test_removed_broad_aliases_state_and_bare_identity_and_explicit_paralog"]
+    },
+    "P1-high-infrv-zero-coverage": {
+      "status": "FIXED",
+      "what": "coverage_status distinguishes OK/LOW_COVERAGE/ZERO_READS/MISSING_COVERAGE_METADATA; extreme InfRV>=10 or missing InfRV adds HIGH_INFERENTIAL_UNCERTAINTY; zero-read/missing coverage/unmeasurable/structural absence rows never DIRECT and carry tags",
+      "tests": ["test_high_infrv_zero_reads_coverage_and_structural_absence_never_direct"]
+    },
+    "P1-flagged-completeness-gzip-pandas3": {
+      "status": "FIXED",
+      "what": "flagged_for_targeted_study.tsv includes DIRECT rows with non-empty reason_tags; .tsv.gz supported in scorer and evaluator; _clean_text handles pandas 3.x NaN/None/pd.NA partial homology_class safely",
+      "tests": ["test_flagged_includes_direct_tagged_and_gzip_and_partial_missing_homology"]
+    }
+  },
+  "tests": {
+    "full_pytest": {"passed": 395, "failed": 0, "skipped": 11, "returncode": 0, "warnings": 19},
+    "test_comparability_benchmark": {"passed": 16, "failed": 0},
+    "test_comparability_scorer": {"passed": 24, "failed": 0},
+    "new_regression_cases": 20,
+    "raw_pytest": "evidence/raw_pytest.txt",
+    "preflight_report": {"ok": true, "problems": [], "retraction_guard_ok": true, "returncode": 0}
+  },
+  "synthetic_regression_evidence": {
+    "tie_permutation": "point/CI/draws/G3 pass/status identical across random permutations for all_tied, partial_tied, untied",
+    "CE5_q_direct": 0.595277,
+    "CE5_authoritative_action": "ABSTAIN",
+    "CE8_action": "GROUP_ONLY",
+    "qdirect_vs_arms_scored_rows": 4,
+    "qdirect_vs_arms_direct_abstain": [2, 2],
+    "qdirect_vs_arms_group_only_excluded": 2,
+    "denominator_identity_ok": true,
+    "all_zero_library_forced_loss": {"loss_cat_2x": 1.0, "loss_cat_4x": 1.0},
+    "m5_off_external_q_direct_applied": false,
+    "group_only_perfect_error": 0.0
+  },
+  "honest_boundaries": [
+    "synthetic fixtures only; no real/held-out performance claim",
+    "threshold fallback explicitly logged via action_source and abstain_threshold_fallback",
+    "HIGH_INFERENTIAL_UNCERTAINTY appended as optional reason tag after core six",
+    "extreme_infrv_threshold and other defaults remain tunable external JSON until locked"
+  ]
+}

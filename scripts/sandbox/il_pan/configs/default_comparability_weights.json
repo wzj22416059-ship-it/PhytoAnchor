@@ -1,5 +1,5 @@
 {
-  "config_version": "T26a-default-v1",
+  "config_version": "T28a-default-v1.1",
   "description": "Default external weights and decision thresholds for score_comparability.py. Tune only in DEV-SIM-01, then lock this whole JSON file in M2_rules_lock_receipt.json. No weights or thresholds are embedded in score_comparability.py.",
   "formula": "q = clip(sum_i weight_i * component_i - sum_i penalty_i * (1 - component_i), 0, 1); all six components are in [0,1] and higher means more reliable.",
   "component_order": [
@@ -75,7 +75,8 @@
     "group_only_min_quality": 0.35,
     "presence_only_min_quality": 0.25,
     "transcript_structure_risk": 0.50,
-    "transcript_structure_asymmetry_multiplier": 3.0
+    "transcript_structure_asymmetry_multiplier": 3.0,
+    "extreme_infrv_threshold": 10.0
   },
   "threshold_notes": {
     "annotation_asymmetry_log2": "|log2(CDS length parent B / parent A)| at or above this value adds ANNOTATION_ASYMMETRY and loses annotation reliability.",
@@ -90,6 +91,7 @@
     "group_only_min_quality": "Multi-copy / high-competitor / homolog-linked families with q_group at or above this value are GROUP_ONLY, otherwise ABSTAIN.",
     "presence_only_min_quality": "PAV rows with q_direct at or above this value are PRESENCE_ONLY, otherwise ABSTAIN.",
     "transcript_structure_risk": "An explicit transcript_structure_difference numeric risk at or above this value adds TRANSCRIPT_STRUCTURE_DIFFERENCE; boolean true always adds it.",
-    "transcript_structure_asymmetry_multiplier": "Very large |log2(CDS len_b/len_a)| >= annotation_asymmetry_log2 * this multiplier also adds TRANSCRIPT_STRUCTURE_DIFFERENCE."
+    "transcript_structure_asymmetry_multiplier": "Very large |log2(CDS len_b/len_a)| >= annotation_asymmetry_log2 * this multiplier also adds TRANSCRIPT_STRUCTURE_DIFFERENCE.",
+    "extreme_infrv_threshold": "InfRV at or above this value (or missing InfRV) adds HIGH_INFERENTIAL_UNCERTAINTY and forbids DIRECT regardless of q_direct. Default 10.0."
   }
 }
