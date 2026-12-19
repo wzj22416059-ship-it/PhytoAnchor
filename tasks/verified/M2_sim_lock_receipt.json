@@ -1,0 +1,194 @@
+{
+  "receipt": "M2_sim_lock_receipt",
+  "status": "verified",
+  "locked": true,
+  "stage": "Two-Stage Lock Receipts (1): simulator + configs, before any DEV-SIM-01 tuning",
+  "emitted_utc": "2026-12-19T06:56:18+00:00",
+  "git_head_at_emission": "37b844d84fb665fbd77664933c598572f71ae598",
+  "commit_sha": "37b844d84fb665fbd77664933c598572f71ae598",
+  "commit_sha_note": "to be filled by the orchestrator with the commit that contains the three locked files",
+  "protocol": {
+    "id": "PA-PROTO-M0",
+    "version": "v1.3-final",
+    "path": "BENCHMARK_PROTOCOL.md",
+    "sha256": "7ff3d1e415c6fd3ce695d28f74e81e02e1d077013bec4d3b3bd10cc26fe0166d",
+    "frozen_sha256": "7ff3d1e415c6fd3ce695d28f74e81e02e1d077013bec4d3b3bd10cc26fe0166d",
+    "matches_freeze_receipt": true
+  },
+  "files": {
+    "generator": {
+      "path": "scripts/sandbox/sim/simulate_divergent_il_rnaseq.py",
+      "sha256": "50adcfe68b8d8bb8214e668588886d8f8f874296ec8310bc91478ef8f53b39bf"
+    },
+    "configs": {
+      "DEV-SIM-01": {
+        "path": "scripts/sandbox/sim/configs/dev_sim_01.json",
+        "sha256": "e34c9e9e414825c1a868fed55c13012797ccee9b3c73a47d9ca4d46f1d5a1f1f",
+        "seed": 20261218,
+        "enable_m1_m4": false,
+        "enable_m5": false,
+        "zero_look": false,
+        "locked_dataset": true,
+        "mismatch_tokens_in_file": [],
+        "gene_families": {
+          "source": "parent_cds",
+          "cds_a": "M82_T2T.cds.fa",
+          "cds_b": "LA0716_T2T.cds.fa",
+          "orthologs": "orthologs.tsv",
+          "split": {
+            "rule": "sha256_parity",
+            "salt": "PA-FAMILY-SPLIT-01",
+            "side": "DEV"
+          }
+        },
+        "m1_m4": {},
+        "m5": {}
+      },
+      "HELDOUT-SIM-01": {
+        "path": "scripts/sandbox/sim/configs/heldout_sim_01.json",
+        "sha256": "c567adbc362d518316bf9973eb684ac06d4533a1ad9ac3054227ff8c865c7e03",
+        "seed": 20270101,
+        "enable_m1_m4": true,
+        "enable_m5": true,
+        "zero_look": true,
+        "locked_dataset": true,
+        "mismatch_tokens_in_file": [
+          "M1",
+          "M2",
+          "M3",
+          "M4"
+        ],
+        "gene_families": {
+          "source": "parent_cds",
+          "cds_a": "M82_T2T.cds.fa",
+          "cds_b": "LA0716_T2T.cds.fa",
+          "orthologs": "orthologs.tsv",
+          "split": {
+            "rule": "sha256_parity",
+            "salt": "PA-FAMILY-SPLIT-01",
+            "side": "HELDOUT"
+          }
+        },
+        "m1_m4": {
+          "M1": {
+            "locus_fraction": 0.03,
+            "identity_min": 0.92,
+            "identity_max": 0.98
+          },
+          "M2": {
+            "allele_fraction": 0.1,
+            "extra_rate_min": 0.005,
+            "extra_rate_max": 0.02
+          },
+          "M3": {
+            "model_fraction": 0.05,
+            "structural_loss_min": 0.2,
+            "structural_loss_max": 0.5
+          },
+          "M4": {
+            "locus_fraction": 0.05,
+            "alt_share_min": 0.3,
+            "alt_share_max": 0.7
+          }
+        },
+        "m5": {
+          "default_state": "ON",
+          "three_prime_to_five_prime_ratio": 5.0,
+          "gc_optimum": 0.4,
+          "gc_sd": 0.1
+        }
+      }
+    }
+  },
+  "lock_digest": "bc54bf7542b69e49fe64ea3feca84cac8f832ff080cbb51b94a4f9e6ecf7fcd8",
+  "locked_design": {
+    "reads": {
+      "layout": "paired",
+      "read_length": 150,
+      "fragment_mean": 300,
+      "fragment_sd": 40,
+      "fragment_min": 160,
+      "fragment_max": 600,
+      "error_rate": 0.002,
+      "reads_per_library": 5000000
+    },
+    "libraries": 12,
+    "contrast": "6 Condition A vs 6 Condition B",
+    "introgression_configs": [
+      "IL-A",
+      "IL-B",
+      "IL-C"
+    ],
+    "introgressed_fraction_target": 0.15,
+    "deg": {
+      "fraction": 0.1,
+      "fold_min": 2.0,
+      "fold_max": 8.0,
+      "balance": "half in BB blocks, half in AA background"
+    },
+    "bb_pav_zero_fraction": 0.5,
+    "expression": {
+      "base_tpm_log_mean": 1.831032,
+      "base_tpm_log_sd": 0.766497,
+      "replicate_log_sd": 0.25,
+      "nb_dispersion": 0.02,
+      "allele_log_ratio_sd": 0.3
+    },
+    "strata": {
+      "M1": {
+        "locus_fraction": 0.03,
+        "identity_min": 0.92,
+        "identity_max": 0.98
+      },
+      "M2": {
+        "allele_fraction": 0.1,
+        "extra_rate_min": 0.005,
+        "extra_rate_max": 0.02
+      },
+      "M3": {
+        "model_fraction": 0.05,
+        "structural_loss_min": 0.2,
+        "structural_loss_max": 0.5
+      },
+      "M4": {
+        "locus_fraction": 0.05,
+        "alt_share_min": 0.3,
+        "alt_share_max": 0.7
+      }
+    },
+    "m5": {
+      "default_state": "ON",
+      "three_prime_to_five_prime_ratio": 5.0,
+      "gc_optimum": 0.4,
+      "gc_sd": 0.1
+    }
+  },
+  "rules": {
+    "dev_has_no_mismatch": true,
+    "heldout_lists_m1_to_m4": true,
+    "heldout_has_global_m5": true,
+    "generator_implements_m1_to_m4_and_m5": true,
+    "locked_strata_match_protocol": true,
+    "dev_seed_is_20261218": true,
+    "heldout_seed_is_20270101": true,
+    "seeds_differ": true,
+    "family_split_complementary": true,
+    "same_read_and_expression_model": true,
+    "protocol_matches_freeze_receipt": true,
+    "unit_tests_present": true
+  },
+  "ready_to_lock": true,
+  "blocking": [],
+  "how_to_lock": [
+    "verify the rules above and the unit tests (pytest tests/test_sim_generator.py)",
+    "commit the generator and both configs; put the commit SHA into commit_sha",
+    "set status to 'verified' and locked to true; move the file to tasks/verified/M2_sim_lock_receipt.json",
+    "only then generate DEV-SIM-01 reads with --sim-lock-receipt tasks/verified/M2_sim_lock_receipt.json"
+  ],
+  "verified_by": "laptop-orchestrator (Antigravity)",
+  "verified_at": "2026-12-19T14:58:00+08:00",
+  "verification_summary": {
+    "pytest_wsl_py311": "348 passed, 11 skipped, 0 failed",
+    "real_parent_plan_only_dev_sim_01": "PASS (28,874 loci, 26,009 families, 1223/2446 BB wild PAV true-zero, 1383 BB / 1382 AA DEGs, M1-M4=0, M5=OFF, introgressed 13.8%-18.9%)"
+  }
+}
