@@ -11,6 +11,19 @@ optionally uses `seqtk`.
 > limitations of this commit are listed at the bottom of this file; read them
 > before interpreting `AA/AB/BB`, `true PAV` or two-pass TPM.
 
+> **T25a (Two-Pass-b, 2026-12-19).** The two-pass default is now
+> `--two-pass-mode two_pass_b`: Parent-A PAV rows are retained in Parent-A BB
+> blocks (anti-zeroing), while `--two-pass-mode strict_pass2` (or
+> `--strict-pass2`) is the explicit strict-drop ablation.  Segment state is
+> looked up only through the orthogroup's Parent-A (`m82_chr/start/end`)
+> interval, not through Parent-B gene-id prefixes.  `--parent-a/--parent-b`
+> labels the two parents everywhere (`M82`/`LA0716` defaults; e.g.
+> `Nipponbare`/`93-11`).  `two_pass/pass2_denominators.tsv` and each
+> `two_pass/logs/crop_<sample>.json` record `n_kept_transcripts`,
+> `n_removed_transcripts` and `ref_length_bp`, with an explicit warning that
+> per-sample Pass-2 TPM denominators differ.  Use `NumReads` or common-gene
+> cgCPM for cross-sample comparison.
+
 ## Use
 
 ```bash
@@ -108,27 +121,53 @@ calls AA/AB/BB per sample, crops each sample's reference and re-quantifies it.
 - The segment caller expects reads from one library per sample.  Pooled or
   barcode-labelled libraries have to be demultiplexed first.
 
-## Known limitations at `0dc1d9d` (read before using two-pass)
+## T25a evaluator (M2 comparability benchmark)
 
-1. **LA0716 `is_pav` is always kept.** `select_transcripts_for_two_pass()` adds
-   every `parent=LA0716, is_pav=1` transcript before the AA/AB/BB state check,
-   including PAVs with a known interval in AA/AB.  The headline “AA keeps only
-   M82” therefore does not hold for true LA0716 PAVs; only strict 1:1/PAV with
-   coordinates follow the AA/AB/BB rules.
-2. **M82-only PAV handling is asymmetric.** A `parent=M82, is_pav=1` row whose
-   M82 interval falls in BB is dropped, even when no LA homolog exists; an
-   M82 PAV with no coordinates is retained (state is unsegmented).  Review this
-   asymmetry before treating Pass-2 as a matched reference: the report's
-   “true PAV retained” statement is not symmetric between parents.
-3. **Pass-2 TPM denominators drift by sample.** Each sample is quantified
-   against its own cropped reference and its TPM column is normalized to sum
-   to 1e6 after different alleles/PAVs were removed.  `max_abs_column_sum_deviation_from_1e6`
-   only checks that each column sums to 1e6; it does not make the columns
-   comparable.  Use counts with a common normalization, or recompute a common
-   feature-set denominator, before comparing Pass-2 TPM across samples.
-4. **No real IL12-2 validation.** The T21 tests use synthetic M82/LA0716 toy
+`evaluate_comparability_benchmark.py` is the arm-independent M2 evaluator for
+`BENCHMARK_PROTOCOL.md` v1.3-final §6–§8.  It consumes a tidy `truth` TSV
+(`sample_id, gene_id, E_count, CDS_length_bp, chrom, start, end` plus optional
+`orthogroup_id, homology_class, genotype_state, mismatch_stratum, is_true_deg,
+is_true_zero, pav_parent, homolog_link`) and a long `arms` TSV (`arm, sample_id,
+gene_id, NumReads, TPM` plus optional `InfRV_mean, InfRV_var, q_direct, q_group,
+p_hat, prediction_scope, availability_status`).  Inputs are read only; the
+evaluator never reads held-out FASTQs.
+
+Primary outputs: `benchmark_gates.json` (G1–G6, M1–M4 strata, M5-ON/OFF when
+`--m5-off-arms` is supplied) and `summary_table.tsv`.  Additional audit tables
+are `arm_metrics.tsv`, `structural_absence_views.tsv`, `per_sample_eaurc.tsv`,
+`g3_point_delta_eaurc.tsv`, `block_sizes.json`, `group_only_metrics.json` and
+`evaluator_metadata.json`.
+
+Implementation notes: `q_direct` is scored only on individual-gene error;
+orthogroup sums are handled separately by `prediction_scope=GROUP_ONLY` /
+`q_group`.  The primary universe is `E_count >= 10`; `cgCPM_true` and
+`cgCPM_hat` use that same sample-specific universe.  B0 is constant risk, B1 is
+higher predicted cgCPM, B2 is longer CDS, B3 is `-InfRV` with the Swish formula,
+B4 is the true-loss oracle.  G3 is the median across samples of paired
+ΔE-AURC, recomputed in 100 kb/shared-orthogroup gene-block bootstrap
+replicates (`B=1000`, seed `20261218`), with block-size distribution and fixed
+non-overlapping 100 kb bin sensitivity.  G5 is explicitly `NOT_EVALUABLE` until
+cross-species PRJDB14723 inputs exist (zero-look policy); optional G6 is
+evaluated only when `p_hat` is supplied.
+
+## Known limitations (read before interpreting outputs)
+
+1. **No real IL12-2 validation.** T21/T25a tests use synthetic M82/LA0716 toy
    data; the repository has no real IL12-2 12-library Pass-2 output.  Treat
-   T21 as a synthetic code path, not a validated biological result.
-5. **Pass-1 → Pass-2 circularity.** AA/AB/BB calls come from the same reads used
+   the code path as synthetic, not as a validated biological result.
+2. **Pass-1 → Pass-2 circularity.** AA/AB/BB calls come from the same reads used
    for Pass 2; a misclassified segment can remove the other-parent reference and
    reinforce itself.  No independent genotype validation is included here.
+3. **Pass-2 TPM denominators still differ by sample** even in `two_pass_b`.
+   `two_pass/pass2_denominators.tsv` records kept/removed transcript counts and
+   reference length; do not compare Pass-2 TPM across samples without common
+   feature-set handling.  Prefer `NumReads` or cgCPM.
+4. **PAV state without coordinates.** A PAV with no Parent-A interval remains
+   unsegmented and is retained in both modes; two-pass block rules can only act
+   on rows that have `m82_chr/start/end`.  The T25a unit tests cover mapped PAVs
+   and cross-chromosome orthogroups, not unannotated coordinate-less PAVs in a
+   real genome.
+5. **G5/G6 are not validated here.** G5 requires the cross-species PRJDB14723
+   bundle and G6 requires calibrated `p_hat`; absent inputs are reported
+   `NOT_EVALUABLE` rather than promoted to pass.  The evaluator's G1 breakpoint
+   and PAV subchecks also require explicit evidence arguments.

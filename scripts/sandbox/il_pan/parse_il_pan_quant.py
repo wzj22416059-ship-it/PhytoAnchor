@@ -119,12 +119,20 @@ def read_map(path: Path) -> list:
     # a hand-made map without the column is taken to contain resolvable orthologs
     has_resolvable = "allele_resolvable" in rows[0]
     for row in rows:
+        raw_pav = str(row.get("is_pav", "")).strip()
+        if raw_pav not in {"0", "1"}:
+            raise QuantError(
+                f"{path.name}: is_pav must be exactly 0 or 1, got {raw_pav!r} "
+                f"({row.get('transcript_id', '?')})")
         try:
-            row["is_pav"] = int(row["is_pav"] or 0)
+            row["is_pav"] = int(raw_pav)
             resolvable = int(row.get("allele_resolvable") or 0) if has_resolvable else 1
         except ValueError:
             raise QuantError(f"{path.name}: is_pav and allele_resolvable must be 0 or 1 "
                              f"({row['transcript_id']})") from None
+        if row["is_pav"] not in (0, 1) or resolvable not in (0, 1):
+            raise QuantError(f"{path.name}: is_pav and allele_resolvable must be 0 or 1 "
+                             f"({row['transcript_id']})")
         row["allele_resolvable"] = 0 if row["is_pav"] else resolvable
     return rows
 
@@ -170,7 +178,8 @@ def read_quant_sf(path: Path) -> dict:
     return quant
 
 
-def _pan_index(map_rows: list) -> dict:
+def _pan_index(map_rows: list, parent_a: str = PARENT_M82,
+               parent_b: str = PARENT_LA) -> dict:
     """Orthogroups in map order, alleles per parent, and transcript -> orthogroup.
 
     A non-PAV orthogroup has at least one M82 and at least one LA0716 transcript.
@@ -192,10 +201,10 @@ def _pan_index(map_rows: list) -> dict:
         if fresh:
             order.append(orthogroup)
     broken = [orthogroup for orthogroup, alleles in pair.items()
-              if set(alleles) != {PARENT_M82, PARENT_LA}]
+              if set(alleles) != {parent_a, parent_b}]
     if broken:
-        raise QuantError(f"the index map has {len(broken)} orthogroup(s) without an M82 and an "
-                         f"LA0716 allele, e.g. {broken[:3]}")
+        raise QuantError(f"the index map has {len(broken)} orthogroup(s) without a {parent_a} "
+                         f"and a {parent_b} allele, e.g. {broken[:3]}")
     if pav & set(pair):
         raise QuantError("the index map uses one orthogroup id for both a pair and a presence/absence gene")
     homolog = set()
@@ -209,7 +218,8 @@ def _pan_index(map_rows: list) -> dict:
             homolog.add(orthogroup)
     return {"order": order, "pair": pair, "by_name": by_name, "names": set(by_name),
             "pav": pav, "homolog": homolog,
-            "strict": set(pair) - homolog}
+            "strict": set(pair) - homolog,
+            "parent_a": parent_a, "parent_b": parent_b}
 
 
 def hard_state(la_frac: float, aa_max: float, bb_min: float) -> str:
@@ -339,13 +349,15 @@ def quantify_sample(sample: dict, index: dict, min_reads: int,
             "this pan-transcriptome?")
     tpm = {orthogroup: 0.0 for orthogroup in index["order"]}
     reads = dict(tpm)
+    parent_a = index.get("parent_a", PARENT_M82)
+    parent_b = index.get("parent_b", PARENT_LA)
     for name, (value, count) in quant.items():
         orthogroup = index["by_name"][name]
         tpm[orthogroup] += value
         reads[orthogroup] += count
     ratios = []
     for orthogroup, alleles in index["pair"].items():
-        m82_rows, la_rows = alleles[PARENT_M82], alleles[PARENT_LA]
+        m82_rows, la_rows = alleles[parent_a], alleles[parent_b]
         m82 = m82_rows[0]
         m82_reads = sum(quant.get(row["transcript_id"], (0.0, 0.0))[1] for row in m82_rows)
         la_reads = sum(quant.get(row["transcript_id"], (0.0, 0.0))[1] for row in la_rows)
@@ -490,8 +502,9 @@ def _write_matrix(path: Path, header: str, row_labels: list, keys: list, columns
 def _m82_indexed_labels(index: dict, map_rows: list) -> list:
     """One count-matrix key per orthogroup: M82 gene id, or orthogroup id if LA-only."""
     by_orthogroup: dict[str, list[str]] = {}
+    parent_a = index.get("parent_a", PARENT_M82)
     for row in map_rows:
-        if row["parent"] == PARENT_M82:
+        if row["parent"] == parent_a:
             by_orthogroup.setdefault(row["orthogroup_id"], []).append(row["gene_id"])
     labels = []
     for orthogroup in index["order"]:
@@ -503,7 +516,8 @@ def _m82_indexed_labels(index: dict, map_rows: list) -> list:
 def run(samplesheet: Path, map_path: Path, out_dir: Path, min_reads: int = 10, min_genes: int = 5,
         aa_max: float = 0.15, bb_min: float = 0.85, switch_rate: float = 0.01,
         emission_error: float = 0.05, log=print,
-        allow_missing_transcripts: bool = False) -> dict:
+        allow_missing_transcripts: bool = False,
+        parent_a: str = PARENT_M82, parent_b: str = PARENT_LA) -> dict:
     """Write every output named in the module docstring into out_dir; return the summary.
 
     Every sample is read and checked before anything is written, so a bad samplesheet
@@ -513,7 +527,7 @@ def run(samplesheet: Path, map_path: Path, out_dir: Path, min_reads: int = 10, m
               "switch_rate": switch_rate, "emission_error": emission_error}
     _check_params(params)
     map_rows = read_map(map_path)
-    index = _pan_index(map_rows)
+    index = _pan_index(map_rows, parent_a=parent_a, parent_b=parent_b)
     samples = read_samplesheet(samplesheet)
 
     columns, read_columns, ratio_rows, segment_rows, summaries = [], [], [], [], {}
@@ -595,8 +609,11 @@ def run(samplesheet: Path, map_path: Path, out_dir: Path, min_reads: int = 10, m
             "HOMOLOG_LINKED": sum(1 for row in map_rows if row.get("homology_tier") == "HOMOLOG_LINKED"),
             "TRUE_PAV": sum(1 for row in map_rows if row.get("homology_tier") == "TRUE_PAV"),
         },
-        "n_pav_m82": sum(1 for row in map_rows if row["is_pav"] and row["parent"] == PARENT_M82),
-        "n_pav_la0716": sum(1 for row in map_rows if row["is_pav"] and row["parent"] == PARENT_LA),
+        "parent_a": parent_a, "parent_b": parent_b,
+        "n_pav_m82": sum(1 for row in map_rows if row["is_pav"] and row["parent"] == parent_a),
+        "n_pav_la0716": sum(1 for row in map_rows if row["is_pav"] and row["parent"] == parent_b),
+        "n_pav_parent_a": sum(1 for row in map_rows if row["is_pav"] and row["parent"] == parent_a),
+        "n_pav_parent_b": sum(1 for row in map_rows if row["is_pav"] and row["parent"] == parent_b),
         "n_ratio_rows": len(ratio_rows),
         "sly_bridge": {
             "n_orthogroups_with_sly_id": len(sly), "n_sly_ids": len(bridge_order),
@@ -609,6 +626,12 @@ def run(samplesheet: Path, map_path: Path, out_dir: Path, min_reads: int = 10, m
                                       COUNTS_M82_NAME, RATIO_NAME, SEGMENTS_NAME, BED_NAME,
                                       SUMMARY_NAME) if (out_dir / name).exists()],
         "allow_missing_transcripts": bool(allow_missing_transcripts),
+        "two_pass_denominator_warning": (
+            "Pass-2 custom references retain different transcript sets per sample; "
+            "per-sample TPM columns normalize to different denominators and are not "
+            "directly cross-sample comparable. Use NumReads or common-gene cgCPM for "
+            "cross-sample comparisons."
+            if allow_missing_transcripts else None),
     }
     with open(out_dir / SUMMARY_NAME, "w", encoding="utf-8", newline="\n") as handle:
         json.dump(summary, handle, indent=2)
@@ -767,15 +790,54 @@ def _transcript_state(row: dict, segments: list):
     return max(overlaps)[2]
 
 
-def select_transcripts_for_two_pass(map_rows: list, segments: list,
-                                   sample_id: str | None = None) -> set:
-    """Genotype-matched transcript set for one sample.
+TWO_PASS_MODES = ("two_pass_b", "strict_pass2")
 
-    AA segments keep the M82 allele; BB segments keep the LA0716 allele (true
-    LA-only PAVs are retained even without M82 coordinates); AB and unsegmented
-    regions keep both.  True M82-only PAVs follow their M82 interval; a true PAV
-    with no interval is retained.
+
+def _normalise_two_pass_mode(mode: str) -> str:
+    value = str(mode or "two_pass_b").strip().lower().replace("-", "_")
+    if value in {"two_pass_b", "two_passb", "twopassb", "two_pass_b_default"}:
+        return "two_pass_b"
+    if value in {"strict", "strict_pass2", "strict_pass_2", "pass2_strict",
+                 "two_pass_strict", "strict_drop"}:
+        return "strict_pass2"
+    raise QuantError(f"unknown two-pass mode {mode!r}; choose two_pass_b or strict_pass2")
+
+
+def _strict_is_pav(row: dict) -> int:
+    value = row.get("is_pav")
+    if isinstance(value, bool):
+        return int(value)
+    if isinstance(value, int):
+        if value in (0, 1):
+            return value
+        raise QuantError(f"{row.get('transcript_id', '?')}: is_pav must be 0 or 1")
+    text = ("" if value is None else str(value)).strip()
+    if text in {"0", "1"}:
+        return int(text)
+    raise QuantError(f"{row.get('transcript_id', '?')}: is_pav must be exactly 0 or 1")
+
+
+def select_transcripts_for_two_pass(map_rows: list, segments: list,
+                                   sample_id: str | None = None,
+                                   mode: str = "two_pass_b",
+                                   parent_a: str = PARENT_M82,
+                                   parent_b: str = PARENT_LA) -> set:
+    """Genotype-conditioned transcript set for one sample.
+
+    ``two_pass_b`` (recommended default): AA keeps parent-A transcripts only;
+    BB keeps parent-B orthologs/PAVs and retains unpaired parent-A PAV rows
+    (is_pav=1) so true parent-A genes are not zeroed; AB and unsegmented
+    regions keep both parents.  State is always looked up through the
+    Parent-A (``m82_chr/start/end``) interval shared by an orthogroup, never
+    by parsing Parent-B gene-id prefixes, so cross-chromosome orthologs stay
+    in their Parent-A block.
+
+    ``strict_pass2`` is the explicit ablation: AA keeps parent A only, BB
+    keeps parent B only, and AB/unsegmented keep both (no Parent-A PAV
+    retention in BB).
     """
+    mode = _normalise_two_pass_mode(mode)
+    parent_a, parent_b = str(parent_a), str(parent_b)
     selected = set()
     sample_segments = segments
     if sample_id is not None:
@@ -783,21 +845,18 @@ def select_transcripts_for_two_pass(map_rows: list, segments: list,
                            if str(segment.get("sample_id", "")) == str(sample_id)]
     for row in map_rows:
         transcript = row["transcript_id"]
-        try:
-            is_pav = int(row.get("is_pav") or 0)
-        except (TypeError, ValueError):
-            is_pav = 0
-        if is_pav and row.get("parent") == PARENT_LA:
-            selected.add(transcript)
-            continue
+        is_pav = _strict_is_pav(row)
+        parent = row.get("parent")
         state = _transcript_state(row, sample_segments)
         if state is None or state == "AB":
             selected.add(transcript)
         elif state == "AA":
-            if row.get("parent") == PARENT_M82:
+            if parent == parent_a:
                 selected.add(transcript)
         elif state == "BB":
-            if row.get("parent") == PARENT_LA:
+            if parent == parent_b:
+                selected.add(transcript)
+            elif mode == "two_pass_b" and parent == parent_a and is_pav:
                 selected.add(transcript)
     return selected
 
@@ -834,11 +893,17 @@ def _read_pan_fasta(path: Path) -> dict:
 
 def crop_two_pass_reference(pan_fasta: Path, map_path: Path, segments_path: Path,
                             sample_id: str, out_fasta: Path,
-                            out_map: Path | None = None) -> dict:
+                            out_map: Path | None = None,
+                            mode: str = "two_pass_b",
+                            parent_a: str = PARENT_M82,
+                            parent_b: str = PARENT_LA) -> dict:
     """Write one sample's genotype-matched FASTA (and optionally cropped map)."""
+    mode = _normalise_two_pass_mode(mode)
     map_rows = read_map(Path(map_path))
     segments = read_segments(Path(segments_path), sample_id)
-    selected = select_transcripts_for_two_pass(map_rows, segments, sample_id)
+    selected = select_transcripts_for_two_pass(
+        map_rows, segments, sample_id, mode=mode,
+        parent_a=parent_a, parent_b=parent_b)
     fasta_records = _read_pan_fasta(Path(pan_fasta))
     out_fasta = Path(out_fasta)
     out_fasta.parent.mkdir(parents=True, exist_ok=True)
@@ -864,13 +929,29 @@ def crop_two_pass_reference(pan_fasta: Path, map_path: Path, segments_path: Path
                                     lineterminator="\n", extrasaction="ignore")
             writer.writeheader()
             writer.writerows(chosen_rows)
+    ref_length_bp = sum(len(fasta_records[row["transcript_id"]]) for row in chosen_rows)
+    removed = len(map_rows) - len(chosen_rows)
     return {
         "sample_id": sample_id,
+        "mode": mode,
+        "parent_a": parent_a,
+        "parent_b": parent_b,
         "n_segments": len(segments),
         "n_transcripts_selected": len(selected),
         "n_transcripts_total": len(map_rows),
-        "n_m82_selected": sum(1 for row in chosen_rows if row["parent"] == PARENT_M82),
-        "n_la0716_selected": sum(1 for row in chosen_rows if row["parent"] == PARENT_LA),
+        "n_kept_transcripts": len(chosen_rows),
+        "n_removed_transcripts": removed,
+        "ref_length_bp": ref_length_bp,
+        "total_reference_length_bp": sum(len(seq) for seq in fasta_records.values()),
+        "n_m82_selected": sum(1 for row in chosen_rows if row["parent"] == parent_a),
+        "n_la0716_selected": sum(1 for row in chosen_rows if row["parent"] == parent_b),
+        "n_parent_a_selected": sum(1 for row in chosen_rows if row["parent"] == parent_a),
+        "n_parent_b_selected": sum(1 for row in chosen_rows if row["parent"] == parent_b),
+        "denominator_warning": (
+            "Pass-2 custom references retain different transcript sets per sample; "
+            "per-sample TPM columns then sum to 1e6 over different denominators. "
+            "Do not compare Pass-2 TPM across samples directly; use NumReads or "
+            "common-gene cgCPM for cross-sample comparability."),
         "out_fasta": str(out_fasta),
         "out_map": str(out_map) if out_map is not None else None,
     }
@@ -912,10 +993,24 @@ def main(argv=None) -> int:
         parser.add_argument("--sample-id", required=True)
         parser.add_argument("--out-fasta", required=True, type=Path)
         parser.add_argument("--out-map", type=Path)
+        parser.add_argument("--two-pass-mode", "--pass2-mode", dest="mode",
+                            default="two_pass_b",
+                            choices=list(TWO_PASS_MODES),
+                            help="two_pass_b (default; retain parent-A PAVs in BB) "
+                                 "or strict_pass2 (strict drop ablation)")
+        parser.add_argument("--strict-pass2", dest="strict_pass2", action="store_true",
+                            help="shorthand for --two-pass-mode strict_pass2")
+        parser.add_argument("--parent-a", default=PARENT_M82,
+                            help="label of the Parent-A/m82 side (default M82)")
+        parser.add_argument("--parent-b", default=PARENT_LA,
+                            help="label of the Parent-B/la side (default LA0716)")
         args = parser.parse_args(argv[1:])
+        mode = "strict_pass2" if args.strict_pass2 else args.mode
         try:
             result = crop_two_pass_reference(args.pan_fasta, args.map, args.segments,
-                                             args.sample_id, args.out_fasta, args.out_map)
+                                             args.sample_id, args.out_fasta, args.out_map,
+                                             mode=mode, parent_a=args.parent_a,
+                                             parent_b=args.parent_b)
         except (QuantError, OSError, builder.BuildError, ValueError) as exc:
             print(f"ERROR: {exc}", file=sys.stderr)
             return 2
@@ -952,12 +1047,17 @@ def main(argv=None) -> int:
                         help="prior probability that a gene's call contradicts its segment")
     parser.add_argument("--allow-missing-transcripts", action="store_true",
                         help="allow a sample's quant.sf to omit transcripts (two-pass references); omitted alleles count as zero")
+    parser.add_argument("--parent-a", default=PARENT_M82,
+                        help="label of the Parent-A/m82 side (default M82; e.g. Nipponbare)")
+    parser.add_argument("--parent-b", default=PARENT_LA,
+                        help="label of the Parent-B/la side (default LA0716; e.g. 93-11)")
     args = parser.parse_args(argv)
     try:
         run(args.samplesheet, args.map, args.out_dir, min_reads=args.min_reads, min_genes=args.min_genes,
             aa_max=args.aa_max, bb_min=args.bb_min, switch_rate=args.switch_rate,
             emission_error=args.emission_error,
-            allow_missing_transcripts=args.allow_missing_transcripts)
+            allow_missing_transcripts=args.allow_missing_transcripts,
+            parent_a=args.parent_a, parent_b=args.parent_b)
     except (QuantError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

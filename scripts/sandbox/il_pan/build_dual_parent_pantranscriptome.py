@@ -189,8 +189,15 @@ def _sha256(path: Path) -> str:
 def build(m82_cds: Path, la_cds: Path, ortho: Path, out_dir: Path, sly_map: Path = None,
           tiers: tuple = DEFAULT_TIERS, min_cds_bp: int = 90, id_regex: str = r"^(\S+)",
           skip_missing: bool = False, drop_short: bool = False, line_width: int = 60,
-          log=print, homolog_links: Path = None) -> dict:
+          log=print, homolog_links: Path = None,
+          parent_a: str = PARENT_M82, parent_b: str = PARENT_LA) -> dict:
     """Write the fasta, the map and the summary; return the summary dict."""
+    parent_a, parent_b = str(parent_a).strip(), str(parent_b).strip()
+    for flag, value in (("--parent-a", parent_a), ("--parent-b", parent_b)):
+        if not value or "|" in value or any(char.isspace() for char in value):
+            raise BuildError(f"{flag} must be a non-empty label without whitespace or '|'")
+    if parent_a == parent_b:
+        raise BuildError("--parent-a and --parent-b must be different labels")
     if min_cds_bp < 1:
         raise BuildError("--min-cds-bp must be positive")
     if not tiers:
@@ -346,27 +353,29 @@ def build(m82_cds: Path, la_cds: Path, ortho: Path, out_dir: Path, sly_map: Path
     # every transcript: (orthogroup_id, parent, gene_id, tier, is_pav, coords, sequence,
     #                    homology_tier)
     transcripts = []
+    pav_a_prefix = "PAV_M82" if parent_a == PARENT_M82 else f"PAV_{parent_a}"
+    pav_b_prefix = "PAV_LA" if parent_b == PARENT_LA else f"PAV_{parent_b}"
     for pair in pairs:
         og, coords = pair["og"], pair["coords"] or ("", "", "")
-        transcripts.append((og, PARENT_M82, pair["m82_id"], pair["tier"], 0, coords,
+        transcripts.append((og, parent_a, pair["m82_id"], pair["tier"], 0, coords,
                             m82_seq[pair["m82_id"]], ORTHO_TIER))
-        transcripts.append((og, PARENT_LA, pair["la_id"], pair["tier"], 0, coords,
+        transcripts.append((og, parent_b, pair["la_id"], pair["tier"], 0, coords,
                             la_seq[pair["la_id"]], ORTHO_TIER))
         for la_id in extra_la_by_og.get(og, []):
-            transcripts.append((og, PARENT_LA, la_id, HOMOLOG_TIER, 0, coords,
+            transcripts.append((og, parent_b, la_id, HOMOLOG_TIER, 0, coords,
                                 la_seq[la_id], HOMOLOG_TIER))
     for group in link_only_groups:
         og, coords = group["og"], group["coords"] or ("", "", "")
-        transcripts.append((og, PARENT_M82, group["m82_id"], HOMOLOG_TIER, 0, coords,
+        transcripts.append((og, parent_a, group["m82_id"], HOMOLOG_TIER, 0, coords,
                             m82_seq[group["m82_id"]], HOMOLOG_TIER))
         for la_id in group["la_ids"]:
-            transcripts.append((og, PARENT_LA, la_id, HOMOLOG_TIER, 0, coords,
+            transcripts.append((og, parent_b, la_id, HOMOLOG_TIER, 0, coords,
                                 la_seq[la_id], HOMOLOG_TIER))
     for number, (gene_id, coords) in enumerate(pav_m82, 1):
-        transcripts.append((f"PAV_M82_{number:04d}", PARENT_M82, gene_id, "", 1,
+        transcripts.append((f"{pav_a_prefix}_{number:04d}", parent_a, gene_id, "", 1,
                             coords or ("", "", ""), m82_seq[gene_id], TRUE_PAV_TIER))
     for number, gene_id in enumerate(pav_la, 1):
-        transcripts.append((f"PAV_LA_{number:04d}", PARENT_LA, gene_id, "", 1,
+        transcripts.append((f"{pav_b_prefix}_{number:04d}", parent_b, gene_id, "", 1,
                             ("", "", ""), la_seq[gene_id], TRUE_PAV_TIER))
 
     fingerprint = {gene_id: hashlib.md5(seq.encode()).hexdigest() for gene_id, seq in m82_records + la_records}
@@ -388,7 +397,7 @@ def build(m82_cds: Path, la_cds: Path, ortho: Path, out_dir: Path, sly_map: Path
             resolvable = int(hashlib.md5(partner[gene_id].encode()).hexdigest() != own and not repeated)
         rows.append({
             "transcript_id": f"{og}|{parent}|{gene_id}", "orthogroup_id": og, "parent": parent,
-            "gene_id": gene_id, "sly_id": sly.get(gene_id, "") if parent == PARENT_M82 else "",
+            "gene_id": gene_id, "sly_id": sly.get(gene_id, "") if parent == parent_a else "",
             "m82_chr": chrom, "m82_start": start, "m82_end": end, "is_pav": is_pav, "tier": tier,
             "length_bp": len(seq), "allele_resolvable": resolvable, "duplicate_sequence": int(repeated),
             "homology_tier": homology_tier,
@@ -416,6 +425,7 @@ def build(m82_cds: Path, la_cds: Path, ortho: Path, out_dir: Path, sly_map: Path
         TRUE_PAV_TIER: sum(1 for row in rows if row["homology_tier"] == TRUE_PAV_TIER),
     }
     summary = {
+        "parent_a": parent_a, "parent_b": parent_b,
         "m82_genes": len(m82_records), "la0716_genes": len(la_records),
         "orthogroup_pairs": len(pairs),
         "pairs_by_tier": {tier: sum(1 for pair in pairs if pair["tier"] == tier) for tier in sorted(tiers)},
@@ -451,7 +461,8 @@ def build(m82_cds: Path, la_cds: Path, ortho: Path, out_dir: Path, sly_map: Path
         "cds_below_min_length": len(short),
         "parameters": {"tiers": list(tiers), "min_cds_bp": min_cds_bp, "id_regex": id_regex,
                        "skip_missing": skip_missing, "drop_short": drop_short,
-                       "homolog_links": homolog_links.name if homolog_links is not None else ""},
+                       "homolog_links": homolog_links.name if homolog_links is not None else "",
+                       "parent_a": parent_a, "parent_b": parent_b},
         "inputs": {"m82_cds": Path(m82_cds).name, "la_cds": Path(la_cds).name, "ortho": Path(ortho).name,
                    "sly_map": Path(sly_map).name if sly_map is not None else "",
                    "homolog_links": homolog_links.name if homolog_links is not None else ""},
@@ -483,6 +494,10 @@ def main(argv=None) -> int:
     parser.add_argument("--sly-map", type=Path, help="table with m82_id, sly_id (M82 T2T -> Solyc)")
     parser.add_argument("--homolog-links", type=Path,
                         help="optional la_id/m82_id/ident/cov table for non-1:1 homolog groups")
+    parser.add_argument("--parent-a", default=PARENT_M82,
+                        help="label for the m82-side/parent-A CDS (default M82; e.g. Nipponbare)")
+    parser.add_argument("--parent-b", default=PARENT_LA,
+                        help="label for the la-side/parent-B CDS (default LA0716; e.g. 93-11)")
     parser.add_argument("--out-dir", required=True, type=Path)
     parser.add_argument("--tiers", default=",".join(DEFAULT_TIERS),
                         help="ortholog tiers treated as 1:1 pairs (default HIGH,MEDIUM)")
@@ -499,7 +514,8 @@ def main(argv=None) -> int:
               homolog_links=args.homolog_links,
               tiers=tuple(tier.strip().upper() for tier in args.tiers.split(",") if tier.strip()),
               min_cds_bp=args.min_cds_bp, id_regex=args.id_regex, skip_missing=args.skip_missing,
-              drop_short=args.drop_short, line_width=args.line_width)
+              drop_short=args.drop_short, line_width=args.line_width,
+              parent_a=args.parent_a, parent_b=args.parent_b)
     except (BuildError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

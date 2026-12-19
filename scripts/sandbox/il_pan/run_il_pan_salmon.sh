@@ -17,7 +17,10 @@
 #         --pantranscriptome m82_la0716_pantranscriptome.fa \
 #         --map pantranscriptome_index_map.tsv --out-dir il_pan_out \
 #         [--threads 8] [--kmer 31] [--force] [--rebuild-index] [--libtype A] \
-#         [--subsample-reads 0 --subsample-seed 42 --two-pass] \
+#         [--subsample-reads 0 --subsample-seed 42 --two-pass \
+#          --two-pass-mode two_pass_b|strict_pass2] \
+#         [--parent-a M82 --parent-b LA0716] \
+#         [--num-bootstraps 30] [--thinning-factor N] \
 #         [--min-reads 10 --min-genes 5 --aa-max 0.15 --bb-min 0.85 \
 #          --switch-rate 0.01 --emission-error 0.05]
 #
@@ -51,6 +54,11 @@ LIBTYPE="A"
 SUBSAMPLE_READS=0
 SUBSAMPLE_SEED=42
 TWO_PASS=0
+TWO_PASS_MODE="two_pass_b"
+PARENT_A="M82"
+PARENT_B="LA0716"
+NUM_BOOTSTRAPS=0
+THINNING_FACTOR=""
 SAMPLESHEET=""
 PAN_FA=""
 MAP=""
@@ -76,6 +84,12 @@ while [ $# -gt 0 ]; do
     --subsample-reads) SUBSAMPLE_READS="$2"; shift 2 ;;
     --subsample-seed) SUBSAMPLE_SEED="$2"; shift 2 ;;
     --two-pass) TWO_PASS=1; shift ;;
+    --two-pass-mode) TWO_PASS_MODE="$2"; shift 2 ;;
+    --strict-pass2) TWO_PASS_MODE="strict_pass2"; shift ;;
+    --parent-a) PARENT_A="$2"; shift 2 ;;
+    --parent-b) PARENT_B="$2"; shift 2 ;;
+    --num-bootstraps) NUM_BOOTSTRAPS="$2"; shift 2 ;;
+    --thinning-factor) THINNING_FACTOR="$2"; shift 2 ;;
     --rebuild-index) REBUILD_INDEX=1; shift ;;
     --min-reads|--min-genes|--aa-max|--bb-min|--switch-rate|--emission-error)
       PARSE_ARGS+=("$1" "$2"); shift 2 ;;
@@ -100,6 +114,53 @@ command -v "$PYTHON" >/dev/null 2>&1 || die "Python 3 not found; set IL_PAN_PYTH
 [ "$KMER" -ge 11 ] 2>/dev/null && [ "$KMER" -le 31 ] 2>/dev/null || die "--kmer must be from 11 to 31"
 [ "$SUBSAMPLE_READS" -ge 0 ] 2>/dev/null || die "--subsample-reads must be a non-negative integer"
 [ "$SUBSAMPLE_SEED" -ge 0 ] 2>/dev/null || die "--subsample-seed must be a non-negative integer"
+[ "$NUM_BOOTSTRAPS" -ge 0 ] 2>/dev/null || die "--num-bootstraps must be a non-negative integer"
+case "$TWO_PASS_MODE" in two_pass_b|strict_pass2) ;; *) die "--two-pass-mode must be two_pass_b or strict_pass2" ;; esac
+[ -n "$PARENT_A" ] && [ -n "$PARENT_B" ] && [ "$PARENT_A" != "$PARENT_B" ] || die "--parent-a and --parent-b must be non-empty and different"
+# --thinningFactor is a Gibbs-only option.  Strip it from SALMON_QUANT_FLAGS
+# whenever bootstraps are requested (--numBootstraps 30 is valid), then append
+# the requested bootstrap count exactly once.
+_BOOT_IN_FLAGS=0
+for _flag in ${QUANT_FLAGS[@]+"${QUANT_FLAGS[@]}"}; do
+  case "$_flag" in
+    --numBootstraps|--numBootstraps=*|--num-bootstraps|--num-bootstraps=*) _BOOT_IN_FLAGS=1 ;;
+  esac
+done
+if [ "$NUM_BOOTSTRAPS" -gt 0 ]; then
+  _CLEAN_FLAGS=()
+  _i=0
+  while [ "$_i" -lt "${#QUANT_FLAGS[@]}" ]; do
+    _flag="${QUANT_FLAGS[$_i]}"
+    case "$_flag" in
+      --thinningFactor|--thinning-factor) echo "[WARN] removing $_flag with --numBootstraps" >&2; _i=$((_i+2)) ;;
+      --thinningFactor=*|--thinning-factor=*) echo "[WARN] removing $_flag with --numBootstraps" >&2; _i=$((_i+1)) ;;
+      --numBootstraps|--num-bootstraps) _i=$((_i+2)) ;;
+      --numBootstraps=*|--num-bootstraps=*) _i=$((_i+1)) ;;
+      *) _CLEAN_FLAGS+=("$_flag"); _i=$((_i+1)) ;;
+    esac
+  done
+  QUANT_FLAGS=("${_CLEAN_FLAGS[@]}" --numBootstraps "$NUM_BOOTSTRAPS")
+  if [ -n "$THINNING_FACTOR" ]; then
+    echo "[WARN] ignoring --thinning-factor because --numBootstraps/--num-bootstraps is used" >&2
+  fi
+elif [ "$_BOOT_IN_FLAGS" = 1 ]; then
+  _CLEAN_FLAGS=()
+  _i=0
+  while [ "$_i" -lt "${#QUANT_FLAGS[@]}" ]; do
+    _flag="${QUANT_FLAGS[$_i]}"
+    case "$_flag" in
+      --thinningFactor|--thinning-factor) echo "[WARN] removing $_flag with --numBootstraps" >&2; _i=$((_i+2)) ;;
+      --thinningFactor=*|--thinning-factor=*) echo "[WARN] removing $_flag with --numBootstraps" >&2; _i=$((_i+1)) ;;
+      *) _CLEAN_FLAGS+=("$_flag"); _i=$((_i+1)) ;;
+    esac
+  done
+  QUANT_FLAGS=("${_CLEAN_FLAGS[@]}")
+  if [ -n "$THINNING_FACTOR" ]; then
+    echo "[WARN] ignoring --thinning-factor because SALMON_QUANT_FLAGS uses --numBootstraps" >&2
+  fi
+elif [ -n "$THINNING_FACTOR" ]; then
+  QUANT_FLAGS+=(--thinningFactor "$THINNING_FACTOR")
+fi
 mkdir -p "$OUT_DIR"
 OUT_DIR="$(cd "$OUT_DIR" && pwd)"
 mkdir -p "$OUT_DIR/logs" "$OUT_DIR/quant"
@@ -204,6 +265,57 @@ if [ "$SUBSAMPLE_READS" -gt 0 ]; then
   done
 fi
 
+# 0b. Paired-end parity check (especially after seqtk same-seed sampling).
+# The two mates must have the same number of records and matching first/last
+# read names; otherwise salmon would silently pair unrelated reads.
+for number in "${!SAMPLE_IDS[@]}"; do
+  if [ -n "${R2S[$number]}" ]; then
+    "$PYTHON" - "${R1S[$number]}" "${R2S[$number]}" "${SAMPLE_IDS[$number]}" <<'PY'
+import gzip, sys
+
+def open_text(path):
+    return gzip.open(path, "rt", errors="replace") if str(path).lower().endswith(".gz") else open(path, errors="replace")
+
+def core_header(line):
+    token = line[1:].strip().split()[0]
+    for suffix in ("/1", "/2"):
+        if token.endswith(suffix):
+            token = token[:-2]
+            break
+    return token
+
+def scan(path):
+    n = 0
+    first = last = None
+    with open_text(path) as handle:
+        while True:
+            header = handle.readline()
+            if not header:
+                break
+            if not header.startswith("@"):
+                raise SystemExit(f"malformed FASTQ header in {path} at record {n + 1}")
+            for _ in range(3):
+                if not handle.readline():
+                    raise SystemExit(f"truncated FASTQ record in {path} at record {n + 1}")
+            name = core_header(header)
+            if first is None:
+                first = name
+            last = name
+            n += 1
+    return n, first, last
+
+r1, r2, sample = sys.argv[1:4]
+n1, f1, l1 = scan(r1)
+n2, f2, l2 = scan(r2)
+if n1 != n2 or f1 != f2 or l1 != l2:
+    raise SystemExit(
+        f"paired FASTQ parity check failed for {sample}: R1 n={n1} ({f1}..{l1}) "
+        f"!= R2 n={n2} ({f2}..{l2})")
+print(f"[PARITY] {sample}: {n1} paired records OK")
+PY
+  fi
+done
+
 # 1. One index for every sample.
 INDEX_DIR="${SALMON_INDEX:-$OUT_DIR/salmon_index}"
 if [ "$REBUILD_INDEX" = "1" ]; then
@@ -265,7 +377,8 @@ fi
 # 4. Unified matrix, allelic ratios and segments.
 echo "[PARSE] unified matrix, allelic ratios and AA/AB/BB segments"
 "$PYTHON" "$SCRIPT_DIR/parse_il_pan_quant.py" --samplesheet "$QUANT_SHEET" --map "$MAP" \
-  --out-dir "$OUT_DIR" ${PARSE_ARGS[@]+"${PARSE_ARGS[@]}"}
+  --out-dir "$OUT_DIR" --parent-a "$PARENT_A" --parent-b "$PARENT_B" \
+  ${PARSE_ARGS[@]+"${PARSE_ARGS[@]}"}
 
 # 5. Optional two-pass: infer AA/AB/BB from Pass 1, then quantify every sample
 # against its own genotype-matched reference (AA keeps M82, BB keeps LA0716
@@ -283,6 +396,7 @@ if [ "$TWO_PASS" = "1" ]; then
     "$PYTHON" "$SCRIPT_DIR/parse_il_pan_quant.py" two-pass-crop \
       --pan-fasta "$PAN_FA" --map "$MAP" --segments "$OUT_DIR/il_segments.tsv" \
       --sample-id "$sample_id" --out-fasta "$ref_fa" --out-map "$ref_map" \
+      --two-pass-mode "$TWO_PASS_MODE" --parent-a "$PARENT_A" --parent-b "$PARENT_B" \
       > "$TWO_DIR/logs/crop_${sample_id}.json"
     idx_dir="$TWO_DIR/index/$sample_id"
     if [ "$FORCE" = "1" ]; then
@@ -317,8 +431,43 @@ with open(path, "a", encoding="utf-8", newline="") as handle:
     csv.writer(handle, lineterminator="\n").writerow([sample_id, quant, group, replicate])
 PY
   done
+  # Denominator transparency: the cropped references differ by sample, so
+  # per-sample TPM columns normalize over different transcript sets.  Emit
+  # the kept/removed/length summary and make the caveat impossible to miss.
+  "$PYTHON" - "$TWO_DIR" <<'PY'
+import csv, glob, json, os, sys
+two = sys.argv[1]
+rows = []
+for path in sorted(glob.glob(os.path.join(two, "logs", "crop_*.json"))):
+    with open(path, encoding="utf-8") as handle:
+        d = json.load(handle)
+    total = int(d.get("n_transcripts_total", 0))
+    removed = int(d.get("n_removed_transcripts", 0))
+    rows.append({
+        "sample_id": d.get("sample_id", ""),
+        "mode": d.get("mode", ""),
+        "n_kept_transcripts": int(d.get("n_kept_transcripts", d.get("n_transcripts_selected", 0))),
+        "n_removed_transcripts": removed,
+        "removed_fraction": (removed / total) if total else 0.0,
+        "ref_length_bp": int(d.get("ref_length_bp", 0)),
+        "total_reference_length_bp": int(d.get("total_reference_length_bp", 0)),
+    })
+if not rows:
+    raise SystemExit("no crop JSON files to summarise")
+out = os.path.join(two, "pass2_denominators.tsv")
+fields = list(rows[0])
+with open(out, "w", encoding="utf-8", newline="") as handle:
+    writer = csv.DictWriter(handle, fieldnames=fields, delimiter="\t", lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+print("WARNING: Pass-2 custom references retain different transcript sets per sample; "
+      "per-sample TPM denominators differ and are not directly cross-sample comparable. "
+      "Use NumReads or common-gene cgCPM for cross-sample comparisons. "
+      f"See {out}", file=sys.stderr)
+PY
   echo "[TWO-PASS] parsing genotype-matched counts and TPM"
   "$PYTHON" "$SCRIPT_DIR/parse_il_pan_quant.py" --samplesheet "$TWO_SHEET" --map "$MAP" \
-    --out-dir "$TWO_DIR" --allow-missing-transcripts ${PARSE_ARGS[@]+"${PARSE_ARGS[@]}"}
+    --out-dir "$TWO_DIR" --allow-missing-transcripts --parent-a "$PARENT_A" --parent-b "$PARENT_B" \
+    ${PARSE_ARGS[@]+"${PARSE_ARGS[@]}"}
 fi
 echo "[DONE] results in $OUT_DIR"

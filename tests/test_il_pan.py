@@ -1064,3 +1064,142 @@ def test_runner_two_pass_writes_two_pass_counts_and_tpm(built, tmp_path):
     index_calls = [call for call in calls if call.startswith("index")]
     assert len(quant_calls) == 2 and len(index_calls) == 2
     assert any("/two_pass/quant/" in call for call in quant_calls)
+    denom_path = two / "pass2_denominators.tsv"
+    assert denom_path.is_file()
+    denom_rows = _read_tsv(denom_path)
+    assert denom_rows and {"sample_id", "n_kept_transcripts", "n_removed_transcripts",
+                           "ref_length_bp"} <= set(denom_rows[0])
+    assert all(int(row["n_kept_transcripts"]) > 0 and int(row["ref_length_bp"]) > 0
+               for row in denom_rows)
+    assert "WARNING: Pass-2 custom references" in done.stderr
+
+
+# ---------------------------------------------------------------------------
+# T25a: Two-Pass-b symmetric PAV conditioning, generalized parents and hygiene
+# ---------------------------------------------------------------------------
+def test_two_pass_b_retains_unpaired_parent_a_pav_in_bb_strict_drops_it(tmp_path):
+    inputs = make_inputs(tmp_path)
+    rows = [dict(row) for row in inputs["ortho_rows"]]
+    # Give one true M82 PAV a Parent-A interval inside a BB block.  It has no
+    # Parent-B ortholog (no la_id) and must survive Two-Pass-b in BB.
+    rows.append({"m82_id": "M82PAV_chr01_0", "la_id": "", "chr": "chr01",
+                 "start": "50000", "end": "50299", "tier": "HIGH"})
+    _write_table(tmp_path / "ortho_extra.tsv", rows)
+    build_inputs(tmp_path, ortho=tmp_path / "ortho_extra.tsv")
+    map_rows = quant.read_map(tmp_path / "pan" / builder.MAP_NAME)
+    pav_a = next(row for row in map_rows if row["gene_id"] == "M82PAV_chr01_0")
+    assert pav_a["is_pav"] == 1 and pav_a["parent"] == "M82"
+    assert pav_a["m82_chr"] == "chr01" and pav_a["m82_start"] == "50000"
+    segments = [{"sample_id": "S1", "state": "BB", "m82_chr": "chr01",
+                 "m82_start": "49000", "m82_end": "51000"}]
+    two_b = quant.select_transcripts_for_two_pass(map_rows, segments, "S1")
+    strict = quant.select_transcripts_for_two_pass(
+        map_rows, segments, "S1", mode="strict_pass2")
+    assert pav_a["transcript_id"] in two_b
+    assert pav_a["transcript_id"] not in strict
+    # This is a true PAV, so no other transcript of the orthogroup should be
+    # selected in the strict arm.
+    assert not any(row["orthogroup_id"] == pav_a["orthogroup_id"]
+                   and row["transcript_id"] in strict for row in map_rows)
+
+
+def test_two_pass_b_state_uses_parent_a_interval_not_parent_b_gene_prefix():
+    rows = [
+        {"transcript_id": "OG1|M82|M82_chr12x", "orthogroup_id": "OG1",
+         "parent": "M82", "is_pav": 0, "m82_chr": "chr12",
+         "m82_start": "100", "m82_end": "300"},
+        {"transcript_id": "OG1|LA0716|LA_chr02x", "orthogroup_id": "OG1",
+         "parent": "LA0716", "is_pav": 0, "m82_chr": "chr12",
+         "m82_start": "100", "m82_end": "300"},
+    ]
+    segments = [{"sample_id": "S1", "state": "BB", "m82_chr": "chr12",
+                 "m82_start": "1", "m82_end": "500"}]
+    selected = quant.select_transcripts_for_two_pass(rows, segments, "S1")
+    # Parent-B is the BB allele even though its gene-id prefix says chr02; the
+    # Parent-A ortholog is still correctly dropped in BB.
+    assert "OG1|LA0716|LA_chr02x" in selected
+    assert "OG1|M82|M82_chr12x" not in selected
+
+
+def test_two_pass_b_aa_and_ab_crop_parent_b_pavs_and_keep_a_pavs():
+    rows = [
+        {"transcript_id": "A_PAV", "orthogroup_id": "PAV_A", "parent": "M82",
+         "is_pav": 1, "m82_chr": "chrAA", "m82_start": "100", "m82_end": "200"},
+        {"transcript_id": "B_PAV", "orthogroup_id": "PAV_B", "parent": "LA0716",
+         "is_pav": 1, "m82_chr": "chrAA", "m82_start": "100", "m82_end": "200"},
+        {"transcript_id": "A_ORTHO", "orthogroup_id": "OG1", "parent": "M82",
+         "is_pav": 0, "m82_chr": "chrAA", "m82_start": "100", "m82_end": "200"},
+        {"transcript_id": "B_ORTHO", "orthogroup_id": "OG1", "parent": "LA0716",
+         "is_pav": 0, "m82_chr": "chrAA", "m82_start": "100", "m82_end": "200"},
+    ]
+    segments = [{"sample_id": "S1", "state": "AA", "m82_chr": "chrAA",
+                 "m82_start": "1", "m82_end": "500"}]
+    selected = quant.select_transcripts_for_two_pass(rows, segments, "S1")
+    assert "A_PAV" in selected and "A_ORTHO" in selected
+    assert "B_PAV" not in selected and "B_ORTHO" not in selected
+    ab = [{"sample_id": "S1", "state": "AB", "m82_chr": "chrAA",
+           "m82_start": "1", "m82_end": "500"}]
+    assert {row["transcript_id"] for row in rows} <= quant.select_transcripts_for_two_pass(
+        rows, ab, "S1")
+
+
+def test_crop_two_pass_b_reports_denominator_fields_and_warning(built, tmp_path):
+    segments = [{"sample_id": "S1", "state": "AA", "m82_chr": "chr01",
+                 "m82_start": "1", "m82_end": "2000"},
+                {"sample_id": "S1", "state": "BB", "m82_chr": "chr04",
+                 "m82_start": "1", "m82_end": "2000"}]
+    segments_path = tmp_path / "segments_denom.tsv"
+    _write_table(segments_path, segments)
+    out_fa = tmp_path / "denom.fa"
+    summary = quant.crop_two_pass_reference(
+        built["pan"] / builder.FASTA_NAME, built["pan"] / builder.MAP_NAME,
+        segments_path, "S1", out_fa)
+    assert summary["mode"] == "two_pass_b"
+    assert summary["n_kept_transcripts"] == summary["n_transcripts_selected"]
+    assert summary["n_removed_transcripts"] == (
+        summary["n_transcripts_total"] - summary["n_kept_transcripts"])
+    assert summary["ref_length_bp"] > 0
+    assert "TPM" in summary["denominator_warning"] and "NumReads" in summary["denominator_warning"]
+    assert out_fa.is_file() and summary["n_removed_transcripts"] > 0
+
+
+def test_is_pav_strict_validation_rejects_malformed_values(built, tmp_path):
+    bad = [dict(row) for row in built["map_rows"]]
+    bad[0]["is_pav"] = "2"
+    bad_path = tmp_path / "bad_map.tsv"
+    _write_table(bad_path, bad)
+    with pytest.raises(quant.QuantError, match="is_pav"):
+        quant.read_map(bad_path)
+    bad[0]["is_pav"] = "?"
+    _write_table(bad_path, bad)
+    with pytest.raises(quant.QuantError, match="is_pav"):
+        quant.read_map(bad_path)
+
+
+def test_generalized_parent_a_parent_b_rice_names(tmp_path):
+    make_inputs(tmp_path)
+    summary = build_inputs(tmp_path, parent_a="Nipponbare", parent_b="93-11")
+    assert summary["parent_a"] == "Nipponbare" and summary["parent_b"] == "93-11"
+    map_path = tmp_path / "pan" / builder.MAP_NAME
+    rows = quant.read_map(map_path)
+    assert {row["parent"] for row in rows} == {"Nipponbare", "93-11"}
+    assert any(row["transcript_id"].startswith("PAV_Nipponbare_") for row in rows)
+    assert any(row["transcript_id"].startswith("PAV_93-11_") for row in rows)
+    assert any("|Nipponbare|" in row["transcript_id"] for row in rows)
+    # quant.run accepts the same labels and validates the index against them.
+    quant_path = tmp_path / "rice_quant.sf"
+    tpm = 1_000_000.0 / len(rows)
+    with open(quant_path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write("Name\tLength\tEffectiveLength\tTPM\tNumReads\n")
+        for row in rows:
+            handle.write(f"{row['transcript_id']}\t300\t245.0\t{tpm:.6f}\t100.0\n")
+    sheet = tmp_path / "rice_samples.csv"
+    with open(sheet, "w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(["sample_id", "quant_sf_path", "group", "replicate"])
+        writer.writerow(["rice1", str(quant_path), "Nipponbare", 1])
+    result = quant.run(sheet, map_path, tmp_path / "rice_result", log=_quiet,
+                       parent_a="Nipponbare", parent_b="93-11")
+    assert result["parent_a"] == "Nipponbare" and result["parent_b"] == "93-11"
+    assert result["n_pav_parent_a"] == summary["m82_pav"]
+    assert result["n_pav_parent_b"] == summary["la0716_pav"]

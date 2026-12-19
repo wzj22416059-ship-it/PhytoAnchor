@@ -1,0 +1,66 @@
+{
+  "task": "T25a",
+  "date": "2026-12-19",
+  "base_commit": "4c784b68f4e421328a8d0f50f2acdbf9f7fd453c",
+  "protocol": "BENCHMARK_PROTOCOL.md v1.3-final",
+  "write_scope": {
+    "scripts_sandbox_il_pan": true,
+    "tests_test_il_pan": true,
+    "tests_test_comparability_benchmark": true,
+    "tasks_inbox_T25a": true,
+    "sim_protocol_verified_heldout_untouched": true
+  },
+  "tests": {
+    "full_pytest": {"passed": 313, "failed": 0, "skipped": 11, "returncode": 0},
+    "test_il_pan": {"passed": 36, "failed": 0},
+    "test_comparability_benchmark": {"passed": 9, "failed": 0},
+    "new_tests": 15
+  },
+  "part1": {
+    "two_pass_default_mode": "two_pass_b",
+    "strict_ablation_mode": "strict_pass2",
+    "bb_parent_a_pav_retained_in_two_pass_b": true,
+    "bb_parent_a_pav_dropped_in_strict_pass2": true,
+    "state_lookup": "orthogroup_id and Parent-A m82_chr/m82_start/m82_end coordinates only",
+    "pass2_denominator_fields": ["n_kept_transcripts", "n_removed_transcripts", "ref_length_bp"],
+    "pass2_denominator_tsv": "two_pass/pass2_denominators.tsv",
+    "is_pav_strict_domain": [0, 1],
+    "paired_fastq_parity_check": "record count and first/last normalized header name",
+    "parent_flags": ["--parent-a", "--parent-b"],
+    "rice_example_parents": ["Nipponbare", "93-11"],
+    "salmon_bootstrap_hygiene": "strip --thinningFactor whenever --numBootstraps is used"
+  },
+  "part2": {
+    "evaluator": "scripts/sandbox/il_pan/evaluate_comparability_benchmark.py",
+    "primary_universe": "U_ref_expr(s): E_count(g,s) >= 10",
+    "primary_scale": "log2(cgCPM + 1)",
+    "cgcpm_true": "1e6 * E_count(g,s) / sum_{j in U_ref_expr(s)} E_count(j,s)",
+    "cgcpm_hat": "1e6 * NumReads_hat(g,s) / sum_{j in U_ref_expr(s)} NumReads_hat(j,s)",
+    "q_direct_scope": "individual gene; GROUP_ONLY / q_group evaluated separately",
+    "baselines": {
+      "B0": "constant expected risk",
+      "B1": "higher predicted cgCPM",
+      "B2": "higher CDS_length_bp",
+      "B3": "-InfRV with canonical Swish formula",
+      "B4": "true-loss oracle"
+    },
+    "g3_primary_statistic": "median across samples of paired delta E-AURC recomputed in each gene-block bootstrap replicate",
+    "bootstrap_B": 1000,
+    "bootstrap_seed": 20261218,
+    "block_definition": "shared orthogroup_id/homolog_link or same-chromosome |start_i-start_j| <= 100000 bp; connected components",
+    "non_overlapping_fixed_bin_sensitivity_bp": 100000,
+    "m5_off_comparison_supported": true,
+    "gate_keys": ["G1", "G2", "G3", "G4", "G5", "G6"],
+    "g5_status_without_heldout": "NOT_EVALUABLE",
+    "g6_status_without_p_hat": "NOT_EVALUABLE",
+    "heldout_fastq_read": false
+  },
+  "verification": {
+    "bash_n_returncode": 0,
+    "preflight_report_ok": true,
+    "preflight_readme_ok": true,
+    "no_private_or_unpublished_data_read": true,
+    "raw_pytest": "evidence/raw_pytest.txt",
+    "raw_bash_n": "evidence/raw_bash_n.txt"
+  }
+}
