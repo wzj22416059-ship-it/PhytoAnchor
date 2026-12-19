@@ -1,0 +1,95 @@
+{
+  "config_version": "T26a-default-v1",
+  "description": "Default external weights and decision thresholds for score_comparability.py. Tune only in DEV-SIM-01, then lock this whole JSON file in M2_rules_lock_receipt.json. No weights or thresholds are embedded in score_comparability.py.",
+  "formula": "q = clip(sum_i weight_i * component_i - sum_i penalty_i * (1 - component_i), 0, 1); all six components are in [0,1] and higher means more reliable.",
+  "component_order": [
+    "inference",
+    "coverage",
+    "annotation",
+    "paralog",
+    "divergence",
+    "genotype"
+  ],
+  "weights": {
+    "q_direct": {
+      "inference": 0.28,
+      "coverage": 0.20,
+      "annotation": 0.18,
+      "paralog": 0.14,
+      "divergence": 0.10,
+      "genotype": 0.10
+    },
+    "q_group": {
+      "inference": 0.30,
+      "coverage": 0.22,
+      "annotation": 0.15,
+      "paralog": 0.05,
+      "divergence": 0.10,
+      "genotype": 0.18
+    }
+  },
+  "penalties": {
+    "q_direct": {
+      "inference": 0.05,
+      "coverage": 0.15,
+      "annotation": 0.35,
+      "paralog": 0.30,
+      "divergence": 0.15,
+      "genotype": 0.15
+    },
+    "q_group": {
+      "inference": 0.05,
+      "coverage": 0.15,
+      "annotation": 0.20,
+      "paralog": 0.05,
+      "divergence": 0.10,
+      "genotype": 0.15
+    }
+  },
+  "scales": {
+    "infrv_scale": 0.5,
+    "depth_reference_reads": 500.0,
+    "length_asymmetry_scale": 0.5,
+    "parent_divergence_scale": 0.05,
+    "cross_chromosome_penalty": 0.25,
+    "paralog_identity_weight": 0.45,
+    "paralog_kmer_weight": 0.35,
+    "paralog_count_weight": 0.20,
+    "paralog_count_scale": 2.0,
+    "default_parent_identity": 0.99,
+    "default_genotype_confidence": 0.95,
+    "unknown_genotype_confidence": 0.25,
+    "missing_component": 0.5,
+    "min_positive": 1e-12
+  },
+  "thresholds": {
+    "annotation_asymmetry_log2": 0.5,
+    "paralog_ambiguity_risk": 0.35,
+    "group_trigger_paralog_risk": 0.50,
+    "reference_bias_divergence": 0.05,
+    "insufficient_coverage_reads": 5.0,
+    "genotype_min_confidence": 0.70,
+    "quality_high_min": 0.75,
+    "quality_moderate_min": 0.50,
+    "direct_min_quality": 0.60,
+    "group_only_min_quality": 0.35,
+    "presence_only_min_quality": 0.25,
+    "transcript_structure_risk": 0.50,
+    "transcript_structure_asymmetry_multiplier": 3.0
+  },
+  "threshold_notes": {
+    "annotation_asymmetry_log2": "|log2(CDS length parent B / parent A)| at or above this value adds ANNOTATION_ASYMMETRY and loses annotation reliability.",
+    "paralog_ambiguity_risk": "Composite paralog identity/k-mer/count risk at or above this value adds PARALOG_AMBIGUITY.",
+    "group_trigger_paralog_risk": "Composite paralog risk at or above this value makes an otherwise ONE_TO_ONE locus GROUP_ONLY rather than DIRECT (tandem competition escape hatch).",
+    "reference_bias_divergence": "1 - parent_sequence_identity at or above this value adds REFERENCE_BIAS; cross_chromosome also adds it.",
+    "insufficient_coverage_reads": "NumReads (or coverage_depth) below this value adds INSUFFICIENT_COVERAGE.",
+    "genotype_min_confidence": "Genotype posterior below this value adds GENOTYPE_UNCERTAIN.",
+    "quality_high_min": "q_used >= this value -> measurement_quality HIGH.",
+    "quality_moderate_min": "q_used >= this value -> MODERATE; between this and HIGH -> HIGH; below -> LOW unless structural features are unresolved.",
+    "direct_min_quality": "Single-copy non-PAV genes with q_direct at or above this value (and no hard abstain reason) are DIRECT.",
+    "group_only_min_quality": "Multi-copy / high-competitor / homolog-linked families with q_group at or above this value are GROUP_ONLY, otherwise ABSTAIN.",
+    "presence_only_min_quality": "PAV rows with q_direct at or above this value are PRESENCE_ONLY, otherwise ABSTAIN.",
+    "transcript_structure_risk": "An explicit transcript_structure_difference numeric risk at or above this value adds TRANSCRIPT_STRUCTURE_DIFFERENCE; boolean true always adds it.",
+    "transcript_structure_asymmetry_multiplier": "Very large |log2(CDS len_b/len_a)| >= annotation_asymmetry_log2 * this multiplier also adds TRANSCRIPT_STRUCTURE_DIFFERENCE."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "task": "T26a",
+  "date": "2026-12-19",
+  "protocol": "BENCHMARK_PROTOCOL.md v1.3-final sections 3 and 6",
+  "base_commit": "d081ff8da7ca73a39399e6e28db47155e41c5eb2",
+  "write_scope_only_new_allowed_paths": true,
+  "untouched": ["BENCHMARK_PROTOCOL.md", "scripts/sandbox/sim/", "build_cross_species_orthologs.py", "tasks/verified/", "held-out data"],
+  "deliverables": {
+    "scorer": "scripts/sandbox/il_pan/score_comparability.py",
+    "config": "scripts/sandbox/il_pan/configs/default_comparability_weights.json",
+    "config_sha256": "9EF9BDBD35B15E2D5B357B6DFF1E5BFF964F22F3B91D4DDE23A1FE0740C8203F",
+    "tests": "tests/test_comparability_scorer.py",
+    "report": "tasks/inbox/T26a_comparability_scorer/REPORT_T26a.md"
+  },
+  "tests": {
+    "full_pytest": {"passed": 359, "failed": 0, "skipped": 11, "returncode": 0},
+    "test_comparability_scorer": {"passed": 11, "failed": 0},
+    "preflight_report": {"ok": true, "problems": [], "retraction_guard_ok": true, "returncode": 0},
+    "raw_pytest": "evidence/raw_pytest.txt"
+  },
+  "axes": {
+    "homology_class": ["ONE_TO_ONE", "ONE_TO_MANY", "MANY_TO_MANY", "PAV", "UNRESOLVED"],
+    "measurement_quality": ["HIGH", "MODERATE", "LOW", "UNRESOLVED"],
+    "comparison_action": ["DIRECT", "GROUP_ONLY", "PRESENCE_ONLY", "ABSTAIN"],
+    "reason_tags": ["ANNOTATION_ASYMMETRY", "PARALOG_AMBIGUITY", "REFERENCE_BIAS", "INSUFFICIENT_COVERAGE", "GENOTYPE_UNCERTAIN", "TRANSCRIPT_STRUCTURE_DIFFERENCE"]
+  },
+  "scores": {
+    "q_direct": "individual-gene reliability; all weights/penalties/scales/thresholds externalized",
+    "q_group": "separate orthogroup-sum reliability for GROUP_ONLY multi-copy families; one q_group per (sample, orthogroup)",
+    "components": ["inference", "coverage", "annotation", "paralog", "divergence", "genotype"],
+    "formula": "clip(sum(weight_i*component_i) - sum(penalty_i*(1-component_i)), 0, 1)"
+  },
+  "synthetic_examples": {
+    "clean": {"homology_class": "ONE_TO_ONE", "measurement_quality": "HIGH", "comparison_action": "DIRECT", "q_direct": 0.960770, "q_group": 0.963944, "reason_tags": ""},
+    "asym_low_infrv": {"InfRV": 0.01, "homology_class": "ONE_TO_ONE", "measurement_quality": "LOW", "comparison_action": "ABSTAIN", "q_direct": 0.459028, "q_group": 0.637799, "reason_tags": "ANNOTATION_ASYMMETRY|TRANSCRIPT_STRUCTURE_DIFFERENCE"},
+    "tandem": {"homology_class": "MANY_TO_MANY", "measurement_quality": "HIGH", "comparison_action": "GROUP_ONLY", "q_direct": 0.571403, "q_group": 0.875451, "reason_tags": "PARALOG_AMBIGUITY"},
+    "pav_bb": {"homology_class": "PAV", "measurement_quality": "MODERATE", "comparison_action": "PRESENCE_ONLY", "q_direct": 0.599499, "q_group": 0.684521, "reason_tags": "ANNOTATION_ASYMMETRY"}
+  },
+  "outputs": ["comparability_full_scores.tsv", "comparable_direct_genes.tsv", "flagged_for_targeted_study.tsv", "scorer_metadata.json"],
+  "integration": {
+    "full_scores_has_evaluator_required_columns": ["sample_id", "gene_id", "q_direct"],
+    "t25a_evaluator_cli_end_to_end_test": "passed",
+    "t25a_evaluator_api_end_to_end_test": "passed"
+  },
+  "honest_limitations": [
+    "default weights are untuned heuristics and not calibrated probabilities",
+    "synthetic fixtures only; no held-out or real dataset performance claim",
+    "q_group mean aggregation is a transparent starting rule for DEV-SIM-01 tuning",
+    "presence-only PAV action still relies on genotype-layer presence call",
+    "missing structural values use external missing_component; production should provide full T25b/T26b features"
+  ]
+}
