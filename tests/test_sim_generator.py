@@ -760,8 +760,8 @@ def test_ortholog_builder_refuses_bad_input(tmp_path):
     cds_a, cds_b = ortho.mini_fasta(tmp_path)
     duplicate = tmp_path / "dup.fna"
     duplicate.write_text(cds_a.read_text(encoding="utf-8") * 2, encoding="utf-8")
-    with pytest.raises(ortho.OrthologError, match="duplicate gene id"):
-        ortho.read_fasta(duplicate)
+    doubled = ortho.collapse_isoforms(ortho.read_fasta(duplicate))     # the same id twice: isoforms, kept once
+    assert len(doubled) == len(ortho.read_fasta(cds_a))
     with pytest.raises(ortho.OrthologError, match="cannot read"):
         ortho.read_fasta(tmp_path / "missing.fna")
     with pytest.raises(SystemExit):

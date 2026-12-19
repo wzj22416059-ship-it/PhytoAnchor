@@ -1,0 +1,61 @@
+{
+ "task": "T26b",
+ "date": "2026-12-19",
+ "tests": {
+  "tests/test_extract_salmon_infrv.py": "16 passed",
+  "full_pytest": {
+   "passed": 364,
+   "skipped": 11,
+   "failed": 0
+  }
+ },
+ "preflight_selfaudit": {
+  "script": "scripts/sandbox/qc/preflight_selfaudit.py",
+  "ok": true,
+  "problems": 0
+ },
+ "lint_retracted_claims": {
+  "failures": 0,
+  "warnings": 0
+ },
+ "rice": {
+  "records": {
+   "parent_a": 42933,
+   "parent_b": 37358
+  },
+  "genes": {
+   "parent_a": 29416,
+   "parent_b": 37358
+  },
+  "pairs_1to1": 22880,
+  "pairs_by_tier": {
+   "HIGH": 20202,
+   "MEDIUM": 2678
+  },
+  "cross_chromosome": 656,
+  "pav_a": 6532,
+  "pav_b": 14478,
+  "rows_with_coordinates": 29412,
+  "track_a_exit": 0,
+  "track_a_transcripts": 66770
+ },
+ "infrv": {
+  "formula": "max(0, (var - mean) / (mean + 5)) + 0.01",
+  "boot_cv": "sd / (mean + 1)",
+  "columns": [
+   "sample_id",
+   "gene_id",
+   "NumReads",
+   "TPM",
+   "InfRV_mean",
+   "InfRV_var",
+   "InfRV",
+   "boot_cv"
+  ]
+ },
+ "redlines": {
+  "prjdb14723_downloaded": false,
+  "salmon_run": false,
+  "raw_cds_committed": false
+ }
+}

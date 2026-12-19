@@ -127,8 +127,20 @@ def chrom_number(name: str) -> int | None:
     return int(match.group()) if match else None
 
 
-def coordinates(header: str) -> tuple[str, str, str]:
-    """(chr, start, end) from ``id|chr|start|end|strand|length`` or NCBI qualifiers, else empty."""
+def accession_of(header: str) -> str:
+    """The sequence accession of an NCBI CDS header (``lcl|NC_089035.1_cds_XP_..._1``)."""
+    first = header.split()[0] if header.split() else ""
+    parts = first.split("|")
+    return parts[1].split("_cds_")[0] if len(parts) > 1 and "_cds_" in parts[1] else ""
+
+
+def coordinates(header: str, accession_map: dict | None = None) -> tuple[str, str, str]:
+    """(chr, start, end) from ``id|chr|start|end|strand|length``, NCBI qualifiers or an accession map.
+
+    NCBI ``cds_from_genomic`` headers carry no ``chromosome`` qualifier; the chromosome then
+    comes from ``accession_map`` (sequence accession -> chromosome, e.g. from the assembly
+    report).  ``location=join(a..b,c..d)`` gives the genomic span ``min(a, c)..max(b, d)``.
+    """
     first = header.split()[0] if header.split() else ""
     if "|" in first:
         parts = first.split("|")
@@ -136,6 +148,8 @@ def coordinates(header: str) -> tuple[str, str, str]:
             return parts[1], parts[2], parts[3]
     quals = dict(QUALIFIER_RE.findall(header))
     chrom = quals.get("chromosome") or quals.get("plasmid-name") or ""
+    if not chrom and accession_map:
+        chrom = accession_map.get(accession_of(header).split(".")[0], "")
     numbers = [int(n) for n in NUMBER_RE.findall(quals.get("location", "").split("=")[-1])]
     if chrom and numbers:
         return chrom, str(min(numbers)), str(max(numbers))
@@ -149,16 +163,55 @@ def gene_id_of(header: str, where: str, id_field: str) -> str:
         if not quals.get(id_field):
             raise OrthologError(f"{where}: header has no [{id_field}=...] (>{header[:70]})")
         return quals[id_field]
-    for field in ID_FIELDS:
+    for field in ("gene", "locus_tag", "protein_id"):
         if quals.get(field):
             return quals[field]
     return first.split("|")[0]
 
 
-def read_fasta(path: Path, id_field: str = "auto") -> list[dict]:
-    """One record per CDS in file order with its id, sequence, length and coordinates."""
+def read_accession_map(path: Path | None) -> dict:
+    """accession -> chromosome from a two-column TSV (an NCBI assembly report also parses)."""
+    if not path:
+        return {}
+    mapping = {}
+    with open(path, encoding="utf-8", newline="") as handle:
+        rows = [[cell.strip() for cell in row] for row in csv.reader(handle, delimiter="\t")
+                if row and not row[0].startswith("#")]
+    report = any(len(cells) >= 10 for cells in rows)       # an assembly report ends with a column legend
+    for cells in rows:
+        if report:
+            # columns: Sequence-Name, Sequence-Role, Assigned-Molecule, ..., GenBank-Accn, Relationship, RefSeq-Accn
+            if len(cells) >= 7 and cells[1] in ("assembled-molecule", "unlocalised-scaffold", "unplaced-scaffold") \
+                    and cells[6] != "na":
+                mapping[cells[6].split(".")[0]] = cells[2]    # assembly report: RefSeq accession -> sequence name
+        elif len(cells) == 2 and cells[0]:
+            mapping[cells[0].split(".")[0]] = cells[1]        # accession without version
+    if not mapping:
+        raise OrthologError(f"{path.name}: no accession/chromosome rows")
+    return mapping
+
+
+def collapse_isoforms(records: list[dict]) -> list[dict]:
+    """Keep the longest CDS per gene id: NCBI lists every annotated isoform as a record.
+
+    Ties go to the record that comes first, so the result does not depend on the reader.
+    """
+    best: dict[str, dict] = {}
+    for rec in records:
+        prior = best.get(rec["id"])
+        if prior is None or rec["len"] > prior["len"]:
+            best[rec["id"]] = rec
+    return [rec for rec in records if best[rec["id"]] is rec]
+
+
+def read_fasta(path: Path, id_field: str = "auto", accession_map: dict | None = None) -> list[dict]:
+    """One record per CDS in file order with its id, sequence, length and coordinates.
+
+    A ``cds_from_genomic`` file holds one record per isoform under the same gene id; the
+    caller collapses them with ``collapse_isoforms``.
+    """
     opener = gzip.open if path.suffix == ".gz" else open
-    records, seen, header, chunks, start_line, line_no = [], {}, None, [], 0, 0
+    records, header, chunks, start_line, line_no = [], None, [], 0, 0
 
     def store() -> None:
         nonlocal header
@@ -168,16 +221,13 @@ def read_fasta(path: Path, id_field: str = "auto") -> list[dict]:
         gene_id = gene_id_of(header, where, id_field)
         if "|" in gene_id or not gene_id:
             raise OrthologError(f"{where}: unusable gene id {gene_id!r} (Track A forbids '|')")
-        if gene_id in seen:
-            raise OrthologError(f"{where}: duplicate gene id {gene_id} (first seen on line {seen[gene_id]})")
         seq = "".join(chunks).upper()
         if not seq:
             raise OrthologError(f"{where}: empty sequence for {gene_id}")
         odd = set(seq) - IUPAC
         if odd:
             raise OrthologError(f"{where}: {sorted(odd)} are not nucleotide codes in {gene_id}")
-        seen[gene_id] = start_line
-        chrom, start, end = coordinates(header)
+        chrom, start, end = coordinates(header, accession_map)
         records.append({"id": gene_id, "seq": seq, "len": len(seq), "chrom": chrom, "start": start, "end": end})
 
     try:
@@ -292,19 +342,41 @@ def tier_of(identity: float, coverage: float, same_chromosome: str, high_identit
 def build(cds_a: Path, cds_b: Path, out: Path, parent_a: str, parent_b: str, id_field: str = "auto",
           minimap2: str | None = None, minimap2_flags: list[str] | None = None, min_align_len: int = MIN_ALIGN_LEN,
           builtin_k: int = 15, min_identity: float = 0.75, min_coverage: float = 0.55,
-          high_identity: float = 0.85, high_coverage: float = 0.70) -> dict:
-    records_a, records_b = read_fasta(cds_a, id_field), read_fasta(cds_b, id_field)
+          high_identity: float = 0.85, high_coverage: float = 0.70, collapse: bool = True,
+          accession_map_a: Path | None = None, accession_map_b: Path | None = None,
+          min_cds_bp: int = 90) -> dict:
+    raw_a = read_fasta(cds_a, id_field, read_accession_map(accession_map_a))
+    raw_b = read_fasta(cds_b, id_field, read_accession_map(accession_map_b))
+    multi = len({rec["id"] for rec in raw_a}) != len(raw_a) or len({rec["id"] for rec in raw_b}) != len(raw_b)
+    if multi and not collapse:
+        raise OrthologError("several records share a gene id (isoforms); drop --no-collapse")
+    records_a, records_b = (collapse_isoforms(raw_a), collapse_isoforms(raw_b)) if multi else (raw_a, raw_b)
+    n_raw = {"parent_a": len(raw_a), "parent_b": len(raw_b)}
+    n_collapsed = {"parent_a": len(records_a), "parent_b": len(records_b)}
+    for side, records in (("a", records_a), ("b", records_b)):    # the longest isoform may be the one
+        for rec in records:                                         # without a chromosome: take any isoform's
+            if not rec["chrom"]:
+                rec["chrom"] = next((r["chrom"] for r in (raw_a if side == "a" else raw_b)
+                                     if r["id"] == rec["id"] and r["chrom"]), "")
+    # Track A refuses a CDS shorter than its --min-cds-bp (90): drop them here, before pairing
+    records_a = [rec for rec in records_a if rec["len"] >= min_cds_bp]
+    records_b = [rec for rec in records_b if rec["len"] >= min_cds_bp]
+    work_a, work_b = cds_a, cds_b
     by_a, by_b = {rec["id"]: rec for rec in records_a}, {rec["id"]: rec for rec in records_b}
     clash = sorted(set(by_a) & set(by_b))
     if clash:
         raise OrthologError(f"{len(clash)} gene ids occur in both parents (e.g. {clash[:3]}); "
                             "gene ids must be unique across the two CDS files")
+    if multi:   # the collapsed CDS: plain gene ids, what Track A reads with its default regex
+        work_a, work_b = out.with_name(out.stem + "_parent_a.cds.fa"), out.with_name(out.stem + "_parent_b.cds.fa")
+        write_fasta(work_a, records_a)
+        write_fasta(work_b, records_b)
     if minimap2:
         flags = minimap2_flags if minimap2_flags is not None else DEFAULT_MINIMAP2_FLAGS.split()
         if shutil.which(minimap2) is None:
             raise OrthologError(f"{minimap2!r} is not on PATH; install minimap2 or omit --minimap2 for the built-in scorer")
-        forward = minimap2_hits(minimap2, flags, cds_a, cds_b, min_align_len)
-        backward = minimap2_hits(minimap2, flags, cds_b, cds_a, min_align_len)
+        forward = minimap2_hits(minimap2, flags, work_a, work_b, min_align_len)
+        backward = minimap2_hits(minimap2, flags, work_b, work_a, min_align_len)
         hits = forward + [(a, b, i, bc, ac, m) for b, a, i, ac, bc, m in backward]
         aligner = {"name": "minimap2", "flags": flags, "min_align_len": min_align_len}
     else:
@@ -384,6 +456,15 @@ def build(cds_a: Path, cds_b: Path, out: Path, parent_a: str, parent_b: str, id_
             "b_multiplicity": "parent-A genes aligned to the parent-B gene above the MEDIUM floor",
         },
         "aligner": aligner,
+        "records": n_raw,
+        "genes_after_isoform_collapse": n_collapsed,
+        "genes_dropped_shorter_than_min_cds_bp": {"min_cds_bp": min_cds_bp,
+                                                  "parent_a": n_collapsed["parent_a"] - len(records_a),
+                                                  "parent_b": n_collapsed["parent_b"] - len(records_b)},
+        "genes_used": {"parent_a": len(records_a), "parent_b": len(records_b)},
+        "records_without_chromosome": {"parent_a": sum(1 for r in records_a if not r["chrom"]),
+                                       "parent_b": sum(1 for r in records_b if not r["chrom"])},
+        "collapsed_cds": {"parent_a": work_a.name if multi else None, "parent_b": work_b.name if multi else None},
         "thresholds": {"min_identity": min_identity, "min_coverage": min_coverage, "high_identity": high_identity,
                        "high_coverage": high_coverage, "high_requires_same_chromosome": True},
         "pairs_1to1": len(pair_rows),
@@ -401,6 +482,15 @@ def build(cds_a: Path, cds_b: Path, out: Path, parent_a: str, parent_b: str, id_
     out.with_suffix(".summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n",
                                                 encoding="utf-8", newline="\n")
     return summary
+
+
+def write_fasta(path: Path, records: list[dict]) -> None:
+    """The collapsed CDS with plain ``>gene_id`` headers: what Track A reads with its default regex."""
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        for rec in records:
+            handle.write(">" + rec["id"] + "\n")
+            for i in range(0, rec["len"], 60):
+                handle.write(rec["seq"][i:i + 60] + "\n")
 
 
 # --------------------------------------------------------------------- offline dry run
@@ -484,6 +574,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--min-coverage", type=float, default=0.55)
     ap.add_argument("--high-identity", type=float, default=0.85)
     ap.add_argument("--high-coverage", type=float, default=0.70)
+    ap.add_argument("--no-collapse", action="store_true", help="keep every isoform instead of the longest CDS per gene")
+    ap.add_argument("--accession-map-a", type=Path, default=None,
+                    help="accession -> chromosome TSV (or NCBI assembly report) of parent A, for headers without [chromosome=]")
+    ap.add_argument("--accession-map-b", type=Path, default=None, help="the same for parent B")
+    ap.add_argument("--min-cds-bp", type=int, default=90, help="drop CDS shorter than this before pairing (Track A default: 90)")
     args = ap.parse_args(argv)
     try:
         if args.dry_run:
@@ -495,7 +590,8 @@ def main(argv: list[str] | None = None) -> int:
         summary = build(args.cds_a, args.cds_b, args.out, args.parent_a or "parentA", args.parent_b or "parentB",
                         args.id_field, args.minimap2, args.minimap2_flags.split() if args.minimap2 else None,
                         args.min_align_len, args.builtin_k, args.min_identity, args.min_coverage,
-                        args.high_identity, args.high_coverage)
+                        args.high_identity, args.high_coverage, not args.no_collapse,
+                        args.accession_map_a, args.accession_map_b, args.min_cds_bp)
     except OrthologError as exc:
         print(f"[ERROR] {exc}", file=sys.stderr)
         return 1

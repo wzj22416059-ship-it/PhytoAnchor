@@ -1,0 +1,122 @@
+{
+ "parent_a": {
+  "name": "AGIS1.0",
+  "cds": "GCF_034140825.1_ASM3414082v1_cds_from_genomic.fna.gz",
+  "genes": 29412,
+  "assembly": "GCF_034140825.1",
+  "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/034/140/825/GCF_034140825.1_ASM3414082v1/GCF_034140825.1_ASM3414082v1_cds_from_genomic.fna.gz",
+  "gff3_url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/034/140/825/GCF_034140825.1_ASM3414082v1/GCF_034140825.1_ASM3414082v1_genomic.gff.gz",
+  "bytes": 16014888
+ },
+ "parent_b": {
+  "name": "ASM465v1",
+  "cds": "GCA_000004655.2_ASM465v1_cds_from_genomic.fna.gz",
+  "genes": 37358,
+  "assembly": "GCA_000004655.2",
+  "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/004/655/GCA_000004655.2_ASM465v1/GCA_000004655.2_ASM465v1_cds_from_genomic.fna.gz",
+  "gff3_url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/004/655/GCA_000004655.2_ASM465v1/GCA_000004655.2_ASM465v1_genomic.gff.gz",
+  "bytes": 15149665
+ },
+ "columns": [
+  "m82_id",
+  "la_id",
+  "chr",
+  "start",
+  "end",
+  "tier",
+  "orthogroup_id",
+  "CDS_length_bp",
+  "is_pav",
+  "la_chr",
+  "la_start",
+  "la_end",
+  "same_chromosome",
+  "a_multiplicity",
+  "b_multiplicity",
+  "identity",
+  "a_coverage",
+  "b_coverage"
+ ],
+ "track_a_columns": [
+  "m82_id",
+  "la_id",
+  "chr",
+  "start",
+  "end",
+  "tier"
+ ],
+ "column_meaning": {
+  "m82_id": "gene id of Nipponbare (parent A)",
+  "la_id": "gene id of 93-11 (parent B); empty = parent-A-only gene",
+  "chr": "parent-A chromosome (block membership is decided on these coordinates)",
+  "orthogroup_id": "OG###### for 1:1 pairs, PAVA_###### for parent-A-only genes",
+  "CDS_length_bp": "parent-A CDS length",
+  "is_pav": "1 when the row has no parent-B partner, else 0",
+  "same_chromosome": "1 / 0 when both parents carry a chromosome, else empty (required for HIGH)",
+  "a_multiplicity": "parent-B genes aligned to the parent-A gene above the MEDIUM floor",
+  "b_multiplicity": "parent-A genes aligned to the parent-B gene above the MEDIUM floor"
+ },
+ "aligner": {
+  "name": "minimap2",
+  "flags": [
+   "-k",
+   "11",
+   "-w",
+   "5",
+   "-n",
+   "2",
+   "-m",
+   "20"
+  ],
+  "min_align_len": 120
+ },
+ "records": {
+  "parent_a": 42933,
+  "parent_b": 37358
+ },
+ "genes_after_isoform_collapse": {
+  "parent_a": 29416,
+  "parent_b": 37358
+ },
+ "genes_dropped_shorter_than_min_cds_bp": {
+  "min_cds_bp": 90,
+  "parent_a": 4,
+  "parent_b": 0
+ },
+ "genes_used": {
+  "parent_a": 29412,
+  "parent_b": 37358
+ },
+ "records_without_chromosome": {
+  "parent_a": 0,
+  "parent_b": 0
+ },
+ "collapsed_cds": {
+  "parent_a": "rice_nipponbare_9311_orthologs_parent_a.cds.fa",
+  "parent_b": "rice_nipponbare_9311_orthologs_parent_b.cds.fa"
+ },
+ "thresholds": {
+  "min_identity": 0.75,
+  "min_coverage": 0.55,
+  "high_identity": 0.85,
+  "high_coverage": 0.7,
+  "high_requires_same_chromosome": true
+ },
+ "pairs_1to1": 22880,
+ "pairs_by_tier": {
+  "HIGH": 20202,
+  "MEDIUM": 2678
+ },
+ "pairs_cross_chromosome": 656,
+ "pairs_with_paralog_multiplicity": 1484,
+ "parent_a_only_rows": 6532,
+ "parent_a_only_without_any_hit": 5900,
+ "parent_b_only_genes": 14478,
+ "parent_b_only_table": "rice_nipponbare_9311_orthologs_parent_b_only.tsv",
+ "rows_with_coordinates": 29412,
+ "input_sha256": {
+  "GCF_034140825.1_ASM3414082v1_cds_from_genomic.fna.gz": "4611b066ef9ef8684393d6848f8652efb227006bed2e4b0ca2ece122659691cc",
+  "GCA_000004655.2_ASM465v1_cds_from_genomic.fna.gz": "808c927208b65e93d644b1d9f11f04c44598b0d088eaac095573c37044519c5c"
+ },
+ "output_sha256": "117eb8bcf264c2c39be6176e73e59abef12a42e99a86afc4b3382097779cfd76"
+}

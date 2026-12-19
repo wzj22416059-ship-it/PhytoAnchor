@@ -1,0 +1,126 @@
+{
+ "task": "T26b",
+ "builder": "pc-zcode",
+ "date": "2026-12-19",
+ "protocol": "BENCHMARK_PROTOCOL.md v1.3-final",
+ "inputs": {
+  "Nipponbare": {
+   "assembly": "GCF_034140825.1",
+   "name": "AGIS1.0",
+   "file": "GCF_034140825.1_ASM3414082v1_cds_from_genomic.fna.gz",
+   "bytes": 16014888,
+   "sha256": "4611b066ef9ef8684393d6848f8652efb227006bed2e4b0ca2ece122659691cc",
+   "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/034/140/825/GCF_034140825.1_ASM3414082v1/GCF_034140825.1_ASM3414082v1_cds_from_genomic.fna.gz",
+   "assembly_report_sha256": "cde6d84529ac9d166ac94c29d9b86a9c20a896b99594b991c098a39c3ac0c8fe"
+  },
+  "93-11": {
+   "assembly": "GCA_000004655.2",
+   "name": "ASM465v1",
+   "file": "GCA_000004655.2_ASM465v1_cds_from_genomic.fna.gz",
+   "bytes": 15149665,
+   "sha256": "808c927208b65e93d644b1d9f11f04c44598b0d088eaac095573c37044519c5c",
+   "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/004/655/GCA_000004655.2_ASM465v1/GCA_000004655.2_ASM465v1_cds_from_genomic.fna.gz",
+   "accession_map": "93-11_accession_map.tsv: 12 rows, CM000126-CM000137 = chromosomes 1-12, resolved through NCBI E-utilities esummary on 2026-12-19 (NCBI serves no assembly report for this GCA)"
+  }
+ },
+ "header_handling": {
+  "gene_id": "first of [gene=], [locus_tag=], [protein_id] in the header",
+  "isoforms": "one record per isoform; the longest CDS per gene is kept (ties: first record)",
+  "records": {
+   "parent_a": 42933,
+   "parent_b": 37358
+  },
+  "genes_after_isoform_collapse": {
+   "parent_a": 29416,
+   "parent_b": 37358
+  },
+  "genes_dropped_shorter_than_90bp": {
+   "min_cds_bp": 90,
+   "parent_a": 4,
+   "parent_b": 0
+  },
+  "coordinates": "genomic span of [location=join(...)]; chromosome from the Nipponbare assembly report (RefSeq accession) and the 93-11 accession map",
+  "records_without_chromosome": {
+   "parent_a": 0,
+   "parent_b": 0
+  }
+ },
+ "table": {
+  "rows": 29412,
+  "pairs_1to1": 22880,
+  "pairs_by_tier": {
+   "HIGH": 20202,
+   "MEDIUM": 2678
+  },
+  "pairs_cross_chromosome": 656,
+  "pairs_with_paralog_multiplicity_gt1": 1484,
+  "is_pav": {
+   "0": 22880,
+   "1": 6532
+  },
+  "parent_a_only_rows": 6532,
+  "parent_a_only_without_any_hit": 5900,
+  "parent_b_only_genes": 14478,
+  "rows_with_coordinates": 29412,
+  "pairs_per_parent_a_chromosome": {
+   "1": 3303,
+   "2": 2624,
+   "3": 3012,
+   "4": 2049,
+   "5": 1891,
+   "6": 1847,
+   "7": 1799,
+   "8": 1479,
+   "9": 1274,
+   "10": 1195,
+   "11": 1224,
+   "12": 1177,
+   "Pltd": 6
+  }
+ },
+ "files": {
+  "rice_nipponbare_9311_orthologs.tsv.gz": {
+   "sha256": "391ad5f9a6a6f3c65d471b3ec7ccea816cb5ef23ccfc58062001e712160a1d1c",
+   "bytes": 946371
+  },
+  "rice_nipponbare_9311_orthologs.tsv": {
+   "sha256": "117eb8bcf264c2c39be6176e73e59abef12a42e99a86afc4b3382097779cfd76"
+  },
+  "rice_nipponbare_9311_orthologs_parent_b_only.tsv.gz": {
+   "sha256": "305e68625f3b45e3b8255b0d7f03e3683dc2f91330740350f9393c7b6969fbc1"
+  },
+  "93-11_accession_map.tsv": {
+   "sha256": "cd98375b0fda51619a947c82f0950f96aa4d9c5aad0b4b18c855d5de78760afd"
+  }
+ },
+ "track_a_smoke": {
+  "command": "build_dual_parent_pantranscriptome.py --parent-a Nipponbare --parent-b 93-11 with the collapsed CDS and this table",
+  "exit": 0,
+  "errors": 0,
+  "fastq": 0,
+  "transcripts_in_index": 66770,
+  "genes_in_index": 43890,
+  "ortholog_1to1_pairs": 22880,
+  "true_pav_a": 6532,
+  "true_pav_b": 14478,
+  "pairs_without_coordinates": 0,
+  "pairs_unresolvable_for_allelic_ratio": 3261,
+  "transcripts_with_duplicated_sequence": 6818
+ },
+ "build": {
+  "minimap2": "2.28-r1209 (bioconda linux-64 build, run under WSL)",
+  "flags": [
+   "-k",
+   "11",
+   "-w",
+   "5",
+   "-n",
+   "2",
+   "-m",
+   "20"
+  ],
+  "min_align_len": 120,
+  "tier_rule": "HIGH identity>=0.85 coverage>=0.70 same chromosome; MEDIUM >=0.75 / >=0.55",
+  "seconds": 40
+ }
+}
