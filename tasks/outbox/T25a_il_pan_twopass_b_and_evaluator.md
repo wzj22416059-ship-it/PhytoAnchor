@@ -17,6 +17,7 @@
      - In `AA` blocks: keep Parent-A transcripts (including Parent-A PAVs); drop Parent-B orthologs and Parent-B PAVs.
      - In `BB` blocks: keep Parent-B orthologs + `TRUE_PAV_B`, **AND retain unpaired Parent-A PAVs (`PAV_A` with no Parent-B ortholog)** to prevent zeroing-out true Parent-A genes (the `12G001568` failure mode).
      - In `AB` blocks: retain both parents' orthologs and PAVs.
+   - **Cross-chromosome ortholog pruning rule (critical fix)**: Determine `AA/BB/AB` block membership for every orthogroup strictly from **`orthogroup_id` / Parent-A (`m82_chr`) block coordinates** (never by parsing chromosome prefixes from the Parent-B gene ID string), so valid cross-chromosome orthologs (e.g., a Parent-A `chr12` gene whose Parent-B ortholog resides on `chr02`) are retained inside `BB` blocks rather than mistakenly pruned.
    - Keep `Pass-2` (strict drop) selectable via explicit CLI flag for ablation reproducibility, with `two_pass_b` as the recommended default Pass-2 mode.
 2. **Pass-2 denominator transparency** (`D-P1-02`):
    - Emit per-sample `n_kept_transcripts`, `n_removed_transcripts`, `ref_length_bp` summary JSON/TSV and explicit warning that per-sample TPM denominators differ across Pass-2 custom references; recommend `NumReads` / `cgCPM` for cross-sample comparison.
