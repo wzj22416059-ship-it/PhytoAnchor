@@ -1,0 +1,49 @@
+{
+  "receipt_id": "M0_PROTOCOL_FREEZE_20261219",
+  "protocol_id": "PHYTOANCHOR-M0-BENCHMARK-PROTOCOL",
+  "version": "v1.3-final",
+  "status": "FROZEN",
+  "frozen_at": "2026-12-19T12:55:00+08:00",
+  "protocol_file": "BENCHMARK_PROTOCOL.md",
+  "protocol_commit_sha": "8a7b4d903bd694b4b310564c14fd17a33abc8689",
+  "protocol_sha256": "7FF3D1E415C6FD3CE695D28F74E81E02E1D077013BEC4D3B3BD10CC26FE0166D",
+  "pi_signoff": {
+    "approved": true,
+    "approved_at": "2026-12-19",
+    "privacy_grandfathering_decision": "1A",
+    "privacy_rule_note": "Pre-2026-12-18 tracked 20261216_trackA_real_il_pan/ files grandfathered under Decision 1A; zero unpublished internal loci permitted in any commit after 2026-12-18."
+  },
+  "independent_checkers": [
+    {
+      "checker": "GPT (Codex)",
+      "review_rounds": 2,
+      "final_blockers_closed": [
+        "P0-01: Unified OG coordinate alignment decoupled from individual-gene q_direct error",
+        "P0-02: Unique primary G3 verdict statistic locked (median of per-sample paired delta E-AURC recomputed inside each 100kb/OG gene-block bootstrap replicate, B=1000, seed=20261218)"
+      ],
+      "status": "CLOSED_IN_V1.3_FINAL"
+    },
+    {
+      "checker": "Claude",
+      "review_rounds": 2,
+      "final_blockers_closed": [
+        "Primary unit & scale locked: U_ref_expr(s) E_count>=10, log2(cgCPM+1) with explicit cgCPM_true formula",
+        "q_direct(g, s) gene x sample scoring unit locked",
+        "HELDOUT-SIM-01 generator spec locked (M1-M4 strata, M5-ON/OFF toggle, DEV-SIM-01 excludes M1-M5, 6 vs 6 DEG contrast, pre-tuning M2_sim_lock_receipt.json)",
+        "G1 dual denominator & pruning tautology removed; G5 observable rice universe U_cross_obs & numerical thresholds locked; B2 sort direction locked",
+        "Commit-before-freeze external receipt rule enforced (P0-5)"
+      ],
+      "status": "CLOSED_IN_V1.3_FINAL"
+    }
+  ],
+  "verification_gates": {
+    "preflight_selfaudit": "PASS (ok=True, problems=0, retraction_guard_ok=True)",
+    "lint_retracted_claims": "PASS (rc=0, failures=0, warnings=0, doi_problems=0)",
+    "privacy_scan_24_terms": "PASS (0 hits)",
+    "pytest_suite_at_d3abfb9": "298 passed, 11 skipped, 0 failed"
+  },
+  "required_downstream_locks": [
+    "tasks/verified/M2_sim_lock_receipt.json (lock simulator code + DEV-SIM-01 & HELDOUT-SIM-01 configs BEFORE DEV-SIM-01 tuning)",
+    "tasks/verified/M2_rules_lock_receipt.json (lock comparability rules + evaluator + q_direct weights BEFORE opening HELDOUT-SIM-01 or HELDOUT-PUB-CROSS-01)"
+  ]
+}
